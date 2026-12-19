@@ -364,3 +364,9 @@
 - Added persistent rubble prop colliders that stay clear of pedestrian and crosswalk routes and survive floor collapse; ruins retain district metadata and skip lobby, interior-access and intact-roof systems.
 - Added ruin and rubble inspection counters. Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM generation/destruction assertions and repeated randomized initialization passes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
+
+## 2026-12-19 — Drifting fog banks and storm mist
+- Added 28 bounded, camera-aware fog sprites with a procedural soft-alpha texture, wind drift and wrapping, close-camera fading, distance/quality LOD, and storm/night color and opacity response.
+- Wired fog updates into the weather simulation and added inspection counters for pool size, active banks and density.
+- Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM checks for clear/rain/clear transitions, drift, night color, quality culling and repeated randomized initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
