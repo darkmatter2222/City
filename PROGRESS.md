@@ -431,3 +431,9 @@
 - Placed signs on side facades clear of lobby doors and rain shelters; floor collapse now detaches storefront groups and releases sign materials, textures and attachment tracking.
 - Verified both inline scripts with `node --check`, HTML structure, all 54 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: storefront awning weather wear; traffic intersection yielding refinement; destruction audio spatial polish.
+
+## 2026-12-19 — Signal-aware traffic yielding
+- Added lane and crosswalk pedestrian detection, intersection conflict yielding with committed-traffic priority and stable vehicle IDs, signal-aware conflict handling, and edge-counted yield/priority inspection counters.
+- Wired yielding into traffic steering and lifecycle cleanup; added focused regressions for lane/crosswalk stops, deterministic priority, red-signal conflicts, counter stability and real-city initialization.
+- Verified both inline scripts with `node --check`, HTML structure, all 55 Node static regressions, six randomized full-game VM initializations, and a 600-frame traffic VM soak. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: intersection queue fairness; pedestrian crosswalk clearance polish; traffic signal timing polish.
