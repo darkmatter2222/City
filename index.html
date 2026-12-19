@@ -5362,7 +5362,7 @@ function fire(){
   if(w.samurai&&samuraiChargeActive)return;
   if(w.samurai&&samuraiLocked){notify('SAMURAI COOLING · WAIT FOR READY');fireCooldown=.2;return}
   if(w.ammo<=0){notify('EMPTY · PRESS R TO RELOAD');sfx('hit');fireCooldown=.25;return}
-  w.ammo--;fireCooldown=w.samurai ? .66 : w.flame ? .09 : w.cluster ? 1.35 : w.railgun ? .85 : w.rocket?1.15:w.sticky?.55:.8;recoil=w.samurai ? .24 : w.flame ? .06 : w.cluster ? .55 : w.railgun ? .7 : w.rocket?.5:w.sticky?.22:.32;
+  w.ammo--;fireCooldown=w.samurai ? .66 : w.flame ? .09 : w.cluster ? 1.35 : w.railgun ? .85 : w.rocket?1.15:w.sticky?.55:.8;recoil=w.samurai ? .24 : w.flame ? .06 : w.cluster ? .55 : w.railgun ? .7 : w.rocket?.5:w.sticky?.22:.32;if(typeof triggerViewmodelShot==='function')triggerViewmodelShot();
   const sound=w.samurai?null:w.flame?'flame':w.cluster?'cluster':w.railgun?'railgun':w.rocket?'rocket':w.sticky?'sticky':'launch';if(sound)sfx(sound);
   const dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion).normalize();
   const pos=camera.position.clone().addScaledVector(dir,.8).add(new T.Vector3(.18,-.12,0));
@@ -5453,6 +5453,95 @@ function updateViewmodel(dt){
     }
   }
 }
+
+// Detailed first-person weapon assemblies and animation effects.
+const viewSteel=new T.MeshStandardMaterial({color:0x647069,roughness:.28,metalness:.82});
+const viewEdge=new T.MeshStandardMaterial({color:0x252d2c,roughness:.38,metalness:.72});
+const viewRubber=new T.MeshStandardMaterial({color:0x111817,roughness:.9,metalness:.05});
+const viewBrass=new T.MeshStandardMaterial({color:0xb78a45,roughness:.32,metalness:.78});
+const viewFlashTexture=canvasTexture(64,64,(c,w,h)=>{
+  const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(255,255,235,1)');g.addColorStop(.18,'rgba(255,196,90,.95)');g.addColorStop(.48,'rgba(255,102,25,.35)');g.addColorStop(1,'rgba(255,60,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(255,240,180,.8)';c.lineWidth=2;for(let i=0;i<8;i++){const a=i*Math.PI/4;c.beginPath();c.moveTo(w/2+Math.cos(a)*5,h/2+Math.sin(a)*5);c.lineTo(w/2+Math.cos(a)*30,h/2+Math.sin(a)*30);c.stroke()}
+});
+function vbox(parent,w,h,d,mat,x,y,z,rx=0,ry=0,rz=0){const m=meshBox(w,h,d,mat,x,y,z,parent);m.rotation.set(rx,ry,rz);return m}
+function vcyl(parent,r,len,mat,x,y,z,axis='z',segments=16){const m=new T.Mesh(new T.CylinderGeometry(r,r,len,segments),mat);if(axis==='z')m.rotation.x=Math.PI/2;else if(axis==='x')m.rotation.z=Math.PI/2;m.position.set(x,y,z);parent.add(m);return m}
+function vsphere(parent,r,mat,x,y,z){return meshSphere(r,mat,x,y,z,parent)}
+function vbolt(parent,x,y,z){return vsphere(parent,.018,viewSteel,x,y,z)}
+function vtube(parent,points,r=.025){const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)));const m=new T.Mesh(new T.TubeGeometry(curve,20,r,8,false),gunDark);parent.add(m);return m}
+function vhands(parent,frontZ=-.55){
+  vbox(parent,.18,.22,.28,glove,-.02,-.28,.08);vbox(parent,.2,.2,.3,glove,-.27,-.12,frontZ);
+  for(let i=0;i<4;i++)vbox(parent,.045,.12,.055,skin,-.34+i*.045,-.2,frontZ+.12);
+  vbox(parent,.12,.16,.2,skin,-.02,-.39,.18);
+}
+function vmuzzle(parent,x,y,z,color=0xffb34d){
+  const anchor=new T.Object3D();anchor.position.set(x,y,z);parent.add(anchor);
+  const flash=new T.Sprite(new T.SpriteMaterial({map:viewFlashTexture,color,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));flash.position.copy(anchor.position);flash.visible=false;parent.add(flash);
+  const light=new T.PointLight(color,0,4,2);light.position.copy(anchor.position);parent.add(light);return{anchor,flash,light};
+}
+function vlauncher(g){
+  const p=new T.Group();g.add(p);vbox(p,.34,.3,.78,gunOlive,0,0,-.25);vcyl(p,.14,.82,gunDark,0,.06,-.78);
+  for(let i=0;i<3;i++)vcyl(p,.155-i*.008,.08,viewSteel,0,.06,-.58-i*.22);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;vbox(p,.035,.035,.62,viewEdge,Math.cos(a)*.145,.06+Math.sin(a)*.145,-.78)}
+  vcyl(p,.19,.14,viewSteel,0,.06,-1.2);for(let i=0;i<4;i++){const a=i*Math.PI/2;vbox(p,.05,.05,.18,gunDark,Math.cos(a)*.18,.06+Math.sin(a)*.18,-1.22)}
+  vbox(p,.24,.08,.5,viewSteel,0,.22,-.35);for(let i=0;i<5;i++)vbox(p,.18,.035,.035,gunDark,0,.27,-.12-i*.13);
+  vbox(p,.04,.18,.04,gunDark,-.1,.36,-.82);vbox(p,.04,.18,.04,gunDark,.1,.36,-.82);vbox(p,.25,.05,.05,gunDark,0,.45,-.82);
+  vbox(p,.035,.24,.5,viewEdge,-.18,0,-.25);vbox(p,.035,.24,.5,viewEdge,.18,0,-.25);for(const x of [-.2,.2])for(const z of [-.42,-.08])vbolt(p,x,.08,z);
+  vbox(p,.12,.34,.18,viewRubber,0,-.25,.02,-.25);vhands(p);return{pose:p,muzzle:vmuzzle(p,0,.06,-1.3)};
+}
+function vsticky(g){
+  const p=new T.Group(),grenade=new T.Group();g.add(p);grenade.position.set(0,0,-.25);p.add(grenade);
+  const mat=new T.MeshStandardMaterial({color:0x3e5144,roughness:.48,metalness:.42});vsphere(grenade,.19,mat,0,0,0);vcyl(grenade,.12,.12,gunDark,0,.18,0,'y');vbox(grenade,.1,.18,.1,gunMetal,0,.29,0);
+  const lever=vbox(grenade,.23,.04,.32,viewSteel,0,.05,.02),pin=new T.Mesh(new T.TorusGeometry(.07,.012,6,12),viewSteel);pin.position.set(.12,.2,0);pin.rotation.y=Math.PI/2;grenade.add(pin);
+  for(let i=0;i<3;i++)vbox(grenade,.3,.018,.018,viewEdge,0,-.08+i*.08,.16);vhands(p,-.05);return{pose:p,throwPart:grenade,lever,leverRestZ:lever.rotation.z};
+}
+function vrocket(g){
+  const p=new T.Group();g.add(p);vcyl(p,.17,1.25,gunOlive,0,.04,-.62);vcyl(p,.21,.16,viewEdge,0,.04,-1.28);vcyl(p,.2,.28,gunDark,0,.04,.08);
+  const warhead=new T.Mesh(new T.ConeGeometry(.19,.38,16),gunOlive);warhead.rotation.x=-Math.PI/2;warhead.position.set(0,.04,-1.52);p.add(warhead);
+  for(let i=0;i<4;i++){const a=i*Math.PI/2;vbox(p,.04,.04,1.05,viewSteel,Math.cos(a)*.17,.04+Math.sin(a)*.17,-.62)}
+  vbox(p,.13,.36,.2,viewRubber,0,-.27,-.05,-.22);vbox(p,.28,.12,.34,viewSteel,0,.23,-.55);vbox(p,.04,.22,.04,gunDark,-.1,.39,-.55);vbox(p,.04,.22,.04,gunDark,.1,.39,-.55);vbox(p,.26,.05,.05,gunDark,0,.5,-.55);
+  vhands(p,-.72);return{pose:p,muzzle:vmuzzle(p,0,.04,-1.55,0xffa43b)};
+}
+function vcluster(g){
+  const p=new T.Group();g.add(p);vcyl(p,.22,1.1,gunOlive,0,.04,-.55);vcyl(p,.26,.18,viewEdge,0,.04,-1.15);vcyl(p,.24,.25,gunDark,0,.04,.08);
+  const drum=new T.Group();drum.position.set(0,.04,-.55);p.add(drum);vcyl(drum,.27,.22,gunMetal,0,0,0);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;vcyl(drum,.065,.25,viewBrass,Math.cos(a)*.18,Math.sin(a)*.18,0);vbolt(drum,Math.cos(a)*.27,Math.sin(a)*.27,.12)}
+  vbox(p,.13,.36,.2,viewRubber,0,-.27,-.05,-.22);vbox(p,.28,.12,.34,viewSteel,0,.23,-.55);vhands(p,-.72);return{pose:p,drum,muzzle:vmuzzle(p,0,.04,-1.28,0xffc35a)};
+}
+function vflame(g){
+  const p=new T.Group(),tankMat=new T.MeshStandardMaterial({color:0x6b3f2c,roughness:.5,metalness:.38});g.add(p);
+  vbox(p,.34,.3,.85,gunOlive,0,0,-.45);vcyl(p,.16,.7,gunDark,0,.06,-1.05);vcyl(p,.09,.11,.35,viewSteel,0,.06,-1.48);
+  for(const x of [-.25,.25]){vcyl(p,.14,.5,tankMat,x,-.05,.05);vsphere(p,.14,tankMat,x,-.05,-.2);vsphere(p,.14,tankMat,x,-.05,.3);vcyl(p,.15,.06,viewSteel,x,-.05,-.12)}
+  vtube(p,[[-.25,.02,.25],[-.34,.18,-.2],[-.2,.22,-.75],[0,.06,-1.35]],.025);vtube(p,[[.25,.02,.25],[.34,.18,-.2],[.2,.22,-.75],[0,.06,-1.35]],.025);
+  const valve=new T.Group();valve.position.set(.28,.18,-.35);p.add(valve);vcyl(valve,.1,.04,viewBrass,0,0,0,'x');for(let i=0;i<4;i++)vbox(valve,.18,.025,.025,viewSteel,0,0,0,0,0,i*Math.PI/4);
+  vhands(p,-.52);
+  return{pose:p,valve,muzzle:vmuzzle(p,0,.06,-1.7,0xff7a28)};
+}
+const viewmodelBuilders=[vlauncher,vsticky,vrocket,null,vcluster,vflame];
+for(let i=0;i<weaponModels.length;i++){
+  if(i===3)continue;const g=weaponModels[i];while(g.children.length)g.remove(g.children[0]);g.userData.viewmodel=viewmodelBuilders[i](g);
+}
+let viewmodelShotLife=0,viewmodelShotCount=0,viewmodelFlashLevel=0,viewmodelSwayX=0,viewmodelSwayY=0,viewmodelLastYaw=null,viewmodelLastPitch=null,viewmodelShotWeapon=0;
+function triggerViewmodelShot(){if(weapons[weapon]?.samurai)return;viewmodelShotCount++;viewmodelShotWeapon=weapon;viewmodelShotLife=weapons[weapon]?.flame?.12:.16}
+function updateViewmodelFX(dt){
+  if(viewmodelShotWeapon!==weapon){viewmodelShotLife=0;viewmodelShotWeapon=weapon}viewmodelShotLife=Math.max(0,viewmodelShotLife-dt);const shot=clamp(viewmodelShotLife/(weapons[weapon]?.flame?.12:.16),0,1);viewmodelFlashLevel=shot;
+  const model=weaponModels[weapon],data=model?.userData?.viewmodel;
+  for(const other of weaponModels){const d=other.userData?.viewmodel;if(d&&other!==model){d.muzzle&&(d.muzzle.flash.visible=false,d.muzzle.light.intensity=0)}}
+  if(!data)return;
+  const yaw=player?.yaw||0,pitch=player?.pitch||0;if(viewmodelLastYaw===null){viewmodelLastYaw=yaw;viewmodelLastPitch=pitch}
+  const dy=clamp(yaw-viewmodelLastYaw,-.12,.12),dp=clamp(pitch-(viewmodelLastPitch??pitch),-.12,.12);viewmodelLastYaw=yaw;viewmodelLastPitch=pitch;
+  const blend=1-Math.exp(-dt*14);viewmodelSwayX=lerp(viewmodelSwayX,clamp(-dy*1.8,-.045,.045),blend);viewmodelSwayY=lerp(viewmodelSwayY,clamp(dp*1.4,-.035,.035),blend);
+  const reload=reloadTimer>0?clamp(1-reloadTimer/1.25,0,1):0,wave=Math.sin(reload*Math.PI);
+  data.pose.position.set(viewmodelSwayX,viewmodelSwayY,0);data.pose.rotation.set(-shot*.08,viewmodelSwayX*.7,viewmodelSwayX*1.2+wave*.12);
+  if(data.drum)data.drum.rotation.z=wave*Math.PI*2+shot*.35;
+  if(data.throwPart){data.throwPart.position.y=shot*.12-wave*.18;data.throwPart.rotation.x=shot*.45+wave*.3}
+  if(data.lever)data.lever.rotation.z=data.leverRestZ+wave*.8;
+  if(data.valve)data.valve.rotation.z=(data.valve.rotation.z+dt*(shot*8+wave*3))%(Math.PI*2);
+  if(data.muzzle){
+    const flame=weapons[weapon]?.flame,visible=flame?flameLightLife>0:shot>.02;data.muzzle.flash.visible=visible;data.muzzle.flash.material.opacity=flame?.7:shot*.9;data.muzzle.flash.scale.setScalar(flame?.35+shot*.2:.18+shot*.42);data.muzzle.light.intensity=visible?(flame?35:18)*shot:0;
+  }
+}
+
+
 
 // Hold-Q radial weapon selector with mouse-direction and number-key input.
 const wheelRoot=$('weapon-wheel'),wheelCenter=$('wheel-center'),wheelLabels=['LAUNCHER','STICKY','ROCKET','SAMURAI','CLUSTER','FLAME'];
@@ -6492,7 +6581,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
@@ -6507,7 +6596,7 @@ function frame(now){
       if(mouse.down&&fireCooldown<=0&&!player.dead)fire();
       updatePlayerLifecycle(dt);
       if(!player.dead){if(driving)updateDriving(dt);else updatePlayer(dt)}
-      if(!driving&&!player.dead)updateViewmodel(dt);
+      if(!driving&&!player.dead){updateViewmodel(dt);if(typeof updateViewmodelFX==='function')updateViewmodelFX(dt)}
       updateProjectiles(dt);updateCars(dt);updatePeds(dt);updateDebris(dt);updateBuildings(dt);
       if(shake>0){camera.position.x+=rand(shake,-shake)*.16;camera.position.y+=rand(shake,-shake)*.12;camera.rotation.z+=rand(shake,-shake)*.012}
     }

@@ -268,3 +268,9 @@
 - Frame-time adaptive quality with cooldown now scales detailed-crowd range, rain streaks and draw range, puddle instances and splash frequency. The inspection API exposes live LOD and quality counters.
 - Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering exact LOD counts, hidden-pedestrian AI, ragdoll proxies, respawns, adaptive rain and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: weapon viewmodel polish pass; additional interior props and signage; destruction crater and collapse polish.
+
+## 2026-12-19 — Detailed weapon viewmodels and animation
+- Rebuilt the five non-Samurai first-person assemblies with layered metal trim, barrel ribs, sights, grips, fingers, rocket warhead, cluster chambers, flamethrower tanks/hoses, and sticky-grenade hardware while preserving the Phoenix rig.
+- Added look sway, recoil posing, reload-driven drum/grenade/valve motion, weapon-switch flash isolation, and procedural muzzle sprites/lights. Inspection now exposes viewmodel shot, flash, reload, and sway state.
+- Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering every detailed assembly, muzzle feedback, sticky throw, cluster reload, flamethrower animation, and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional interior props and signage; destruction crater and collapse polish; weapon-specific synthesized sound design.
