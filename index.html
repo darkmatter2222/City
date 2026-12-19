@@ -4991,10 +4991,30 @@ function vehicleImpact(c,impactSpeed,point=null,other=null){
   for(let i=0;i<count;i++)sparks.spawn(p.clone().add(new T.Vector3(rand(.35,-.35),rand(.35,-.35),rand(.35,-.35))),new T.Vector3(rand(7,-7),rand(6,1),rand(7,-7)),rand(.55,.2),rand(.3,.12),i%2?0xffb13b:0xff6b24);
   if(impact>7){
     for(let i=0;i<3;i++)dust.spawn(p.clone(),new T.Vector3(rand(2,-2),rand(3,1),rand(2,-2)),rand(1.2,.5),rand(1.1,.5),0x353735);
-    if(vehicleImpactSoundCooldown<=0){sfx('hit');vehicleImpactSoundCooldown=.14}
+    if(vehicleImpactSoundCooldown<=0){if(typeof vehicleCrashAudio==='function')vehicleCrashAudio(c,impact,p);else sfx('hit');vehicleImpactSoundCooldown=.14}
   }
   if(c===driving||player.pos.distanceTo(p)<20)shake=Math.max(shake,c===driving?clamp(impact/30,0,.6):clamp(impact/45,0,.4));
   return true;
+}
+
+// Positional synthesized crash layers; no external audio assets.
+let vehicleCrashSoundEvents=0;
+function vehicleCrashAudio(c,impact,point){
+  if(!audio||!noiseBuffer||impact<3)return;
+  const p=point||c.pos,dx=p.x-camera.position.x,dy=p.y-camera.position.y,dz=p.z-camera.position.z,dist=Math.hypot(dx,dy,dz);
+  if(dist>72)return;
+  const heavy=c.kind==='bus'||c.kind==='truck'||(c.mass||1)>1.5,duration=heavy?.55:.32,now=audio.currentTime;
+  const volume=clamp(1-dist/72,0,1)*clamp(impact/30,.12,1)*(heavy?.22:.16);
+  const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),pan=audio.createStereoPanner?audio.createStereoPanner():null;
+  source.buffer=noiseBuffer;filter.type='lowpass';filter.frequency.setValueAtTime(heavy?650:1800,now);filter.frequency.exponentialRampToValueAtTime(heavy?110:260,now+duration);
+  gain.gain.setValueAtTime(Math.max(.001,volume),now);gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+  source.connect(filter);filter.connect(gain);if(pan){gain.connect(pan);pan.connect(audio.destination)}else gain.connect(audio.destination);source.start(now);source.stop(now+duration);
+  const osc=audio.createOscillator(),toneGain=audio.createGain(),toneDuration=heavy?.42:.24;
+  osc.type=heavy?'sine':'triangle';osc.frequency.setValueAtTime(heavy?70:180,now);osc.frequency.exponentialRampToValueAtTime(heavy?35:70,now+toneDuration);
+  toneGain.gain.setValueAtTime(Math.max(.001,volume*.55),now);toneGain.gain.exponentialRampToValueAtTime(.001,now+toneDuration);
+  osc.connect(toneGain);if(pan)toneGain.connect(pan);else toneGain.connect(audio.destination);osc.start(now);osc.stop(now+toneDuration);
+  const rightX=Math.cos(player.yaw||0),rightZ=-Math.sin(player.yaw||0);if(pan)pan.pan.setValueAtTime(clamp((dx*rightX+dz*rightZ)/18,-1,1),now);
+  vehicleCrashSoundEvents++;
 }
 
 // Player controller with circle-vs-building collision and jumping.
@@ -5577,7 +5597,7 @@ document.addEventListener('mousedown',e=>{if(e.button===0){mouse.down=true;if(st
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>keys[e.code]=false);
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,debris:debris.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);

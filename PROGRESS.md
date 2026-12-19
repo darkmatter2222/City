@@ -157,3 +157,8 @@
 - Lighting refreshes are throttled during normal frames but immediate on time advances; rain reduces the colored light intensity, and the original fallback remains when no lamp registry or camera is available.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 23 Node static regression tests, including nearest-lamp assignment, colors, rain intensity, bounded lights, fallback behavior, and existing day/night regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: more varied crash audio; debris object pooling; district interiors and lobby lighting.
+
+## 2026-12-18 — Positional vehicle crash audio
+- Replaced the generic crash hit with layered synthesized noise and tonal impacts. Speed, mass, and vehicle class now affect filtering, pitch, duration, and volume, with distance attenuation, camera-relative stereo panning, and the existing impact cooldown. Added crash-sound inspection state.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 24 Node static regression tests, including mocked Web Audio panning, attenuation, heavy-vehicle layers, cooldowns, and impact wiring. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: debris object pooling; district interiors and lobby lighting; additional weapon switch UI.
