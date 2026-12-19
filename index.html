@@ -4817,6 +4817,7 @@ function makeFlamethrower(){
   g.position.set(.43,-.34,-.62);g.rotation.set(-.08,-.08,0);return g;
 }
 const weaponModels=[makeLauncher(),makeSticky(),makeRocket(),makeRailgun(),makeCluster(),makeFlamethrower()];weaponModels.forEach((m,i)=>{m.visible=i===0;viewRoot.add(m)});
+const weaponRestPoses=weaponModels.map(m=>({x:m.position.x,y:m.position.y,z:m.position.z,rx:m.rotation.x,ry:m.rotation.y,rz:m.rotation.z}));
 const weapons=[
   {name:'M79 GRENADE LAUNCHER',ammo:6,mag:6,reserve:24,sticky:false,rocket:false},
   {name:'STICKY HAND GRENADES',ammo:5,mag:5,reserve:10,sticky:true,rocket:false},
@@ -4825,15 +4826,16 @@ const weapons=[
   {name:'CLUSTER MUNITIONS',ammo:2,mag:2,reserve:6,sticky:false,rocket:false,cluster:true},
   {name:'FLAMETHROWER',ammo:80,mag:80,reserve:240,flame:true}
 ];
-let weapon=0,fireCooldown=0,recoil=0,bob=0,reloadTimer=0,wheelOpen=false,wheelSelection=0;
+const WEAPON_SWITCH_TIME=.42;
+let weapon=0,fireCooldown=0,recoil=0,bob=0,reloadTimer=0,switchTimer=0,wheelOpen=false,wheelSelection=0;
 function switchWeapon(i){
   if(i<0||i>=weapons.length)return;
   if(wheelOpen){wheelSelection=i;if(typeof updateWeaponWheel==='function')updateWeaponWheel();return}
   if(i===weapon)return;
-  weapon=i;weaponModels.forEach((m,k)=>m.visible=k===i);reloadTimer=0;recoil=.18;updateHUD();notify(weapons[i].name);
+  weapon=i;weaponModels.forEach((m,k)=>m.visible=k===i);switchTimer=WEAPON_SWITCH_TIME;reloadTimer=0;recoil=.18;updateHUD();notify(weapons[i].name);
 }
 function fire(){
-  if(!started||paused||driving||wheelOpen||fireCooldown>0||reloadTimer>0)return;
+  if(!started||paused||driving||wheelOpen||fireCooldown>0||reloadTimer>0||switchTimer>0)return;
   const w=weapons[weapon];
   if(w.ammo<=0){notify('EMPTY · PRESS R TO RELOAD');sfx('hit');fireCooldown=.25;return}
   w.ammo--;fireCooldown=w.flame ? .09 : w.cluster ? 1.35 : w.railgun ? .85 : w.rocket?1.15:w.sticky?.55:.8;recoil=w.flame ? .06 : w.cluster ? .55 : w.railgun ? .7 : w.rocket?.5:w.sticky?.22:.32;sfx(w.flame?'flame':w.cluster?'cluster':w.railgun?'railgun':w.rocket?'rocket':w.sticky?'sticky':'launch');
@@ -4855,7 +4857,7 @@ function fire(){
   projectiles.push(pr);alertPeds(camera.position,w.rocket?30:w.cluster?34:w.sticky?18:24,'gun');updateHUD();
 }
 function reload(){
-  const w=weapons[weapon];if(reloadTimer>0||w.ammo>=w.mag||w.reserve<=0)return;reloadTimer=1.25;notify('RELOADING');
+  const w=weapons[weapon];if(switchTimer>0||reloadTimer>0||w.ammo>=w.mag||w.reserve<=0)return;reloadTimer=1.25;notify('RELOADING');
 }
 function detonate(){let n=0;for(const p of projectiles){if(p.sticky){p.timer=0;n++}}if(n)notify(`DETONATING ${n} STICKY`)}
 
@@ -4904,12 +4906,18 @@ function updateProjectiles(dt){
 }
 function updateViewmodel(dt){
   bob+=dt*(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD?9:2);recoil=Math.max(0,recoil-dt*1.8);
-  const m=weaponModels[weapon],move=(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?1:0;
-  m.position.x=.43+Math.sin(bob)*.012*move;m.position.y=-.34+Math.abs(Math.cos(bob))*.014*move-recoil*.12;m.position.z=-.62+recoil*.22;m.rotation.x=-.08-recoil*.35;
+  if(switchTimer>0)switchTimer=Math.max(0,switchTimer-dt);
+  const switching=switchTimer>0,phase=switching?Math.max(0,Math.min(1,1-switchTimer/WEAPON_SWITCH_TIME)):1;
+  const rise=switching?phase*phase*(3-2*phase):1,lower=1-rise,side=(weapon%2===0?-1:1)*lower;
+  const m=weaponModels[weapon],rest=weaponRestPoses[weapon],move=(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD)?1:0;
+  m.position.x=rest.x+Math.sin(bob)*.012*move+side*.16;
+  m.position.y=rest.y+Math.abs(Math.cos(bob))*.014*move-recoil*.12-lower*.58;
+  m.position.z=rest.z+recoil*.22+lower*.16;
+  m.rotation.x=rest.rx-recoil*.35-lower*.62;m.rotation.y=rest.ry+side*.32;m.rotation.z=rest.rz+side*.42;
   if(reloadTimer>0){
-    reloadTimer-=dt;m.rotation.z=Math.sin((1.25-reloadTimer)*8)*.35;
+    reloadTimer-=dt;m.rotation.z=rest.rz+Math.sin((1.25-reloadTimer)*8)*.35;
     if(reloadTimer<=0){
-      const w=weapons[weapon],need=w.mag-w.ammo,take=Math.min(need,w.reserve);w.ammo+=take;w.reserve-=take;m.rotation.z=0;notify('READY');updateHUD();
+      const w=weapons[weapon],need=w.mag-w.ammo,take=Math.min(need,w.reserve);w.ammo+=take;w.reserve-=take;m.rotation.z=rest.rz;notify('READY');updateHUD();
     }
   }
 }
@@ -5397,7 +5405,7 @@ function toggleDrive(){
   if(driving){exitVehicle();return}
   const c=nearestCar();if(!c){notify('NO VEHICLE IN RANGE');return}
   c.wasParked=c.parked===true;c.parked=false;c.speed=0;driving=c;
-  player.yaw=c.heading+Math.PI;player.pitch=-.08;reloadTimer=0;viewRoot.visible=false;
+  player.yaw=c.heading+Math.PI;player.pitch=-.08;reloadTimer=0;switchTimer=0;viewRoot.visible=false;
   notify(`DRIVING ${c.label||'SEDAN'} · WASD DRIVE · SPACE BRAKE · E EXIT`);updateHUD();
 }
 function exitVehicle(){
@@ -5408,7 +5416,7 @@ function exitVehicle(){
   if(collidesPlayer(pos.x,pos.z,pos.y)){pos=c.pos.clone().addScaledVector(right,-sideExit);pos.y=groundHeight(pos.x,pos.z)}
   if(collidesPlayer(pos.x,pos.z,pos.y)){pos=c.pos.clone().addScaledVector(forward,-rearExit);pos.y=groundHeight(pos.x,pos.z)}
   player.pos.copy(pos);player.vel.set(0,0,0);player.yaw=c.heading+Math.PI;
-  c.parked=c.wasParked===true;c.speed=c.parked?0:6;if(!c.parked)resetTrafficRoute(c);driving=null;viewRoot.visible=true;
+  c.parked=c.wasParked===true;c.speed=c.parked?0:6;if(!c.parked)resetTrafficRoute(c);driving=null;switchTimer=0;viewRoot.visible=true;
   notify('ON FOOT');updateHUD();
 }
 function updateDriving(dt){
@@ -5655,7 +5663,7 @@ document.addEventListener('mousedown',e=>{if(e.button===0&&!wheelOpen){mouse.dow
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
