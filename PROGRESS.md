@@ -346,3 +346,9 @@
 - Traffic now brakes and waits for red/amber approaches, releases on green, clears intersections already entered, and exposes signal phase, revision and waiting inspection state.
 - Verified both inline scripts with `node --check`, HTML structure, all 46 Node static regressions, focused phase/steering tests and actual-Three.js full-game generation and initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; bloom/post-processing; pedestrian crossing behavior.
+
+## 2026-12-19 — Signal-aware pedestrian crossings
+- Added 24 crosswalk routes across six signaled intersections, reusing existing pedestrians with four axis-aligned corners per route and distributed crowd coverage.
+- Pedestrians wait at red/amber signals, commit once crossing begins, clear intersections after commitment, and recover route state after panic or respawn. Inspection now exposes routes, crossing events, waits and currently waiting pedestrians.
+- Verified both inline scripts with `node --check`, HTML structure, all 47 Node static regressions, focused crossing tests and actual-Three.js full-game VM initialization with finite, collision-free routes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: pedestrian crossing polish; interior prop variety; bloom/post-processing.
