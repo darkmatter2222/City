@@ -4344,17 +4344,64 @@ const yellowPaint=new T.MeshStandardMaterial({color:0xe7ae36,roughness:.8});
 const markGeo=new T.PlaneGeometry(1,1);const marks=[];
 for(let i=-3;i<=2;i++){const r=(i+.5)*PITCH;for(let p=-112;p<=112;p+=8){marks.push({x:r,z:p,w:.18,d:3,mat:yellowPaint});marks.push({x:p,z:r,w:3,d:.18,mat:yellowPaint})}}
 const markMesh=new T.InstancedMesh(markGeo,new T.MeshStandardMaterial({color:0xffffff,roughness:.8}),marks.length);const dummy=new T.Object3D();marks.forEach((m,i)=>{dummy.position.set(m.x,.018,m.z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(m.w,m.d,1);dummy.updateMatrix();markMesh.setMatrixAt(i,dummy.matrix);markMesh.setColorAt(i,new T.Color(m.mat===yellowPaint?0xe7ae36:0xd8d2b8))});markMesh.instanceColor.needsUpdate=true;markMesh.receiveShadow=true;scene.add(markMesh);
-const facadeTextures=[];
-function makeFacade(base,windowColor,style){return canvasTexture(256,128,(c,w,h)=>{c.fillStyle=base;c.fillRect(0,0,w,h);noise(c,w,h,1800,.1);const cols=style==='glass'?4:3;const gap=style==='glass'?5:12;const ww=(w-gap*(cols+1))/cols;for(let i=0;i<cols;i++){const x=gap+i*(ww+gap),y=style==='glass'?12:25,wh=style==='glass'?94:64;c.fillStyle='#343b3d';c.fillRect(x-3,y-3,ww+6,wh+6);const g=c.createLinearGradient(x,y,x+ww,y+wh);g.addColorStop(0,windowColor);g.addColorStop(.48,style==='glass'?'#779099':'#17272e');g.addColorStop(1,'#101a20');c.fillStyle=g;c.fillRect(x,y,ww,wh);c.fillStyle='#b5b2a5';c.fillRect(x+ww*.48,y,2,wh);if(style!=='glass'){c.fillStyle='#d1c9b8';c.fillRect(x-4,y+wh+3,ww+8,5)}if(Math.random()<.18){c.fillStyle='#d8c58a';c.fillRect(x+3,y+3,ww-6,wh-6);c.fillStyle='#5b5545';c.fillRect(x+ww*.48,y,2,wh)}}c.fillStyle='rgba(30,28,24,.28)';c.fillRect(0,h-8,w,8);c.fillStyle='rgba(255,255,255,.18)';c.fillRect(0,0,w,3);for(let i=0;i<12;i++){c.fillStyle='rgba(35,32,27,.07)';c.fillRect(rand(w),rand(20,70),rand(5,1),rand(50,10))}})}
-[['#8f8475','#7897a3','brick'],['#a7a69e','#66838e','concrete'],['#596c73','#8aa8b2','glass'],['#b09a7d','#78919b','brick'],['#777d7d','#6f8d99','concrete']].forEach(v=>facadeTextures.push(makeFacade(...v)));
-const facadeMats=facadeTextures.map((t,i)=>new T.MeshStandardMaterial({map:t,roughness:i===2?.38:.86,metalness:i===2?.28:0}));
+const facadeVariants=[],facadeTextures=[],facadeMats=[];
+function makeFacade(base,windowColor,style,variant=0){
+  const windows=[];
+  const map=canvasTexture(512,256,(c,w,h)=>{
+    c.fillStyle=base;c.fillRect(0,0,w,h);noise(c,w,h,style==='glass'?1000:2400,.08);
+    if(style==='brick'){
+      c.fillStyle='rgba(45,35,29,.16)';for(let y=0;y<h;y+=16)c.fillRect(0,y,w,1);
+      for(let y=0;y<h;y+=32)for(let x=(y/32%2)*24;x<w;x+=48)c.fillRect(x,y,1,16);
+    }else if(style==='concrete'){
+      c.fillStyle='rgba(35,42,43,.13)';for(let x=0;x<w;x+=128)c.fillRect(x,0,2,h);for(let y=0;y<h;y+=64)c.fillRect(0,y,w,2);
+    }else{
+      c.fillStyle='rgba(210,235,238,.12)';for(let x=0;x<w;x+=64)c.fillRect(x,0,2,h);
+      c.fillStyle='rgba(20,35,42,.22)';for(let y=0;y<h;y+=64)c.fillRect(0,y,w,3);
+    }
+    const cols=style==='glass'?6:style==='brick'?5:4,gap=style==='glass'?10:18,ww=(w-gap*(cols+1))/cols,y=style==='glass'?24:58,wh=style==='glass'?202:142;
+    for(let i=0;i<cols;i++){
+      const x=gap+i*(ww+gap),lit=Math.random()<(style==='glass'?.16:.24);windows.push({x,y,w:ww,h:wh,lit});
+      c.fillStyle='#202a2e';c.fillRect(x-5,y-5,ww+10,wh+10);c.fillStyle=style==='glass'?'#71878c':'#a9a79b';c.fillRect(x-2,y-2,ww+4,wh+4);
+      const g=c.createLinearGradient(x,y,x+ww,y+wh);g.addColorStop(0,windowColor);g.addColorStop(.38,style==='glass'?'#8daab2':'#36515b');g.addColorStop(.62,'#142832');g.addColorStop(1,'#09141c');c.fillStyle=g;c.fillRect(x,y,ww,wh);
+      c.fillStyle='rgba(220,240,240,.18)';c.fillRect(x+ww*.12,y+5,ww*.09,wh-10);c.fillRect(x+ww*.25,y+5,ww*.035,wh-10);
+      if(lit){
+        const lg=c.createLinearGradient(x,y,x,y+wh);lg.addColorStop(0,'#ffe0a0');lg.addColorStop(1,'#b96b35');c.fillStyle=lg;c.fillRect(x+3,y+3,ww-6,wh-6);
+        c.fillStyle='rgba(70,45,30,.32)';for(let by=y+12;by<y+wh-5;by+=16)c.fillRect(x+4,by,ww-8,2);
+      }
+      c.fillStyle=style==='glass'?'#b6c5c4':'#c5c0b2';c.fillRect(x+ww*.48,y,3,wh);c.fillRect(x,y+wh*.52,ww,3);
+      c.fillStyle=style==='glass'?'#62767b':'#d1c9b8';c.fillRect(x-7,y+wh+5,ww+14,7);c.fillStyle='rgba(20,25,25,.25)';c.fillRect(x-5,y+wh+12,ww+10,4);
+      if(style==='brick'&&(i+variant)%2===0){
+        c.fillStyle='#343b3d';c.fillRect(x-5,y+wh-10,ww+10,10);c.fillStyle='#b4a892';c.fillRect(x-5,y+wh-14,ww+10,3);
+        for(let rx=x;rx<x+ww;rx+=12)c.fillRect(rx,y+wh-24,2,14);
+      }
+    }
+    c.fillStyle='rgba(30,28,24,.3)';c.fillRect(0,h-18,w,18);c.fillStyle='rgba(255,255,255,.16)';c.fillRect(0,0,w,4);
+    for(let i=0;i<24;i++){c.fillStyle='rgba(35,32,27,.08)';c.fillRect(rand(w),rand(30,100),rand(7,2),rand(100,30))}
+  });
+  const emissive=canvasTexture(512,256,(c,w,h)=>{
+    c.fillStyle='#000';c.fillRect(0,0,w,h);
+    for(const win of windows)if(win.lit){
+      const g=c.createLinearGradient(win.x,win.y,win.x,win.y+win.h);g.addColorStop(0,'#ffe0a0');g.addColorStop(1,'#b96b35');c.fillStyle=g;c.fillRect(win.x+3,win.y+3,win.w-6,win.h-6);
+      c.fillStyle='rgba(0,0,0,.55)';c.fillRect(win.x+win.w*.48,win.y,3,win.h);c.fillRect(win.x,win.y+win.h*.52,win.w,3);
+    }
+  });
+  return{map,emissive};
+}
+const facadeDefs=[['#8f8475','#7897a3','brick'],['#a7a69e','#66838e','concrete'],['#596c73','#8aa8b2','glass'],['#b09a7d','#78919b','brick'],['#777d7d','#6f8d99','concrete']];
+facadeDefs.forEach((v,i)=>{
+  const variants=[];
+  for(let variant=0;variant<3;variant++){
+    const tex=makeFacade(...v,variant),mat=new T.MeshStandardMaterial({map:tex.map,roughness:i===2?.32:.86,metalness:i===2?.32:0});variants.push({map:tex.map,emissive:tex.emissive,mat});
+  }
+  facadeVariants.push(variants);facadeTextures.push(variants[0].map);facadeMats.push(variants[0].mat);
+});
 const roofMat=new T.MeshStandardMaterial({color:0x555a58,roughness:.95});
 const debrisMats=[concreteMat,new T.MeshStandardMaterial({color:0x8f6f5c,roughness:1}),new T.MeshStandardMaterial({color:0x596b72,roughness:.8})];
 function groundHeight(x,z){for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(Math.abs(x-i*PITCH)<BLOCK/2&&Math.abs(z-j*PITCH)<BLOCK/2)return .22;return 0}
 function addCollider(x,y,z,w,h,d,owner,floor){const c={minX:x-w/2,maxX:x+w/2,minY:y-h/2,maxY:y+h/2,minZ:z-d/2,maxZ:z+d/2,active:true,owner,floor};colliders.push(c);return c}
 function signTexture(text,color){return canvasTexture(512,128,(c,w,h)=>{c.fillStyle='#101a20';c.fillRect(0,0,w,h);c.strokeStyle=color;c.lineWidth=5;c.strokeRect(5,5,w-10,h-10);c.fillStyle=color;c.font='900 54px Arial';c.textAlign='center';c.textBaseline='middle';c.shadowColor=color;c.shadowBlur=16;c.fillText(text,w/2,h/2)})}
 const signWords=[['HOTEL','#ffb34d'],['NIGHT MARKET','#67e8ff'],['CITY BANK','#f4e6bd'],['24 HOURS','#ff6c55'],['NOODLES','#ffcf5a'],['APARTMENTS','#a8d8ff']];
-function createBuilding(x,z,w,d,floors,fh,matIndex,style){const b={x,z,w,d,floors:[],pending:[],scheduled:new Set(),style};buildings.push(b);for(let i=0;i<floors;i++){const setback=style==='setback'&&i>floors*.68?.82:1;const fw=w*setback,fd=d*setback,fh0=fh;const y=.22+(i+.5)*fh0;const mat=facadeMats[matIndex].clone();mat.emissiveMap=facadeTextures[matIndex];mat.emissive.set(0xffc77a);mat.emissiveIntensity=0;const materials=[mat,mat,roofMat,roofMat,mat,mat];const m=new T.Mesh(unitBox,materials);m.scale.set(fw,fh0,fd);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);const f={mesh:m,mat,health:100,maxHealth:100,active:true,w:fw,d:fd,h:fh0,y,index:i,building:b};b.floors.push(f);addCollider(x,y,z,fw,fh0,fd,b,i);if(i===0&&Math.random()<.32){const sw=signWords[Math.floor(rand(signWords.length))];const st=signTexture(sw[0],sw[1]);const sm=new T.MeshStandardMaterial({map:st,emissive:0xffffff,emissiveMap:st,emissiveIntensity:.55,roughness:.5});signMaterials.push(sm);const sign=new T.Mesh(new T.PlaneGeometry(Math.min(fw*.82,10),2.1),sm);sign.scale.set(1/fw,1/fh,1/fd);sign.position.set(0,0,.5+.035/fd);m.add(sign)}if(i===floors-1){if(Math.random()<.45){const tank=new T.Group();const tm=new T.MeshStandardMaterial({color:0x6b5541,roughness:.8,metalness:.25});const body=new T.Mesh(new T.CylinderGeometry(1.2,1.2,2.2,12),tm);body.position.y=2.1;tank.add(body);for(const sx of [-.7,.7])for(const sz of [-.7,.7])meshBox(.12,1.2,.12,darkMetal,sx,.55,sz,tank);roofAttach(tank,f,rand(2,-2),fh0/2,rand(2,-2))}else if(Math.random()<.6){const antennaHeight=rand(5,2),antenna=new T.Mesh(unitBox,darkMetal);antenna.scale.set(.12,antennaHeight,.12);roofAttach(antenna,f,rand(2,-2),fh0/2+antennaHeight/2,rand(2,-2))}}}if(style==='landmark')addLandmarkDetails(b);return b}
+function createBuilding(x,z,w,d,floors,fh,matIndex,style){const b={x,z,w,d,floors:[],pending:[],scheduled:new Set(),style};buildings.push(b);for(let i=0;i<floors;i++){const setback=style==='setback'&&i>floors*.68?.82:1;const fw=w*setback,fd=d*setback,fh0=fh;const y=.22+(i+.5)*fh0;const variant=facadeVariants[matIndex][Math.floor(rand(facadeVariants[matIndex].length))],mat=variant.mat.clone();mat.emissiveMap=variant.emissive;mat.emissive.set(0xffc77a);mat.emissiveIntensity=0;const materials=[mat,mat,roofMat,roofMat,mat,mat];const m=new T.Mesh(unitBox,materials);m.scale.set(fw,fh0,fd);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);const f={mesh:m,mat,health:100,maxHealth:100,active:true,w:fw,d:fd,h:fh0,y,index:i,building:b};b.floors.push(f);addCollider(x,y,z,fw,fh0,fd,b,i);if(i===0&&Math.random()<.32){const sw=signWords[Math.floor(rand(signWords.length))];const st=signTexture(sw[0],sw[1]);const sm=new T.MeshStandardMaterial({map:st,emissive:0xffffff,emissiveMap:st,emissiveIntensity:.55,roughness:.5});signMaterials.push(sm);const sign=new T.Mesh(new T.PlaneGeometry(Math.min(fw*.82,10),2.1),sm);sign.scale.set(1/fw,1/fh,1/fd);sign.position.set(0,0,.5+.035/fd);m.add(sign)}if(i===floors-1){if(Math.random()<.45){const tank=new T.Group();const tm=new T.MeshStandardMaterial({color:0x6b5541,roughness:.8,metalness:.25});const body=new T.Mesh(new T.CylinderGeometry(1.2,1.2,2.2,12),tm);body.position.y=2.1;tank.add(body);for(const sx of [-.7,.7])for(const sz of [-.7,.7])meshBox(.12,1.2,.12,darkMetal,sx,.55,sz,tank);roofAttach(tank,f,rand(2,-2),fh0/2,rand(2,-2))}else if(Math.random()<.6){const antennaHeight=rand(5,2),antenna=new T.Mesh(unitBox,darkMetal);antenna.scale.set(.12,antennaHeight,.12);roofAttach(antenna,f,rand(2,-2),fh0/2+antennaHeight/2,rand(2,-2))}}}if(style==='landmark')addLandmarkDetails(b);return b}
 
 // Persistent, bounded flat explosion decals.
 const scorchTexture=canvasTexture(256,256,(c,w,h)=>{
