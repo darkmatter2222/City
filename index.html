@@ -4689,11 +4689,11 @@ function makeCar(x,z,axis,dir,color,kind){
   const wheelRadius=spec.kind==='bus'||spec.kind==='truck'?.55:spec.kind==='armored'?.5:spec.kind==='sport'?.36:spec.kind==='compact'?.4:.43,wheels=[];
   for(const sx of [-1,1])for(const sz of [-1,1]){
     const steer=new T.Group(),spin=new T.Group(),wheel=new T.Mesh(new T.CylinderGeometry(wheelRadius,wheelRadius,.25,12),wheelMat);
-    steer.position.set(sx*(w/2+.02),wheelRadius,sz*d*.32);steer.add(spin);spin.add(wheel);wheel.rotation.z=Math.PI/2;wheel.castShadow=false;g.add(steer);wheels.push({steer,spin,radius:wheelRadius,front:sz>0});
+    steer.position.set(sx*(w/2+.02),wheelRadius,sz*d*.32);steer.userData=steer.userData||{};steer.userData.vehicleWheel=true;steer.add(spin);spin.add(wheel);wheel.rotation.z=Math.PI/2;wheel.castShadow=false;g.add(steer);wheels.push({steer,spin,radius:wheelRadius,front:sz>0});
   }
   const head=new T.MeshStandardMaterial({color:0xfff1c4,emissive:0xffd58a,emissiveIntensity:2}),tail=new T.MeshStandardMaterial({color:0xff3b25,emissive:0xff1808,emissiveIntensity:1.5});vehicleLightMaterials.push(head,tail);
   meshBox(.42,.2,.08,head,-w*.31,.78,d/2+.03,g);meshBox(.42,.2,.08,head,w*.31,.78,d/2+.03,g);meshBox(.42,.18,.08,tail,-w*.31,.75,-d/2-.03,g);meshBox(.42,.18,.08,tail,w*.31,.75,-d/2-.03,g);
-  const c={group:g,body,wheels,wheelRadius,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9,lateralSpeed:0,slipVisual:0,skid:0,skidTimer:0,wheelSpin:0,suspensionPitch:0,suspensionRoll:0,steerVisual:0,lastAnimatedSpeed:spec.cruise,rpm:.12};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
+  const c={group:g,body,wheels,wheelRadius,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,paintMaterial:paint,glassMaterial:glass,trimMaterial:darkMetal,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9,lateralSpeed:0,slipVisual:0,skid:0,skidTimer:0,wheelSpin:0,suspensionPitch:0,suspensionRoll:0,steerVisual:0,lastAnimatedSpeed:spec.cruise,rpm:.12};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
 }
 const carColors=[0xb84b3e,0xd5b44e,0x477b96,0xd7d5c9,0x354b5c,0x6c7c58,0x9b5d83];
 const trafficKinds=VEHICLE_TYPES.map(v=>v.kind);
@@ -4890,42 +4890,78 @@ function resetDebrisBody(d,material,size,pos,vel,ang,radius,mass,life){
   const mesh=d.mesh;mesh.material=material;mesh.visible=true;mesh.castShadow=true;mesh.receiveShadow=true;
   mesh.scale.copy(size);mesh.position.copy(pos);mesh.rotation.set(0,0,0);if(mesh.quaternion&&mesh.quaternion.identity)mesh.quaternion.identity();scene.add(mesh);
   d.pos=mesh.position;d.vel.copy(vel);d.ang.copy(ang);d.radius=radius;d.mass=mass;d.life=life;
-  d.sleeping=false;d.sleepTimer=0;d.grounded=false;d.lodHidden=false;d.shadowEnabled=undefined;d.wreck=false;d.kind='fragment';d.pooled=false;
+  d.sleeping=false;d.sleepTimer=0;d.grounded=false;d.lodHidden=false;d.shadowEnabled=undefined;d.groundOffset=undefined;d.wreck=false;d.kind='fragment';d.pooled=false;
   return d;
 }
 
 // Vehicle explosions leave a tumbling body shell and recognizable detached parts.
+const wreckFires=[];
 function addWreckDebris(mesh,velocity,radius,mass,life,kind='part',spin=5){
   if(debris.length>=360)removeDebrisBody(debris[0]);
   mesh.visible=true;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
-  const body={mesh,pos:mesh.position,vel:velocity,ang:new T.Vector3(rand(spin,-spin),rand(spin,-spin),rand(spin,-spin)),radius,mass,life,wreck:true,kind,sleeping:false,sleepTimer:0,grounded:false,lodHidden:false};debris.push(body);return body;
+  const groundOffset=kind==='wheel'?radius:kind==='body'?radius*.45:kind==='panel'?radius*.35:radius*.55;
+  const body={mesh,pos:mesh.position,vel:velocity,ang:new T.Vector3(rand(spin,-spin),rand(spin,-spin),rand(spin,-spin)),radius,mass,life,groundOffset,wreck:true,kind,sleeping:false,sleepTimer:0,grounded:false,lodHidden:false};debris.push(body);return body;
 }
 function wreckVelocity(car,pos,force,lift=6){
   const away=pos.clone().sub(car.pos).setY(0);if(away.lengthSq()<.01)away.set(rand(1,-1),0,rand(1,-1));else away.normalize();
   return away.multiplyScalar(rand(9,4)*force).add(new T.Vector3(rand(3,-3),rand(lift+4,lift)*force,rand(3,-3)));
 }
+function wreckWheelMeshes(car){
+  if(car.wheels?.length)return car.wheels.map(w=>w.spin?.children.find(o=>o.geometry?.type==='CylinderGeometry')).filter(Boolean);
+  return car.group.children.filter(o=>o.geometry?.type==='CylinderGeometry');
+}
+function centerWreckShell(shell){
+  if(!T.Box3||!T.Group)return shell;
+  shell.updateMatrixWorld(true);const box=new T.Box3().setFromObject(shell);if(box.isEmpty())return shell;
+  const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());shell.position.sub(center);
+  const root=new T.Group();root.position.copy(center);root.add(shell);root.userData=root.userData||{};root.userData.wreckRadius=Math.max(.6,Math.max(size.x,size.y,size.z)*.55);return root;
+}
 function spawnVehicleWreck(car){
-  const paint=car.group?.children[0]?.material||new T.MeshStandardMaterial({color:car.color,roughness:.5,metalness:.3}),force=1.2+(car.mass||1)*.25;
+  const paint=car.paintMaterial||car.group?.children[0]?.material||new T.MeshStandardMaterial({color:car.color,roughness:.5,metalness:.3}),force=1.2+(car.mass||1)*.25;
   if(!car.group)return paint;
   car.group.position.copy(car.pos);car.group.rotation.y=car.heading;car.group.updateMatrixWorld(true);
-  const wreck=car.group.clone(true);wreck.traverse(o=>{if(o.geometry){o.castShadow=true;o.receiveShadow=true;if(o.geometry.type==='CylinderGeometry')o.visible=false}});
-  wreck.position.copy(car.pos);wreck.position.y+=.8;wreck.visible=true;
+  const source=car.body||car.group,wreck=source.clone(true);
+  wreck.traverse(o=>{if(o.geometry){o.castShadow=true;o.receiveShadow=true;if(o.geometry.type==='CylinderGeometry')o.visible=false}if(o.userData?.vehicleWheel)o.visible=false});
+  if(source.getWorldPosition&&source.getWorldQuaternion){wreck.position.copy(source.getWorldPosition(new T.Vector3()));wreck.quaternion.copy(source.getWorldQuaternion(new T.Quaternion()))}else{wreck.position.copy(car.pos);wreck.position.y+=.8;wreck.rotation.y=car.heading}
+  wreck.visible=true;const centered=centerWreckShell(wreck),radius=centered.userData?.wreckRadius||Math.max(car.w||2,car.d||4)*.42;
   const forward=new T.Vector3(Math.sin(car.heading),0,Math.cos(car.heading)).multiplyScalar((car.speed||0)*.35),bodyVelocity=wreckVelocity(car,car.pos,force,8).add(forward);
-  addWreckDebris(wreck,bodyVelocity,Math.max(car.w||2,car.d||4)*.42,Math.max(.5,(car.mass||1)*2),rand(28,18),'body',3);
-  for(const wheel of car.group.children.filter(o=>o.geometry?.type==='CylinderGeometry')){
+  const bodyDebris=addWreckDebris(centered,bodyVelocity,radius,Math.max(.5,(car.mass||1)*2),rand(28,18),'body',3);addWreckFire(bodyDebris);
+  for(const wheel of wreckWheelMeshes(car)){
     const mesh=wheel.clone(),world=wheel.getWorldPosition(new T.Vector3()),quaternion=wheel.getWorldQuaternion(new T.Quaternion());mesh.position.copy(world);mesh.quaternion.copy(quaternion);
-    const radius=wheel.geometry.parameters?.radiusTop||.45;addWreckDebris(mesh,wreckVelocity(car,world,force,7),radius,.35,rand(26,16),'wheel',7);
+    const wheelRadius=wheel.geometry.parameters?.radiusTop||.45;addWreckDebris(mesh,wreckVelocity(car,world,force,7),wheelRadius,.35,rand(26,16),'wheel',7);
   }
   const panels=[
     {size:[car.w*.72,.12,car.d*.25],offset:[0,.85,car.d*.32]},
+    {size:[car.w*.72,.12,car.d*.22],offset:[0,.8,-car.d*.32]},
     {size:[.12,.65,car.d*.3],offset:[-car.w*.52,.75,0]},
-    {size:[.12,.65,car.d*.3],offset:[car.w*.52,.75,0]}
+    {size:[.12,.65,car.d*.3],offset:[car.w*.52,.75,0]},
+    {size:[car.w*.9,.16,.18],offset:[0,.55,car.d*.52],mat:car.trimMaterial}
   ];
   for(const spec of panels){
-    const mesh=new T.Mesh(unitBox,paint);mesh.scale.set(...spec.size);mesh.position.copy(car.group.localToWorld(new T.Vector3(...spec.offset)));mesh.rotation.y=car.heading;
+    const mesh=new T.Mesh(unitBox,spec.mat||paint);mesh.scale.set(...spec.size);mesh.position.copy(car.group.localToWorld(new T.Vector3(...spec.offset)));mesh.rotation.y=car.heading;
     addWreckDebris(mesh,wreckVelocity(car,mesh.position,force,6),.45,.45,rand(24,15),'panel',5);
   }
   return paint;
+}
+function addWreckFire(body){
+  if(!T.PointLight)return null;
+  const light=new T.PointLight(0xff6a22,0,20,2);scene.add(light);const fire={body,light,life:18,timer:0,phase:rand(6.28)};wreckFires.push(fire);
+  if(wreckFires.length>10){const old=wreckFires.shift();scene.remove(old.light)}return fire;
+}
+function updateWreckFires(dt){
+  const time=typeof gameTime==='number'?gameTime:0,canEmit=typeof paused==='undefined'||!paused;
+  for(let i=wreckFires.length-1;i>=0;i--){
+    const f=wreckFires[i],d=f.body;f.life-=dt;f.timer-=dt;
+    if(f.life<=0||!debris.includes(d)){scene.remove(f.light);wreckFires.splice(i,1);continue}
+    if(d.lodHidden){f.light.intensity=0;continue}
+    const flicker=.78+Math.sin(time*19+f.phase)*.16+Math.sin(time*37+f.phase)*.08;
+    f.light.position.copy(d.pos).add(new T.Vector3(0,.65,0));f.light.intensity=75*flicker*clamp(f.life/3,0,1);
+    if(f.timer<=0&&canEmit){
+      f.timer=.09;const p=d.pos.clone().add(new T.Vector3(rand(.45,-.45),.65,rand(.45,-.45)));
+      dust.spawn(p,new T.Vector3(rand(.5,-.5),rand(2.2,1),rand(.5,-.5)),rand(2.8,1.6),rand(2.4,1.2),0x292a28);
+      sparks.spawn(p.clone(),new T.Vector3(rand(.7,-.7),rand(3.2,1.4),rand(.7,-.7)),rand(.42,.22),rand(.34,.18),Math.random()<.5?0xffb13b:0xff5a1f);
+    }
+  }
 }
 
 // Phoenix Samurai Laser Rifle: reference geometry, timing, lighting and PCM cues.
@@ -5747,7 +5783,7 @@ function updateDebris(dt){
     }
     d.grounded=false;d.vel.y-=18*dt;d.pos.addScaledVector(d.vel,dt);
     d.mesh.rotation.x+=d.ang.x*dt;d.mesh.rotation.y+=d.ang.y*dt;d.mesh.rotation.z+=d.ang.z*dt;
-    const gh=groundHeight(d.pos.x,d.pos.z)+d.radius*.55;
+    const gh=groundHeight(d.pos.x,d.pos.z)+(d.groundOffset===undefined?d.radius*.55:d.groundOffset);
     if(d.pos.y<gh){d.pos.y=gh;d.grounded=true;if(Math.abs(d.vel.y)>2.2)d.vel.y*=-.28;else d.vel.y=0;d.vel.x*=.72;d.vel.z*=.72;d.ang.multiplyScalar(.72)}
     for(const c of colliders){
       if(!c.active)continue;
@@ -6315,7 +6351,7 @@ function updateScoreRecord(realDt){
 }
 window.addEventListener('pagehide',()=>saveBestScore(true));window.addEventListener('beforeunload',()=>saveBestScore(true));
 
-function updateEffects(dt){if(typeof updateSamurai==='function')updateSamurai(dt);vehicleImpactSoundCooldown=Math.max(0,vehicleImpactSoundCooldown-dt);updateHitmarker(dt);updateDamageNumbers(dt);updateRailgunEffects(dt);updateFlameEffects(dt);updateEngineAudio(dt);dust.update(dt);sparks.update(dt);for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;f.light.intensity=180*clamp(f.life/.22,0,1);if(f.life<=0){scene.remove(f.light);flashes.splice(i,1)}}for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;e.mesh.scale.setScalar(1+t*e.radius);e.mesh.material.opacity=(1-t)*.75;if(e.life<=0){scene.remove(e.mesh);e.mesh.material.dispose();effects.splice(i,1)}}shake=Math.max(0,shake-dt*1.8);if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$('message').style.opacity='0'}const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||100):100;if(health<maxHealth*.35)$('damage').style.boxShadow=`inset 0 0 120px 35px rgba(190,20,10,${.12+Math.sin(gameTime*5)*.05})`;else $('damage').style.boxShadow='inset 0 0 120px 35px rgba(190,20,10,0)'}
+function updateEffects(dt){if(typeof updateSamurai==='function')updateSamurai(dt);vehicleImpactSoundCooldown=Math.max(0,vehicleImpactSoundCooldown-dt);updateHitmarker(dt);updateDamageNumbers(dt);updateRailgunEffects(dt);updateFlameEffects(dt);updateEngineAudio(dt);dust.update(dt);sparks.update(dt);updateWreckFires(dt);for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;f.light.intensity=180*clamp(f.life/.22,0,1);if(f.life<=0){scene.remove(f.light);flashes.splice(i,1)}}for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;e.mesh.scale.setScalar(1+t*e.radius);e.mesh.material.opacity=(1-t)*.75;if(e.life<=0){scene.remove(e.mesh);e.mesh.material.dispose();effects.splice(i,1)}}shake=Math.max(0,shake-dt*1.8);if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$('message').style.opacity='0'}const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||100):100;if(health<maxHealth*.35)$('damage').style.boxShadow=`inset 0 0 120px 35px rgba(190,20,10,${.12+Math.sin(gameTime*5)*.05})`;else $('damage').style.boxShadow='inset 0 0 120px 35px rgba(190,20,10,0)'}
 function updateHUD(){
   updateScoreRecord(0);
   const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||driving.baseHealth||100):100;
@@ -6349,7 +6385,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);

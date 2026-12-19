@@ -244,3 +244,9 @@
 - Added a second positional engine harmonic with RPM-driven pitch, filter and gain response, plus inspection state for slip, RPM, suspension and skid capacity. Enter/exit and respawn reset the new motion state.
 - Verified both inline scripts with `node --check`, HTML structure, all 38 Node static regressions, and repeated actual-Three.js VM runs covering acceleration, high-speed slip, skid/smoke, pool bounds, traffic RPM, enter/exit and respawn. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: multi-floor interior exploration; vehicle damage and teardown pass; crowd/weather LOD performance pass.
+
+## 2026-12-18 — Vehicle teardown and burning wrecks
+- Fixed wreck extraction for articulated wheel pivots and preserved vehicle paint/trim materials. Explosions now detach four wheels and five recognizable panels, recenter the body shell for tumbling, and use part-specific ground contact offsets.
+- Added bounded burning-wreck lights with flicker, smoke and spark emission; removing a wreck body also cleans up its fire. Debris pooling resets the new contact metadata.
+- Verified both inline scripts with `node --check`, HTML structure, all 38 Node static regressions, and repeated actual-Three.js VM runs covering articulated wheel/panel teardown, fire cleanup, finite debris physics, handling and lifecycle. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: multi-floor interior exploration; crowd/weather LOD performance pass; destruction sound-design pass.
