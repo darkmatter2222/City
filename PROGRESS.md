@@ -469,3 +469,10 @@
 - Verified both inline scripts with `node --check`, HTML structure, all 59 Node static regressions, six randomized full-city VM initializations, a 600-frame rain/Samurai/explosion/headlight soak with forced light-pool exhaustion, and a 600-frame traffic soak. The soak held the scene light count constant at 29, cleaned up leases/effects, kept transforms finite, and confirmed once-per-frame lighting updates and bounded render scaling.
 - No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio or measured-FPS claim is made, and 60 FPS cannot be guaranteed without hardware measurement.
 - Next candidates: user-supplied safe CPU/GPU profiling; static minimap layer caching; viewmodel light-cost reduction.
+
+## 2026-12-19 — Seismic Shockwave Cannon and headlight stability
+- Added the seventh Seismic Shockwave Cannon with Digit7/HUD/wheel access, a detailed cyan viewmodel, synthesized audio, kinetic projectile trails, shared 30 m/560 structural damage, stronger vehicle, ragdoll and debris impulses, expanding rings and bounded effect cleanup.
+- Addressed the reported headlight beam flicker by adding spotlight assignment hysteresis, eased intensity/opacity transitions, duplicate-free reassignment and single-face volumetric beam rendering; exposed assignment-change inspection state.
+- Verified both inline scripts with `node --check`, HTML/renderer/loop/input structure, all 60 Node static regressions, six randomized full-city VM initializations, 600-frame performance and traffic soaks, a 600-frame headlight stability soak with zero duplicate/non-finite assignments, and repeated shockwave blasts with the 16-ring bound and complete light/effect cleanup.
+- No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio, measured-FPS or definitive flicker-elimination claim is made. The headlight fix is supported by static and VM regression evidence only.
+- Next candidates: user-supplied safe visual profiling of headlight beams; intersection queue fairness; further shockwave impact variants.
