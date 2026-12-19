@@ -340,3 +340,9 @@
 - Added dust, positional crash audio, player-driven damage/hitmarker/multi-kill feedback, speed bonuses and inspection counters; fixed traffic forward-vector mutation during player impacts.
 - Verified both inline scripts with `node --check`, HTML structure, all 45 Node static regressions, real-Three.js swept/momentum/drift/duplicate/upper-floor/ragdoll tests and full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: functional traffic signals; interior prop variety; bloom/post-processing.
+
+## 2026-12-19 — Functional traffic signals
+- Replaced static red/green bulbs with 12 two-sided three-lamp signal heads, independent axis phases, 16-second green/amber/red cycles and emissive transitions.
+- Traffic now brakes and waits for red/amber approaches, releases on green, clears intersections already entered, and exposes signal phase, revision and waiting inspection state.
+- Verified both inline scripts with `node --check`, HTML structure, all 46 Node static regressions, focused phase/steering tests and actual-Three.js full-game generation and initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; bloom/post-processing; pedestrian crossing behavior.
