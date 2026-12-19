@@ -358,3 +358,9 @@
 - Added **B** bloom toggle, resize/quality handling, a controls-guide entry and inspection counters for support, strength, pass count and render scale.
 - Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, focused mocked-renderer pass-order/target/resize/toggle tests and actual-Three.js full-game VM frame integration. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
+
+## 2026-12-19 — Pre-damaged ruin buildings and persistent rubble
+- Added eight deterministic outer-block ruin sites with shorter offset/setback floors, dark abandoned facades, exposed slabs, rebar, broken panels and bounded instanced rubble.
+- Added persistent rubble prop colliders that stay clear of pedestrian and crosswalk routes and survive floor collapse; ruins retain district metadata and skip lobby, interior-access and intact-roof systems.
+- Added ruin and rubble inspection counters. Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM generation/destruction assertions and repeated randomized initialization passes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
