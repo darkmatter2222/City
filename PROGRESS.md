@@ -182,3 +182,8 @@
 - Added bounded reuse for simple `unitBox` debris bodies and meshes across spawning, expiry, cap eviction, and wreck creation. Reused bodies reset transforms, motion, sleep, LOD, shadow, and metadata; complex wreck groups and non-box meshes are never pooled. Added pooled-count inspection state.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 27 Node static regression tests, including reuse/reset, wreck exclusion, pool and active capacities, sleeping/awake expiry, and existing physics/wreck/LOD regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or measured-performance claim is made.
 - Next candidates: district interiors and lobby lighting; weapon-specific switch animation; additional vehicle types.
+
+## 2026-12-18 — Correct giant rooftop tank artifacts
+- Corrected rooftop water-tank and antenna attachments to inverse-scale their transforms against the scaled building floor. Tanks and antennas now retain real-world dimensions and roof-mounted positions instead of becoming giant brown sky objects with dark supports.
+- The supplied clipboard image could not be read because this model does not support image input. Verification was passive/static only: both inline scripts passed `node --check`, HTML structure passed, and all 28 Node static regression tests passed, including the new rooftop scale/position test. No browser, render, input, or audio verification was performed, so no direct visual claim is made.
+- Next candidates: district interiors and lobby lighting; weapon-specific switch animation; additional vehicle types.
