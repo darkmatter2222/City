@@ -517,3 +517,9 @@
 - Routed the base hum, engines, rain, weapons, impacts, chatter, screams, and Samurai cues through a shared pause-aware bus with explicit start/resume handling and inspection counters.
 - Verified both inline scripts with `node --check`, HTML structure, all 66 Node static regressions including mocked real `initAudio()` and a 1,800-frame ambience soak, six randomized full-city initializations, and performance, traffic and headlight soaks. No browser, screen, input or audible-output verification was performed; Web Audio was checked with mocks only, and no direct visual, audio or measured-FPS claim is made.
 - Next candidates: impact-specific destruction audio tags; crowd panic sound blending; safe user-supplied audio verification.
+
+## 2026-12-19 — Health-stage facade destruction
+- Upgraded the random-only crack path into three deterministic damage stages at 66%, 33% and 12% health: impact-side cracks, health-based facade darkening, dark openings and protruding rebar. Overlays are attached to floor meshes so they follow warning sag/tilt and are removed with collapsed floors.
+- Added shared damage geometry/materials, a 240-entry global cap, selective cleanup and inspection counters for entries, meshes, removals and damaged floors.
+- Verified both inline scripts with `node --check`, HTML structure, all 67 Node static regressions including world-space facade placement, stage/cap/cleanup tests, six randomized full-city initializations, and performance, traffic and headlight soaks. No browser, screen, input or audible-output verification was performed; no direct visual, audio or measured-FPS claim is made.
+- Next candidates: impact-specific destruction audio tags; crowd panic sound blending; safe user-supplied visual verification.
