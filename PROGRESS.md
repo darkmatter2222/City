@@ -286,3 +286,9 @@
 - Added duplicate-collapse protection, warning acceleration from repeated damage, lobby pose tracking, shadow refresh, transform/collider cleanup, and inspection counters for warnings, bursts, collapses, pending floors and sagging floors.
 - Verified both inline scripts with `node --check`, HTML structure, all 41 Node static regressions, and actual-Three.js VM checks covering warning poses, repeated effects, sequential collapse, lobby cleanup and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: weapon-specific synthesized sound design; additional district signage; destruction crater polish.
+
+## 2026-12-19 — District gateway wayfinding
+- Added a gateway assembly to every city block with twin poles, a crossbar/backplate, richer district and sector signage, directional panels, glowing bulbs, and pooled night lighting.
+- Shared directional and glow materials plus sign geometries within each district to control overhead, and added subtle pulse/night-intensity animation with inspection counters.
+- Verified both inline scripts with `node --check`, HTML structure, all 41 Node static regressions, and actual-Three.js VM checks covering 25 gateways, shared caches, day/night response and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: weapon-specific synthesized sound design; destruction crater polish; additional interior props.
