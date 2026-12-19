@@ -425,3 +425,9 @@
 - Added two instanced procedural umbrella layers with varied colors, LOD and ragdoll visibility, finite transforms, and shelter/umbrella inspection counters.
 - Verified both inline scripts with `node --check`, HTML structure, all 53 Node static regressions and six repeated randomized full-game VM initializations, including real-city shelter assignment. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: shelter pathfinding around destroyed props; umbrella weather-response audio; traffic intersection yielding refinement.
+
+## 2026-12-19 — Street-level storefront districts
+- Added up to 32 deterministic outward-facing shopfronts with six procedural sign identities, striped awnings, practical lamps, night-emissive registration and inspection counters.
+- Placed signs on side facades clear of lobby doors and rain shelters; floor collapse now detaches storefront groups and releases sign materials, textures and attachment tracking.
+- Verified both inline scripts with `node --check`, HTML structure, all 54 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: storefront awning weather wear; traffic intersection yielding refinement; destruction audio spatial polish.
