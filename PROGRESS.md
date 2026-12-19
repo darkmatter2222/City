@@ -352,3 +352,9 @@
 - Pedestrians wait at red/amber signals, commit once crossing begins, clear intersections after commitment, and recover route state after panic or respawn. Inspection now exposes routes, crossing events, waits and currently waiting pedestrians.
 - Verified both inline scripts with `node --check`, HTML structure, all 47 Node static regressions, focused crossing tests and actual-Three.js full-game VM initialization with finite, collision-free routes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: pedestrian crossing polish; interior prop variety; bloom/post-processing.
+
+## 2026-12-19 — HDR emissive bloom and post-processing
+- Added a self-contained bright-pass, separable Gaussian blur and final composite with linear HDR targets, night-sensitive strength, ACES/output-color conversion, half-float selection with byte fallback, adaptive resolution and direct-render fallback.
+- Added **B** bloom toggle, resize/quality handling, a controls-guide entry and inspection counters for support, strength, pass count and render scale.
+- Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, focused mocked-renderer pass-order/target/resize/toggle tests and actual-Three.js full-game VM frame integration. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
