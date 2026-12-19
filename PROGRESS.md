@@ -389,3 +389,9 @@
 - Added clearance checks against walls, doors, central routes and existing furniture, plus solid colliders and destructive amenity behavior for every placed variant item.
 - Wired variant tracking into inspection state and verified explosion destruction, collider cleanup and floor-collapse removal. Verified both inline scripts, HTML structure, all 49 Node static regressions and repeated randomized full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: vehicle handling feel; destruction audio spatial polish; rooftop skyline variety.
+
+## 2026-12-19 — Rooftop skyline kits and combat cleanup
+- Added clearance-checked rooftop HVAC, vent, skylight, garden and helipad kits with shared geometry/materials, normalized roof attachments, explicit collapse cleanup and inspection counters; corrected helipad marking transforms.
+- Fixed direct railgun, flamethrower and Samurai damage to linked lobby amenities, preserved barrel blast source attribution with separate chain markers, counted only queued chains, corrected dust calls and released amenity collider back-references.
+- Verified both inline scripts with `node --check`, HTML structure, all 49 Node static regressions, focused rooftop/weapon/barrel/particle assertions and repeated randomized full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; vehicle handling feel; destruction audio spatial polish.
