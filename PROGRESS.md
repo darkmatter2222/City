@@ -209,3 +209,9 @@
 - Queued follow-up: eliminated players and pedestrians need automatic respawn, and ragdoll contacts need grounded, non-slanted settling instead of remaining eliminated or sliding sideways.
 - Verified both inline scripts with `node --check`, HTML structure, exact reference PCM payload equality, mocked model construction/audio decoding, the complete charge/cancel sequence, ray intersections, piercing damage, beam cleanup, and all 32 Node static regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: respawn and grounded ragdoll correction; debris sleep and performance LOD; vehicle crash and part-tear feedback.
+
+## 2026-12-18 — Player/NPC respawns and grounded ragdolls
+- Added timed player elimination and respawn with full health, position, velocity, view, and input reset plus a HUD countdown. Eliminated pedestrians now respawn automatically after 5–8 seconds from every ragdoll source, restoring health, walking state, animation, panic, velocity, and rotation at a safe spawn point.
+- Rebuilt ragdoll contacts around the rotated body center and oriented bounds instead of clamping the feet origin. Bodies retain blast/wall/vehicle momentum, land without sinking or floating, damp to a flat resting pose, and then respawn; debris uses the corrected body center.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 35 Node static regressions, including player/NPC timers and resets, wall/vehicle response, oriented ground contact, flat settling, and an actual embedded-Three.js VM run. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: district interiors and lobby lighting; additional vehicle types; crowd density and walk-cycle pass.
