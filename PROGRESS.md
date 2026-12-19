@@ -316,3 +316,9 @@
 - Smoothed steering input while retaining momentum slip, suspension, skid marks and collision response; the driving HUD now shows gear and updated controls, with inspection counters.
 - Verified both inline scripts with `node --check`, HTML structure, all 43 Node static regressions, focused drivetrain tests and actual-Three.js VM launch, gear, HUD, brake, reverse, handbrake and respawn checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: additional interior props; panic audio polish; weather fog and cloud variation.
+
+## 2026-12-19 — Procedural cloud atmosphere
+- Added animated four-octave procedural cloud layers to the existing sky shader, with subtle clear-sky drift and dense dark rain fronts.
+- Cloud coverage now drives fog near/far visibility alongside day/night and rain, with synchronized uniforms and inspection state for cloud cover, darkness, time and fog distances.
+- Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, focused atmosphere tests and actual-Three.js VM rain/clear transitions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional interior props; panic audio polish; interior signage and prop variety.
