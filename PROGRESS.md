@@ -256,3 +256,9 @@
 - Wired damage, collapse and explosion events plus frame-based voice cleanup; the inspection API now exposes destruction sound and active-voice counts.
 - Verified both inline scripts with `node --check`, HTML structure, all 39 Node static regressions, and repeated actual-Three.js VM runs including a mocked-WebAudio floor-collapse voice creation/expiry check. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: multi-floor interior exploration; crowd/weather LOD performance pass; weapon viewmodel polish pass.
+
+## 2026-12-18 — Explorable upper-floor atriums
+- Added deterministic exterior fire-escape stairs, landings and railings, plus second-floor lobby conversion for eligible buildings. Height-aware player support makes the stairs and upper floors traversable without teleporting the player at street level.
+- Added collapse cleanup for stair meshes and support surfaces, plus inspection counts for interior accesses and active supports.
+- Verified both inline scripts with `node --check`, HTML structure, all 39 Node static regressions, and repeated actual-Three.js VM runs covering generation, stair/upper-floor support, standing, collapse cleanup and existing game systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: crowd/weather LOD performance pass; weapon viewmodel polish pass; additional interior props and signage.
