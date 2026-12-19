@@ -280,3 +280,9 @@
 - Added furniture colliders and explicit prop/sign cleanup with geometry and unique-material disposal on collapse. Inspection now reports actual lobby count separately from practical lamp count, prop count and sign count.
 - Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering furnishing generation, furniture colliders, upper-floor traversal support, collapse cleanup and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: progressive collapse feedback; weapon-specific synthesized sound design; additional district signage.
+
+## 2026-12-19 — Progressive structural collapse feedback
+- Replaced instant lethal-floor deletion with a queued failure sequence: floors sag and tilt, emit three debris/dust/audio bursts, and only then collapse. Cascades now queue the next active floor instead of deleting the whole stack at once.
+- Added duplicate-collapse protection, warning acceleration from repeated damage, lobby pose tracking, shadow refresh, transform/collider cleanup, and inspection counters for warnings, bursts, collapses, pending floors and sagging floors.
+- Verified both inline scripts with `node --check`, HTML structure, all 41 Node static regressions, and actual-Three.js VM checks covering warning poses, repeated effects, sequential collapse, lobby cleanup and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: weapon-specific synthesized sound design; additional district signage; destruction crater polish.
