@@ -177,3 +177,8 @@
 - Removed the wall-mounted scorch planes and their explosion/railgun call sites—the remaining brown radial disks with black streaks. Ground scorch decals remain, and crack decals now track their building floor and are disposed on collapse so no wall marks are orphaned.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 26 Node static regression tests, including no-wall-disk, destroyed-floor cleanup, persistence, ownership, and resource-disposal checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual claim is made.
 - Next candidates: debris object pooling; district interiors and lobby lighting; weapon-specific switch animation.
+
+## 2026-12-18 — Debris object pooling
+- Added bounded reuse for simple `unitBox` debris bodies and meshes across spawning, expiry, cap eviction, and wreck creation. Reused bodies reset transforms, motion, sleep, LOD, shadow, and metadata; complex wreck groups and non-box meshes are never pooled. Added pooled-count inspection state.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 27 Node static regression tests, including reuse/reset, wreck exclusion, pool and active capacities, sleeping/awake expiry, and existing physics/wreck/LOD regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or measured-performance claim is made.
+- Next candidates: district interiors and lobby lighting; weapon-specific switch animation; additional vehicle types.

@@ -4318,7 +4318,7 @@ const rand=(a=1,b=0)=>b+Math.random()*(a-b);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const PITCH=46,BLOCK=34,WORLD=125;
-const buildings=[],colliders=[],cars=[],peds=[],debris=[],projectiles=[],decals=[],scorches=[],effects=[],flashes=[];
+const buildings=[],colliders=[],cars=[],peds=[],debris=[],debrisPool=[],projectiles=[],decals=[],scorches=[],effects=[],flashes=[];
 const signMaterials=[],lampMaterials=[],vehicleLightMaterials=[],streetLamps=[];
 let score=0,started=false,hadLock=false,paused=false,gameTime=0,shake=0,messageTimer=0,driving=null,weather='clear',weatherTimer=12;
 const player={pos:new T.Vector3(23,0,0),vel:new T.Vector3(),yaw:0,pitch:-.08,health:100,onGround:true,hitCooldown:0};
@@ -4667,7 +4667,21 @@ function noiseHit(duration,volume,cutoff=900){if(!audio)return;const s=audio.cre
 function sfx(kind){if(kind==='boom'){noiseHit(1.25,.65,500);tone(72,.8,.35,'sine',-45)}else if(kind==='flame'){noiseHit(.16,.07,650);tone(95,.12,.035,'sawtooth',-35)}else if(kind==='launch'){noiseHit(.22,.25,1400);tone(130,.22,.18,'sawtooth',-70)}else if(kind==='sticky'){tone(420,.12,.12,'square',-180);noiseHit(.1,.1,1800)}else if(kind==='rocket'){noiseHit(.55,.42,700);tone(95,.5,.25,'sawtooth',-55)}else if(kind==='hit'){noiseHit(.12,.12,1100)}else if(kind==='railgun'){noiseHit(.35,.5,2400);tone(1200,.28,.22,'sawtooth',-1050);tone(70,.45,.3,'sine',-35)}else if(kind==='cluster'){noiseHit(.4,.35,1000);tone(180,.35,.2,'square',-120)}else if(kind==='split'){noiseHit(.18,.25,1800);tone(520,.18,.12,'square',-350)}}
 function notify(text){const e=$('message');e.textContent=text;e.style.opacity='1';messageTimer=2.2}
 // Physics debris uses a small self-contained rigid-body integrator.
-function spawnDebris(pos,material,count=6,force=1){for(let i=0;i<count;i++){if(debris.length>=360){const old=debris.shift();scene.remove(old.mesh)}const size=new T.Vector3(rand(1.8,.45),rand(1.4,.35),rand(1.8,.45));const m=new T.Mesh(unitBox,material||debrisMats[Math.floor(rand(debrisMats.length))]);m.scale.copy(size);m.position.copy(pos).add(new T.Vector3(rand(2,-2),rand(1.5,-.5),rand(2,-2)));m.castShadow=true;m.receiveShadow=true;scene.add(m);debris.push({mesh:m,pos:m.position,vel:new T.Vector3(rand(7,-7)*force,rand(9,2)*force,rand(7,-7)*force),ang:new T.Vector3(rand(5,-5),rand(5,-5),rand(5,-5)),radius:Math.max(size.x,size.y,size.z)*.5,mass:Math.max(.08,size.x*size.y*size.z),life:rand(30,18),sleeping:false,sleepTimer:0,grounded:false,lodHidden:false})}}
+function spawnDebris(pos,material,count=6,force=1){
+  for(let i=0;i<count;i++){
+    if(debris.length>=360)removeDebrisBody(debris[0]);
+    const size=new T.Vector3(rand(1.8,.45),rand(1.4,.35),rand(1.8,.45)),mat=material||debrisMats[Math.floor(rand(debrisMats.length))];
+    const spawnPos=pos.clone().add(new T.Vector3(rand(2,-2),rand(1.5,-.5),rand(2,-2)));
+    const vel=new T.Vector3(rand(7,-7)*force,rand(9,2)*force,rand(7,-7)*force),ang=new T.Vector3(rand(5,-5),rand(5,-5),rand(5,-5));
+    const radius=Math.max(size.x,size.y,size.z)*.5,life=rand(30,18),d=debrisPool.pop();
+    if(d){
+      resetDebrisBody(d,mat,size,spawnPos,vel,ang,radius,Math.max(.08,size.x*size.y*size.z),life);debris.push(d);
+    }else{
+      const m=new T.Mesh(unitBox,mat);m.scale.copy(size);m.position.copy(spawnPos);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+      debris.push({mesh:m,pos:m.position,vel,ang,radius,mass:Math.max(.08,size.x*size.y*size.z),life,sleeping:false,sleepTimer:0,grounded:false,lodHidden:false,shadowEnabled:undefined,wreck:false,kind:'fragment',pooled:false});
+    }
+  }
+}
 function closestOnBox(p,c,out){out.set(clamp(p.x,c.minX,c.maxX),clamp(p.y,c.minY,c.maxY),clamp(p.z,c.minZ,c.maxZ));return out}
 function boxDistance(p,c){const q=closestOnBox(p,c,tmpV2);return q.distanceTo(p)}
 function damageSegment(f,amount,impact){if(!f.active)return;f.health-=amount;if(f.health<=0){destroySegment(f,impact)}else if(amount>8){f.mat.color.multiplyScalar(.82);if(Math.random()<.22)addCrack(f,impact)}}
@@ -4696,9 +4710,28 @@ function explodeCar(car){
   explosion(car.pos.clone().add(new T.Vector3(0,1,0)),13,220);
 }
 
+// Reuse simple box-fragment bodies and meshes; complex wreck groups are never pooled.
+const DEBRIS_POOL_LIMIT=360;
+function removeDebrisBody(d){
+  if(!d)return false;
+  const index=debris.indexOf(d);if(index<0)return false;
+  debris.splice(index,1);if(d.mesh)scene.remove(d.mesh);
+  const reusable=!d.wreck&&d.mesh&&typeof unitBox!=='undefined'&&d.mesh.geometry===unitBox&&debrisPool.length<DEBRIS_POOL_LIMIT;
+  d.pooled=reusable;
+  if(reusable){d.mesh.visible=false;debrisPool.push(d)}
+  return reusable;
+}
+function resetDebrisBody(d,material,size,pos,vel,ang,radius,mass,life){
+  const mesh=d.mesh;mesh.material=material;mesh.visible=true;mesh.castShadow=true;mesh.receiveShadow=true;
+  mesh.scale.copy(size);mesh.position.copy(pos);mesh.rotation.set(0,0,0);if(mesh.quaternion&&mesh.quaternion.identity)mesh.quaternion.identity();scene.add(mesh);
+  d.pos=mesh.position;d.vel.copy(vel);d.ang.copy(ang);d.radius=radius;d.mass=mass;d.life=life;
+  d.sleeping=false;d.sleepTimer=0;d.grounded=false;d.lodHidden=false;d.shadowEnabled=undefined;d.wreck=false;d.kind='fragment';d.pooled=false;
+  return d;
+}
+
 // Vehicle explosions leave a tumbling body shell and recognizable detached parts.
 function addWreckDebris(mesh,velocity,radius,mass,life,kind='part',spin=5){
-  if(debris.length>=360){const old=debris.shift();scene.remove(old.mesh)}
+  if(debris.length>=360)removeDebrisBody(debris[0]);
   mesh.visible=true;mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
   const body={mesh,pos:mesh.position,vel:velocity,ang:new T.Vector3(rand(spin,-spin),rand(spin,-spin),rand(spin,-spin)),radius,mass,life,wreck:true,kind,sleeping:false,sleepTimer:0,grounded:false,lodHidden:false};debris.push(body);return body;
 }
@@ -5146,7 +5179,7 @@ function updateDebris(dt){
   for(let i=debris.length-1;i>=0;i--){
     const d=debris[i];d.life-=dt;
     if(d.sleeping){
-      if(d.life<=0||d.pos.y<-10){scene.remove(d.mesh);debris.splice(i,1)}
+      if(d.life<=0||d.pos.y<-10){removeDebrisBody(d)}
       continue;
     }
     d.grounded=false;d.vel.y-=18*dt;d.pos.addScaledVector(d.vel,dt);
@@ -5160,7 +5193,7 @@ function updateDebris(dt){
       if(dist<d.radius&&dist>.001){delta.normalize();d.pos.copy(q).addScaledVector(delta,d.radius);d.vel.addScaledVector(delta,Math.max(0,-d.vel.dot(delta))*.45);d.vel.multiplyScalar(.82);if(delta.y>.35)d.grounded=true}
     }
     debrisHitPeds(d);updateDebrisSleep(d,dt);
-    if(d.life<=0||d.pos.y<-10){scene.remove(d.mesh);debris.splice(i,1)}
+    if(d.life<=0||d.pos.y<-10){removeDebrisBody(d)}
   }
   resolveDebrisCollisions();
 }
@@ -5621,7 +5654,7 @@ document.addEventListener('mousedown',e=>{if(e.button===0&&!wheelOpen){mouse.dow
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,weapon,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
