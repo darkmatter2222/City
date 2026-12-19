@@ -419,3 +419,9 @@
 - Preserved world momentum through shared impulse limiting, added static/world constraint rechecks, driving/player/camera pose synchronization, pause-safe previous positions, AI lateral motion integration, and velocity-aware route recovery; exposed swept-contact inspection state.
 - Verified both inline scripts with `node --check`, HTML structure, all 52 Node static regressions (including deep/shallow/swept/pause/sync/static cases), and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: vehicle collision iteration stability; pedestrian vehicle-crash reaction polish; traffic intersection yielding refinement.
+
+## 2026-12-19 — Pedestrian rain shelters and umbrellas
+- Added collision-clear lobby doorway shelter sites with canopies, capacity reservations, seek/sheltered/leave behavior, weather and pause handling, crosswalk preservation, and panic/ragdoll/respawn/collapse cleanup.
+- Added two instanced procedural umbrella layers with varied colors, LOD and ragdoll visibility, finite transforms, and shelter/umbrella inspection counters.
+- Verified both inline scripts with `node --check`, HTML structure, all 53 Node static regressions and six repeated randomized full-game VM initializations, including real-city shelter assignment. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: shelter pathfinding around destroyed props; umbrella weather-response audio; traffic intersection yielding refinement.
