@@ -2,8 +2,9 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "capture": "node capture.cjs",
-    "regression": "node regression.cjs"
+    "observe": "node observe.cjs",
+    "regression": "node regression.cjs",
+    "gate": "node gate.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.1"

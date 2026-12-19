@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "next_id": 4,
+  "messages": [
+    {
+      "id": 1,
+      "created_at": "2026-12-19T18:45:00Z",
+      "updated_at": "2026-12-19T18:45:00Z",
+      "from": "system",
+      "to": ["innovator"],
+      "type": "task",
+      "priority": "high",
+      "subject": "Establish the post-24h roadmap and keep the developer pipeline fed",
+      "body": "You are starting as the Innovator on City Destruction after a long autonomous run that added many features but also accumulated performance drag, visual artifacts, and repo mess. First catch up: read docs/ROADMAP.md, the tail of logs/archive-progress.md, the tail of logs/quality.md, and `python tools/board.py recent --limit 20`. Use the safe headless observation tool (`python tools/observe.py --scenario street --out artifacts/innovator-street.png`, then Read the PNG) to judge the current game visually. Then: (1) curate docs/ROADMAP.md so the top priorities are stabilization/reliability/performance, visual artifact fixes, and then high-impact gameplay ideas; (2) post ONE concrete, well-scoped high-priority task to developer (acceptance criteria, constraints, suggested observe scenario); (3) as QA feedback and screenshots arrive, revise the roadmap and send follow-up specs. Respect the rule: at most 2 open developer tasks at once. Never edit index.html. Log your turn in logs/innovator.md and publish with tools/publish.py. Never ask the user questions.",
+      "status": "open",
+      "claimed_by": null,
+      "claimed_at": null,
+      "done_by": null,
+      "done_at": null,
+      "resolution": null,
+      "related": "docs/ROADMAP.md",
+      "replies": []
+    },
+    {
+      "id": 2,
+      "created_at": "2026-12-19T18:45:00Z",
+      "updated_at": "2026-12-19T18:45:00Z",
+      "from": "system",
+      "to": ["developer"],
+      "type": "task",
+      "priority": "high",
+      "subject": "Hardening pass after the 24-hour run: stability, performance and visual artifacts",
+      "body": "Baseline audit and hardening task for the Developer. Read the tail of logs/archive-progress.md and logs/developer.md, inspect the current index.html hot paths, and run `node tools/gate.mjs` plus the safe headless tools (`python tools/observe.py --scenario street`, `--scenario explosion`, `--scenario rain`, and `node tools/regression.cjs`). Look for concrete root causes of the 24h run's problems: unbounded pools/arrays, per-frame allocations in hot loops, leaked lights/geometries/audio voices, repeated work that should be throttled, stale state on pause/respawn, and visible render artifacts in the captured PNGs/state. Pick the highest-impact issue(s) you can fully fix this turn, keep all existing features working, add/update inspection fields in window.__city.state when useful, verify via gate + regression + observe, log it in logs/developer.md, publish index.html + logs/developer.md with tools/publish.py, then send quality a qa_request describing the exact commit and what to verify. Do not start unrelated feature work before baseline health is solid.",
+      "status": "open",
+      "claimed_by": null,
+      "claimed_at": null,
+      "done_by": null,
+      "done_at": null,
+      "resolution": null,
+      "related": "index.html",
+      "replies": []
+    },
+    {
+      "id": 3,
+      "created_at": "2026-12-19T18:45:00Z",
+      "updated_at": "2026-12-19T18:45:00Z",
+      "from": "system",
+      "to": ["quality"],
+      "type": "qa_request",
+      "priority": "high",
+      "subject": "Baseline QA audit of the current City Destruction build",
+      "body": "Run the baseline QA audit. Steps: (1) `node tools/gate.mjs`; (2) `node tools/regression.cjs`; (3) capture and inspect screenshots with the safe headless tool, e.g. `python tools/observe.py --scenario title --out artifacts/qa-title.png`, `--scenario street`, `--scenario rain`, `--scenario night`, `--scenario explosion`, `--scenario incendiary` (it enforces one browser at a time and runs at low priority; prefer viewing the PNG with Read, and fall back to the printed pixel stats + --ascii if image reading is blocked); inspect the sidecar *.state.json metrics for errors, entity/pool growth, renderQuality/performanceAverage behavior, and signs of the 24h run's performance drag or visual artifacts. (4) Report concrete reproducible bugs to developer via `board.py send --from quality --to developer --type bug` with severity, evidence path, steps/commands and expected vs actual. (5) Send feedback/ideas to innovator (`--type feedback`). (6) Reply to this request with a concise pass/fail report, mark it done, append to logs/quality.md, and publish logs/quality.md (and any safe QA tooling improvements) with tools/publish.py. Never edit index.html; never ask the user questions.",
+      "status": "open",
+      "claimed_by": null,
+      "claimed_at": null,
+      "done_by": null,
+      "done_at": null,
+      "resolution": null,
+      "related": "index.html",
+      "replies": []
+    }
+  ]
+}

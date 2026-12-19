@@ -1,4 +1,14 @@
+# Runtime coordination, screenshots and state dumps
+.team/
+artifacts/*
+!artifacts/.gitkeep
+
+# Tool dependencies and Python caches
 tools/node_modules/
-artifacts/*.pdf
-artifacts/*.jpg
-artifacts/tiny.png
+__pycache__/
+*.pyc
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.tmp
