@@ -395,3 +395,9 @@
 - Fixed direct railgun, flamethrower and Samurai damage to linked lobby amenities, preserved barrel blast source attribution with separate chain markers, counted only queued chains, corrected dust calls and released amenity collider back-references.
 - Verified both inline scripts with `node --check`, HTML structure, all 49 Node static regressions, focused rooftop/weapon/barrel/particle assertions and repeated randomized full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; vehicle handling feel; destruction audio spatial polish.
+
+## 2026-12-19 — Oriented traffic crash physics
+- Replaced approximate spherical car contacts with oriented-box SAT separation, mass-weighted restitution impulses, vertical filtering and penetration slop; hard impacts now recover traffic routes and synchronize contact poses.
+- Added contact, impulse and crash-recovery inspection counters plus focused parallel, perpendicular, vertical, parked-car, high-speed and jitter regressions.
+- Verified both inline scripts with `node --check`, HTML structure, all 50 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction audio spatial polish; weather puddle reflections.
