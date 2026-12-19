@@ -310,3 +310,9 @@
 - Collapse events now alert nearby pedestrians: close victims ragdoll while outer victims flee faster; respawns clear transient panic and steering state.
 - Verified both inline scripts with `node --check`, HTML structure, all 42 Node static regressions, and actual-Three.js VM initialization, destruction, and collapse-panic checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: additional interior props; vehicle handling feel; panic audio polish.
+
+## 2026-12-19 — Automatic drivetrain and driving feel
+- Added a five-speed automatic transmission with launch response, shift hysteresis, RPM/gear feedback, brake-before-reverse, reverse speed limits and handbrake deceleration.
+- Smoothed steering input while retaining momentum slip, suspension, skid marks and collision response; the driving HUD now shows gear and updated controls, with inspection counters.
+- Verified both inline scripts with `node --check`, HTML structure, all 43 Node static regressions, focused drivetrain tests and actual-Three.js VM launch, gear, HUD, brake, reverse, handbrake and respawn checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional interior props; panic audio polish; weather fog and cloud variation.

@@ -4799,7 +4799,7 @@ function makeCar(x,z,axis,dir,color,kind){
   }
   const head=new T.MeshStandardMaterial({color:0xfff1c4,emissive:0xffd58a,emissiveIntensity:2}),tail=new T.MeshStandardMaterial({color:0xff3b25,emissive:0xff1808,emissiveIntensity:1.5});vehicleLightMaterials.push(head,tail);
   meshBox(.42,.2,.08,head,-w*.31,.78,d/2+.03,g);meshBox(.42,.2,.08,head,w*.31,.78,d/2+.03,g);meshBox(.42,.18,.08,tail,-w*.31,.75,-d/2-.03,g);meshBox(.42,.18,.08,tail,w*.31,.75,-d/2-.03,g);
-  const c={group:g,body,wheels,wheelRadius,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,paintMaterial:paint,glassMaterial:glass,trimMaterial:darkMetal,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9,lateralSpeed:0,slipVisual:0,skid:0,skidTimer:0,wheelSpin:0,suspensionPitch:0,suspensionRoll:0,steerVisual:0,lastAnimatedSpeed:spec.cruise,rpm:.12};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
+  const c={group:g,body,wheels,wheelRadius,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,paintMaterial:paint,glassMaterial:glass,trimMaterial:darkMetal,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9,lateralSpeed:0,slipVisual:0,skid:0,skidTimer:0,wheelSpin:0,suspensionPitch:0,suspensionRoll:0,steerVisual:0,lastAnimatedSpeed:spec.cruise,rpm:.12,gear:0,gearChanges:0,gearShiftTimer:0,throttle:0,brake:0,handbrake:false,steerInput:0};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
 }
 const carColors=[0xb84b3e,0xd5b44e,0x477b96,0xd7d5c9,0x354b5c,0x6c7c58,0x9b5d83];
 const trafficKinds=VEHICLE_TYPES.map(v=>v.kind);
@@ -5908,7 +5908,7 @@ const skidMat=new T.MeshBasicMaterial({color:0x101214,transparent:true,opacity:.
 const skidMesh=new T.InstancedMesh(skidGeo,skidMat,SKID_MARK_MAX);skidMesh.count=0;skidMesh.frustumCulled=false;skidMesh.renderOrder=1;scene.add(skidMesh);
 let skidCursor=0,skidCount=0;
 function resetVehicleMotion(c){
-  c.lateralSpeed=0;c.slipVisual=0;c.skid=0;c.skidTimer=0;c.wheelSpin=0;c.suspensionPitch=0;c.suspensionRoll=0;c.steerVisual=0;c.lastAnimatedSpeed=c.speed||0;c.rpm=.12;
+  c.lateralSpeed=0;c.slipVisual=0;c.skid=0;c.skidTimer=0;c.wheelSpin=0;c.suspensionPitch=0;c.suspensionRoll=0;c.steerVisual=0;c.steerInput=0;c.lastAnimatedSpeed=c.speed||0;c.rpm=.12;c.gear=Math.abs(c.speed||0)<.25?0:(c.speed<0?-1:1);c.gearShiftTimer=0;c.throttle=0;c.brake=0;c.handbrake=false;
   if(c.body){c.body.rotation.x=0;c.body.rotation.z=0;c.body.position.y=0}
   if(c.wheels)for(const w of c.wheels){w.spin.rotation.x=0;w.steer.rotation.y=0}
 }
@@ -5941,6 +5941,38 @@ function updateVehicleSkidEffects(c,dt,intensity,forward,right){
     const p=emitSkidMark(c,side,forward,right,intensity);
     if(intensity>.42)dust.spawn(p.clone().add(new T.Vector3(0,.22,0)),new T.Vector3(rand(.65,-.65),rand(1.8,.65),rand(.65,-.65)),rand(1.8,1),rand(1.7,.75),0x4b4c48);
   }
+}
+
+// Automatic drivetrain: launch, gear ratios, braking, reverse and handbrake response.
+const DRIVETRAIN_RATIOS=[0,.16,.34,.55,.78,1];
+function updateDrivetrain(c,dt,throttle=0,handbrake=false){
+  const maxSpeed=c.maxSpeed||25,accel=c.accel||13,reverseMax=Math.max(7,maxSpeed*.35),speed=c.speed||0;
+  const forward=throttle>0,reverse=throttle<0;
+  c.throttle=forward?1:0;c.brake=reverse?1:0;c.handbrake=!!handbrake;
+  c.gearShiftTimer=Math.max(0,(c.gearShiftTimer||0)-dt);
+  if(handbrake)c.speed*=Math.exp(-dt*5);
+  else if(forward){
+    if(speed<-.2)c.speed=Math.min(0,speed+accel*1.15*dt);
+    else c.speed+=accel*dt*(1-clamp(speed/maxSpeed,0,.72)*.42)*(c.gearShiftTimer>0?.78:1);
+  }else if(reverse){
+    if(speed>.2)c.speed=Math.max(0,speed-accel*1.25*dt);
+    else c.speed-=accel*.62*dt;
+  }else c.speed*=Math.exp(-dt*1.4);
+  c.speed=clamp(c.speed,-reverseMax,maxSpeed);
+  if(!forward&&!reverse&&!handbrake&&Math.abs(c.speed)<.025)c.speed=0;
+  const ratio=Math.abs(c.speed)/maxSpeed;let gear;
+  if(c.speed<-.15)gear=-1;
+  else if(Math.abs(c.speed)<.25&&!forward&&!reverse)gear=0;
+  else if(ratio<.18)gear=1;
+  else if(ratio<.38)gear=2;
+  else if(ratio<.62)gear=3;
+  else if(ratio<.84)gear=4;
+  else gear=5;
+  // Hysteresis keeps the HUD and RPM stable around a shift boundary.
+  if(gear>0&&c.gear>=1&&c.gear<=5&&gear!==c.gear){const currentRatio=DRIVETRAIN_RATIOS[c.gear]||.16;if(Math.abs(ratio-currentRatio)<.035)gear=c.gear}
+  if(gear!==(c.gear||0)){c.gear=gear;c.gearChanges=(c.gearChanges||0)+1;c.gearShiftTimer=.16}
+  const rpmTarget=gear===0?.12:gear===-1?clamp(.18+Math.abs(c.speed)/reverseMax*.72,.18,.92):clamp(.14+(ratio/(DRIVETRAIN_RATIOS[gear]||1))*.76,.14,1);
+  c.rpm=lerp(c.rpm===undefined?.12:c.rpm,rpmTarget,1-Math.exp(-dt*6));
 }
 
 // Shared elimination/respawn lifecycle for the player and every pedestrian.
@@ -6425,23 +6457,21 @@ function updateDriving(dt){
   if(paused||player.dead)return;
   const c=driving;if(!c)return;
   if(c.dead){exitVehicle();damagePlayer(25,'VEHICLE WRECK');notify('VEHICLE WRECKED · EJECTED');return}
-  const throttle=(keys.KeyW?1:0)-(keys.KeyS?1:0),accel=c.accel||13,maxSpeed=c.maxSpeed||25;
-  if(throttle>0)c.speed+=accel*dt;else if(throttle<0)c.speed-=accel*.75*dt;else c.speed*=Math.exp(-dt*1.4);
-  if(keys.Space)c.speed*=Math.exp(-dt*5);
-  c.speed=clamp(c.speed,-Math.max(7,maxSpeed*.35),maxSpeed);
+  const throttle=(keys.KeyW?1:0)-(keys.KeyS?1:0),maxSpeed=c.maxSpeed||25;
+  updateDrivetrain(c,dt,throttle,keys.Space===true);
   const steer=(keys.KeyA?1:0)-(keys.KeyD?1:0),speedAbs=Math.abs(c.speed),steerRate=c.steer||1.65;
+  c.steerInput=lerp(c.steerInput||0,steer,1-Math.exp(-dt*11));
   const steerAuthority=clamp(speedAbs/3.5,0,1)*(1-clamp((speedAbs-12)/38,0,.42));
   const oldForward=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading)),oldRight=new T.Vector3(Math.cos(c.heading),0,-Math.sin(c.heading));
   const worldVelocity=oldForward.clone().multiplyScalar(c.speed).addScaledVector(oldRight,c.lateralSpeed||0);
   // A/D steer left/right; heading grows toward +X, so the input is inverted here.
-  const headingDelta=-steer*dt*steerRate*steerAuthority*(c.speed<0?-1:1);c.heading+=headingDelta;
+  const headingDelta=-c.steerInput*dt*steerRate*steerAuthority*(c.speed<0?-1:1);c.heading+=headingDelta;
   const forward=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading)),right=new T.Vector3(Math.cos(c.heading),0,-Math.sin(c.heading));
   // Keep world momentum while the nose turns; lateral grip then pulls velocity into line.
   c.speed=worldVelocity.dot(forward);c.lateralSpeed=worldVelocity.dot(right);
   const gripRate=lerp(11,2.4,clamp(speedAbs/Math.max(12,maxSpeed),0,1))*(keys.Space?.38:1);
   c.lateralSpeed=clamp(c.lateralSpeed*Math.exp(-dt*gripRate),-maxSpeed*.7,maxSpeed*.7);
-  c.speed=clamp(c.speed,-Math.max(7,maxSpeed*.35),maxSpeed);c.steerVisual=-steer*steerAuthority;
-  const rpmTarget=clamp(.12+speedAbs/Math.max(8,maxSpeed)*.88+(throttle!==0?.1:0),0,1);c.rpm=lerp(c.rpm===undefined?.12:c.rpm,rpmTarget,1-Math.exp(-dt*5));
+  c.speed=clamp(c.speed,-Math.max(7,maxSpeed*.35),maxSpeed);c.steerVisual=-c.steerInput*steerAuthority;
   c.pos.addScaledVector(forward,c.speed*dt).addScaledVector(right,c.lateralSpeed*dt);
   let hit=false;const extents=vehicleHalfExtents(c);
   for(const b of colliders){
@@ -6740,9 +6770,9 @@ function updateHUD(){
   const district=districtAt(player.pos.x,player.pos.z);$('district').innerHTML=`<b style="color:${district.color}">${district.name}</b>SECTOR ${district.sector} · ${dayTimeLabel()} · ${dayPhaseLabel()} · ${weather==='rain'?'RAIN':'CLEAR'}`;
   document.querySelector('.health label').textContent=driving?'VEHICLE':'VITALS';
   if(driving){
-    $('weapon-name').textContent=`DRIVING · ${driving.label||'SEDAN'}`;
+    const gear=driving.gear===-1?'R':driving.gear>0?driving.gear:'N';$('weapon-name').textContent=`DRIVING · ${driving.label||'SEDAN'} · ${gear}`;
     $('ammo').innerHTML=`${Math.round(Math.abs(driving.speed)*3.6)} <small>KM/H</small>`;
-    $('hint').textContent='WASD DRIVE · SPACE HANDBRAKE · E EXIT · T TIME · ESC PAUSE';
+    $('hint').textContent='WASD DRIVE · S BRAKE/REVERSE · SPACE HANDBRAKE · E EXIT · T TIME · ESC PAUSE';
   }else if(player.dead){
     $('weapon-name').textContent='ELIMINATED';$('ammo').innerHTML=`RESPAWN <small>${Math.max(0,player.respawn).toFixed(1)}s</small>`;$('hint').textContent='RESPAWNING · HOLD ON';
   }else{
@@ -6764,7 +6794,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,weaponAudioEvents:weaponSoundEvents,weaponAudioVoices:weaponVoices.length,lastWeaponSound:weaponSoundLastKind,lastWeaponSoundSlot:weaponSoundLastWeapon,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.length:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,nearMisses:peds.reduce((n,p)=>n+(p.nearMissCount||0),0),ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,scorchDebris:scorchDebrisEvents,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,gear:driving.gear,gearChanges:driving.gearChanges||0,throttle:driving.throttle||0,brake:driving.brake||0,handbrake:!!driving.handbrake,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,weaponAudioEvents:weaponSoundEvents,weaponAudioVoices:weaponVoices.length,lastWeaponSound:weaponSoundLastKind,lastWeaponSoundSlot:weaponSoundLastWeapon,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.length:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,drivetrainShifts:cars.reduce((n,c)=>n+(c.gearChanges||0),0),peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,nearMisses:peds.reduce((n,p)=>n+(p.nearMissCount||0),0),ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,scorchDebris:scorchDebrisEvents,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
