@@ -370,3 +370,10 @@
 - Wired fog updates into the weather simulation and added inspection counters for pool size, active banks and density.
 - Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM checks for clear/rain/clear transitions, drift, night color, quality culling and repeated randomized initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
+
+## 2026-12-19 — Destructible street furniture and fuel-barrel chains
+- Added a bounded sidewalk-prop pool with five procedural types, solid colliders, shared materials, distance LOD, and clearance from buildings, trees, lamps, planters, vehicles, pedestrian routes and the player spawn.
+- Wired explosions, projectile impacts, railgun/flamethrower/Samurai hits and vehicle impacts to prop damage; destroyed props now produce physics debris, dust, audio cues, score and collider cleanup.
+- Added delayed chain-reactive fuel-barrel explosions and inspection counters for active props, destroyed props, barrel blasts, pending blasts and chain links.
+- Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM checks for placement, combat damage, debris, collider cleanup and chain reactions, plus repeated randomized initialization passes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
