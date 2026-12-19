@@ -238,3 +238,9 @@
 - Added sky and point-light lightning flashes plus delayed thunder scheduling. Rain audio gain follows storm intensity, and the inspection API now exposes rain intensity, lightning, puddles and active splashes.
 - Verified both inline scripts with `node --check`, HTML structure, and all 38 Node static regressions. Repeated actual-Three.js VM runs exercised rain fade-in/out, puddle and ripple visibility, lightning uniforms/light, and exactly two delayed thunder cues with mocked audio while preserving 100 active pedestrians and zero spontaneous floor destruction. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: multi-floor interior exploration; crowd LOD/performance pass; vehicle handling and audio pass.
+
+## 2026-12-18 — Drivable handling and engine harmonics
+- Added momentum-preserving lateral slip, speed-sensitive A/D steering, handbrake grip loss, suspension pitch/roll, articulated wheel spin/steering, a bounded 384-mark skid pool and tire smoke. Traffic shares wheel, suspension and RPM presentation without changing its route logic; collision impact speed now includes lateral drift.
+- Added a second positional engine harmonic with RPM-driven pitch, filter and gain response, plus inspection state for slip, RPM, suspension and skid capacity. Enter/exit and respawn reset the new motion state.
+- Verified both inline scripts with `node --check`, HTML structure, all 38 Node static regressions, and repeated actual-Three.js VM runs covering acceleration, high-speed slip, skid/smoke, pool bounds, traffic RPM, enter/exit and respawn. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: multi-floor interior exploration; vehicle damage and teardown pass; crowd/weather LOD performance pass.

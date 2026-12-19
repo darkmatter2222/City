@@ -4685,11 +4685,15 @@ function makeCar(x,z,axis,dir,color,kind){
   }else{
     meshBox(w,.65,d,paint,0,.72,0,g);meshBox(w*.86,.6,d*.52,paint,0,1.25,-d*.06,g);meshBox(w*.78,.38,.06,glass,0,1.28,d*.2,g);meshBox(w*.78,.38,.06,glass,0,1.28,-.32*d,g);
   }
-  const wheelRadius=spec.kind==='bus'||spec.kind==='truck'?.55:spec.kind==='armored'?.5:spec.kind==='sport'?.36:spec.kind==='compact'?.4:.43;
-  for(const sx of [-1,1])for(const sz of [-1,1]){const wheel=new T.Mesh(new T.CylinderGeometry(wheelRadius,wheelRadius,.25,12),wheelMat);wheel.rotation.z=Math.PI/2;wheel.position.set(sx*(w/2+.02),wheelRadius,sz*d*.32);wheel.castShadow=false;g.add(wheel)}
+  const body=new T.Group();for(const part of g.children.slice())body.add(part);g.add(body);
+  const wheelRadius=spec.kind==='bus'||spec.kind==='truck'?.55:spec.kind==='armored'?.5:spec.kind==='sport'?.36:spec.kind==='compact'?.4:.43,wheels=[];
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    const steer=new T.Group(),spin=new T.Group(),wheel=new T.Mesh(new T.CylinderGeometry(wheelRadius,wheelRadius,.25,12),wheelMat);
+    steer.position.set(sx*(w/2+.02),wheelRadius,sz*d*.32);steer.add(spin);spin.add(wheel);wheel.rotation.z=Math.PI/2;wheel.castShadow=false;g.add(steer);wheels.push({steer,spin,radius:wheelRadius,front:sz>0});
+  }
   const head=new T.MeshStandardMaterial({color:0xfff1c4,emissive:0xffd58a,emissiveIntensity:2}),tail=new T.MeshStandardMaterial({color:0xff3b25,emissive:0xff1808,emissiveIntensity:1.5});vehicleLightMaterials.push(head,tail);
   meshBox(.42,.2,.08,head,-w*.31,.78,d/2+.03,g);meshBox(.42,.2,.08,head,w*.31,.78,d/2+.03,g);meshBox(.42,.18,.08,tail,-w*.31,.75,-d/2-.03,g);meshBox(.42,.18,.08,tail,w*.31,.75,-d/2-.03,g);
-  const c={group:g,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
+  const c={group:g,body,wheels,wheelRadius,pos:new T.Vector3(x,0,z),axis,dir,speed:spec.cruise,health:spec.health,baseHealth:spec.health,maxHealth:spec.health,dead:false,respawn:0,color:paintColor,heading:axis==='x'?(dir>0?Math.PI/2:-Math.PI/2):(dir>0?0:Math.PI),baseX:x,baseZ:z,label:spec.label,kind:spec.kind,w,d,h:spec.h,cruise:spec.cruise,maxSpeed:spec.maxSpeed,accel:spec.accel,steer:spec.steer,mass:spec.mass,emergencyRed,emergencyBlue,lightPhase:(cars.length%5)*.9,lateralSpeed:0,slipVisual:0,skid:0,skidTimer:0,wheelSpin:0,suspensionPitch:0,suspensionRoll:0,steerVisual:0,lastAnimatedSpeed:spec.cruise,rpm:.12};g.position.copy(c.pos);g.rotation.y=c.heading;cars.push(c);return c;
 }
 const carColors=[0xb84b3e,0xd5b44e,0x477b96,0xd7d5c9,0x354b5c,0x6c7c58,0x9b5d83];
 const trafficKinds=VEHICLE_TYPES.map(v=>v.kind);
@@ -4788,9 +4792,9 @@ function trafficYield(c){
   return false;
 }
 function steerTraffic(c,dt){
-  updateTrafficRoute(c);if(!c.target){c.speed=0;return}
+  updateTrafficRoute(c);if(!c.target){c.speed=0;c.steerVisual=0;return}
   const delta=c.target.clone().sub(c.pos).setY(0),desired=Math.atan2(delta.x,delta.z),turn=Math.atan2(Math.sin(desired-c.heading),Math.cos(desired-c.heading));
-  const turnRate=c.steer||1.8;c.heading+=clamp(turn,-dt*turnRate,dt*turnRate);
+  const turnRate=c.steer||1.8;c.heading+=clamp(turn,-dt*turnRate,dt*turnRate);c.steerVisual=clamp(turn,-1,1);c.slipVisual=lerp(c.slipVisual||0,c.steerVisual*clamp(c.speed/20,0,1)*.5,1-Math.exp(-dt*5));
   const cruise=Math.min(c.cruise||10,c.maxSpeed||25),maxHealth=c.maxHealth||c.baseHealth||100;
   const alignment=Math.max(0,Math.cos(turn)),speed=(c.health<maxHealth*.35?Math.min(4,cruise*.45):cruise)*clamp(alignment*1.5,.22,1)*clamp(delta.length()/5,.35,1);
   const blocked=trafficYield(c),f=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading));
@@ -5508,7 +5512,8 @@ function updateFlameEffects(dt){
 // Shared speed-sensitive vehicle crash response for traffic, driving and car contacts.
 let vehicleImpactEvents=0,vehicleImpactSoundCooldown=0;
 function vehicleRelativeSpeed(a,b){
-  const av=new T.Vector3(Math.sin(a.heading||0),0,Math.cos(a.heading||0)).multiplyScalar(a.speed||0),bv=new T.Vector3(Math.sin(b.heading||0),0,Math.cos(b.heading||0)).multiplyScalar(b.speed||0);return av.sub(bv).length();
+  const velocity=c=>{const h=c.heading||0,f=new T.Vector3(Math.sin(h),0,Math.cos(h)),r=new T.Vector3(Math.cos(h),0,-Math.sin(h));f.multiplyScalar(c.speed||0);r.multiplyScalar(c.lateralSpeed||0);return f.add(r)};
+  return velocity(a).sub(velocity(b)).length();
 }
 function vehicleImpact(c,impactSpeed,point=null,other=null){
   const impact=Math.abs(impactSpeed||0);if(c.dead||impact<3||(c.impactCooldown||0)>0)return false;
@@ -5541,6 +5546,48 @@ function vehicleCrashAudio(c,impact,point){
   osc.connect(toneGain);if(pan)toneGain.connect(pan);else toneGain.connect(audio.destination);osc.start(now);osc.stop(now+toneDuration);
   const rightX=Math.cos(player.yaw||0),rightZ=-Math.sin(player.yaw||0);if(pan)pan.pan.setValueAtTime(clamp((dx*rightX+dz*rightZ)/18,-1,1),now);
   vehicleCrashSoundEvents++;
+}
+
+// Shared suspension, wheel motion and bounded tire-contact effects.
+const SKID_MARK_MAX=384,skidDummy=new T.Object3D();
+const skidGeo=new T.PlaneGeometry(1,1);skidGeo.rotateX(-Math.PI/2);
+const skidMat=new T.MeshBasicMaterial({color:0x101214,transparent:true,opacity:.52,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+const skidMesh=new T.InstancedMesh(skidGeo,skidMat,SKID_MARK_MAX);skidMesh.count=0;skidMesh.frustumCulled=false;skidMesh.renderOrder=1;scene.add(skidMesh);
+let skidCursor=0,skidCount=0;
+function resetVehicleMotion(c){
+  c.lateralSpeed=0;c.slipVisual=0;c.skid=0;c.skidTimer=0;c.wheelSpin=0;c.suspensionPitch=0;c.suspensionRoll=0;c.steerVisual=0;c.lastAnimatedSpeed=c.speed||0;c.rpm=.12;
+  if(c.body){c.body.rotation.x=0;c.body.rotation.z=0;c.body.position.y=0}
+  if(c.wheels)for(const w of c.wheels){w.spin.rotation.x=0;w.steer.rotation.y=0}
+}
+function animateVehicle(c,dt){
+  const speed=c.speed||0,previous=c.lastAnimatedSpeed===undefined?speed:c.lastAnimatedSpeed;
+  const acceleration=clamp((speed-previous)/Math.max(dt,.001),-35,35),blend=1-Math.exp(-dt*9);
+  const steer=clamp(c.steerVisual||0,-1,1),slip=c.lateralSpeed||c.slipVisual||0;
+  c.wheelSpin=(c.wheelSpin||0)+speed*dt/Math.max(.25,c.wheelRadius||.43);
+  if(typeof driving==='undefined'||c!==driving){const rpmTarget=clamp(.12+Math.abs(speed)/Math.max(8,c.maxSpeed||25)*.88,0,1);c.rpm=lerp(c.rpm===undefined?.12:c.rpm,rpmTarget,1-Math.exp(-dt*4))}
+  if(c.wheels)for(const w of c.wheels){
+    w.spin.rotation.x=c.wheelSpin;
+    const target=w.front?steer*.48:0;w.steer.rotation.y=lerp(w.steer.rotation.y||0,target,blend);
+  }
+  const targetPitch=clamp(-acceleration*.009+slip*.004,-.11,.11);
+  const targetRoll=clamp(-steer*clamp(Math.abs(speed)/18,0,1)*.075-slip*.012,-.13,.13);
+  c.suspensionPitch=lerp(c.suspensionPitch||0,targetPitch,blend);c.suspensionRoll=lerp(c.suspensionRoll||0,targetRoll,blend);
+  if(c.body){c.body.rotation.x=c.suspensionPitch;c.body.rotation.z=c.suspensionRoll;c.body.position.y=lerp(c.body.position.y||0,-Math.abs(acceleration)*.0015,blend)}
+  c.lastAnimatedSpeed=speed;
+}
+function emitSkidMark(c,side,forward,right,intensity){
+  const index=skidCursor;skidCursor=(skidCursor+1)%SKID_MARK_MAX;skidCount=Math.min(SKID_MARK_MAX,skidCount+1);skidMesh.count=skidCount;
+  const p=c.pos.clone().addScaledVector(forward,-(c.d||4)*.32).addScaledVector(right,side*(c.w||2)*.43);p.y=groundHeight(p.x,p.z)+.035;
+  skidDummy.position.copy(p);skidDummy.rotation.set(0,c.heading,0);skidDummy.scale.set(.16+intensity*.12,1,.42+Math.abs(c.speed||0)*.025);skidDummy.updateMatrix();skidMesh.setMatrixAt(index,skidDummy.matrix);skidMesh.instanceMatrix.needsUpdate=true;
+  return p;
+}
+function updateVehicleSkidEffects(c,dt,intensity,forward,right){
+  if(intensity<.22||Math.abs(c.speed||0)<3){c.skidTimer=0;return}
+  c.skidTimer=(c.skidTimer||0)-dt;if(c.skidTimer>0)return;c.skidTimer=.055+(1-intensity)*.09;
+  for(const side of [-1,1]){
+    const p=emitSkidMark(c,side,forward,right,intensity);
+    if(intensity>.42)dust.spawn(p.clone().add(new T.Vector3(0,.22,0)),new T.Vector3(rand(.65,-.65),rand(1.8,.65),rand(.65,-.65)),rand(1.8,1),rand(1.7,.75),0x4b4c48);
+  }
 }
 
 // Shared elimination/respawn lifecycle for the player and every pedestrian.
@@ -5611,7 +5658,7 @@ function updateCars(dt){
   for(const c of cars){
     if(c.dead){
       c.respawn-=dt;
-      if(c.respawn<=0){c.dead=false;c.health=c.baseHealth||c.maxHealth||100;c.group.visible=true;c.pos.set(c.baseX,0,c.baseZ);c.axis=c.baseAxis;c.dir=c.baseDir;c.road=c.baseRoad;c.heading=c.baseHeading;c.speed=c.cruise||9;c.impactCooldown=0;initTrafficRoute(c)}
+      if(c.respawn<=0){c.dead=false;c.health=c.baseHealth||c.maxHealth||100;c.group.visible=true;c.pos.set(c.baseX,0,c.baseZ);c.axis=c.baseAxis;c.dir=c.baseDir;c.road=c.baseRoad;c.heading=c.baseHeading;c.speed=c.cruise||9;c.impactCooldown=0;resetVehicleMotion(c);initTrafficRoute(c)}
       continue;
     }
     if(c.kind==='police'&&c.emergencyRed&&c.emergencyBlue){
@@ -5620,9 +5667,9 @@ function updateCars(dt){
     if(c.health<=0){explodeCar(c);continue}
     c.impactCooldown=Math.max(0,(c.impactCooldown||0)-dt);
     if(c===driving)continue;
-    if(c.parked){c.speed=0;c.group.position.copy(c.pos);continue}
+    if(c.parked){c.speed=0;c.steerVisual=0;c.slipVisual=0;c.lastAnimatedSpeed=0;c.group.position.copy(c.pos);animateVehicle(c,dt);continue}
     if(c.health<(c.maxHealth||c.baseHealth||100)*.45&&Math.random()<dt*5)dust.spawn(c.pos.clone().add(new T.Vector3(rand(.7,-.7),1.3,rand(.7,-.7))),new T.Vector3(rand(.4,-.4),rand(1.5,.5),rand(.4,-.4)),rand(2,1),rand(1.5,.6),0x353735);
-    steerTraffic(c,dt);
+    steerTraffic(c,dt);animateVehicle(c,dt);
     const f=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading));
     if(c.pos.x>WORLD||c.pos.x<-WORLD||c.pos.z>WORLD||c.pos.z<-WORLD){c.pos.x=clamp(c.pos.x,-WORLD,WORLD);c.pos.z=clamp(c.pos.z,-WORLD,WORLD);vehicleImpact(c,Math.abs(c.speed),c.pos.clone().add(new T.Vector3(0,1,0)));c.speed*=-.3;resetTrafficRoute(c)}
     for(const b of colliders){
@@ -5650,7 +5697,7 @@ function updateCars(dt){
       if(d<minDistance){
         const delta=a.pos.clone().sub(b.pos).setY(0);if(d<.001)delta.set(1,0,0);else delta.normalize();
         const totalMass=(a.mass||1)+(b.mass||1),overlap=minDistance-d,impact=vehicleRelativeSpeed(a,b),point=a.pos.clone().add(b.pos).multiplyScalar(.5).add(new T.Vector3(0,1,0));
-        a.pos.addScaledVector(delta,overlap*(b.mass||1)/totalMass);b.pos.addScaledVector(delta,-overlap*(a.mass||1)/totalMass);a.speed*=.85;b.speed*=.85;
+        a.pos.addScaledVector(delta,overlap*(b.mass||1)/totalMass);b.pos.addScaledVector(delta,-overlap*(a.mass||1)/totalMass);a.speed*=.85;b.speed*=.85;a.lateralSpeed=(a.lateralSpeed||0)*.85;b.lateralSpeed=(b.lateralSpeed||0)*.85;
         vehicleImpact(a,impact,point,b);vehicleImpact(b,impact,point,a);
       }
     }
@@ -5997,9 +6044,9 @@ function toggleDrive(){
   if(paused)return;
   if(driving){exitVehicle();return}
   const c=nearestCar();if(!c){notify('NO VEHICLE IN RANGE');return}
-  c.wasParked=c.parked===true;c.parked=false;c.speed=0;driving=c;
+  c.wasParked=c.parked===true;c.parked=false;c.speed=0;resetVehicleMotion(c);driving=c;
   player.yaw=c.heading+Math.PI;player.pitch=-.08;reloadTimer=0;switchTimer=0;viewRoot.visible=false;
-  notify(`DRIVING ${c.label||'SEDAN'} · WASD DRIVE · SPACE BRAKE · E EXIT`);updateHUD();
+  notify(`DRIVING ${c.label||'SEDAN'} · WASD DRIVE · SPACE HANDBRAKE · E EXIT`);updateHUD();
 }
 function exitVehicle(){
   const c=driving;if(!c)return;
@@ -6009,7 +6056,7 @@ function exitVehicle(){
   if(collidesPlayer(pos.x,pos.z,pos.y)){pos=c.pos.clone().addScaledVector(right,-sideExit);pos.y=groundHeight(pos.x,pos.z)}
   if(collidesPlayer(pos.x,pos.z,pos.y)){pos=c.pos.clone().addScaledVector(forward,-rearExit);pos.y=groundHeight(pos.x,pos.z)}
   player.pos.copy(pos);player.vel.set(0,0,0);player.yaw=c.heading+Math.PI;
-  c.parked=c.wasParked===true;c.speed=c.parked?0:6;if(!c.parked)resetTrafficRoute(c);driving=null;switchTimer=0;viewRoot.visible=true;
+  c.parked=c.wasParked===true;c.speed=c.parked?0:6;if(!c.parked)resetTrafficRoute(c);resetVehicleMotion(c);driving=null;switchTimer=0;viewRoot.visible=true;
   notify('ON FOOT');updateHUD();
 }
 function updateDriving(dt){
@@ -6020,10 +6067,20 @@ function updateDriving(dt){
   if(throttle>0)c.speed+=accel*dt;else if(throttle<0)c.speed-=accel*.75*dt;else c.speed*=Math.exp(-dt*1.4);
   if(keys.Space)c.speed*=Math.exp(-dt*5);
   c.speed=clamp(c.speed,-Math.max(7,maxSpeed*.35),maxSpeed);
-  const steer=(keys.KeyA?1:0)-(keys.KeyD?1:0),grip=clamp(Math.abs(c.speed)/5,0,1),steerRate=c.steer||1.65;
-  c.heading+=steer*dt*steerRate*grip*(c.speed<0?-1:1);
-  const forward=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading));
-  c.pos.addScaledVector(forward,c.speed*dt);
+  const steer=(keys.KeyA?1:0)-(keys.KeyD?1:0),speedAbs=Math.abs(c.speed),steerRate=c.steer||1.65;
+  const steerAuthority=clamp(speedAbs/3.5,0,1)*(1-clamp((speedAbs-12)/38,0,.42));
+  const oldForward=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading)),oldRight=new T.Vector3(Math.cos(c.heading),0,-Math.sin(c.heading));
+  const worldVelocity=oldForward.clone().multiplyScalar(c.speed).addScaledVector(oldRight,c.lateralSpeed||0);
+  // A/D steer left/right; heading grows toward +X, so the input is inverted here.
+  const headingDelta=-steer*dt*steerRate*steerAuthority*(c.speed<0?-1:1);c.heading+=headingDelta;
+  const forward=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading)),right=new T.Vector3(Math.cos(c.heading),0,-Math.sin(c.heading));
+  // Keep world momentum while the nose turns; lateral grip then pulls velocity into line.
+  c.speed=worldVelocity.dot(forward);c.lateralSpeed=worldVelocity.dot(right);
+  const gripRate=lerp(11,2.4,clamp(speedAbs/Math.max(12,maxSpeed),0,1))*(keys.Space?.38:1);
+  c.lateralSpeed=clamp(c.lateralSpeed*Math.exp(-dt*gripRate),-maxSpeed*.7,maxSpeed*.7);
+  c.speed=clamp(c.speed,-Math.max(7,maxSpeed*.35),maxSpeed);c.steerVisual=-steer*steerAuthority;
+  const rpmTarget=clamp(.12+speedAbs/Math.max(8,maxSpeed)*.88+(throttle!==0?.1:0),0,1);c.rpm=lerp(c.rpm===undefined?.12:c.rpm,rpmTarget,1-Math.exp(-dt*5));
+  c.pos.addScaledVector(forward,c.speed*dt).addScaledVector(right,c.lateralSpeed*dt);
   let hit=false;const extents=vehicleHalfExtents(c);
   for(const b of colliders){
     if(!b.active)continue;
@@ -6035,14 +6092,16 @@ function updateDriving(dt){
     }
   }
   if(hit){
-    const impact=Math.abs(c.speed);vehicleImpact(c,impact,c.pos.clone().add(new T.Vector3(0,1,0)));c.speed*=-.22;
+    const impact=Math.abs(c.speed);vehicleImpact(c,impact,c.pos.clone().add(new T.Vector3(0,1,0)));c.speed*=-.22;c.lateralSpeed*=-.25;
   }
-  if(c.pos.x>WORLD||c.pos.x<-WORLD||c.pos.z>WORLD||c.pos.z<-WORLD){c.pos.x=clamp(c.pos.x,-WORLD,WORLD);c.pos.z=clamp(c.pos.z,-WORLD,WORLD);vehicleImpact(c,Math.abs(c.speed),c.pos.clone().add(new T.Vector3(0,1,0)));c.speed*=-.3}
-  c.group.position.copy(c.pos);c.group.rotation.y=c.heading;player.pos.copy(c.pos);
+  if(c.pos.x>WORLD||c.pos.x<-WORLD||c.pos.z>WORLD||c.pos.z<-WORLD){c.pos.x=clamp(c.pos.x,-WORLD,WORLD);c.pos.z=clamp(c.pos.z,-WORLD,WORLD);vehicleImpact(c,Math.abs(c.speed),c.pos.clone().add(new T.Vector3(0,1,0)));c.speed*=-.3;c.lateralSpeed*=-.25}
+  const skidTarget=clamp((Math.abs(c.lateralSpeed)-1.1)/5+(keys.Space&&speedAbs>5?.35:0)+(Math.abs(steer)>.5&&speedAbs>11?.16:0),0,1);
+  c.skid=lerp(c.skid||0,skidTarget,1-Math.exp(-dt*7));if(c.skid>.2)updateVehicleSkidEffects(c,dt,c.skid,forward,right);else c.skidTimer=0;
+  c.group.position.copy(c.pos);c.group.rotation.y=c.heading;animateVehicle(c,dt);player.pos.copy(c.pos);
   camera.position.copy(c.pos).add(new T.Vector3(0,Math.max(1.85,(c.h||1.5)*.72),0)).addScaledVector(forward,.35);camera.rotation.set(player.pitch,player.yaw,0);
   for(const p of peds){
     if(p.state==='ragdoll'||Math.abs(c.speed)<3)continue;
-    if(vehiclePointHit(c,p.pos,.35)){p.state='ragdoll';p.vel.copy(forward).multiplyScalar(c.speed*.8).add(new T.Vector3(0,rand(7,3),0));p.ang.set(rand(6,-6),rand(6,-6),rand(6,-6));score+=50}
+    if(vehiclePointHit(c,p.pos,.35)){p.state='ragdoll';p.vel.copy(forward).multiplyScalar(c.speed*.8).addScaledVector(right,c.lateralSpeed*.6).add(new T.Vector3(0,rand(7,3),0));p.ang.set(rand(6,-6),rand(6,-6),rand(6,-6));score+=50}
   }
   if(c.health<=0)explodeCar(c);
 }
@@ -6188,14 +6247,14 @@ function updateDamageNumbers(dt){
   }
 }
 
-// Positional synthesized vehicle engines; no samples or external audio assets.
+// Positional synthesized vehicle engines with RPM-driven harmonics; no samples.
 const engineVoices=[];let engineAudioTimer=0;
 function initEngineAudio(){
   if(!audio||engineVoices.length)return;
   for(const car of cars){
-    const osc=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain(),pan=audio.createStereoPanner?audio.createStereoPanner():null;
-    osc.type='sawtooth';osc.frequency.value=42;filter.type='lowpass';filter.frequency.value=280;gain.gain.value=0;
-    osc.connect(filter);filter.connect(gain);if(pan){gain.connect(pan);pan.connect(audio.destination)}else gain.connect(audio.destination);osc.start();engineVoices.push({car,osc,filter,gain,pan});
+    const osc=audio.createOscillator(),harmonic=audio.createOscillator(),filter=audio.createBiquadFilter(),gain=audio.createGain(),harmonicGain=audio.createGain(),pan=audio.createStereoPanner?audio.createStereoPanner():null;
+    osc.type='sawtooth';osc.frequency.value=42;harmonic.type='square';harmonic.frequency.value=84;filter.type='lowpass';filter.frequency.value=280;gain.gain.value=0;harmonicGain.gain.value=.18;
+    osc.connect(filter);harmonic.connect(harmonicGain);harmonicGain.connect(filter);filter.connect(gain);if(pan){gain.connect(pan);pan.connect(audio.destination)}else gain.connect(audio.destination);osc.start();harmonic.start();engineVoices.push({car,osc,harmonic,harmonicGain,filter,gain,pan});
   }
 }
 function updateEngineAudio(dt){
@@ -6204,8 +6263,10 @@ function updateEngineAudio(dt){
   for(const v of engineVoices){
     const c=v.car,dx=c.pos.x-camera.position.x,dz=c.pos.z-camera.position.z,dist=Math.hypot(dx,dz),speed=Math.abs(c.speed||0),active=started&&!paused&&!c.dead&&dist<58;
     const classPitch=c.kind==='sport'?14:c.kind==='bus'||c.kind==='truck'?-8:0,frequency=42+speed*5+classPitch+(c===driving?8:0);
-    v.osc.frequency.setTargetAtTime(frequency,now,.06);v.filter.frequency.setTargetAtTime(280+speed*38,now,.08);
-    const volume=active?clamp(1-dist/58,0,1)*(.045+(c===driving ? .025 : 0)):0;v.gain.gain.setTargetAtTime(volume,now,.08);
+    const rpm=clamp(c.rpm===undefined?.12+speed/Math.max(8,c.maxSpeed||25)*.88:c.rpm,0,1),harmonicFrequency=frequency*2+rpm*24;
+    v.osc.frequency.setTargetAtTime(frequency,now,.06);if(v.harmonic)v.harmonic.frequency.setTargetAtTime(harmonicFrequency,now,.06);
+    if(v.harmonicGain)v.harmonicGain.gain.setTargetAtTime(.05+rpm*.22,now,.08);v.filter.frequency.setTargetAtTime(280+speed*38+rpm*180,now,.08);
+    const volume=active?clamp(1-dist/58,0,1)*(.045+(c===driving?.025:0)+rpm*.012):0;v.gain.gain.setTargetAtTime(volume,now,.08);
     if(v.pan)v.pan.pan.setTargetAtTime(clamp((dx*rightX+dz*rightZ)/18,-1,1),now,.08);
   }
 }
@@ -6266,7 +6327,7 @@ function updateHUD(){
   if(driving){
     $('weapon-name').textContent=`DRIVING · ${driving.label||'SEDAN'}`;
     $('ammo').innerHTML=`${Math.round(Math.abs(driving.speed)*3.6)} <small>KM/H</small>`;
-    $('hint').textContent='WASD DRIVE · SPACE BRAKE · E EXIT · T TIME · ESC PAUSE';
+    $('hint').textContent='WASD DRIVE · SPACE HANDBRAKE · E EXIT · T TIME · ESC PAUSE';
   }else if(player.dead){
     $('weapon-name').textContent='ELIMINATED';$('ammo').innerHTML=`RESPAWN <small>${Math.max(0,player.respawn).toFixed(1)}s</small>`;$('hint').textContent='RESPAWNING · HOLD ON';
   }else{
@@ -6288,7 +6349,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
