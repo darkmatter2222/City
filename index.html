@@ -4683,13 +4683,48 @@ for(let i=0;i<16;i++){
   if(axis==='x')makeCar(along,road+dir*2,axis,dir,carColors[i%carColors.length],kind);else makeCar(road-dir*2,along,axis,dir,carColors[i%carColors.length],kind);
 }
 const starterCar=makeCar(20,0,'z',1,0xd5b44e,'coupe');starterCar.parked=true;starterCar.speed=0;starterCar.label='CITY COUPE';
+// Shared palettes keep the larger crowd inexpensive to render and vary silhouettes.
+const pedSkinMats=Array.from({length:8},()=>new T.MeshStandardMaterial({color:new T.Color().setHSL(rand(.12,.04),.35,rand(.65,.35)),roughness:.8}));
+const pedShirtMats=Array.from({length:14},()=>new T.MeshStandardMaterial({color:new T.Color().setHSL(rand(1),rand(.65,.25),rand(.55,.3)),roughness:.85}));
+const pedPantsMats=[0x293746,0x3d4654,0x51493f,0x2f4038,0x625b50,0x252a31].map(color=>new T.MeshStandardMaterial({color,roughness:.9}));
+const pedHairMats=[0x241b17,0x49332a,0x76513a,0xb08a58,0x34373b,0x8b8b83].map(color=>new T.MeshStandardMaterial({color,roughness:.95}));
+const pedShoeMats=[0x20252a,0x51413a,0xb9b4a8,0x333b42].map(color=>new T.MeshStandardMaterial({color,roughness:.82}));
 function makePed(cx,cz,index){
-  const g=new T.Group();scene.add(g);const skin=new T.MeshStandardMaterial({color:new T.Color().setHSL(rand(.12,.04),.35,rand(.65,.35)),roughness:.8});const shirt=new T.MeshStandardMaterial({color:new T.Color().setHSL(rand(1),rand(.65,.25),rand(.55,.3)),roughness:.85});const pants=new T.MeshStandardMaterial({color:0x293746,roughness:.9});
-  const torso=meshBox(.65,.82,.36,shirt,0,1.15,0,g);const head=meshSphere(.27,skin,0,1.78,0,g);const legL=meshBox(.22,.72,.25,pants,-.18,.43,0,g),legR=meshBox(.22,.72,.25,pants,.18,.43,0,g);const armL=meshBox(.16,.68,.18,shirt,-.43,1.15,0,g),armR=meshBox(.16,.68,.18,shirt,.43,1.15,0,g);
-  const r=16,corners=[new T.Vector3(cx-r,0,cz-r),new T.Vector3(cx+r,0,cz-r),new T.Vector3(cx+r,0,cz+r),new T.Vector3(cx-r,0,cz+r)];const start=corners[index%4].clone();g.position.copy(start);g.position.y=.22;
-  const speed=rand(1.8,1.1),p={group:g,pos:g.position,corners,target:(index+1)%4,spawnTarget:(index+1)%4,spawn:g.position.clone(),speed,baseSpeed:speed,state:'walk',vel:new T.Vector3(),ang:new T.Vector3(),health:100,panic:0,phase:rand(6.28),respawn:0,respawnDelay:rand(8,5),respawnCount:0,ragdollActive:false,torso,head,legL,legR,armL,armR};peds.push(p);return p;
+  const g=new T.Group();scene.add(g);
+  const height=rand(1.08,.88),build=rand(1.16,.84),stride=rand(1.12,.88);
+  const skin=pedSkinMats[index%pedSkinMats.length],shirt=pedShirtMats[(index*3+1)%pedShirtMats.length],pants=pedPantsMats[(index*5+2)%pedPantsMats.length],hair=pedHairMats[(index*7+3)%pedHairMats.length],shoe=pedShoeMats[index%pedShoeMats.length];
+  const body=new T.Group();g.add(body);
+  const hipY=.79*height,legLength=.72*height,torsoY=1.15*height,headY=1.78*height,shoulderY=1.46*height,armLength=.62*height;
+  const legWidth=.22*build,legDepth=.25*build,armWidth=.16*build,armDepth=.18*build,sleeve=index%3===0?skin:shirt;
+  const torso=meshBox(.65*build,.82*height,.36*build,shirt,0,torsoY,0,body);
+  const head=meshSphere(.27*height,skin,0,headY,0,body);
+  const hairMesh=meshSphere(.27*height,hair,0,headY+.12*height,-.035*height,body);hairMesh.scale.set(.28*height*build,.16*height,.28*height*build);
+  const nose=meshBox(.07*build,.08*height,.07*height,skin,0,headY-.03*height,.25*height,body);
+  function makeLeg(side){
+    const leg=new T.Group();leg.position.set(side*.18*build,hipY,0);g.add(leg);
+    meshBox(legWidth,legLength*.54,legDepth,pants,0,-legLength*.27,0,leg);
+    const knee=new T.Group();knee.position.y=-legLength*.54;leg.add(knee);
+    meshBox(legWidth*.88,legLength*.48,legDepth*.88,pants,0,-legLength*.24,0,knee);
+    const foot=meshBox(legWidth*1.08,.12*height,legDepth*1.45,shoe,0,-legLength*.48+.02*height,legDepth*.18,knee);
+    return{leg,knee,foot};
+  }
+  function makeArm(side){
+    const arm=new T.Group();arm.position.set(side*.43*build,shoulderY,0);body.add(arm);
+    meshBox(armWidth,armLength*.55,armDepth,shirt,0,-armLength*.275,0,arm);
+    const elbow=new T.Group();elbow.position.y=-armLength*.55;arm.add(elbow);
+    meshBox(armWidth*.9,armLength*.45,armDepth*.9,sleeve,0,-armLength*.225,0,elbow);
+    const hand=meshSphere(.085*height,skin,0,-armLength*.45-.02*height,0,elbow);
+    return{arm,elbow,hand};
+  }
+  const leftLeg=makeLeg(-1),rightLeg=makeLeg(1),leftArm=makeArm(-1),rightArm=makeArm(1);
+  const legL=leftLeg.leg,legR=rightLeg.leg,kneeL=leftLeg.knee,kneeR=rightLeg.knee,armL=leftArm.arm,armR=rightArm.arm,elbowL=leftArm.elbow,elbowR=rightArm.elbow;
+  // Walk just inside the curb, outside the maximum facade footprint, on four separate lanes.
+  const r=16.9+((index%3)-1)*.04,corners=[new T.Vector3(cx-r,0,cz-r),new T.Vector3(cx+r,0,cz-r),new T.Vector3(cx+r,0,cz+r),new T.Vector3(cx-r,0,cz+r)];
+  const cornerIndex=index%4,next=(cornerIndex+1)%4,start=corners[cornerIndex].clone();start.x=(corners[cornerIndex].x+corners[next].x)*.5;start.z=(corners[cornerIndex].z+corners[next].z)*.5;
+  g.position.copy(start);g.position.y=groundHeight(g.position.x,g.position.z);const spawnYaw=Math.atan2(corners[next].x-start.x,corners[next].z-start.z);g.rotation.y=spawnYaw;
+  const speed=rand(1.8,1.1)*(index%7===0?1.25:1),p={group:g,pos:g.position,corners,target:next,spawnTarget:next,spawn:g.position.clone(),spawnYaw,speed,baseSpeed:speed,state:'walk',vel:new T.Vector3(),ang:new T.Vector3(),health:100,panic:0,phase:rand(6.28),gait:0,stuck:0,height,build,stride,crowdIndex:index,crowdRadius:.34*build,respawn:0,respawnDelay:rand(8,5),respawnCount:0,ragdollActive:false,body,torso,head,hair:hairMesh,nose,legL,legR,kneeL,kneeR,armL,armR,elbowL,elbowR};peds.push(p);return p;
 }
-let pedIndex=0;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){if(Math.random()<.82){makePed(i*PITCH,j*PITCH,pedIndex++);if(Math.random()<.55)makePed(i*PITCH,j*PITCH,pedIndex++)}}
+const PEDS_PER_BLOCK=4;let pedIndex=0;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=0;k<PEDS_PER_BLOCK;k++)makePed(i*PITCH,j*PITCH,pedIndex++);
 
 // Lane-following traffic with intersection approach, center and turn waypoints.
 const TRAFFIC_ROADS=[-115,-69,-23,23,69,115];
@@ -5613,14 +5648,30 @@ function updatePeds(dt){
     }
     if(p.state==='panic'&&updatePedPanic(p,dt))continue;
     const target=p.corners[p.target],d=target.clone().sub(p.pos).setY(0);
-    if(d.length()<.7){p.target=(p.target+1)%4}
-    else{d.normalize();p.pos.addScaledVector(d,dt*p.speed);p.group.rotation.y=Math.atan2(d.x,d.z)}
-    p.pos.y=groundHeight(p.pos.x,p.pos.z);animatePed(p,dt,p.speed*5);
+    if(d.length()<.7){p.target=(p.target+1)%4;p.stuck=0}
+    else{
+      d.normalize();
+      if(movePed(p,d,dt,p.speed))p.stuck=0;
+      else{p.stuck=(p.stuck||0)+dt;if(p.stuck>1.4){p.target=(p.target+1)%4;p.stuck=0}}
+    }
+    pedGround(p,dt);animatePed(p,dt,p.speed);
   }
 }
 function animatePed(p,dt,speed){
-  p.phase+=dt*speed;const s=Math.sin(p.phase)*.55;
-  p.legL.rotation.x=s;p.legR.rotation.x=-s;p.armL.rotation.x=-s*.7;p.armR.rotation.x=s*.7;p.torso.rotation.z=Math.sin(p.phase*.5)*.025;
+  const velocity=Math.max(0,speed||0),blend=1-Math.exp(-dt*10);
+  p.gait=lerp(p.gait||0,clamp(velocity/2.5,0,1),blend);
+  if(velocity>.05)p.phase=(p.phase||0)+dt*(3.8+velocity*1.65);
+  const wave=Math.sin(p.phase||0),s=wave*(p.stride||1)*.62*p.gait;
+  const rotate=(limb,x)=>{if(!limb?.rotation)return;limb.rotation.x=lerp(limb.rotation.x||0,x,blend);limb.rotation.y=0;limb.rotation.z=0};
+  rotate(p.legL,s);rotate(p.legR,-s);rotate(p.armL,-s*.75);rotate(p.armR,s*.75);
+  rotate(p.kneeL,Math.max(0,-wave)*p.gait*.62);rotate(p.kneeR,Math.max(0,wave)*p.gait*.62);
+  rotate(p.elbowL,-Math.max(0,wave)*p.gait*.45);rotate(p.elbowR,-Math.max(0,-wave)*p.gait*.45);
+  if(p.body){
+    p.body.position.y=lerp(p.body.position.y||0,Math.abs(wave)*p.gait*.045,blend);
+    p.body.rotation.x=lerp(p.body.rotation.x||0,p.gait*.08,blend);p.body.rotation.z=lerp(p.body.rotation.z||0,wave*p.gait*.035,blend);
+  }
+  if(p.torso?.rotation)p.torso.rotation.z=lerp(p.torso.rotation.z||0,-wave*p.gait*.025,blend);
+  if(p.head?.rotation)p.head.rotation.y=lerp(p.head.rotation.y||0,wave*p.gait*.06,blend);
 }
 function updateDebris(dt){
   for(let i=debris.length-1;i>=0;i--){
@@ -5654,7 +5705,47 @@ function updateBuildings(dt){
 }
 
 // Crowd panic, obstacle-aware fleeing and synthesized positional screams.
-for(const p of peds){p.panicFrom=new T.Vector3();p.panicSpeed=5;p.screamCooldown=rand(5,1)}
+for(const p of peds){p.panicFrom=new T.Vector3();p.panicSpeed=5;p.screamCooldown=rand(5,1);p.gait=p.gait||0;p.stuck=0}
+// Shared crowd steering keeps walkers and panicked pedestrians from occupying the same space.
+function crowdSeparation(p){
+  const separation=new T.Vector3();
+  for(const other of peds){
+    if(other===p||other.state==='ragdoll')continue;
+    const dx=p.pos.x-other.pos.x,dz=p.pos.z-other.pos.z;
+    if(Math.abs((p.pos.y||0)-(other.pos.y||0))>1.5)continue;
+    const min=.42+(p.crowdRadius||.34)+(other.crowdRadius||.34),distSq=dx*dx+dz*dz;
+    if(distSq>=min*min)continue;
+    let dist=Math.sqrt(distSq),nx,nz;
+    if(dist<.0001){const angle=(p.crowdIndex||0)*2.17+(other.crowdIndex||0)*1.31;nx=Math.cos(angle);nz=Math.sin(angle);dist=0}
+    else{nx=dx/dist;nz=dz/dist}
+    const strength=(min-dist)/min;separation.x+=nx*strength;separation.z+=nz*strength;
+  }
+  return separation;
+}
+function turnPedToward(p,direction,dt,rate=9){
+  const current=p.group.rotation.y||0,target=Math.atan2(direction.x,direction.z),delta=Math.atan2(Math.sin(target-current),Math.cos(target-current));
+  p.group.rotation.y=current+delta*(1-Math.exp(-dt*rate));
+}
+function pedGround(p,dt){
+  const floor=groundHeight(p.pos.x,p.pos.z),blend=1-Math.exp(-dt*20);p.pos.y+=(floor-p.pos.y)*blend;
+}
+function movePed(p,direction,dt,speed){
+  const separation=crowdSeparation(p);direction.x+=separation.x*.9;direction.z+=separation.z*.9;
+  if(direction.lengthSq()<.0001)return false;
+  direction.normalize();const step=dt*speed,ox=p.pos.x,oz=p.pos.z,can=(x,z)=>!collidesPlayer(x,z,p.pos.y);
+  let nx=ox+direction.x*step,nz=oz+direction.z*step;
+  if(!can(nx,nz)){
+    const dx=direction.x*step,dz=direction.z*step;
+    if(Math.abs(dx)>.00001&&can(ox+dx,oz)){nx=ox+dx;nz=oz}
+    else if(Math.abs(dz)>.00001&&can(ox,oz+dz)){nx=ox;nz=oz+dz}
+    else{
+      const side=(p.crowdIndex||0)%2?1:-1,sx=-direction.z*side*step,sz=direction.x*side*step;
+      if(can(ox+sx,oz+sz)){nx=ox+sx;nz=oz+sz}else return false;
+    }
+  }
+  p.pos.x=nx;p.pos.z=nz;pedGround(p,dt);turnPedToward(p,direction,dt,speed>3?14:9);
+  return Math.abs(nx-ox)+Math.abs(nz-oz)>.00001;
+}
 function screamPed(p){
   if(!audio)return;const distance=p.pos.distanceTo(camera.position),volume=clamp(1-distance/45,0,1)*.12;if(volume<=.01)return;
   const o=audio.createOscillator(),g=audio.createGain(),f=audio.createBiquadFilter(),now=audio.currentTime;
@@ -5678,12 +5769,10 @@ function alertPeds(pos,radius,kind='explosion',onHit=null,onRagdoll=null){
   return hits;
 }
 function updatePedPanic(p,dt){
-  p.panic-=dt;if(p.panic<=0){p.state='walk';p.target=Math.floor(rand(4));return false}
-  const d=p.pos.clone().sub(p.panicFrom).setY(0);if(d.lengthSq()<.1)d.set(rand(1,-1),0,rand(1,-1));d.normalize();const separation=new T.Vector3();
-  for(const other of peds){if(other===p||other.state==='ragdoll')continue;const delta=p.pos.clone().sub(other.pos).setY(0),dist=delta.length();if(dist>0&&dist<1.1)separation.add(delta.normalize().multiplyScalar((1.1-dist)*.8))}
-  d.add(separation).normalize();const step=dt*p.panicSpeed,nx=p.pos.x+d.x*step,nz=p.pos.z+d.z*step;
-  if(!collidesPlayer(nx,nz,p.pos.y)){p.pos.x=nx;p.pos.z=nz}else{const sx=p.pos.x-d.z*step,sz=p.pos.z+d.x*step;if(!collidesPlayer(sx,sz,p.pos.y)){p.pos.x=sx;p.pos.z=sz}else p.panic=Math.min(p.panic,.4)}
-  p.pos.y=groundHeight(p.pos.x,p.pos.z);p.group.rotation.y=Math.atan2(d.x,d.z);animatePed(p,dt,p.panicSpeed*2.2);return true;
+  p.panic-=dt;if(p.panic<=0){p.state='walk';p.target=Math.floor(rand(4));p.stuck=0;return false}
+  const d=p.pos.clone().sub(p.panicFrom).setY(0);if(d.lengthSq()<.1)d.set(rand(1,-1),0,rand(1,-1));d.normalize();
+  if(!movePed(p,d,dt,p.panicSpeed))p.panic=Math.min(p.panic,.4);
+  pedGround(p,dt);animatePed(p,dt,p.panicSpeed);return true;
 }
 
 // Center-of-body ragdoll physics, oriented ground contact and automatic pedestrian respawns.
@@ -5694,9 +5783,10 @@ function ragdollRotate(v,e){
   const x=e.x||0,y=e.y||0,z=e.z||0,sx=Math.sin(x),cx=Math.cos(x),sy=Math.sin(y),cy=Math.cos(y),sz=Math.sin(z),cz=Math.cos(z),vx=v.x,vy=v.y,vz=v.z;
   return v.set(cy*cz*vx-cy*sz*vy+sy*vz,(cx*sz+sx*cz*sy)*vx+(cx*cz-sx*sz*sy)*vy-sx*cy*vz,(sx*sz-cx*cz*sy)*vx+(sx*cz+cx*sz*sy)*vy+cx*cy*vz);
 }
-function ragdollCenterOffset(p){return ragdollRotate(new T.Vector3(0,RAGDOLL_CENTER_HEIGHT,0),p.group.rotation)}
+function ragdollCenterOffset(p){return ragdollRotate(new T.Vector3(0,RAGDOLL_CENTER_HEIGHT*(p.height||1),0),p.group.rotation)}
 function ragdollMinLocalY(p){
-  let minY=Infinity;for(const b of RAGDOLL_BOUNDS){const v=ragdollRotate(new T.Vector3(...b),p.group.rotation);if(v.y<minY)minY=v.y}return minY;
+  const height=p.height||1,build=p.build||1;let minY=Infinity;
+  for(const b of RAGDOLL_BOUNDS){const v=ragdollRotate(new T.Vector3(b[0]*build,b[1]*height,b[2]*build),p.group.rotation);if(v.y<minY)minY=v.y}return minY;
 }
 function ragdollBodyCenter(p){return p.pos.clone().add(ragdollCenterOffset(p))}
 function ensureRagdollState(p){
@@ -5715,10 +5805,12 @@ function respawnPed(p){
   if(!pos){pos=(p.spawn||p.pos).clone();pos.y=typeof groundHeight==='function'?groundHeight(pos.x,pos.z):0}
   p.pos.copy(pos);if(p.group?.position)p.group.position.copy(p.pos);
   if(p.group){p.group.visible=true;p.group.rotation.x=0;p.group.rotation.y=p.spawnYaw||0;p.group.rotation.z=0}
-  p.state='walk';p.health=100;p.vel.set(0,0,0);p.ang.set(0,0,0);p.panic=0;p.panicSpeed=5;p.phase=0;p.speed=p.baseSpeed||p.speed||1.5;
+  p.state='walk';p.health=100;p.vel.set(0,0,0);p.ang.set(0,0,0);p.panic=0;p.panicSpeed=5;p.phase=0;p.gait=0;p.stuck=0;p.speed=p.baseSpeed||p.speed||1.5;
   p.target=p.spawnTarget===undefined?(p.target+1)%4:p.spawnTarget;p.respawn=0;p.respawnTotal=0;p.respawnCount=(p.respawnCount||0)+1;p.ragdollActive=false;p.grounded=true;p.settle=0;p.ragdollTime=0;p.vehicleCooldown=0;p.debrisCooldown=0;
   if(p.panicFrom)p.panicFrom.set(0,0,0);if(p.screamCooldown!==undefined)p.screamCooldown=rand(5,1);
-  for(const limb of [p.legL,p.legR,p.armL,p.armR])if(limb?.rotation)limb.rotation.x=0;if(p.torso?.rotation)p.torso.rotation.z=0;
+  for(const limb of [p.legL,p.legR,p.kneeL,p.kneeR,p.armL,p.armR,p.elbowL,p.elbowR])if(limb?.rotation){limb.rotation.x=0;limb.rotation.y=0;limb.rotation.z=0}
+  if(p.body){if(p.body.position)p.body.position.y=0;if(p.body.rotation){p.body.rotation.x=0;p.body.rotation.y=0;p.body.rotation.z=0}}
+  if(p.torso?.rotation){p.torso.rotation.x=0;p.torso.rotation.y=0;p.torso.rotation.z=0}if(p.head?.rotation){p.head.rotation.x=0;p.head.rotation.y=0;p.head.rotation.z=0}
 }
 function settleRagdoll(p,dt){
   const speed=Math.hypot(p.vel.x,p.vel.y,p.vel.z),spin=Math.hypot(p.ang.x,p.ang.y,p.ang.z);
@@ -5734,14 +5826,14 @@ function updateRagdollPhysics(p,dt){
   for(const c of colliders){
     if(!c.active)continue;
     const cx=clamp(next.x,c.minX,c.maxX),cy=clamp(next.y,c.minY,c.maxY),cz=clamp(next.z,c.minZ,c.maxZ);
-    const delta=new T.Vector3(next.x-cx,next.y-cy,next.z-cz),dist=delta.length();if(dist>=RAGDOLL_RADIUS)continue;
+    const radius=RAGDOLL_RADIUS*(p.build||1),delta=new T.Vector3(next.x-cx,next.y-cy,next.z-cz),dist=delta.length();if(dist>=radius)continue;
     let normal,penetration;
-    if(dist>.0001){normal=delta.multiplyScalar(1/dist);penetration=RAGDOLL_RADIUS-dist}
+    if(dist>.0001){normal=delta.multiplyScalar(1/dist);penetration=radius-dist}
     else{
       const px=Math.min(next.x-c.minX,c.maxX-next.x),py=Math.min(next.y-c.minY,c.maxY-next.y),pz=Math.min(next.z-c.minZ,c.maxZ-next.z);
-      if(px<=py&&px<=pz){normal=new T.Vector3(next.x<(c.minX+c.maxX)/2?-1:1,0,0);penetration=px+RAGDOLL_RADIUS}
-      else if(py<=pz){normal=new T.Vector3(0,next.y<(c.minY+c.maxY)/2?-1:1,0);penetration=py+RAGDOLL_RADIUS}
-      else{normal=new T.Vector3(0,0,next.z<(c.minZ+c.maxZ)/2?-1:1);penetration=pz+RAGDOLL_RADIUS}
+      if(px<=py&&px<=pz){normal=new T.Vector3(next.x<(c.minX+c.maxX)/2?-1:1,0,0);penetration=px+radius}
+      else if(py<=pz){normal=new T.Vector3(0,next.y<(c.minY+c.maxY)/2?-1:1,0);penetration=py+radius}
+      else{normal=new T.Vector3(0,0,next.z<(c.minZ+c.maxZ)/2?-1:1);penetration=pz+radius}
     }
     next.addScaledVector(normal,penetration);const vn=p.vel.x*normal.x+p.vel.y*normal.y+p.vel.z*normal.z;
     if(vn<0){p.vel.x-=normal.x*vn*1.35;p.vel.y-=normal.y*vn*1.35;p.vel.z-=normal.z*vn*1.35}
