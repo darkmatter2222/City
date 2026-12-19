@@ -449,3 +449,9 @@
 - Coordinated curb waits with vehicle yielding to prevent deadlocks; committed pedestrians immediately regain priority and route/reset cleanup clears wait state.
 - Verified both inline scripts with `node --check`, HTML structure, all 57 Node static regressions, six randomized full-game VM initializations, and a 600-frame traffic VM soak. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: intersection queue fairness; rain headlight beam visibility; vehicle light damage and flicker.
+
+## 2026-12-19 — Rain and fog headlight beams
+- Added two soft instanced frustum beams per active vehicle with procedural UV fade, additive blending and Three.js instance-matrix shader chunks for correct world placement.
+- Beam length and opacity respond to rain and fog alongside the existing spotlights and road pools; dead and parked vehicles collapse beam instances, and inspection counters expose beam counts and opacity.
+- Verified both inline scripts with `node --check`, HTML structure, all 57 Node static regressions and six randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: intersection queue fairness; vehicle light damage and flicker; crosswalk signal timing polish.
