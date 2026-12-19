@@ -377,3 +377,9 @@
 - Added delayed chain-reactive fuel-barrel explosions and inspection counters for active props, destroyed props, barrel blasts, pending blasts and chain links.
 - Verified both inline scripts with `node --check`, HTML structure, all 48 Node static regressions, expanded actual-Three.js full-game VM checks for placement, combat damage, debris, collider cleanup and chain reactions, plus repeated randomized initialization passes. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction crater polish; vehicle handling feel.
+
+## 2026-12-19 — Persistent 3D crater floors and jagged rims
+- Added a bounded 32-crater pool with terrain-conforming dark floors, raised radial rims, procedural ash/crack textures and eight instanced rim chunks per crater; nearby blast overlap is suppressed to avoid z-fighting.
+- Wired larger explosions into the existing scorch path and added physical rim-fragment scatter through the shared debris solver, plus crater/rim/debris inspection counters and owned-geometry cleanup on eviction.
+- Verified both inline scripts with `node --check`, HTML structure, all 49 Node static regressions, focused crater winding/finite-attribute/pool/disposal tests and expanded actual-Three.js full-game VM explosion assertions with repeated randomized initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; vehicle handling feel; destruction audio spatial polish.
