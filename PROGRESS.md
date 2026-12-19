@@ -322,3 +322,9 @@
 - Cloud coverage now drives fog near/far visibility alongside day/night and rain, with synchronized uniforms and inspection state for cloud cover, darkness, time and fog distances.
 - Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, focused atmosphere tests and actual-Three.js VM rain/clear transitions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: additional interior props; panic audio polish; interior signage and prop variety.
+
+## 2026-12-19 — Destructible lobby amenities
+- Added ground-floor vending machines, coffee kiosks, lift doors, chairs and bins with shared procedural signage, real colliders and active prop tracking.
+- Explosions now damage and destroy amenities into physics debris, dust and impact audio; individual destruction and floor collapse clean up meshes, colliders and inspection state.
+- Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, and actual-Three.js VM amenity generation, explosion destruction, debris and collapse cleanup. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: panic audio polish; interior signage and prop variety; bloom/post-processing.
