@@ -413,3 +413,9 @@
 - Fixed collapse cleanup to detach every roof attachment, including tanks, antennas and landmark/district pieces; replaced duplicated HVAC grille panels with distinct front/rear recesses and six unique slats.
 - Verified both inline scripts with `node --check`, HTML structure, all 52 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction audio spatial polish; pedestrian rain-shelter behavior.
+
+## 2026-12-19 — Oriented vehicle contact hardening
+- Reworked vehicle SAT contacts with base-height vertical intervals, shallow and coincident-center handling, velocity-aware fallback axes, swept pass-through detection, and closing-speed crash response.
+- Preserved world momentum through shared impulse limiting, added static/world constraint rechecks, driving/player/camera pose synchronization, pause-safe previous positions, AI lateral motion integration, and velocity-aware route recovery; exposed swept-contact inspection state.
+- Verified both inline scripts with `node --check`, HTML structure, all 52 Node static regressions (including deep/shallow/swept/pause/sync/static cases), and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: vehicle collision iteration stability; pedestrian vehicle-crash reaction polish; traffic intersection yielding refinement.

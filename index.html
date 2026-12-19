@@ -5132,6 +5132,8 @@ function initTrafficRoute(c){
   c.target=null;c.nextIntersection=null;c.phase='approach';setTrafficTarget(c);
 }
 function resetTrafficRoute(c){
+  const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),speed=c.speed||0,lateral=c.lateralSpeed||0,vx=s*speed+co*lateral,vz=co*speed-s*lateral,magnitude=Math.hypot(vx,vz);
+  if(magnitude>.5){c.heading=Math.atan2(vx,vz);c.speed=magnitude;c.lateralSpeed=0}
   const x=Math.sin(c.heading),z=Math.cos(c.heading);c.axis=Math.abs(x)>Math.abs(z)?'x':'z';c.dir=c.axis==='x'?(x>=0?1:-1):(z>=0?1:-1);
   const lane=c.axis==='x'?c.pos.z:c.pos.x;c.road=nearestTrafficRoad(c.axis==='x'?lane-c.dir*2:lane+c.dir*2);initTrafficRoute(c);
 }
@@ -5167,8 +5169,8 @@ function steerTraffic(c,dt){
   const turnRate=c.steer||1.8;c.heading+=clamp(turn,-dt*turnRate,dt*turnRate);c.steerVisual=clamp(turn,-1,1);c.slipVisual=lerp(c.slipVisual||0,c.steerVisual*clamp(c.speed/20,0,1)*.5,1-Math.exp(-dt*5));
   const cruise=Math.min(c.cruise||10,c.maxSpeed||25),maxHealth=c.maxHealth||c.baseHealth||100;
   const alignment=Math.max(0,Math.cos(turn)),speed=(c.health<maxHealth*.35?Math.min(4,cruise*.45):cruise)*clamp(alignment*1.5,.22,1)*clamp(delta.length()/5,.35,1);
-  const signalBlocked=trafficSignalStop(c),blocked=trafficYield(c)||signalBlocked,f=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading));c.signalWaiting=signalBlocked;
-  if(blocked)c.speed=lerp(c.speed,0,1-Math.exp(-dt*6));else{c.speed=lerp(c.speed,speed,1-Math.exp(-dt*3.5));c.pos.addScaledVector(f,c.speed*dt)}
+  const signalBlocked=trafficSignalStop(c),blocked=trafficYield(c)||signalBlocked,f=new T.Vector3(Math.sin(c.heading),0,Math.cos(c.heading)),r=new T.Vector3(Math.cos(c.heading),0,-Math.sin(c.heading));c.signalWaiting=signalBlocked;
+  if(blocked){c.speed=lerp(c.speed,0,1-Math.exp(-dt*6));c.pos.addScaledVector(r,(c.lateralSpeed||0)*dt);c.lateralSpeed=(c.lateralSpeed||0)*Math.exp(-dt*8)}else{c.speed=lerp(c.speed,speed,1-Math.exp(-dt*3.5));c.pos.addScaledVector(f,c.speed*dt).addScaledVector(r,(c.lateralSpeed||0)*dt);c.lateralSpeed=(c.lateralSpeed||0)*Math.exp(-dt*3.5)}
   c.group.position.copy(c.pos);c.group.rotation.y=c.heading;
 }
 updateTrafficSignals(0);
@@ -6175,47 +6177,91 @@ function vehiclePedImpact(c,p,forward=null,right=null,previousPos=null){
 }
 
 // Oriented vehicle contacts: separating-axis tests, mass-weighted impulses and crash recovery.
-let vehicleContactEvents=0,vehicleContactImpulses=0,vehicleCrashRecoveries=0;
+let vehicleContactEvents=0,vehicleContactImpulses=0,vehicleCrashRecoveries=0,vehicleSweptContacts=0;
 const VEHICLE_CONTACT_SLOP=.015,VEHICLE_CONTACT_RESTITUTION=.18;
 function vehicleContactProjection(c,x,z){
   const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),halfW=(c.w||2)*.5,halfD=(c.d||4)*.5;
   return halfW*Math.abs(x*co-z*s)+halfD*Math.abs(x*s+z*co);
 }
 function vehicleContactNormal(a,b){
-  if(Math.abs((a.pos.y||0)-(b.pos.y||0))>((a.h||1.5)+(b.h||1.5))*.5)return null;
+  const ay=a.pos.y||0,by=b.pos.y||0,ah=a.h||1.5,bh=b.h||1.5;if(ay>=by+bh||by>=ay+ah)return null;
   const dx=b.pos.x-a.pos.x,dz=b.pos.z-a.pos.z,ha=a.heading||0,hb=b.heading||0,sa=Math.sin(ha),ca=Math.cos(ha),sb=Math.sin(hb),cb=Math.cos(hb);
-  const axes=[[sa,ca],[ca,-sa],[sb,cb],[cb,-sb]];let best=Infinity,nx=0,nz=0;
+  const axes=[[sa,ca],[ca,-sa],[sb,cb],[cb,-sb]],va=vehicleContactVelocity(a),vb=vehicleContactVelocity(b),rvx=vb.x-va.x,rvz=vb.z-va.z;
+  let best=null,fallback=null;
   for(const [x,z] of axes){
-    const projection=dx*x+dz*z,overlap=vehicleContactProjection(a,x,z)+vehicleContactProjection(b,x,z)-Math.abs(projection);
-    if(overlap<=0)return null;
-    if(overlap<best){best=overlap;const sign=projection<0?-1:1;nx=x*sign;nz=z*sign}
+    const projection=dx*x+dz*z,overlap=vehicleContactProjection(a,x,z)+vehicleContactProjection(b,x,z)-Math.abs(projection);if(overlap<=0)return null;
+    const candidate={x,z,projection,overlap,speed:rvx*x+rvz*z};if(!fallback||Math.abs(candidate.speed)>Math.abs(fallback.speed))fallback=candidate;if(!best||overlap<best.overlap)best=candidate;
   }
-  return Number.isFinite(best)&&best>VEHICLE_CONTACT_SLOP?{x:nx,z:nz,overlap:best}:null;
+  if(!best)return null;let chosen=best;
+  if(Math.abs(best.projection)<.0001&&Math.abs(best.speed)<.0001&&fallback&&Math.abs(fallback.speed)>.0001)chosen=fallback;
+  let sign=1;if(Math.abs(chosen.projection)>.0001)sign=chosen.projection<0?-1:1;else if(Math.abs(chosen.speed)>.0001)sign=chosen.speed>0?-1:1;
+  return{x:chosen.x*sign,z:chosen.z*sign,overlap:chosen.overlap,swept:false};
 }
 function vehicleContactVelocity(c){
   const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),speed=c.speed||0,lateral=c.lateralSpeed||0;
   return{x:s*speed+co*lateral,z:co*speed-s*lateral};
 }
 function vehicleContactApplyVelocity(c,x,z){
-  const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),maxSpeed=c.maxSpeed||25,reverseMax=Math.max(7,maxSpeed*.35);
-  c.speed=clamp((c.speed||0)+x*s+z*co,-reverseMax*1.5,maxSpeed*1.35);
-  c.lateralSpeed=clamp((c.lateralSpeed||0)+x*co-z*s,-maxSpeed*.9,maxSpeed*.9);
+  const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),speed=c.speed||0,lateral=c.lateralSpeed||0,vx=s*speed+co*lateral+x,vz=co*speed-s*lateral+z;
+  c.speed=vx*s+vz*co;c.lateralSpeed=vx*co-vz*s;
+}
+function vehicleContactLimit(value,delta,min,max){
+  if(Math.abs(delta)<.000001)return Infinity;const result=((delta>0?max:min)-value)/delta;return Number.isFinite(result)?Math.max(0,result):Infinity;
+}
+function vehicleContactDeltaLimit(c,x,z){
+  const h=c.heading||0,s=Math.sin(h),co=Math.cos(h),speed=c.speed||0,lateral=c.lateralSpeed||0,maxSpeed=c.maxSpeed||25,reverseMax=Math.max(7,maxSpeed*.35);
+  return Math.min(vehicleContactLimit(speed,x*s+z*co,-reverseMax*1.5,maxSpeed*1.35),vehicleContactLimit(lateral,x*co-z*s,-maxSpeed*.9,maxSpeed*.9));
+}
+function vehicleSweptContact(a,b){
+  const ay=a.pos.y||0,by=b.pos.y||0,ah=a.h||1.5,bh=b.h||1.5;if(ay>=by+bh||by>=ay+ah)return null;
+  const pa=a.contactPreviousPos||a.pos,pb=b.contactPreviousPos||b.pos,r0x=pb.x-pa.x,r0z=pb.z-pa.z,rvx=(b.pos.x-pb.x)-(a.pos.x-pa.x),rvz=(b.pos.z-pb.z)-(a.pos.z-pa.z);
+  if(Math.abs(rvx)+Math.abs(rvz)<.000001)return null;
+  const ha=a.heading||0,hb=b.heading||0,sa=Math.sin(ha),ca=Math.cos(ha),sb=Math.sin(hb),cb=Math.cos(hb),axes=[[sa,ca],[ca,-sa],[sb,cb],[cb,-sb]];
+  let enter=0,exit=1,chosen=null;
+  for(const [x,z] of axes){
+    const radius=vehicleContactProjection(a,x,z)+vehicleContactProjection(b,x,z),p0=r0x*x+r0z*z,pv=rvx*x+rvz*z;let axisEnter=0,axisExit=1;
+    if(Math.abs(pv)<.000001){if(Math.abs(p0)>radius)return null}else{
+      let t0=(-radius-p0)/pv,t1=(radius-p0)/pv;if(t0>t1){const swap=t0;t0=t1;t1=swap}axisEnter=Math.max(0,t0);axisExit=Math.min(1,t1);if(axisEnter>axisExit+.000001)return null;
+    }
+    if(axisEnter>enter+.000001){enter=axisEnter;chosen={x,z}}exit=Math.min(exit,axisExit);if(enter>exit+.000001)return null;
+  }
+  if(!chosen)return null;const t=clamp(enter,0,1),rx=r0x+rvx*t,rz=r0z+rvz*t,projection=rx*chosen.x+rz*chosen.z,speed=rvx*chosen.x+rvz*chosen.z;
+  let sign=projection<0?-1:1;if(Math.abs(projection)<.0001&&Math.abs(speed)>.0001)sign=speed>0?-1:1;
+  return{x:chosen.x*sign,z:chosen.z*sign,overlap:0,swept:true,time:t,aX:pa.x+(a.pos.x-pa.x)*t,aZ:pa.z+(a.pos.z-pa.z)*t,bX:pb.x+(b.pos.x-pb.x)*t,bZ:pb.z+(b.pos.z-pb.z)*t};
+}
+function vehicleContactExtents(c){
+  if(typeof vehicleHalfExtents==='function')return vehicleHalfExtents(c);const h=c.heading||0,s=Math.abs(Math.sin(h)),co=Math.abs(Math.cos(h)),w=(c.w||2)*.5,d=(c.d||4)*.5;return{x:co*w+s*d,z:s*w+co*d,y:c.h||1.5};
+}
+function vehicleConstrainStatic(c){
+  if(typeof WORLD==='number'){c.pos.x=clamp(c.pos.x,-WORLD,WORLD);c.pos.z=clamp(c.pos.z,-WORLD,WORLD)}
+  if(typeof colliders==='undefined'||typeof vehicleOverlapsBox!=='function')return;
+  for(let pass=0;pass<2;pass++){
+    let moved=false;for(const b of colliders){if(!b.active||!vehicleOverlapsBox(c,b))continue;const e=vehicleContactExtents(c),cx=(b.minX+b.maxX)*.5,cz=(b.minZ+b.maxZ)*.5,pushX=c.pos.x<cx?b.minX-e.x-c.pos.x:b.maxX+e.x-c.pos.x,pushZ=c.pos.z<cz?b.minZ-e.z-c.pos.z:b.maxZ+e.z-c.pos.z;if(Math.abs(pushX)<Math.abs(pushZ))c.pos.x+=pushX;else c.pos.z+=pushZ;moved=true}if(!moved)break;
+  }
+  if(typeof WORLD==='number'){c.pos.x=clamp(c.pos.x,-WORLD,WORLD);c.pos.z=clamp(c.pos.z,-WORLD,WORLD)}
+}
+function vehicleContactSync(c){
+  vehicleConstrainStatic(c);if(c.group){c.group.position.copy(c.pos);c.group.rotation.y=c.heading}
+  if(typeof driving!=='undefined'&&c===driving&&typeof player!=='undefined'&&typeof camera!=='undefined'&&player.pos&&camera.position){player.pos.copy(c.pos);const h=c.heading||0,fx=Math.sin(h),fz=Math.cos(h);camera.position.copy(c.pos);camera.position.y+=Math.max(1.85,(c.h||1.5)*.72);camera.position.x+=fx*.35;camera.position.z+=fz*.35;camera.rotation.set(player.pitch,player.yaw,0)}
 }
 function resolveVehicleContacts(){
+  if(typeof paused!=='undefined'&&paused){for(const c of cars){if(!c.contactPreviousPos)c.contactPreviousPos=c.pos.clone();else c.contactPreviousPos.copy(c.pos)}return}
   for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
     const a=cars[i],b=cars[j];if(a.dead||b.dead||(a.parked&&b.parked))continue;
-    const contact=vehicleContactNormal(a,b);if(!contact)continue;
+    let contact=vehicleContactNormal(a,b);if(!contact)contact=vehicleSweptContact(a,b);if(!contact)continue;
+    const massA=Math.max(.5,a.mass||1),massB=Math.max(.5,b.mass||1),invA=a.parked?0:1/massA,invB=b.parked?0:1/massB,totalInv=invA+invB;if(totalInv<=0)continue;
+    const va=vehicleContactVelocity(a),vb=vehicleContactVelocity(b),rvx=vb.x-va.x,rvz=vb.z-va.z,normalSpeed=rvx*contact.x+rvz*contact.z;if(contact.swept&&normalSpeed>=-.05)continue;
     vehicleContactEvents++;
-    const massA=Math.max(.5,a.mass||1),massB=Math.max(.5,b.mass||1),invA=a.parked?0:1/massA,invB=b.parked?0:1/massB,totalInv=invA+invB;
-    if(totalInv<=0)continue;
-    const correction=Math.max(0,contact.overlap-VEHICLE_CONTACT_SLOP);
-    a.pos.x-=contact.x*correction*invA/totalInv;a.pos.z-=contact.z*correction*invA/totalInv;
-    b.pos.x+=contact.x*correction*invB/totalInv;b.pos.z+=contact.z*correction*invB/totalInv;
-    const va=vehicleContactVelocity(a),vb=vehicleContactVelocity(b),rvx=vb.x-va.x,rvz=vb.z-va.z,normalSpeed=rvx*contact.x+rvz*contact.z,relativeSpeed=Math.hypot(rvx,rvz);
-    const point=new T.Vector3((a.pos.x+b.pos.x)*.5,((a.pos.y||0)+(b.pos.y||0))*.5+1,(a.pos.z+b.pos.z)*.5);
+    if(contact.swept){
+      const separation=VEHICLE_CONTACT_SLOP+.002;a.pos.x=contact.aX-contact.x*separation*invA/totalInv;a.pos.z=contact.aZ-contact.z*separation*invA/totalInv;b.pos.x=contact.bX+contact.x*separation*invB/totalInv;b.pos.z=contact.bZ+contact.z*separation*invB/totalInv;vehicleSweptContacts++;
+    }else{
+      const correction=Math.max(0,contact.overlap-VEHICLE_CONTACT_SLOP);a.pos.x-=contact.x*correction*invA/totalInv;a.pos.z-=contact.z*correction*invA/totalInv;b.pos.x+=contact.x*correction*invB/totalInv;b.pos.z+=contact.z*correction*invB/totalInv;
+    }
+    const relativeSpeed=Math.max(0,-normalSpeed),centerA=(a.pos.y||0)+(a.h||1.5)*.5,centerB=(b.pos.y||0)+(b.h||1.5)*.5,pointX=contact.swept?(contact.aX+contact.bX)*.5:(a.pos.x+b.pos.x)*.5,pointZ=contact.swept?(contact.aZ+contact.bZ)*.5:(a.pos.z+b.pos.z)*.5,point=new T.Vector3(pointX,(centerA+centerB)*.5,pointZ);
     if(normalSpeed<-.05){
-      const impulse=-(1+VEHICLE_CONTACT_RESTITUTION)*normalSpeed/totalInv,ix=contact.x*impulse,iz=contact.z*impulse;
-      vehicleContactApplyVelocity(a,-ix*invA,-iz*invA);vehicleContactApplyVelocity(b,ix*invB,iz*invB);vehicleContactImpulses++;
+      const impulse=-(1+VEHICLE_CONTACT_RESTITUTION)*normalSpeed/totalInv,ix=contact.x*impulse,iz=contact.z*impulse,dax=-ix*invA,daz=-iz*invA,dbx=ix*invB,dbz=iz*invB;
+      const scale=clamp(Math.min(1,vehicleContactDeltaLimit(a,dax,daz),vehicleContactDeltaLimit(b,dbx,dbz)),0,1);
+      if(scale>.000001){if(invA>0)vehicleContactApplyVelocity(a,dax*scale,daz*scale);if(invB>0)vehicleContactApplyVelocity(b,dbx*scale,dbz*scale);vehicleContactImpulses++}
     }
     const aReady=(a.impactCooldown||0)<=0,bReady=(b.impactCooldown||0)<=0;
     if(relativeSpeed>=3&&typeof vehicleImpact==='function'){
@@ -6227,7 +6273,10 @@ function resolveVehicleContacts(){
     }
     a.contactPose=true;b.contactPose=true;
   }
-  for(const c of cars)if(c.contactPose&&!c.dead){c.group.position.copy(c.pos);c.group.rotation.y=c.heading;c.contactPose=false}
+  for(const c of cars){
+    if(c.contactPose&&!c.dead){vehicleContactSync(c);c.contactPose=false}
+    if(!c.contactPreviousPos)c.contactPreviousPos=c.pos.clone();else c.contactPreviousPos.copy(c.pos);
+  }
 }
 
 // Positional synthesized crash layers; no external audio assets.
@@ -6411,6 +6460,7 @@ function updatePlayer(dt){
   camera.rotation.set(player.pitch,player.yaw,0);
 }
 function updateCars(dt){
+  if(typeof paused!=='undefined'&&paused)return;
   for(const c of cars){
     if(c.dead||c.parked||c===driving)c.signalWaiting=false;
     if(c.dead){
@@ -7523,7 +7573,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyB'&&!e.repeat)setBloomEnabled(!postBloomEnabled);if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(typeof resizePostProcessing==='function')resizePostProcessing()});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,fogBanks:typeof fogBankSprites!=='undefined'?fogBankSprites.length:0,fogBankActive:typeof fogBankActive!=='undefined'?fogBankActive:0,fogBankDensity:typeof fogBankDensity!=='undefined'?fogBankDensity:0,cloudCover,cloudDark,cloudTime,fogNear:scene.fog.near,fogFar:scene.fog.far,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,puddleReflections:puddleReflectionMesh.count,puddleReflectionCapacity:PUDDLE_REFLECTION_COUNT,puddleReflectionVisible:puddleReflectionMesh.visible,puddleReflectionOpacity:puddleReflectionMat.opacity,puddleImpacts:puddleImpactEvents,puddleRipples:rainSplashes.filter(s=>s.life>0&&s.puddle).length,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,bloomEnabled:postBloomEnabled,bloomSupported:postSupported,bloomStrength:postBloomStrength,bloomPasses:postPassCount,bloomScale:postTargetScale,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,gear:driving.gear,gearChanges:driving.gearChanges||0,throttle:driving.throttle||0,brake:driving.brake||0,handbrake:!!driving.handbrake,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,weaponAudioEvents:weaponSoundEvents,weaponAudioVoices:weaponVoices.length,lastWeaponSound:weaponSoundLastKind,lastWeaponSoundSlot:weaponSoundLastWeapon,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyVariants:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby&&f.lobby.variant!==undefined).length,0),lobbyVariantItems:typeof interiorAmenityEntries!=='undefined'?interiorAmenityEntries.filter(e=>e.variety).length:0,lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.filter(e=>e.active!==false).length:0,interiorAmenities:typeof interiorAmenityEntries!=='undefined'?interiorAmenityEntries.filter(e=>e.active).length:0,amenityDestroyed:typeof interiorAmenityDestroyed!=='undefined'?interiorAmenityDestroyed:0,streetProps:typeof streetPropEntries!=='undefined'?streetPropEntries.length:0,streetPropsActive:typeof streetPropEntries!=='undefined'?streetPropEntries.filter(e=>e.active).length:0,streetPropDestroyed:typeof streetPropDestroyed!=='undefined'?streetPropDestroyed:0,streetPropBarrels:typeof streetPropEntries!=='undefined'?streetPropEntries.filter(e=>e.explosive).length:0,streetPropBarrelBlasts:typeof streetPropBarrelBlasts!=='undefined'?streetPropBarrelBlasts:0,streetPropPendingBlasts:typeof streetPropBlastQueue!=='undefined'?streetPropBlastQueue.length:0,streetPropChainLinks:typeof streetPropChainLinks!=='undefined'?streetPropChainLinks:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,trafficSignals:typeof trafficSignals!=='undefined'?trafficSignals.length:0,trafficSignalPhaseX:typeof trafficSignalPhase==='function'?trafficSignalPhase('x'):'green',trafficSignalPhaseZ:typeof trafficSignalPhase==='function'?trafficSignalPhase('z'):'red',trafficSignalRevision:typeof trafficSignalRevision!=='undefined'?trafficSignalRevision:0,trafficSignalWaiting:cars.filter(c=>c.signalWaiting).length,rooftopDetails:typeof rooftopDetailEntries!=='undefined'?rooftopDetailEntries.length:0,rooftopHelipads:typeof rooftopDetailEntries!=='undefined'?rooftopDetailEntries.filter(e=>e.kind==='helipad').length:0,rooftopKinds:typeof rooftopDetailEntries!=='undefined'?new Set(rooftopDetailEntries.map(e=>e.kind)).size:0,ruins:buildings.filter(b=>b.ruin).length,ruinRubble:typeof ruinRubbleMesh!=='undefined'?ruinRubbleMesh.count:0,ruinColliders:typeof ruinRubbleColliders!=='undefined'?ruinRubbleColliders:0,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,drivetrainShifts:cars.reduce((n,c)=>n+(c.gearChanges||0),0),peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,pedScreams:pedScreamEvents,pedScreamVoices:pedScreamVoices.length,pedCrossings:peds.filter(p=>p.crossing).length,pedCrossingEvents,pedCrossingWaits,pedCrossingWaiting:peds.filter(p=>p.state==='walk'&&p.crossing?.waiting).length,nearMisses:peds.reduce((n,p)=>n+(p.nearMissCount||0),0),ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,vehicleContacts:typeof vehicleContactEvents!=='undefined'?vehicleContactEvents:0,vehicleContactImpulses:typeof vehicleContactImpulses!=='undefined'?vehicleContactImpulses:0,vehicleCrashRecoveries:typeof vehicleCrashRecoveries!=='undefined'?vehicleCrashRecoveries:0,vehiclePedHits:vehiclePedImpactEvents,vehiclePedDrivenHits,vehiclePedLastImpact,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,scorchDebris:scorchDebrisEvents,craters:typeof craterEntries!=='undefined'?craterEntries.length:0,craterRims:typeof craterRimMesh!=='undefined'?craterRimMesh.count:0,craterDebris:typeof craterDebrisEvents!=='undefined'?craterDebrisEvents:0,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,fogBanks:typeof fogBankSprites!=='undefined'?fogBankSprites.length:0,fogBankActive:typeof fogBankActive!=='undefined'?fogBankActive:0,fogBankDensity:typeof fogBankDensity!=='undefined'?fogBankDensity:0,cloudCover,cloudDark,cloudTime,fogNear:scene.fog.near,fogFar:scene.fog.far,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,puddleReflections:puddleReflectionMesh.count,puddleReflectionCapacity:PUDDLE_REFLECTION_COUNT,puddleReflectionVisible:puddleReflectionMesh.visible,puddleReflectionOpacity:puddleReflectionMat.opacity,puddleImpacts:puddleImpactEvents,puddleRipples:rainSplashes.filter(s=>s.life>0&&s.puddle).length,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,bloomEnabled:postBloomEnabled,bloomSupported:postSupported,bloomStrength:postBloomStrength,bloomPasses:postPassCount,bloomScale:postTargetScale,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,gear:driving.gear,gearChanges:driving.gearChanges||0,throttle:driving.throttle||0,brake:driving.brake||0,handbrake:!!driving.handbrake,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,weaponAudioEvents:weaponSoundEvents,weaponAudioVoices:weaponVoices.length,lastWeaponSound:weaponSoundLastKind,lastWeaponSoundSlot:weaponSoundLastWeapon,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyVariants:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby&&f.lobby.variant!==undefined).length,0),lobbyVariantItems:typeof interiorAmenityEntries!=='undefined'?interiorAmenityEntries.filter(e=>e.variety).length:0,lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.filter(e=>e.active!==false).length:0,interiorAmenities:typeof interiorAmenityEntries!=='undefined'?interiorAmenityEntries.filter(e=>e.active).length:0,amenityDestroyed:typeof interiorAmenityDestroyed!=='undefined'?interiorAmenityDestroyed:0,streetProps:typeof streetPropEntries!=='undefined'?streetPropEntries.length:0,streetPropsActive:typeof streetPropEntries!=='undefined'?streetPropEntries.filter(e=>e.active).length:0,streetPropDestroyed:typeof streetPropDestroyed!=='undefined'?streetPropDestroyed:0,streetPropBarrels:typeof streetPropEntries!=='undefined'?streetPropEntries.filter(e=>e.explosive).length:0,streetPropBarrelBlasts:typeof streetPropBarrelBlasts!=='undefined'?streetPropBarrelBlasts:0,streetPropPendingBlasts:typeof streetPropBlastQueue!=='undefined'?streetPropBlastQueue.length:0,streetPropChainLinks:typeof streetPropChainLinks!=='undefined'?streetPropChainLinks:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,trafficSignals:typeof trafficSignals!=='undefined'?trafficSignals.length:0,trafficSignalPhaseX:typeof trafficSignalPhase==='function'?trafficSignalPhase('x'):'green',trafficSignalPhaseZ:typeof trafficSignalPhase==='function'?trafficSignalPhase('z'):'red',trafficSignalRevision:typeof trafficSignalRevision!=='undefined'?trafficSignalRevision:0,trafficSignalWaiting:cars.filter(c=>c.signalWaiting).length,rooftopDetails:typeof rooftopDetailEntries!=='undefined'?rooftopDetailEntries.length:0,rooftopHelipads:typeof rooftopDetailEntries!=='undefined'?rooftopDetailEntries.filter(e=>e.kind==='helipad').length:0,rooftopKinds:typeof rooftopDetailEntries!=='undefined'?new Set(rooftopDetailEntries.map(e=>e.kind)).size:0,ruins:buildings.filter(b=>b.ruin).length,ruinRubble:typeof ruinRubbleMesh!=='undefined'?ruinRubbleMesh.count:0,ruinColliders:typeof ruinRubbleColliders!=='undefined'?ruinRubbleColliders:0,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,drivetrainShifts:cars.reduce((n,c)=>n+(c.gearChanges||0),0),peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,pedScreams:pedScreamEvents,pedScreamVoices:pedScreamVoices.length,pedCrossings:peds.filter(p=>p.crossing).length,pedCrossingEvents,pedCrossingWaits,pedCrossingWaiting:peds.filter(p=>p.state==='walk'&&p.crossing?.waiting).length,nearMisses:peds.reduce((n,p)=>n+(p.nearMissCount||0),0),ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,vehicleContacts:typeof vehicleContactEvents!=='undefined'?vehicleContactEvents:0,vehicleSweptContacts:typeof vehicleSweptContacts!=='undefined'?vehicleSweptContacts:0,vehicleContactImpulses:typeof vehicleContactImpulses!=='undefined'?vehicleContactImpulses:0,vehicleCrashRecoveries:typeof vehicleCrashRecoveries!=='undefined'?vehicleCrashRecoveries:0,vehiclePedHits:vehiclePedImpactEvents,vehiclePedDrivenHits,vehiclePedLastImpact,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,scorchDebris:scorchDebrisEvents,craters:typeof craterEntries!=='undefined'?craterEntries.length:0,craterRims:typeof craterRimMesh!=='undefined'?craterRimMesh.count:0,craterDebris:typeof craterDebrisEvents!=='undefined'?craterDebrisEvents:0,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
