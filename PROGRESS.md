@@ -250,3 +250,9 @@
 - Added bounded burning-wreck lights with flicker, smoke and spark emission; removing a wreck body also cleans up its fire. Debris pooling resets the new contact metadata.
 - Verified both inline scripts with `node --check`, HTML structure, all 38 Node static regressions, and repeated actual-Three.js VM runs covering articulated wheel/panel teardown, fire cleanup, finite debris physics, handling and lifecycle. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: multi-floor interior exploration; crowd/weather LOD performance pass; destruction sound-design pass.
+
+## 2026-12-18 — Positional destruction sound design
+- Added a bounded 16-voice synthesized audio system for building impacts, floor collapses and explosions, with distance attenuation, stereo placement, filtered noise and low-frequency rumble layers.
+- Wired damage, collapse and explosion events plus frame-based voice cleanup; the inspection API now exposes destruction sound and active-voice counts.
+- Verified both inline scripts with `node --check`, HTML structure, all 39 Node static regressions, and repeated actual-Three.js VM runs including a mocked-WebAudio floor-collapse voice creation/expiry check. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: multi-floor interior exploration; crowd/weather LOD performance pass; weapon viewmodel polish pass.
