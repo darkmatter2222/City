@@ -262,3 +262,9 @@
 - Added collapse cleanup for stair meshes and support surfaces, plus inspection counts for interior accesses and active supports.
 - Verified both inline scripts with `node --check`, HTML structure, all 39 Node static regressions, and repeated actual-Three.js VM runs covering generation, stair/upper-floor support, standing, collapse cleanup and existing game systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: crowd/weather LOD performance pass; weapon viewmodel polish pass; additional interior props and signage.
+
+## 2026-12-18 — Crowd LOD and adaptive weather quality
+- Nearby pedestrians retain articulated bodies; mid-distance pedestrians use a colored humanoid InstancedMesh with full ragdoll orientation, and pedestrians beyond 145 meters are culled while AI and ragdoll physics continue. Respawn visibility and hidden articulation are handled explicitly.
+- Frame-time adaptive quality with cooldown now scales detailed-crowd range, rain streaks and draw range, puddle instances and splash frequency. The inspection API exposes live LOD and quality counters.
+- Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering exact LOD counts, hidden-pedestrian AI, ragdoll proxies, respawns, adaptive rain and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: weapon viewmodel polish pass; additional interior props and signage; destruction crater and collapse polish.

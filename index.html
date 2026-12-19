@@ -5810,7 +5810,7 @@ function updatePeds(dt){
       if(movePed(p,d,dt,p.speed))p.stuck=0;
       else{p.stuck=(p.stuck||0)+dt;if(p.stuck>1.4){p.target=(p.target+1)%4;p.stuck=0}}
     }
-    pedGround(p,dt);animatePed(p,dt,p.speed);
+    pedGround(p,dt);if(!p.lodHidden)animatePed(p,dt,p.speed);
   }
 }
 function animatePed(p,dt,speed){
@@ -5928,7 +5928,7 @@ function updatePedPanic(p,dt){
   p.panic-=dt;if(p.panic<=0){p.state='walk';p.target=Math.floor(rand(4));p.stuck=0;return false}
   const d=p.pos.clone().sub(p.panicFrom).setY(0);if(d.lengthSq()<.1)d.set(rand(1,-1),0,rand(1,-1));d.normalize();
   if(!movePed(p,d,dt,p.panicSpeed))p.panic=Math.min(p.panic,.4);
-  pedGround(p,dt);animatePed(p,dt,p.panicSpeed);return true;
+  pedGround(p,dt);if(!p.lodHidden)animatePed(p,dt,p.panicSpeed);return true;
 }
 
 // Center-of-body ragdoll physics, oriented ground contact and automatic pedestrian respawns.
@@ -5960,7 +5960,7 @@ function respawnPed(p){
   }
   if(!pos){pos=(p.spawn||p.pos).clone();pos.y=typeof groundHeight==='function'?groundHeight(pos.x,pos.z):0}
   p.pos.copy(pos);if(p.group?.position)p.group.position.copy(p.pos);
-  if(p.group){p.group.visible=true;p.group.rotation.x=0;p.group.rotation.y=p.spawnYaw||0;p.group.rotation.z=0}
+  if(p.group){p.group.visible=!p.lodHidden;p.group.rotation.x=0;p.group.rotation.y=p.spawnYaw||0;p.group.rotation.z=0}
   p.state='walk';p.health=100;p.vel.set(0,0,0);p.ang.set(0,0,0);p.panic=0;p.panicSpeed=5;p.phase=0;p.gait=0;p.stuck=0;p.speed=p.baseSpeed||p.speed||1.5;
   p.target=p.spawnTarget===undefined?(p.target+1)%4:p.spawnTarget;p.respawn=0;p.respawnTotal=0;p.respawnCount=(p.respawnCount||0)+1;p.ragdollActive=false;p.grounded=true;p.settle=0;p.ragdollTime=0;p.vehicleCooldown=0;p.debrisCooldown=0;
   if(p.panicFrom)p.panicFrom.set(0,0,0);if(p.screamCooldown!==undefined)p.screamCooldown=rand(5,1);
@@ -6204,6 +6204,9 @@ const rainGeo=new T.BufferGeometry();rainGeo.setAttribute('position',new T.Buffe
 const rainMat=new T.LineBasicMaterial({color:0xa9c5d8,transparent:true,opacity:0,depthWrite:false});
 const rain=new T.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;rain.visible=false;scene.add(rain);
 let rainSource=null,rainGain=null,lightning=0,lightningCooldown=8,rainIntensity=0,rainWind=2.2,thunderDelay=0;
+let renderQuality=1;
+function rainActiveDrops(){return rainIntensity>.015?Math.max(1,Math.floor(RAIN_COUNT*rainIntensity*renderQuality)):0}
+function rainSplashChance(){return .08*renderQuality}
 const lightningLight=new T.PointLight(0xcfe8ff,0,220,2);scene.add(lightningLight);
 const puddleTexture=canvasTexture(128,128,(c,w,h)=>{
   const g=c.createRadialGradient(w/2,h/2,3,w/2,h/2,w/2);g.addColorStop(0,'rgba(170,205,218,.72)');g.addColorStop(.58,'rgba(85,125,145,.46)');g.addColorStop(1,'rgba(25,48,62,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -6245,8 +6248,8 @@ function updateWeather(dt){
   }
   if(lightning>0)lightning=Math.max(0,lightning-dt);
   const target=weather==='rain'?1:0;rainIntensity=lerp(rainIntensity,target,1-Math.exp(-dt*(target?1.8:2.8)));if(rainIntensity<.001)rainIntensity=0;
-  rainWind=2.2+Math.sin(gameTime*.7)*.65;rain.visible=rainIntensity>.015;rainMat.opacity=.42*rainIntensity;rainGeo.setDrawRange(0,Math.floor(RAIN_COUNT*rainIntensity)*2);
-  puddleMesh.visible=rainIntensity>.015;puddleMat.opacity=.68*rainIntensity;ground.material.roughness=lerp(.96,.32,rainIntensity);ground.material.metalness=lerp(0,.28,rainIntensity);sky.material.uniforms.rain.value=rainIntensity;
+  rainWind=2.2+Math.sin(gameTime*.7)*.65;rain.visible=rainIntensity>.015;rainMat.opacity=.42*rainIntensity;rainGeo.setDrawRange(0,rainActiveDrops()*2);
+  puddleMesh.visible=rainIntensity>.015;if(puddleMesh.visible)puddleMesh.count=Math.max(1,Math.floor(PUDDLE_COUNT*renderQuality));puddleMat.opacity=.68*rainIntensity;ground.material.roughness=lerp(.96,.32,rainIntensity);ground.material.metalness=lerp(0,.28,rainIntensity);sky.material.uniforms.rain.value=rainIntensity;
   lightningLight.position.set(camera.position.x+35,camera.position.y+65,camera.position.z-25);lightningLight.intensity=lightning*1600;
   if(rainSource&&rainGain&&audio)rainGain.gain.setTargetAtTime(weather==='rain'?.055*rainIntensity:0,audio.currentTime,.18);
   if(thunderDelay>0){thunderDelay-=dt;if(thunderDelay<=0){noiseHit(1.8,.22,240);tone(42,1.6,.22,'sine',-18)}}
@@ -6254,14 +6257,63 @@ function updateWeather(dt){
     if(s.life<=0)continue;s.life-=dt;const t=1-Math.max(0,s.life)/s.max;s.mesh.scale.setScalar(.55+t*2.8);s.mesh.material.opacity=Math.max(0,1-t)*.45;s.mesh.visible=s.life>0;
   }
   if(!rain.visible)return;
-  rain.position.set(camera.position.x,0,camera.position.z);const activeDrops=Math.max(1,Math.floor(RAIN_COUNT*rainIntensity));
+  rain.position.set(camera.position.x,0,camera.position.z);const activeDrops=rainActiveDrops();if(activeDrops<=0)return;
   for(let i=0;i<activeDrops;i++){
     const d=rainDrops[i];d.y-=d.speed*dt;d.x+=dt*rainWind;
-    if(d.y<0){d.y=rand(30,21);d.x=rand(60,-60);d.z=rand(60,-60);if(Math.random()<.08)spawnRainSplash(camera.position.x+d.x,camera.position.z+d.z)}
+    if(d.y<0){d.y=rand(30,21);d.x=rand(60,-60);d.z=rand(60,-60);if(Math.random()<rainSplashChance())spawnRainSplash(camera.position.x+d.x,camera.position.z+d.z)}
     if(d.x>60)d.x=-60;const k=i*6;rainPositions[k]=d.x;rainPositions[k+1]=d.y;rainPositions[k+2]=d.z;rainPositions[k+3]=d.x+.13*rainWind;rainPositions[k+4]=d.y+1.25;rainPositions[k+5]=d.z+.05*rainWind;
   }
   rainGeo.attributes.position.needsUpdate=true;
 }
+
+// Distance-based crowd rendering and adaptive quality; AI and ragdoll physics always run.
+const CROWD_LOD_NEAR=42,CROWD_LOD_FAR=145,crowdLODDummy=new T.Object3D();
+function makeCrowdProxyGeometry(){
+  const parts=[
+    [new T.BoxGeometry(.65,.82,.36),0,1.15,0],
+    [new T.SphereGeometry(.27,6,4),0,1.78,0],
+    [new T.BoxGeometry(.22,.72,.25),-.18,.43,0],[new T.BoxGeometry(.22,.72,.25),.18,.43,0],
+    [new T.BoxGeometry(.16,.62,.18),-.43,1.15,0],[new T.BoxGeometry(.16,.62,.18),.43,1.15,0],
+    [new T.BoxGeometry(.24,.12,.36),-.18,.10,.08],[new T.BoxGeometry(.24,.12,.36),.18,.10,.08]
+  ],positions=[],normals=[];
+  for(const [source,x,y,z] of parts){
+    const geometry=source.toNonIndexed();geometry.translate(x,y,z);
+    for(const [key,target] of [['position',positions],['normal',normals]]){
+      const values=geometry.attributes[key].array;for(let i=0;i<values.length;i++)target.push(values[i]);
+    }
+    geometry.dispose();source.dispose();
+  }
+  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3));geometry.computeBoundingSphere();return geometry;
+}
+const crowdLODMesh=new T.InstancedMesh(makeCrowdProxyGeometry(),new T.MeshStandardMaterial({color:0xffffff,roughness:.9}),peds.length);
+crowdLODMesh.count=0;crowdLODMesh.frustumCulled=false;crowdLODMesh.castShadow=false;crowdLODMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(crowdLODMesh);
+for(let i=0;i<peds.length;i++){
+  const p=peds[i],color=p.torso?.material?.color;p.lodColor=color?color.clone():new T.Color(0x65717a);p.lodHidden=false;p.lodCulled=false;crowdLODMesh.setColorAt(i,p.lodColor);
+}
+if(crowdLODMesh.instanceColor)crowdLODMesh.instanceColor.setUsage(T.DynamicDrawUsage);
+let performanceAverage=1/60,qualityCooldown=0;
+function crowdNearRange(){return CROWD_LOD_NEAR*(.4+.6*renderQuality)}
+function updatePerformanceQuality(elapsed){
+  const sample=clamp(elapsed,.001,.25);performanceAverage=lerp(performanceAverage,sample,.08);qualityCooldown=Math.max(0,qualityCooldown-sample);
+  if(qualityCooldown>0)return;
+  if(performanceAverage>.034){renderQuality=Math.max(.35,renderQuality-.08);qualityCooldown=1.2}
+  else if(performanceAverage<.022){renderQuality=Math.min(1,renderQuality+.025);qualityCooldown=.8}
+}
+function updateCrowdLOD(){
+  const near=crowdNearRange();let index=0,detailed=0,proxies=0,culled=0;
+  for(const p of peds){
+    const dx=p.pos.x-camera.position.x,dz=p.pos.z-camera.position.z,dist=Math.hypot(dx,dz),distant=dist>near,hidden=distant;
+    p.lodHidden=hidden;p.lodCulled=dist>CROWD_LOD_FAR;if(p.group)p.group.visible=!hidden;
+    if(!distant){detailed++;continue}
+    if(dist>CROWD_LOD_FAR){culled++;continue}
+    const height=p.height||1,build=p.build||1,rotation=p.group?.rotation;
+    crowdLODDummy.position.copy(p.pos);crowdLODDummy.rotation.set(rotation?.x||0,rotation?.y||0,rotation?.z||0);crowdLODDummy.scale.set(build,height,build);crowdLODDummy.updateMatrix();
+    crowdLODMesh.setMatrixAt(index,crowdLODDummy.matrix);crowdLODMesh.setColorAt(index,p.lodColor);index++;proxies++;
+  }
+  crowdLODMesh.count=index;crowdLODMesh.visible=index>0;crowdLODMesh.instanceMatrix.needsUpdate=true;if(crowdLODMesh.instanceColor)crowdLODMesh.instanceColor.needsUpdate=true;
+  crowdLODMesh.userData.detailed=detailed;crowdLODMesh.userData.proxies=proxies;crowdLODMesh.userData.culled=culled;crowdLODMesh.userData.near=near;
+}
+updateCrowdLOD();
 
 // A self-contained day/night cycle shared by sky, lights, materials and HUD.
 const DAY_LENGTH=240; // seconds for a full 24-hour cycle
@@ -6440,12 +6492,12 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
   const elapsed=Math.min(.25,(now-last)/1000||.016);last=now;
-  updateSlowMo(elapsed);updateScoreRecord(elapsed);
+  updateSlowMo(elapsed);updateScoreRecord(elapsed);updatePerformanceQuality(elapsed);
   const steps=Math.max(1,Math.ceil(elapsed/.033)),baseDt=elapsed/steps;
   for(let step=0;step<steps;step++){
     const dt=baseDt*slowMoTimeScale();
@@ -6461,7 +6513,7 @@ function frame(now){
     }
     fireCooldown=Math.max(0,fireCooldown-dt);updateEffects(dt);updateWeaponWheel();updateWeather(dt);updateDayNight(dt);
   }
-  updateDebrisLOD();
+  updateDebrisLOD();updateCrowdLOD();
   mapTimer-=elapsed;if(mapTimer<=0){drawMap();updateHUD();mapTimer=.18}
   renderer.render(scene,camera);
 }
