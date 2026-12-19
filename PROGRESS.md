@@ -274,3 +274,9 @@
 - Added look sway, recoil posing, reload-driven drum/grenade/valve motion, weapon-switch flash isolation, and procedural muzzle sprites/lights. Inspection now exposes viewmodel shot, flash, reload, and sway state.
 - Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering every detailed assembly, muzzle feedback, sticky throw, cluster reload, flamethrower animation, and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: additional interior props and signage; destruction crater and collapse polish; weapon-specific synthesized sound design.
+
+## 2026-12-19 — Furnished lobbies and interior wayfinding
+- Added lounge seating, a coffee table, reception monitor and desk accessories, a rug, planter, interior directory, welcome and floor-exit signs, plus ceiling fixtures feeding the pooled lobby lights on ground and upper floors.
+- Added furniture colliders and explicit prop/sign cleanup with geometry and unique-material disposal on collapse. Inspection now reports actual lobby count separately from practical lamp count, prop count and sign count.
+- Verified both inline scripts with `node --check`, HTML structure, all 40 Node static regressions, and actual-Three.js VM checks covering furnishing generation, furniture colliders, upper-floor traversal support, collapse cleanup and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: progressive collapse feedback; weapon-specific synthesized sound design; additional district signage.
