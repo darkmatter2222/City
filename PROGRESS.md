@@ -476,3 +476,9 @@
 - Verified both inline scripts with `node --check`, HTML/renderer/loop/input structure, all 60 Node static regressions, six randomized full-city VM initializations, 600-frame performance and traffic soaks, a 600-frame headlight stability soak with zero duplicate/non-finite assignments, and repeated shockwave blasts with the 16-ring bound and complete light/effect cleanup.
 - No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio, measured-FPS or definitive flicker-elimination claim is made. The headlight fix is supported by static and VM regression evidence only.
 - Next candidates: user-supplied safe visual profiling of headlight beams; intersection queue fairness; further shockwave impact variants.
+
+## 2026-12-19 — Illuminated Neon Market bazaar
+- Added twelve clearance-checked destructible stalls across all five Neon Market blocks, with six procedural vendor identities, striped canopies, illuminated signs and goods, pooled night lamps, minimap markers and inspection counters.
+- Reused the street-prop damage and destruction pipeline for explosions and weapons; stalls produce wood and canopy debris and release colliders and lamps. Added building, pedestrian, vehicle, sidewalk and fire-escape support clearance.
+- Verified both inline scripts with `node --check`, HTML structure, all 61 Node static regressions, six randomized full-city VM initializations, six market placement checks, and 600-frame performance, traffic and headlight soaks. No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio or measured-FPS claim is made.
+- Next candidates: vendor interaction and market-specific ambient audio; persistent stall scorch marks; intersection queue fairness.
