@@ -304,3 +304,9 @@
 - Added up to ten physics-driven fragments per explosion at the blast edge using the existing debris integrator and pooling, plus a scatter inspection counter.
 - Verified both inline scripts with `node --check`, HTML structure, all 42 Node static regressions, decal constraints/cleanup, and an actual-Three.js VM explosion that creates both the decal and edge fragments. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: additional interior props; vehicle handling feel; crowd panic polish.
+
+## 2026-12-19 — Coordinated crowd panic
+- Added persistent tangent-biased evacuation directions, obstacle escape steering, and traffic near-miss avoidance with cooldowns and an inspection total.
+- Collapse events now alert nearby pedestrians: close victims ragdoll while outer victims flee faster; respawns clear transient panic and steering state.
+- Verified both inline scripts with `node --check`, HTML structure, all 42 Node static regressions, and actual-Three.js VM initialization, destruction, and collapse-panic checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional interior props; vehicle handling feel; panic audio polish.
