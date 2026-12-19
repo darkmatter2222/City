@@ -4365,8 +4365,19 @@ const scorchTexture=canvasTexture(256,256,(c,w,h)=>{
   c.strokeStyle='rgba(8,7,6,.72)';c.lineWidth=3;for(let i=0;i<14;i++){c.beginPath();let x=w/2,y=h/2;c.moveTo(x,y);for(let j=0;j<4;j++){x+=rand(35,-35);y+=rand(35,-35);c.lineTo(x,y)}c.stroke()}
 });
 const scorchMaterial=new T.MeshBasicMaterial({map:scorchTexture,transparent:true,opacity:.86,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
-const scorchPlaneGeo=new T.PlaneGeometry(1,1);
 function registerScorch(mesh){scene.add(mesh);scorches.push(mesh);if(scorches.length>120){const old=scorches.shift();scene.remove(old);if(old.userData.ownGeometry)old.geometry.dispose()}}
+function disposeDecalMesh(mesh){
+  scene.remove(mesh);const data=mesh.userData||{};
+  if(data.ownGeometry&&mesh.geometry)mesh.geometry.dispose();
+  if(data.ownMaterial&&mesh.material)mesh.material.dispose();
+}
+function removeFloorDecals(f){
+  if(!f.building)return;
+  for(const list of [scorches,decals])for(let i=list.length-1;i>=0;i--){
+    const mark=list[i],data=mark.userData||{};
+    if(data.building===f.building&&data.floorIndex===f.index){list.splice(i,1);disposeDecalMesh(mark)}
+  }
+}
 // A draped grid follows the road/sidewalk height change instead of clipping through a curb.
 function groundScorchGeometry(pos,size){
   const segments=12,positions=[],uvs=[],indices=[];
@@ -4382,21 +4393,7 @@ function groundScorchGeometry(pos,size){
 function addScorchAt(pos,radius){
   const size=radius*1.35,mark=new T.Mesh(groundScorchGeometry(pos,size),scorchMaterial);mark.position.set(pos.x,0,pos.z);mark.userData.ownGeometry=true;registerScorch(mark);
 }
-function addWallScorch(c,pos,radius){
-  const q=new T.Vector3(clamp(pos.x,c.minX,c.maxX),clamp(pos.y,c.minY,c.maxY),clamp(pos.z,c.minZ,c.maxZ));
-  const normal=pos.clone().sub(q);
-  if(normal.lengthSq()<.0001){
-    const faces=[
-      [pos.x-c.minX,new T.Vector3(c.minX,q.y,q.z),new T.Vector3(-1,0,0)],
-      [c.maxX-pos.x,new T.Vector3(c.maxX,q.y,q.z),new T.Vector3(1,0,0)],
-      [pos.y-c.minY,new T.Vector3(q.x,c.minY,q.z),new T.Vector3(0,-1,0)],
-      [c.maxY-pos.y,new T.Vector3(q.x,c.maxY,q.z),new T.Vector3(0,1,0)],
-      [pos.z-c.minZ,new T.Vector3(q.x,q.y,c.minZ),new T.Vector3(0,0,-1)],
-      [c.maxZ-pos.z,new T.Vector3(q.x,q.y,c.maxZ),new T.Vector3(0,0,1)]
-    ];let best=faces[0];for(const face of faces)if(face[0]<best[0])best=face;q.copy(best[1]);normal.copy(best[2]);
-  }
-  normal.normalize();const mark=new T.Mesh(scorchPlaneGeo,scorchMaterial);const size=Math.min(9,radius*.62);mark.scale.set(size,size,1);mark.position.copy(q).addScaledVector(normal,.055);mark.lookAt(q.clone().add(normal));registerScorch(mark);
-}
+
 
 // Vehicle classes share one physics path but have distinct models and handling.
 const VEHICLE_TYPES=[
@@ -4674,16 +4671,15 @@ function spawnDebris(pos,material,count=6,force=1){for(let i=0;i<count;i++){if(d
 function closestOnBox(p,c,out){out.set(clamp(p.x,c.minX,c.maxX),clamp(p.y,c.minY,c.maxY),clamp(p.z,c.minZ,c.maxZ));return out}
 function boxDistance(p,c){const q=closestOnBox(p,c,tmpV2);return q.distanceTo(p)}
 function damageSegment(f,amount,impact){if(!f.active)return;f.health-=amount;if(f.health<=0){destroySegment(f,impact)}else if(amount>8){f.mat.color.multiplyScalar(.82);if(Math.random()<.22)addCrack(f,impact)}}
-function destroySegment(f,impact){if(!f.active)return;renderer.shadowMap.needsUpdate=true;f.active=false;f.mesh.visible=false;const c=colliders.find(c=>c.owner===f.building&&c.floor===f.index);if(c)c.active=false;const p=f.mesh.position.clone();spawnDebris(p,f.mat,5+Math.floor(rand(4)),1.1);for(let i=0;i<14;i++)dust.spawn(p.clone().add(new T.Vector3(rand(3,-3),rand(2,-1),rand(3,-3))),new T.Vector3(rand(5,-5),rand(4,1),rand(5,-5)),rand(3,1.2),rand(4,1.5),0x9b9181);score+=100+f.index*20;for(let i=f.index+1;i<f.building.floors.length;i++){const up=f.building.floors[i];if(up.active&&!f.building.scheduled.has(i)){f.building.scheduled.add(i);f.building.pending.push({index:i,time:.18+(i-f.index)*.13})}}}
-function addCrack(f,impact){if(decals.length>=90){const old=decals.shift();scene.remove(old)}const q=new T.Vector3();
-  const c=colliders.find(c=>c.owner===f.building&&c.floor===f.index);if(!c)return;closestOnBox(impact,c,q);const normal=impact.clone().sub(q);if(normal.lengthSq()<.01)normal.set(0,0,1);normal.normalize();const tex=crackTexture();const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});const plane=new T.Mesh(new T.PlaneGeometry(Math.min(4,f.w*.65),Math.min(3,f.h*.8)),mat);plane.position.copy(q).addScaledVector(normal,.045);plane.lookAt(q.clone().add(normal));scene.add(plane);decals.push(plane)}
+function destroySegment(f,impact){if(!f.active)return;renderer.shadowMap.needsUpdate=true;f.active=false;f.mesh.visible=false;removeFloorDecals(f);const c=colliders.find(c=>c.owner===f.building&&c.floor===f.index);if(c)c.active=false;const p=f.mesh.position.clone();spawnDebris(p,f.mat,5+Math.floor(rand(4)),1.1);for(let i=0;i<14;i++)dust.spawn(p.clone().add(new T.Vector3(rand(3,-3),rand(2,-1),rand(3,-3))),new T.Vector3(rand(5,-5),rand(4,1),rand(5,-5)),rand(3,1.2),rand(4,1.5),0x9b9181);score+=100+f.index*20;for(let i=f.index+1;i<f.building.floors.length;i++){const up=f.building.floors[i];if(up.active&&!f.building.scheduled.has(i)){f.building.scheduled.add(i);f.building.pending.push({index:i,time:.18+(i-f.index)*.13})}}}
+function addCrack(f,impact){if(decals.length>=90){const old=decals.shift();disposeDecalMesh(old)}const q=new T.Vector3();
+  const c=colliders.find(c=>c.owner===f.building&&c.floor===f.index);if(!c)return;closestOnBox(impact,c,q);const normal=impact.clone().sub(q);if(normal.lengthSq()<.01)normal.set(0,0,1);normal.normalize();const tex=crackTexture();const mat=new T.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});const plane=new T.Mesh(new T.PlaneGeometry(Math.min(4,f.w*.65),Math.min(3,f.h*.8)),mat);plane.position.copy(q).addScaledVector(normal,.045);plane.lookAt(q.clone().add(normal));plane.userData.building=f.building;plane.userData.floorIndex=f.index;plane.userData.ownGeometry=true;plane.userData.ownMaterial=true;scene.add(plane);decals.push(plane)}
 let crackTex=null;function crackTexture(){if(crackTex)return crackTex;crackTex=canvasTexture(128,128,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle='rgba(20,18,16,.85)';c.lineWidth=2;for(let i=0;i<9;i++){c.beginPath();let x=w/2,y=h/2;c.moveTo(x,y);for(let j=0;j<5;j++){x+=rand(24,-24);y+=rand(24,-24);c.lineTo(x,y)}c.stroke()}});return crackTex}
 function explosion(pos,radius=15,power=240,source=null){const p=pos.clone();let hit=false;sfx('boom');shake=Math.max(shake,clamp(1-p.distanceTo(player.pos.clone().add(new T.Vector3(0,1.6,0)))/(radius*3),0,1)*.65);const light=new T.PointLight(0xff8a32,180,radius*3,2);light.position.copy(p).add(new T.Vector3(0,1,0));scene.add(light);flashes.push({light,life:.22});for(let i=0;i<48;i++){const v=new T.Vector3(rand(9,-9),rand(10,1),rand(9,-9));dust.spawn(p.clone().add(new T.Vector3(rand(1,-1),rand(1,-1),rand(1,-1))),v,rand(3.4,1.1),rand(5,1.4),Math.random()<.5?0x8f8478:0x5e5b55)}for(let i=0;i<32;i++)sparks.spawn(p,new T.Vector3(rand(20,-20),rand(22,3),rand(20,-20)),rand(.9,.25),rand(.32,.1),Math.random()<.5?0xffd26a:0xff6b24);
   const ring=new T.Mesh(new T.RingGeometry(.75,1,48),new T.MeshBasicMaterial({color:0xffb13b,transparent:true,opacity:.75,side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.set(p.x,Math.max(.06,groundHeight(p.x,p.z)+.04),p.z);scene.add(ring);effects.push({mesh:ring,life:.45,max:.45,type:'ring',radius});
   addScorchAt(p,radius);
   disturbDebris(p,radius*1.15,power);
-  let wallScorched=false;
-  for(const c of colliders){if(!c.active||c.prop)continue;const d=boxDistance(p,c);if(d<radius){hit=true;const f=c.owner.floors[c.floor],amount=power*Math.pow(1-d/radius,1.25);damageSegment(f,amount,p);if(source)showDamageNumber(p,amount,source);if(f.active&&c.active&&!wallScorched&&d<radius*.7){addWallScorch(c,p,radius);wallScorched=true}}}
+  for(const c of colliders){if(!c.active||c.prop)continue;const d=boxDistance(p,c);if(d<radius){hit=true;const f=c.owner.floors[c.floor],amount=power*Math.pow(1-d/radius,1.25);damageSegment(f,amount,p);if(source)showDamageNumber(p,amount,source);}}
   for(const car of cars){if(car.dead)continue;const d=vehicleDistance(car,p);if(d<radius){hit=true;const amount=power*(1-d/radius)/Math.max(.75,car.mass||1);car.health-=amount;if(source)showDamageNumber(car.pos.clone().add(new T.Vector3(0,1,0)),amount,source);car.pos.add(car.pos.clone().sub(p).normalize().multiplyScalar((1-d/radius)*2/Math.max(.75,car.mass||1)));if(car.health<=0)explodeCar(car)}}
   const pedHits=alertPeds(p,radius,'explosion',(ped,d)=>{if(source)showDamageNumber(ped.pos.clone().add(new T.Vector3(0,1.5,0)),45*(1-d/radius),source)},()=>{if(source)registerDestructionKill(source)});if(pedHits>0)hit=true;
   const pd=player.pos.distanceTo(p);if(pd<radius){if(driving){driving.health-=power*(1-pd/radius)*.35;driving.speed*=.7}else{player.health-=power*(1-pd/radius)*.22;player.vel.add(player.pos.clone().sub(p).setY(0).normalize().multiplyScalar((1-pd/radius)*8));player.vel.y+=3}shake=Math.max(shake,.5)}
@@ -4939,7 +4935,7 @@ function fireRailgun(dir,pos){
     if(railRaySphere(pos,dir,center,.55,nearest)===null)continue;
     hit=true;showDamageNumber(center,75,{railgun:true});p.state='ragdoll';p.vel.copy(dir).multiplyScalar(16);p.vel.y=Math.max(5,p.vel.y+5);p.ang.set(rand(7,-7),rand(7,-7),rand(7,-7));score+=75;registerDestructionKill({railgun:true});
   }
-  if(building&&!building.prop){const f=building.owner.floors[building.floor];if(f.active){hit=true;damageSegment(f,190,impact);showDamageNumber(impact,190,{railgun:true});if(f.active)addWallScorch(building,impact,5)}}
+  if(building&&!building.prop){const f=building.owner.floors[building.floor];if(f.active){hit=true;damageSegment(f,190,impact);showDamageNumber(impact,190,{railgun:true})}}
   if(hit)showHitmarker({railgun:true});
   const delta=end.clone().sub(pos),length=delta.length();
   if(length>.01){

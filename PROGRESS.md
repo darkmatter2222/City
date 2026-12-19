@@ -172,3 +172,8 @@
 - Removed the dark `TorusGeometry` crater rims that could render as ugly donut-like shapes. Explosions now leave only the existing flat, surface-conforming scorch decal, with bounded cleanup and disposal intact.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 25 Node static regression tests, including a new one-flat-decal/no-torus regression. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual claim is made.
 - Next candidates: debris object pooling; district interiors and lobby lighting; weapon-specific switch animation.
+
+## 2026-12-18 — Remove floating brown scorch disks
+- Removed the wall-mounted scorch planes and their explosion/railgun call sites—the remaining brown radial disks with black streaks. Ground scorch decals remain, and crack decals now track their building floor and are disposed on collapse so no wall marks are orphaned.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 26 Node static regression tests, including no-wall-disk, destroyed-floor cleanup, persistence, ownership, and resource-disposal checks. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: debris object pooling; district interiors and lobby lighting; weapon-specific switch animation.
