@@ -488,3 +488,9 @@
 - Added finite four-item stall inventories and context-sensitive E trades: food and tea exchange current-weapon reserve for health; caches exchange health for reserve ammo or fuel. Added HUD offer/stock prompts, sold-out and insufficient-resource feedback, inspection counters, and bounded positional synthesized chatter with voice cleanup.
 - Verified both inline scripts with `node --check`, HTML structure, all 62 Node static regressions including focused market-life VM coverage, six randomized full-city and market initializations, and 600-frame performance, traffic and headlight soaks. No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio or measured-FPS claim is made.
 - Next candidates: persistent stall scorch marks; market crowd browsing behavior; intersection queue fairness.
+
+## 2026-12-19 — Fair intersection queues and crossing-lane flow
+- Added intersection wait aging, quarter-second priority buckets, stable per-intersection locks and route/lifecycle cleanup so repeatedly yielding approaches can gain priority without priority oscillation or stale locks.
+- Restricted lane-following yields to the same lane and direction; crossing traffic now resolves through intersection priority instead of mutual following deadlocks. Queue age accumulates only for intersection-only stops and decays otherwise.
+- Verified both inline scripts with `node --check`, HTML structure, all 63 Node static regressions including queue aging, lock cleanup and controlled crossing motion, six randomized full-city initializations, an 1,800-frame queue soak with zero stale/non-finite locks, and 600-frame performance, traffic and headlight soaks. No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio or measured-FPS claim is made.
+- Next candidates: persistent stall scorch marks; physical facade balconies; market crowd browsing behavior.
