@@ -455,3 +455,10 @@
 - Beam length and opacity respond to rain and fog alongside the existing spotlights and road pools; dead and parked vehicles collapse beam instances, and inspection counters expose beam counts and opacity.
 - Verified both inline scripts with `node --check`, HTML structure, all 57 Node static regressions and six randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: intersection queue fairness; vehicle light damage and flicker; crosswalk signal timing polish.
+
+## 2026-12-19 — Rain, Samurai and headlight frame-stability pass
+- Added a fixed six-light lease pool for explosion, cluster, railgun, Samurai and wreck-fire effects so transient effects no longer add or remove renderer lights; stolen and expired leases clean up their effect records.
+- Moved rain, atmosphere, fog and headlight presentation to once per rendered frame, capped rain particle integration and physics catch-up at four ticks of at most 33 ms, and stabilized headlight instance/material rendering. Corrected rotated puddle hit-testing against the actual ellipse axes.
+- Verified both inline scripts with `node --check`, HTML structure, all 58 Node static regressions, six randomized full-city VM initializations, a 600-frame rain/Samurai/explosion/headlight soak with forced light-pool exhaustion, and a 600-frame traffic soak. The soak held scene light count constant, cleaned all leases and effects, kept transforms finite, and capped a 250 ms frame to 132 ms of physics.
+- No browser, render, input or audio verification was performed under the safety boundary; no direct visual, audio or measured-FPS claim is made. No cosmetic loading screen was added: startup generation is synchronous, so a loader would not provide real progress or fix runtime spikes without restructuring initialization.
+- Next candidates: real yielding startup progress if generation is chunked; intersection queue fairness; vehicle light damage and flicker.
