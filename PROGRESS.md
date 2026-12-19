@@ -401,3 +401,9 @@
 - Added contact, impulse and crash-recovery inspection counters plus focused parallel, perpendicular, vertical, parked-car, high-speed and jitter regressions.
 - Verified both inline scripts with `node --check`, HTML structure, all 50 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction audio spatial polish; weather puddle reflections.
+
+## 2026-12-19 — Animated rain puddle reflections
+- Tracked all 54 puddle transforms and nearby streetlight colors; added a bounded 108-instance additive glint layer with two animated streaks per active puddle, night lamp orientation/color, cool sky and lightning response, pause-aware motion, adaptive-quality counts and clear-weather reset.
+- Added inspection counters and focused real-Three regressions for animation, colors, quality, pause and cleanup while preserving existing puddle and rain behavior.
+- Verified both inline scripts with `node --check`, HTML structure, all 51 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction audio spatial polish; rain splash and reflection interaction polish.
