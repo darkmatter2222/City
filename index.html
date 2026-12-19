@@ -4355,7 +4355,7 @@ function signTexture(text,color){return canvasTexture(512,128,(c,w,h)=>{c.fillSt
 const signWords=[['HOTEL','#ffb34d'],['NIGHT MARKET','#67e8ff'],['CITY BANK','#f4e6bd'],['24 HOURS','#ff6c55'],['NOODLES','#ffcf5a'],['APARTMENTS','#a8d8ff']];
 function createBuilding(x,z,w,d,floors,fh,matIndex,style){const b={x,z,w,d,floors:[],pending:[],scheduled:new Set(),style};buildings.push(b);for(let i=0;i<floors;i++){const setback=style==='setback'&&i>floors*.68?.82:1;const fw=w*setback,fd=d*setback,fh0=fh;const y=.22+(i+.5)*fh0;const mat=facadeMats[matIndex].clone();mat.emissiveMap=facadeTextures[matIndex];mat.emissive.set(0xffc77a);mat.emissiveIntensity=0;const materials=[mat,mat,roofMat,roofMat,mat,mat];const m=new T.Mesh(unitBox,materials);m.scale.set(fw,fh0,fd);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);const f={mesh:m,mat,health:100,maxHealth:100,active:true,w:fw,d:fd,h:fh0,y,index:i,building:b};b.floors.push(f);addCollider(x,y,z,fw,fh0,fd,b,i);if(i===0&&Math.random()<.32){const sw=signWords[Math.floor(rand(signWords.length))];const st=signTexture(sw[0],sw[1]);const sm=new T.MeshStandardMaterial({map:st,emissive:0xffffff,emissiveMap:st,emissiveIntensity:.55,roughness:.5});signMaterials.push(sm);const sign=new T.Mesh(new T.PlaneGeometry(Math.min(fw*.82,10),2.1),sm);sign.scale.set(1/fw,1/fh,1/fd);sign.position.set(0,0,.5+.035/fd);m.add(sign)}if(i===floors-1){if(Math.random()<.45){const tank=new T.Group();const tm=new T.MeshStandardMaterial({color:0x6b5541,roughness:.8,metalness:.25});const body=new T.Mesh(new T.CylinderGeometry(1.2,1.2,2.2,12),tm);body.position.y=2.1;tank.add(body);for(const sx of [-.7,.7])for(const sz of [-.7,.7])meshBox(.12,1.2,.12,darkMetal,sx,.55,sz,tank);tank.position.set(rand(2,-2),fh0/2,rand(2,-2));m.add(tank)}else if(Math.random()<.6){meshBox(.12,rand(5,2),.12,darkMetal,rand(2,-2),fh0/2+2,rand(2,-2),m)}}}if(style==='landmark')addLandmarkDetails(b);return b}
 
-// Persistent, bounded explosion decals and crater rims.
+// Persistent, bounded flat explosion decals.
 const scorchTexture=canvasTexture(256,256,(c,w,h)=>{
   c.clearRect(0,0,w,h);
   const g=c.createRadialGradient(w/2,h/2,8,w/2,h/2,w/2);
@@ -4365,8 +4365,7 @@ const scorchTexture=canvasTexture(256,256,(c,w,h)=>{
   c.strokeStyle='rgba(8,7,6,.72)';c.lineWidth=3;for(let i=0;i<14;i++){c.beginPath();let x=w/2,y=h/2;c.moveTo(x,y);for(let j=0;j<4;j++){x+=rand(35,-35);y+=rand(35,-35);c.lineTo(x,y)}c.stroke()}
 });
 const scorchMaterial=new T.MeshBasicMaterial({map:scorchTexture,transparent:true,opacity:.86,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
-const craterMaterial=new T.MeshStandardMaterial({color:0x2a2118,roughness:1,metalness:0,transparent:true,opacity:.9,depthWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3});
-const scorchPlaneGeo=new T.PlaneGeometry(1,1),craterGeo=new T.TorusGeometry(.78,.18,6,36);
+const scorchPlaneGeo=new T.PlaneGeometry(1,1);
 function registerScorch(mesh){scene.add(mesh);scorches.push(mesh);if(scorches.length>120){const old=scorches.shift();scene.remove(old);if(old.userData.ownGeometry)old.geometry.dispose()}}
 // A draped grid follows the road/sidewalk height change instead of clipping through a curb.
 function groundScorchGeometry(pos,size){
@@ -4382,7 +4381,6 @@ function groundScorchGeometry(pos,size){
 }
 function addScorchAt(pos,radius){
   const size=radius*1.35,mark=new T.Mesh(groundScorchGeometry(pos,size),scorchMaterial);mark.position.set(pos.x,0,pos.z);mark.userData.ownGeometry=true;registerScorch(mark);
-  const rim=new T.Mesh(craterGeo,craterMaterial);rim.rotation.x=-Math.PI/2;rim.position.set(pos.x,groundHeight(pos.x,pos.z)+.09,pos.z);const r=radius*.32;rim.scale.set(r,r,r*.28);registerScorch(rim);
 }
 function addWallScorch(c,pos,radius){
   const q=new T.Vector3(clamp(pos.x,c.minX,c.maxX),clamp(pos.y,c.minY,c.maxY),clamp(pos.z,c.minZ,c.maxZ));

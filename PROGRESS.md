@@ -167,3 +167,8 @@
 - Added a single-file radial weapon selector with six live ammo readouts, current-equipment markers, mouse-direction highlighting, and **1–6** selection while open. Hold **Q** to open, release to equip, or pause to cancel; firing and wheel clicks are suppressed while selecting. Added wheel state to inspection and updated the controls guide.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 25 Node static regression tests, including opening, mouse selection, number selection, equip-on-release, pause cancellation, firing guards, and existing weapon regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: debris object pooling; district interiors and lobby lighting; weapon-specific switch animation.
+
+## 2026-12-18 — Remove dark crater-ring artifacts
+- Removed the dark `TorusGeometry` crater rims that could render as ugly donut-like shapes. Explosions now leave only the existing flat, surface-conforming scorch decal, with bounded cleanup and disposal intact.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 25 Node static regression tests, including a new one-flat-decal/no-torus regression. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: debris object pooling; district interiors and lobby lighting; weapon-specific switch animation.
