@@ -215,3 +215,9 @@
 - Rebuilt ragdoll contacts around the rotated body center and oriented bounds instead of clamping the feet origin. Bodies retain blast/wall/vehicle momentum, land without sinking or floating, damp to a flat resting pose, and then respawn; debris uses the corrected body center.
 - Verified both inline scripts with `node --check`, HTML structure sanity, and all 35 Node static regressions, including player/NPC timers and resets, wall/vehicle response, oriented ground contact, flat settling, and an actual embedded-Three.js VM run. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: district interiors and lobby lighting; additional vehicle types; crowd density and walk-cycle pass.
+
+## 2026-12-18 — Accessible lobby interiors
+- Added ground-floor lobbies throughout the city with real door openings, framed entrances, interior floor/ceiling surfaces, reception desks, benches, planters, signage, and emissive ceiling panels. A bounded eight-light pool follows the nearest active lobbies instead of allocating a dynamic light per building.
+- Linked lobby walls and props to the existing ground-floor health and collapse path. The old solid ground-floor collider is disabled, weapons can breach interior walls, explosions damage a shared floor only once per blast, and destruction hides the lobby and disables all of its colliders and lights.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 37 Node static regressions. The full inline game also initialized in an actual-Three.js mocked-DOM/WebGL VM with 96 buildings and 29 lobbies, then executed update frames without spontaneous destruction. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional vehicle types; crowd density and walk-cycle pass; multi-floor interior exploration.
