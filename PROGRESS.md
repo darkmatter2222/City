@@ -328,3 +328,9 @@
 - Explosions now damage and destroy amenities into physics debris, dust and impact audio; individual destruction and floor collapse clean up meshes, colliders and inspection state.
 - Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, and actual-Three.js VM amenity generation, explosion destruction, debris and collapse cleanup. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: panic audio polish; interior signage and prop variety; bloom/post-processing.
+
+## 2026-12-19 — Bounded positional pedestrian screams
+- Replaced unbounded pedestrian scream oscillators with a 12-voice pool using layered sawtooth/triangle voices, camera-yaw stereo panning, oldest-voice stealing and frame-based expiry/disconnection.
+- Added scream event and active-voice inspection counters while preserving coordinated panic, ragdoll and pedestrian behavior.
+- Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, focused scream-pool expiry/stealing checks and actual-Three.js full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: positional audio for more city events; interior signage and prop variety; bloom/post-processing.
