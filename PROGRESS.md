@@ -383,3 +383,9 @@
 - Wired larger explosions into the existing scorch path and added physical rim-fragment scatter through the shared debris solver, plus crater/rim/debris inspection counters and owned-geometry cleanup on eviction.
 - Verified both inline scripts with `node --check`, HTML structure, all 49 Node static regressions, focused crater winding/finite-attribute/pool/disposal tests and expanded actual-Three.js full-game VM explosion assertions with repeated randomized initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; vehicle handling feel; destruction audio spatial polish.
+
+## 2026-12-19 — Themed lobby furniture and destructible variety
+- Added four deterministic ground-lobby themes—Lounge, Security, Market and Works—with distinct arcade, locker, shelving, workbench, cabinet, console, crate and toolbox models.
+- Added clearance checks against walls, doors, central routes and existing furniture, plus solid colliders and destructive amenity behavior for every placed variant item.
+- Wired variant tracking into inspection state and verified explosion destruction, collider cleanup and floor-collapse removal. Verified both inline scripts, HTML structure, all 49 Node static regressions and repeated randomized full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: vehicle handling feel; destruction audio spatial polish; rooftop skyline variety.
