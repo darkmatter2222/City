@@ -437,3 +437,9 @@
 - Wired yielding into traffic steering and lifecycle cleanup; added focused regressions for lane/crosswalk stops, deterministic priority, red-signal conflicts, counter stability and real-city initialization.
 - Verified both inline scripts with `node --check`, HTML structure, all 55 Node static regressions, six randomized full-game VM initializations, and a 600-frame traffic VM soak. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: intersection queue fairness; pedestrian crosswalk clearance polish; traffic signal timing polish.
+
+## 2026-12-19 — Pooled vehicle headlights and night road lighting
+- Added four nearest-car spotlights plus instanced soft warm headlight and red taillight road pools with procedural radial textures, forward-aligned transforms, night/rain intensity response and inactive/dead/parked cleanup.
+- Wired lighting into day/night and frame updates; exposed pooled light/instance counters and added real-Three placement, matrix, weather and lifecycle regressions.
+- Verified both inline scripts with `node --check`, HTML structure, all 56 Node static regressions and six randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: headlight beam visibility in rain; vehicle light damage and flicker; intersection queue fairness.
