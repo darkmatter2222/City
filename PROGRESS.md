@@ -292,3 +292,9 @@
 - Shared directional and glow materials plus sign geometries within each district to control overhead, and added subtle pulse/night-intensity animation with inspection counters.
 - Verified both inline scripts with `node --check`, HTML structure, all 41 Node static regressions, and actual-Three.js VM checks covering 25 gateways, shared caches, day/night response and existing systems. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: weapon-specific synthesized sound design; destruction crater polish; additional interior props.
+
+## 2026-12-19 — Weapon-specific synthesized audio
+- Added distinct layered oscillator/noise recipes for the grenade launcher, sticky grenades, rocket launcher, railgun, cluster munitions and flamethrower, plus switch, reload, ready, empty, detonate and split cues. The Samurai PCM audio path remains separate.
+- Added a bounded 24-voice pool with scheduled envelopes, expiry and full node disconnection, wired weapon events and inspection counters for audio events, active voices and the last cue.
+- Verified both inline scripts with `node --check`, HTML structure, all 42 Node static regressions, mocked-WebAudio signature/bounds/expiry checks and actual-Three.js VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: destruction crater polish; additional interior props; vehicle handling feel.

@@ -5041,6 +5041,38 @@ function updateStructuralBuildings(dt){
   }
 }
 
+// Weapon-specific synthesized layers with bounded, expiring voices.
+const weaponVoices=[],WEAPON_VOICE_LIMIT=24,WEAPON_AUDIO_KINDS=new Set(['switch','reload','ready','empty','detonate','split','launch','sticky','rocket','railgun','cluster','flame']);
+let weaponSoundEvents=0,weaponSoundLastKind='',weaponSoundLastWeapon=-1;
+function disposeWeaponVoice(v){for(const n of v.nodes){try{if(n.stop)n.stop()}catch{}try{if(n.disconnect)n.disconnect()}catch{}}}
+function trimWeaponVoices(){while(weaponVoices.length>=WEAPON_VOICE_LIMIT)disposeWeaponVoice(weaponVoices.shift())}
+function weaponVoice(nodes,life){trimWeaponVoices();weaponVoices.push({nodes,life})}
+function weaponTone(freq,duration,volume,type='sine',slide=0,delay=0){
+  if(!audio)return;const now=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.setValueAtTime(freq,now);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(1,freq+slide),now+duration);
+  g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0001,volume),now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+duration);weaponVoice([o,g],duration+delay);
+}
+function weaponNoise(duration,volume,cutoff=900,delay=0){
+  if(!audio||!noiseBuffer)return;const now=audio.currentTime+delay,s=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();s.buffer=noiseBuffer;s.loop=true;f.type='lowpass';f.frequency.setValueAtTime(cutoff,now);
+  g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0001,volume),now+.004);g.gain.exponentialRampToValueAtTime(.0001,now+duration);s.connect(f);f.connect(g);g.connect(audio.destination);s.start(now);s.stop(now+duration);weaponVoice([s,f,g],duration+delay);
+}
+function updateWeaponAudio(dt){for(let i=weaponVoices.length-1;i>=0;i--){const v=weaponVoices[i];v.life-=dt;if(v.life<=0){disposeWeaponVoice(v);weaponVoices.splice(i,1)}}}
+function weaponAudio(kind,index=0){
+  if(!audio||!noiseBuffer||!WEAPON_AUDIO_KINDS.has(kind))return false;const slot=Number.isInteger(index)?index:0;weaponSoundEvents++;weaponSoundLastKind=kind;weaponSoundLastWeapon=slot;
+  if(kind==='switch'){weaponTone(170+slot*32,.09,.045,'square',-55);weaponNoise(.06,.035,1900,.025);return true}
+  if(kind==='reload'){weaponNoise(.07,.055,1200);weaponTone(230+slot*28,.1,.04,'square',-70,.12);weaponNoise(.09,.045,900,.3);return true}
+  if(kind==='ready'){weaponTone(520+slot*35,.08,.04,'sine',120);weaponNoise(.045,.025,2200);return true}
+  if(kind==='empty'){weaponTone(110,.08,.065,'square',-30);weaponNoise(.05,.04,1500);return true}
+  if(kind==='detonate'){weaponTone(720,.09,.055,'square',-310);weaponNoise(.12,.05,1800);return true}
+  if(kind==='split'){weaponNoise(.18,.075,2200);weaponTone(430,.16,.05,'square',-260);return true}
+  if(kind==='launch'){weaponNoise(.24,.16,1000);weaponTone(115,.28,.16,'sawtooth',-65);weaponTone(62,.18,.12,'sine',-25,.03);weaponNoise(.06,.07,2400,.02);return true}
+  if(kind==='sticky'){weaponTone(680,.07,.07,'square',-240);weaponNoise(.12,.055,2100,.03);weaponTone(280,.1,.035,'sine',-100,.04);return true}
+  if(kind==='rocket'){weaponNoise(.5,.2,650);weaponTone(88,.48,.18,'sawtooth',-50);weaponTone(48,.35,.15,'sine',-20,.04);weaponNoise(.1,.08,1800,.02);return true}
+  if(kind==='railgun'){weaponTone(1500,.22,.12,'sawtooth',-1200);weaponTone(75,.32,.16,'sine',-35);weaponNoise(.28,.14,2600);return true}
+  if(kind==='cluster'){weaponNoise(.32,.16,900);weaponTone(155,.3,.13,'square',-90);weaponTone(520,.12,.05,'square',-300,.08);return true}
+  if(kind==='flame'){weaponNoise(.13,.055,700);weaponTone(92,.12,.025,'sawtooth',-30);return true}
+  return false;
+}
+
 // Reuse simple box-fragment bodies and meshes; complex wreck groups are never pooled.
 const DEBRIS_POOL_LIMIT=360;
 function removeDebrisBody(d){
@@ -5487,16 +5519,16 @@ function switchWeapon(i){
   if(wheelOpen){wheelSelection=i;if(typeof updateWeaponWheel==='function')updateWeaponWheel();return}
   if(i===weapon)return;
   if(typeof cancelSamuraiCharge==='function')cancelSamuraiCharge();
-  weapon=i;weaponModels.forEach((m,k)=>m.visible=k===i);switchTimer=WEAPON_SWITCH_TIME;reloadTimer=0;recoil=.18;updateHUD();notify(weapons[i].name);
+  weapon=i;weaponModels.forEach((m,k)=>m.visible=k===i);switchTimer=WEAPON_SWITCH_TIME;reloadTimer=0;recoil=.18;updateHUD();notify(weapons[i].name);if(typeof weaponAudio==='function')weaponAudio('switch',i);
 }
 function fire(){
   if(!started||paused||driving||wheelOpen||fireCooldown>0||reloadTimer>0||switchTimer>0)return;
   const w=weapons[weapon];
   if(w.samurai&&samuraiChargeActive)return;
   if(w.samurai&&samuraiLocked){notify('SAMURAI COOLING · WAIT FOR READY');fireCooldown=.2;return}
-  if(w.ammo<=0){notify('EMPTY · PRESS R TO RELOAD');sfx('hit');fireCooldown=.25;return}
+  if(w.ammo<=0){notify('EMPTY · PRESS R TO RELOAD');if(typeof weaponAudio==='function')weaponAudio('empty',weapon);else sfx('hit');fireCooldown=.25;return}
   w.ammo--;fireCooldown=w.samurai ? .66 : w.flame ? .09 : w.cluster ? 1.35 : w.railgun ? .85 : w.rocket?1.15:w.sticky?.55:.8;recoil=w.samurai ? .24 : w.flame ? .06 : w.cluster ? .55 : w.railgun ? .7 : w.rocket?.5:w.sticky?.22:.32;if(typeof triggerViewmodelShot==='function')triggerViewmodelShot();
-  const sound=w.samurai?null:w.flame?'flame':w.cluster?'cluster':w.railgun?'railgun':w.rocket?'rocket':w.sticky?'sticky':'launch';if(sound)sfx(sound);
+  const sound=w.samurai?null:w.flame?'flame':w.cluster?'cluster':w.railgun?'railgun':w.rocket?'rocket':w.sticky?'sticky':'launch';if(sound){if(typeof weaponAudio==='function')weaponAudio(sound,weapon);else sfx(sound)}
   const dir=new T.Vector3(0,0,-1).applyQuaternion(camera.quaternion).normalize();
   const pos=camera.position.clone().addScaledVector(dir,.8).add(new T.Vector3(.18,-.12,0));
   if(w.samurai){fireSamuraiPulse(dir,pos);alertPeds(camera.position,36,'gun');updateHUD();return}
@@ -5516,14 +5548,14 @@ function fire(){
   projectiles.push(pr);alertPeds(camera.position,w.rocket?30:w.cluster?34:w.sticky?18:24,'gun');updateHUD();
 }
 function reload(){
-  const w=weapons[weapon];if(w.samurai&&samuraiChargeActive)return;if(switchTimer>0||reloadTimer>0||w.ammo>=w.mag||w.reserve<=0)return;reloadTimer=1.25;notify('RELOADING');
+  const w=weapons[weapon];if(w.samurai&&samuraiChargeActive)return;if(switchTimer>0||reloadTimer>0||w.ammo>=w.mag||w.reserve<=0)return;reloadTimer=1.25;notify('RELOADING');if(typeof weaponAudio==='function')weaponAudio('reload',weapon);
 }
 function detonate(){
   const live=projectiles.filter(p=>p.sticky&&!p.dead);if(!live.length)return;
   let first=live[0],best=Infinity;
   for(const p of live){const d=p.pos.distanceTo(player.pos);if(d<best){best=d;first=p}}
   for(const p of live)p.timer=p===first?0:Math.min(.48,.12+p.pos.distanceTo(first.pos)*.025);
-  notify(`DETONATING ${live.length} STICKY`);
+  notify(`DETONATING ${live.length} STICKY`);if(typeof weaponAudio==='function')weaponAudio('detonate',weapon);
 }
 
 // Projectile integration, rocket trails and weapon sway/reload animation.
@@ -5582,7 +5614,7 @@ function updateViewmodel(dt){
   if(reloadTimer>0){
     reloadTimer-=dt;m.rotation.z=rest.rz+Math.sin((1.25-reloadTimer)*8)*.35;
     if(reloadTimer<=0){
-      const w=weapons[weapon],need=w.mag-w.ammo,take=Math.min(need,w.reserve);w.ammo+=take;w.reserve-=take;m.rotation.z=rest.rz;notify('READY');updateHUD();
+      const w=weapons[weapon],need=w.mag-w.ammo,take=Math.min(need,w.reserve);w.ammo+=take;w.reserve-=take;m.rotation.z=rest.rz;notify('READY');if(typeof weaponAudio==='function')weaponAudio('ready',weapon);updateHUD();
     }
   }
 }
@@ -5756,7 +5788,7 @@ function impactProjectile(p){
 }
 function spawnCluster(parent){
   const origin=parent.pos.clone(),base=parent.vel.clone().multiplyScalar(.3),mat=new T.MeshStandardMaterial({color:0x6b4b3e,roughness:.55,metalness:.35}),count=projectiles.length>120?6:10;
-  sfx('split');sparks.spawn(origin,new T.Vector3(0,4,0),.4,.35,0xffb13b);
+  if(typeof weaponAudio==='function')weaponAudio('split',4);else sfx('split');sparks.spawn(origin,new T.Vector3(0,4,0),.4,.35,0xffb13b);
   const light=new T.PointLight(0xffb13b,80,8,2);light.position.copy(origin);scene.add(light);flashes.push({light,life:.12});
   for(let i=0;i<count;i++){
     const a=i/count*Math.PI*2+rand(.25,-.25),mesh=meshSphere(.16,mat);mesh.position.copy(origin);
@@ -6682,7 +6714,7 @@ function updateScoreRecord(realDt){
 }
 window.addEventListener('pagehide',()=>saveBestScore(true));window.addEventListener('beforeunload',()=>saveBestScore(true));
 
-function updateEffects(dt){if(typeof updateSamurai==='function')updateSamurai(dt);vehicleImpactSoundCooldown=Math.max(0,vehicleImpactSoundCooldown-dt);updateHitmarker(dt);updateDamageNumbers(dt);updateRailgunEffects(dt);updateFlameEffects(dt);updateEngineAudio(dt);if(typeof updateDestructionAudio==='function')updateDestructionAudio(dt);dust.update(dt);sparks.update(dt);updateWreckFires(dt);for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;f.light.intensity=180*clamp(f.life/.22,0,1);if(f.life<=0){scene.remove(f.light);flashes.splice(i,1)}}for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;e.mesh.scale.setScalar(1+t*e.radius);e.mesh.material.opacity=(1-t)*.75;if(e.life<=0){scene.remove(e.mesh);e.mesh.material.dispose();effects.splice(i,1)}}shake=Math.max(0,shake-dt*1.8);if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$('message').style.opacity='0'}const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||100):100;if(health<maxHealth*.35)$('damage').style.boxShadow=`inset 0 0 120px 35px rgba(190,20,10,${.12+Math.sin(gameTime*5)*.05})`;else $('damage').style.boxShadow='inset 0 0 120px 35px rgba(190,20,10,0)'}
+function updateEffects(dt){if(typeof updateSamurai==='function')updateSamurai(dt);vehicleImpactSoundCooldown=Math.max(0,vehicleImpactSoundCooldown-dt);updateHitmarker(dt);updateDamageNumbers(dt);updateRailgunEffects(dt);updateFlameEffects(dt);updateEngineAudio(dt);if(typeof updateWeaponAudio==='function')updateWeaponAudio(dt);if(typeof updateDestructionAudio==='function')updateDestructionAudio(dt);dust.update(dt);sparks.update(dt);updateWreckFires(dt);for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt;f.light.intensity=180*clamp(f.life/.22,0,1);if(f.life<=0){scene.remove(f.light);flashes.splice(i,1)}}for(let i=effects.length-1;i>=0;i--){const e=effects[i];e.life-=dt;const t=1-e.life/e.max;e.mesh.scale.setScalar(1+t*e.radius);e.mesh.material.opacity=(1-t)*.75;if(e.life<=0){scene.remove(e.mesh);e.mesh.material.dispose();effects.splice(i,1)}}shake=Math.max(0,shake-dt*1.8);if(messageTimer>0){messageTimer-=dt;if(messageTimer<=0)$('message').style.opacity='0'}const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||100):100;if(health<maxHealth*.35)$('damage').style.boxShadow=`inset 0 0 120px 35px rgba(190,20,10,${.12+Math.sin(gameTime*5)*.05})`;else $('damage').style.boxShadow='inset 0 0 120px 35px rgba(190,20,10,0)'}
 function updateHUD(){
   updateScoreRecord(0);
   const health=driving?driving.health:player.health,maxHealth=driving?(driving.maxHealth||driving.baseHealth||100):100;
@@ -6716,7 +6748,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.length:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,renderQuality,performanceAverage,crowdNearRange:crowdNearRange(),crowdDetailed:crowdLODMesh.userData.detailed||0,crowdProxies:crowdLODMesh.count,crowdCulled:crowdLODMesh.userData.culled||0,crowdHidden:peds.filter(p=>p.lodHidden).length,rainActiveDrops:rainActiveDrops(),rainDrawDrops:rainGeo.drawRange.count/2,rainSplashChance:rainSplashChance(),driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray(),heading:driving.heading,lateralSpeed:driving.lateralSpeed,rpm:driving.rpm,skid:driving.skid,wheelSpin:driving.wheelSpin,suspensionPitch:driving.suspensionPitch,suspensionRoll:driving.suspensionRoll}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,weaponAudioEvents:weaponSoundEvents,weaponAudioVoices:weaponVoices.length,lastWeaponSound:weaponSoundLastKind,lastWeaponSoundSlot:weaponSoundLastWeapon,viewmodelShots:viewmodelShotCount,viewmodelFlash:viewmodelFlashLevel,viewmodelReload:reloadTimer>0,viewmodelSwayX,viewmodelSwayY,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,engineHarmonics:engineVoices.filter(v=>v.harmonic).length,skidMarks:skidCount,skidCapacity:SKID_MARK_MAX,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.lobby).length,0),lobbyLamps:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,interiorAccesses:buildings.filter(b=>b.interiorAccess).length,interiorSupports:interiorSupports.filter(s=>s.active).length,interiorProps:typeof interiorPropEntries!=='undefined'?interiorPropEntries.length:0,interiorSigns:typeof interiorSignEntries!=='undefined'?interiorSignEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,districtDirectionSigns:districtDirectionSigns.length,districtWayfinding:districtWayfinding.length,districtGlowMaterials:districtGlowMaterials.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,wreckFires:wreckFires.length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,destructionSounds:destructionSoundEvents,structuralWarnings:typeof structuralWarningEvents!=='undefined'?structuralWarningEvents:0,structuralDebrisBursts:typeof structuralDebrisBursts!=='undefined'?structuralDebrisBursts:0,structuralCollapses:typeof structuralCollapseEvents!=='undefined'?structuralCollapseEvents:0,structuralPending:buildings.reduce((n,b)=>n+(b.pending?.length||0),0),structuralSagging:buildings.reduce((n,b)=>n+b.floors.filter(f=>f.active&&f.structural).length,0),destructionVoices:destructionVoices.length,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
