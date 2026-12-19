@@ -4334,7 +4334,7 @@ function noise(ctx,w,h,amount,alpha=.12){for(let i=0;i<amount;i++){const v=Math.
 const asphaltTex=canvasTexture(256,256,(c,w,h)=>{c.fillStyle='#3c4244';c.fillRect(0,0,w,h);noise(c,w,h,9000,.16);c.strokeStyle='#252b2d';c.lineWidth=1;for(let i=0;i<9;i++){c.beginPath();let x=rand(w),y=rand(h);c.moveTo(x,y);for(let j=0;j<5;j++){x+=rand(18,-18);y+=rand(18,-18);c.lineTo(x,y)}c.stroke()}});asphaltTex.wrapS=asphaltTex.wrapT=T.RepeatWrapping;asphaltTex.repeat.set(70,70);
 const sidewalkTex=canvasTexture(256,256,(c,w,h)=>{c.fillStyle='#a5a29a';c.fillRect(0,0,w,h);noise(c,w,h,5000,.1);c.strokeStyle='#777971';c.lineWidth=2;for(let x=0;x<=w;x+=64){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<=h;y+=64){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}});sidewalkTex.wrapS=sidewalkTex.wrapT=T.RepeatWrapping;sidewalkTex.repeat.set(3,3);
 const ground=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({map:asphaltTex,roughness:.96,color:0x8b9293}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const sky=new T.Mesh(new T.SphereGeometry(390,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{sunDir:{value:new T.Vector3(-.45,.48,-.65).normalize()},rain:{value:0},night:{value:0}},vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vP;uniform vec3 sunDir;uniform float rain;uniform float night;void main(){vec3 d=normalize(vP);float h=clamp(d.y*.85+.18,0.,1.);vec3 horizon=mix(vec3(.72,.77,.78),vec3(.025,.045,.09),night);vec3 zenith=mix(vec3(.16,.34,.52),vec3(.005,.012,.035),night);vec3 col=mix(horizon,zenith,pow(h,.65));float sun=pow(max(dot(d,sunDir),0.),900.);float glow=pow(max(dot(d,sunDir),0.),18.);col+=vec3(1.,.55,.2)*glow*.32*(1.-rain*.9)*(1.-night*.7)+vec3(1.,.85,.55)*sun*3.*(1.-rain*.9)*(1.-night*.7);float star=step(.996,fract(sin(dot(floor(d*420.),vec3(12.9898,78.233,37.719)))*43758.5453))*night*smoothstep(.02,.35,d.y)*(1.-rain);float moon=pow(max(dot(d,normalize(vec3(-.45,.48,-.65))),0.),500.)*night;col+=vec3(.65,.78,1.)*star+vec3(.55,.65,.9)*moon*2.;col=mix(col,vec3(.12,.18,.23),rain*.82);gl_FragColor=vec4(col,1.);}'}));scene.add(sky);
+const sky=new T.Mesh(new T.SphereGeometry(390,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{sunDir:{value:new T.Vector3(-.45,.48,-.65).normalize()},rain:{value:0},night:{value:0},lightning:{value:0}},vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vP;uniform vec3 sunDir;uniform float rain;uniform float night;uniform float lightning;void main(){vec3 d=normalize(vP);float h=clamp(d.y*.85+.18,0.,1.);vec3 horizon=mix(vec3(.72,.77,.78),vec3(.025,.045,.09),night);vec3 zenith=mix(vec3(.16,.34,.52),vec3(.005,.012,.035),night);vec3 col=mix(horizon,zenith,pow(h,.65));float sun=pow(max(dot(d,sunDir),0.),900.);float glow=pow(max(dot(d,sunDir),0.),18.);col+=vec3(1.,.55,.2)*glow*.32*(1.-rain*.9)*(1.-night*.7)+vec3(1.,.85,.55)*sun*3.*(1.-rain*.9)*(1.-night*.7);float star=step(.996,fract(sin(dot(floor(d*420.),vec3(12.9898,78.233,37.719)))*43758.5453))*night*smoothstep(.02,.35,d.y)*(1.-rain);float moon=pow(max(dot(d,normalize(vec3(-.45,.48,-.65))),0.),500.)*night;col+=vec3(.65,.78,1.)*star+vec3(.55,.65,.9)*moon*2.;col=mix(col,vec3(.12,.18,.23),rain*.82);col+=vec3(.55,.7,1.)*lightning*2.5;gl_FragColor=vec4(col,1.);}'}));scene.add(sky);
 const hemi=new T.HemisphereLight(0xd8e9ff,0x6b5945,1.9);scene.add(hemi);
 const ambientLight=new T.AmbientLight(0xb8c5d0,1.15);scene.add(ambientLight);
 const sun=new T.DirectionalLight(0xffdfb5,2.7);sun.position.set(-65,95,45);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-125;sun.shadow.camera.right=125;sun.shadow.camera.top=125;sun.shadow.camera.bottom=-125;sun.shadow.camera.near=1;sun.shadow.camera.far=260;sun.shadow.bias=-.00035;scene.add(sun);
@@ -6047,13 +6047,32 @@ function updateDriving(dt){
   if(c.health<=0)explodeCar(c);
 }
 
-// Dynamic rain front: geometry, atmosphere, wet materials, lightning and audio.
-const RAIN_COUNT=720,rainDrops=[],rainPositions=new Float32Array(RAIN_COUNT*6);
+// Dynamic rain front: intensity, atmosphere, wet surfaces, ripples, lightning and audio.
+const RAIN_COUNT=720,PUDDLE_COUNT=54,RAIN_SPLASH_COUNT=36,rainDrops=[],rainPositions=new Float32Array(RAIN_COUNT*6);
 for(let i=0;i<RAIN_COUNT;i++)rainDrops.push({x:rand(60,-60),y:rand(30,0),z:rand(60,-60),speed:rand(30,19)});
 const rainGeo=new T.BufferGeometry();rainGeo.setAttribute('position',new T.BufferAttribute(rainPositions,3).setUsage(T.DynamicDrawUsage));
-const rainMat=new T.LineBasicMaterial({color:0xa9c5d8,transparent:true,opacity:.42,depthWrite:false});
+const rainMat=new T.LineBasicMaterial({color:0xa9c5d8,transparent:true,opacity:0,depthWrite:false});
 const rain=new T.LineSegments(rainGeo,rainMat);rain.frustumCulled=false;rain.visible=false;scene.add(rain);
-let rainSource=null,rainGain=null,lightning=0,lightningCooldown=8;
+let rainSource=null,rainGain=null,lightning=0,lightningCooldown=8,rainIntensity=0,rainWind=2.2,thunderDelay=0;
+const lightningLight=new T.PointLight(0xcfe8ff,0,220,2);scene.add(lightningLight);
+const puddleTexture=canvasTexture(128,128,(c,w,h)=>{
+  const g=c.createRadialGradient(w/2,h/2,3,w/2,h/2,w/2);g.addColorStop(0,'rgba(170,205,218,.72)');g.addColorStop(.58,'rgba(85,125,145,.46)');g.addColorStop(1,'rgba(25,48,62,0)');c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.strokeStyle='rgba(205,230,236,.42)';c.lineWidth=2;for(const r of [17,31,47]){c.beginPath();c.arc(w/2,h/2,r,0,Math.PI*2);c.stroke()}
+});
+const puddleMat=new T.MeshStandardMaterial({color:0x8aa5b0,map:puddleTexture,roughness:.1,metalness:.72,transparent:true,opacity:0,depthWrite:false});
+const puddleMesh=new T.InstancedMesh(new T.CircleGeometry(1,24),puddleMat,PUDDLE_COUNT);puddleMesh.frustumCulled=false;puddleMesh.visible=false;scene.add(puddleMesh);
+for(let i=0;i<PUDDLE_COUNT;i++){
+  const road=TRAFFIC_ROADS[Math.floor(rand(TRAFFIC_ROADS.length))],along=rand(112,-112),axis=Math.random()<.5?'x':'z',lane=rand(4,-4),x=axis==='x'?along:road+lane,z=axis==='x'?road+lane:along;
+  dummy.position.set(x,groundHeight(x,z)+.035,z);dummy.rotation.set(-Math.PI/2,0,rand(6.28));dummy.scale.set(rand(3.8,1.1),rand(2.4,.7),1);dummy.updateMatrix();puddleMesh.setMatrixAt(i,dummy.matrix);
+}
+puddleMesh.instanceMatrix.needsUpdate=true;
+const rainSplashes=[],splashGeo=new T.RingGeometry(.12,.18,16);
+for(let i=0;i<RAIN_SPLASH_COUNT;i++){
+  const mat=new T.MeshBasicMaterial({color:0xa9c5d8,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}),mesh=new T.Mesh(splashGeo,mat);mesh.rotation.x=-Math.PI/2;mesh.visible=false;scene.add(mesh);rainSplashes.push({mesh,life:0,max:.35});
+}
+function spawnRainSplash(x,z){
+  const s=rainSplashes.find(s=>s.life<=0);if(!s)return;s.life=s.max;s.mesh.position.set(x,groundHeight(x,z)+.045,z);s.mesh.scale.setScalar(.55);s.mesh.material.opacity=.45;s.mesh.visible=true;
+}
 function setRainAudio(on){
   if(!audio||!noiseBuffer)return;
   if(!rainSource){
@@ -6061,28 +6080,35 @@ function setRainAudio(on){
     const filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1800;
     rainGain=audio.createGain();rainGain.gain.value=0;rainSource.connect(filter).connect(rainGain).connect(audio.destination);rainSource.start();
   }
-  rainGain.gain.setTargetAtTime(on?.055:0,audio.currentTime,.18);
+  rainGain.gain.setTargetAtTime(on?.055*Math.max(.12,rainIntensity):0,audio.currentTime,.18);
 }
 function setWeather(mode){
-  weather=mode==='rain'?'rain':'clear';const rainy=weather==='rain';rain.visible=rainy;
-  weatherTimer=rainy?99999:12;lightningCooldown=rand(12,6);
-  ground.material.roughness=rainy?.32:.96;ground.material.metalness=rainy?.28:0;
-  sky.material.uniforms.rain.value=rainy?1:0;
+  weather=mode==='rain'?'rain':'clear';const rainy=weather==='rain';if(rainy)rain.visible=true;
+  weatherTimer=rainy?99999:12;lightningCooldown=rand(12,6);thunderDelay=0;sky.material.uniforms.rain.value=rainIntensity;
   setRainAudio(rainy);notify(rainy?'RAIN FRONT · VISIBILITY DROPPING · N TO CLEAR':'SKIES CLEARING · N FOR RAIN');updateDayNight(0);updateHUD();
 }
 function updateWeather(dt){
   if(!paused){
     if(weather==='clear'){weatherTimer-=dt;if(weatherTimer<=0)setWeather('rain')}
     lightningCooldown-=dt;
-    if(weather==='rain'&&lightningCooldown<=0){lightning=.24;lightningCooldown=rand(15,7);noiseHit(1.8,.22,240);tone(42,1.6,.22,'sine',-18)}
+    if(weather==='rain'&&lightningCooldown<=0){lightning=.24;thunderDelay=rand(2.2,.5);lightningCooldown=rand(15,7)}
   }
   if(lightning>0)lightning=Math.max(0,lightning-dt);
+  const target=weather==='rain'?1:0;rainIntensity=lerp(rainIntensity,target,1-Math.exp(-dt*(target?1.8:2.8)));if(rainIntensity<.001)rainIntensity=0;
+  rainWind=2.2+Math.sin(gameTime*.7)*.65;rain.visible=rainIntensity>.015;rainMat.opacity=.42*rainIntensity;rainGeo.setDrawRange(0,Math.floor(RAIN_COUNT*rainIntensity)*2);
+  puddleMesh.visible=rainIntensity>.015;puddleMat.opacity=.68*rainIntensity;ground.material.roughness=lerp(.96,.32,rainIntensity);ground.material.metalness=lerp(0,.28,rainIntensity);sky.material.uniforms.rain.value=rainIntensity;
+  lightningLight.position.set(camera.position.x+35,camera.position.y+65,camera.position.z-25);lightningLight.intensity=lightning*1600;
+  if(rainSource&&rainGain&&audio)rainGain.gain.setTargetAtTime(weather==='rain'?.055*rainIntensity:0,audio.currentTime,.18);
+  if(thunderDelay>0){thunderDelay-=dt;if(thunderDelay<=0){noiseHit(1.8,.22,240);tone(42,1.6,.22,'sine',-18)}}
+  for(const s of rainSplashes){
+    if(s.life<=0)continue;s.life-=dt;const t=1-Math.max(0,s.life)/s.max;s.mesh.scale.setScalar(.55+t*2.8);s.mesh.material.opacity=Math.max(0,1-t)*.45;s.mesh.visible=s.life>0;
+  }
   if(!rain.visible)return;
-  rain.position.set(camera.position.x,0,camera.position.z);
-  for(let i=0;i<RAIN_COUNT;i++){
-    const d=rainDrops[i];d.y-=d.speed*dt;d.x+=dt*2.2;
-    if(d.y<0){d.y=rand(30,21);d.x=rand(60,-60);d.z=rand(60,-60);if(Math.random()<.13)dust.spawn(new T.Vector3(camera.position.x+d.x,.08,camera.position.z+d.z),new T.Vector3(rand(.5,-.5),rand(1,.3),rand(.5,-.5)),.28,.13,0x9bb7c9)}
-    if(d.x>60)d.x=-60;const k=i*6;rainPositions[k]=d.x;rainPositions[k+1]=d.y;rainPositions[k+2]=d.z;rainPositions[k+3]=d.x+.13;rainPositions[k+4]=d.y+1.25;rainPositions[k+5]=d.z+.05;
+  rain.position.set(camera.position.x,0,camera.position.z);const activeDrops=Math.max(1,Math.floor(RAIN_COUNT*rainIntensity));
+  for(let i=0;i<activeDrops;i++){
+    const d=rainDrops[i];d.y-=d.speed*dt;d.x+=dt*rainWind;
+    if(d.y<0){d.y=rand(30,21);d.x=rand(60,-60);d.z=rand(60,-60);if(Math.random()<.08)spawnRainSplash(camera.position.x+d.x,camera.position.z+d.z)}
+    if(d.x>60)d.x=-60;const k=i*6;rainPositions[k]=d.x;rainPositions[k+1]=d.y;rainPositions[k+2]=d.z;rainPositions[k+3]=d.x+.13*rainWind;rainPositions[k+4]=d.y+1.25;rainPositions[k+5]=d.z+.05*rainWind;
   }
   rainGeo.attributes.position.needsUpdate=true;
 }
@@ -6095,7 +6121,7 @@ const dayHemiColor=new T.Color(0xd8e9ff),nightHemiColor=new T.Color(0x26385c);
 const dayAmbientColor=new T.Color(0xb8c5d0),nightAmbientColor=new T.Color(0x26364f);
 const clearFog=new T.Color(0xaeb8bc),rainFog=new T.Color(0x65747d),nightClearFog=new T.Color(0x101a2c),nightRainFog=new T.Color(0x101722);
 const clearGround=new T.Color(0x8b9293),rainGround=new T.Color(0x59646b),nightClearGround=new T.Color(0x36414d),nightRainGround=new T.Color(0x2c3742);
-const fogColor=new T.Color(),groundColor=new T.Color();
+const fogColor=new T.Color(),groundColor=new T.Color(),nightFogColor=new T.Color(),nightGroundColor=new T.Color();
 const nightLights=[];
 for(const [x,z] of [[23,23],[-23,23],[23,-23],[-23,-23],[69,23],[-69,-23]]){
   const light=new T.PointLight(0xffc56b,0,34,2);light.position.set(x,5.4,z);scene.add(light);nightLights.push(light);
@@ -6120,14 +6146,14 @@ function updateDayNight(dt){
   const solar=(dayHour-6)/24*Math.PI*2,elevation=Math.sin(solar);
   nightFactor=clamp((.08-elevation)/.3,0,1);
   if(Math.abs(dayHour-lastShadowHour)>.35){renderer.shadowMap.needsUpdate=true;lastShadowHour=dayHour;}
-  const rainy=weather==='rain',flash=lightning>0?lightning*18:0;
-  sunDirection.set(Math.cos(solar),elevation,.45).normalize();sky.material.uniforms.sunDir.value.copy(sunDirection);sky.material.uniforms.night.value=nightFactor;
-  sun.position.set(Math.cos(solar)*100,Math.max(25,elevation*110),45-nightFactor*90);sun.color.copy(daySunColor).lerp(nightSunColor,nightFactor);sun.intensity=lerp(rainy?1.05:2.7,.18,nightFactor)+flash;
-  hemi.intensity=lerp(rainy?1.15:1.9,.42,nightFactor);hemi.color.copy(dayHemiColor).lerp(nightHemiColor,nightFactor);
-  ambientLight.intensity=lerp(rainy?.75:1.15,.28,nightFactor)+flash*.08;ambientLight.color.copy(dayAmbientColor).lerp(nightAmbientColor,nightFactor);
+  const rainy=typeof rainIntensity==='number'?rainIntensity:(weather==='rain'?1:0),flash=lightning>0?lightning*18:0;
+  sunDirection.set(Math.cos(solar),elevation,.45).normalize();sky.material.uniforms.sunDir.value.copy(sunDirection);sky.material.uniforms.night.value=nightFactor;sky.material.uniforms.rain.value=rainy;if(sky.material.uniforms.lightning)sky.material.uniforms.lightning.value=lightning;
+  sun.position.set(Math.cos(solar)*100,Math.max(25,elevation*110),45-nightFactor*90);sun.color.copy(daySunColor).lerp(nightSunColor,nightFactor);sun.intensity=lerp(lerp(2.7,1.05,rainy),.18,nightFactor)+flash;
+  hemi.intensity=lerp(lerp(1.9,1.15,rainy),.42,nightFactor);hemi.color.copy(dayHemiColor).lerp(nightHemiColor,nightFactor);
+  ambientLight.intensity=lerp(lerp(1.15,.75,rainy),.28,nightFactor)+flash*.08;ambientLight.color.copy(dayAmbientColor).lerp(nightAmbientColor,nightFactor);
   renderer.toneMappingExposure=lerp(1.22,1.08,nightFactor);
-  fogColor.copy(rainy?rainFog:clearFog).lerp(rainy?nightRainFog:nightClearFog,nightFactor);scene.fog.color.copy(fogColor);scene.fog.near=lerp(rainy?35:95,rainy?25:55,nightFactor);scene.fog.far=lerp(rainy?155:275,rainy?110:190,nightFactor);
-  groundColor.copy(rainy?rainGround:clearGround).lerp(rainy?nightRainGround:nightClearGround,nightFactor);ground.material.color.copy(groundColor);
+  fogColor.copy(clearFog).lerp(rainFog,rainy);nightFogColor.copy(nightClearFog).lerp(nightRainFog,rainy);fogColor.lerp(nightFogColor,nightFactor);scene.fog.color.copy(fogColor);scene.fog.near=lerp(lerp(95,35,rainy),lerp(55,25,rainy),nightFactor);scene.fog.far=lerp(lerp(275,155,rainy),lerp(190,110,rainy),nightFactor);
+  groundColor.copy(clearGround).lerp(rainGround,rainy);nightGroundColor.copy(nightClearGround).lerp(nightRainGround,rainy);groundColor.lerp(nightGroundColor,nightFactor);ground.material.color.copy(groundColor);
   updateDistrictNightLights(dt);
   if(Math.abs(nightFactor-lastNightFactor)>.004){
     for(const b of buildings)for(const f of b.floors)if(f.active)f.mat.emissiveIntensity=nightFactor*.65;
@@ -6262,7 +6288,7 @@ document.addEventListener('mousedown',e=>{if(e.button===2&&started&&!paused&&!dr
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='Digit1')switchWeapon(0);if(e.code==='Digit2')switchWeapon(1);if(e.code==='Digit3')switchWeapon(2);if(e.code==='Digit4')switchWeapon(3);if(e.code==='Digit5')switchWeapon(4);if(e.code==='Digit6')switchWeapon(5);if(e.code==='KeyQ'&&!e.repeat)openWeaponWheel();if(e.code==='KeyG')detonate();if(e.code==='KeyE'&&!e.repeat)toggleDrive();if(e.code==='KeyN'&&!e.repeat)setWeather(weather==='rain'?'clear':'rain');if(e.code==='KeyT'&&!e.repeat)advanceTime();if(e.code==='KeyR')reload();if(e.code==='Space')e.preventDefault()});document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='KeyQ')closeWeaponWheel()});
 window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 // A small inspection API makes browser regression checks repeatable without affecting play.
-window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
+window.__city={start:startGame,fire,detonate,charge:startSamuraiCharge,releaseCharge:releaseSamuraiChargeInput,advanceTime,weather:(mode)=>setWeather(mode),look:(yaw,pitch)=>{player.yaw=yaw;player.pitch=pitch},explosion:(x,y,z)=>explosion(new T.Vector3(x,y,z),15,240),get state(){return{started,paused,score,bestScore,scoreStorageAvailable,health:player.health,playerDead:player.dead,playerRespawn:player.respawn,playerRespawns:player.respawnCount||0,pedRespawns:peds.reduce((n,p)=>n+(p.respawnCount||0),0),weapon,weaponSwitch:switchTimer>0,weaponSwitchProgress:switchTimer>0?1-switchTimer/WEAPON_SWITCH_TIME:1,weaponWheel:wheelOpen,weaponSelection:wheelSelection,weather,timeOfDay:dayHour,night:nightFactor,hitmarker:hitmarkerTimer>0?hitmarkerKind:null,rainVisible:rain.visible,rainIntensity,lightning,puddles:puddleMesh.count,rainSplashes:rainSplashes.filter(s=>s.life>0).length,driving:driving?{label:driving.label,speed:driving.speed,health:driving.health,pos:driving.pos.toArray()}:null,nearCar:nearestCar()?.label||null,cooldown:fireCooldown,railgunBeams:railgunBeams.length,samuraiCharge:samuraiChargeActive,samuraiChargeTime,samuraiHeat,samuraiLocked,samuraiPhase,samuraiShots,samuraiChargedShots,samuraiBeams:samuraiWorldBeams.length,samuraiAudioCues:samuraiAudioCueCount,flameActive:flameLightLife>0,flameDamage:flameDamageEvents,clusterBomblets:projectiles.filter(p=>p.bomblet).length,engines:engineVoices.length,time:gameTime,timeScale:slowMoTimeScale(),multiKills:multiKillCount,killChain,landmarks:buildings.filter(b=>b.landmark).length,lobbies:typeof lobbyLampEntries!=='undefined'?lobbyLampEntries.length:0,district:districtAt(player.pos.x,player.pos.z).id,districtSigns:districtSigns.length,buildings:buildings.length,colliders:colliders.filter(c=>c.active).length,cars:cars.length,peds:peds.length,panic:peds.filter(p=>p.state==='panic').length,ragdolls:peds.filter(p=>p.state==='ragdoll').length,ragdollHits:peds.reduce((n,p)=>n+(p.ragdollHits||0),0),debrisHits:peds.reduce((n,p)=>n+(p.debrisHits||0),0),debrisCollisions:debrisCollisionCount,debrisSleeping:debris.filter(d=>d.sleeping).length,debrisHidden:debris.filter(d=>d.lodHidden).length,damageNumbers:damageNumberPool.filter(n=>n.life>0).length,wreckParts:debris.filter(d=>d.wreck).length,vehicleImpacts:vehicleImpactEvents,crashSounds:vehicleCrashSoundEvents,debris:debris.length,debrisPooled:debrisPool.length,scorches:scorches.length,projectiles:projectiles.length,sticky:projectiles.filter(p=>p.sticky).length,stickyChainLinks,stickyChainBlasts,stickyChainActive:projectiles.filter(p=>p.sticky&&p.chainLevel>0&&p.timer>0).length,ammo:weapons.map(w=>w.ammo),player:player.pos.toArray()}}};
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
