@@ -334,3 +334,9 @@
 - Added scream event and active-voice inspection counters while preserving coordinated panic, ragdoll and pedestrian behavior.
 - Verified both inline scripts with `node --check`, HTML structure, all 44 Node static regressions, focused scream-pool expiry/stealing checks and actual-Three.js full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: positional audio for more city events; interior signage and prop variety; bloom/post-processing.
+
+## 2026-12-19 — Swept vehicle–pedestrian impacts
+- Replaced duplicate point-hit ragdoll impulses with shared swept local-space collision detection for traffic and drivable vehicles, including lateral drift, mass/speed-aware momentum, bounded launch velocity and proper ragdoll initialization.
+- Added dust, positional crash audio, player-driven damage/hitmarker/multi-kill feedback, speed bonuses and inspection counters; fixed traffic forward-vector mutation during player impacts.
+- Verified both inline scripts with `node --check`, HTML structure, all 45 Node static regressions, real-Three.js swept/momentum/drift/duplicate/upper-floor/ragdoll tests and full-game VM initialization. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: functional traffic signals; interior prop variety; bloom/post-processing.
