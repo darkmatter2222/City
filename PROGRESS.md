@@ -407,3 +407,9 @@
 - Added inspection counters and focused real-Three regressions for animation, colors, quality, pause and cleanup while preserving existing puddle and rain behavior.
 - Verified both inline scripts with `node --check`, HTML structure, all 51 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
 - Next candidates: interior prop variety; destruction audio spatial polish; rain splash and reflection interaction polish.
+
+## 2026-12-19 — Rain impact interaction and rooftop regression fixes
+- Rain drops now collide with ground and tracked puddle ellipses, spawn bounded ripples and briefly distort/dim reflection glints; added impact and active-ripple inspection counters plus an end-to-end raindrop regression.
+- Fixed collapse cleanup to detach every roof attachment, including tanks, antennas and landmark/district pieces; replaced duplicated HVAC grille panels with distinct front/rear recesses and six unique slats.
+- Verified both inline scripts with `node --check`, HTML structure, all 52 Node static regressions and six repeated randomized full-game VM initializations. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: interior prop variety; destruction audio spatial polish; pedestrian rain-shelter behavior.
