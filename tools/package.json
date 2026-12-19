@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "capture": "node capture.cjs",
+    "regression": "node regression.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

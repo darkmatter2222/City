@@ -1,0 +1,28 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+(async () => {
+  const root = path.resolve(__dirname, '..');
+  const out = path.join(root, 'artifacts');
+  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const errors = [];
+  page.on('pageerror', e => { errors.push(e.message); console.log('PAGEERROR', e.message); });
+  page.on('console', m => { if (m.type() === 'error') { errors.push(m.text()); console.log('CONSOLE', m.text()); } });
+  await page.goto('file://' + path.join(root, 'index.html').replace(/\\/g, '/'));
+  await page.waitForTimeout(4000);
+  console.log('initial', await page.evaluate(() => window.__city?.state));
+  await page.screenshot({ path: path.join(out, 'bootstrap-start.png') });
+  await page.click('#deploy');
+  await page.waitForTimeout(1500);
+  console.log('started', await page.evaluate(() => window.__city?.state));
+  await page.screenshot({ path: path.join(out, 'bootstrap-game.png') });
+  await page.evaluate(() => window.__city.explosion(23, 5, -12));
+  await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(out, 'bootstrap-explosion.png') });
+  console.log('after explosion', await page.evaluate(() => window.__city?.state));
+  console.log('errors', errors.length);
+  await browser.close();
+  if (errors.length) process.exitCode = 1;
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,4 @@
+tools/node_modules/
+artifacts/*.pdf
+artifacts/*.jpg
+artifacts/tiny.png

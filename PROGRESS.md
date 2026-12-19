@@ -1,0 +1,159 @@
+# City Destruction — Progress
+
+## 2026-12-18 — Bootstrap: playable single-file city
+- Built `index.html` with an embedded Three.js runtime reused from the supplied design reference, procedural downtown blocks, 100 floor-segmented buildings, sidewalks, street furniture, traffic, pedestrians, first-person controls, HUD/minimap, synthesized audio, M79 arc grenades, sticky grenades, particles, debris, damage and floor collapse.
+- Added fixed-step physics, cached static shadows, safe spawn/collision cooldown, and repeatable `tools/capture.cjs` plus `tools/regression.cjs` browser checks.
+- Verified both inline scripts with `node --check`. Chromium loaded `index.html` directly with zero console errors. `node tools/regression.cjs` passed launcher fire, sticky fire/detonation, reload, movement, structural destruction and debris assertions.
+- Visual verification limitation: the local image reader rejected PNG access and the model could not read PDFs. Captures are in `artifacts/`; a pixel/ASCII preview confirmed a rendered scene and a visible explosion flash rather than a black screen. No claim of direct image inspection is made.
+- Next candidates: traffic turns and better crowd behavior; persistent scorch decals and a third weapon.
+
+## 2026-12-18 — Drivable vehicles and vehicle impacts
+- Added E enter/exit with a nearby-car prompt, a parked starter coupe, acceleration/reverse, steering, braking, world/building collisions, vehicle damage, explosion ejection, and a speed/vehicle-health HUD. Moving cars now knock pedestrians into ragdolls.
+- Verified `node --check`, structure sanity, and the full browser regression, including enter, accelerate, exit, weapons, reload, destruction, and zero console errors. A separate high-speed building-impact test destroyed the car, ejected the player, and produced debris without errors.
+- Captured `artifacts/driving.png`; the pixel preview shows the driving view and HUD rather than a black screen. Direct PNG inspection remains unavailable in this environment, so no direct visual claim is made.
+- Next candidates: traffic intersection turns; persistent scorch/crater decals; weapon-specific hit markers.
+
+## 2026-12-18 — RPG-7 rocket launcher
+- Added a third weapon with a distinct long-barrel viewmodel, 3-round magazine and reserve ammo, key **3**, stronger recoil, synthesized launch sound, low-gravity rocket flight, smoke/flame trail, and a 22 m / 430-power blast.
+- Verified syntax and structure plus the full browser regression: rocket selection, ammunition, projectile creation, existing grenades, reload, driving, destruction, and zero console errors. An aimed rocket impact produced 3,160 score and 141 debris bodies.
+- Captured `artifacts/rocket-flight.png` and `artifacts/rocket-impact.png`; pixel previews show a rendered scene and changed impact frame. Direct PNG inspection remains unavailable, so no direct visual claim is made.
+- Next candidates: persistent scorch/crater decals; weapon-specific hit markers; traffic intersection turns.
+
+## 2026-12-18 — Dynamic rain front and wet city
+- Added an automatic rain front plus **N** toggle: 720 camera-following rain streaks, splashes, storm sky, denser fog, wet asphalt, lightning, synthesized rain audio, and a HUD weather label.
+- Added traffic impact cooldowns after a soak test exposed repeated intersection collisions chain-destroying idle cars; the 16-second idle test now remains at zero score and full health.
+- Verified syntax, structure, manual rain on/off, automatic transition, shader compilation, and the full browser regression with zero console errors. Captured `artifacts/rain.png`; pixel previews show the darker storm frame. Direct PNG inspection remains unavailable and is documented here.
+- Next candidates: persistent scorch/crater decals; weapon-specific hit markers; traffic intersection turns.
+
+## 2026-12-18 — User safety boundary: no screen or input control
+- The user stopped browser/input automation because it appeared to control screen bounds and the mouse. Removed browser-automation, screenshot, and headless-regression requirements from `goal.md` and replaced them with a permanent prohibition on screen/display manipulation, pointer lock, synthetic mouse/keyboard events, and browser automation affecting the user's environment.
+- No game, browser, screen, or input actions were performed after this request. Future verification is passive/static only unless the user explicitly provides a safe non-input method.
+
+## 2026-12-18 — Persistent destruction decals
+- Added a 120-mesh bounded decal pool with surface-conforming ground scorch grids, raised crater rims, and wall scorch marks. Wall marks are only placed on surviving structures; owned ground geometries are disposed on eviction. Corrected scaled sign-child transforms that could stretch signs into the street and occlude decals.
+- Verified both inline scripts with `node --check`, structure sanity, and Node-only tests for curb conformance, upward triangle winding, bounded eviction, and geometry disposal. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: weapon-specific hit markers; traffic intersection turns; additional decal placement on vehicles and curbs.
+
+## 2026-12-18 — Day/night cycle and illuminated city
+- Added a 240-second cycle with moving sun/cool moon lighting, procedural stars and moon glow, night fog and road colors, six streetlight pools, emissive windows/signs/vehicle lights, and throttled shadow refreshes. Added **T** to advance three hours and a HUD time/phase/weather readout.
+- Verified both inline scripts with `node --check`, structure sanity, the existing decal test, and Node VM tests for cycle transitions, labels, pause behavior, material updates, shadow scheduling, rain, and lightning. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: traffic intersection turns; weapon-specific hit markers; stronger crowd panic behavior.
+
+## 2026-12-18 — Lane-following traffic and intersection turns
+- Added grid lane waypoints with approach/center phases, weighted straight/left/right turns, smooth steering and speed reduction, short-range yielding, and route resets after collisions, respawns, world boundaries, and player vehicle exits.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for road selection, lane targets, intersection transitions, turns, yielding, resets, and movement. Existing decal and day/night tests also pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: weapon-specific hit markers; stronger crowd panic behavior; additional vehicle types.
+
+## 2026-12-18 — Reactive crowds and positional panic audio
+- Added gunfire-triggered crowd panic, explosion ragdolls through a shared alert path, obstacle-aware fleeing with crowd separation, faster panic animation, and distance-attenuated stereo synthesized screams. Added panic/ragdoll inspection counters.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for gunfire alerts, explosion ragdolls, fleeing movement, panic recovery, and scream creation. Existing decal, day/night, and traffic tests also pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: weapon-specific hit markers; additional vehicle types; pedestrian ragdoll collisions.
+
+## 2026-12-18 — Weapon-specific hit feedback
+- Added a crosshair hitmarker with amber launcher, green sticky, and red rocket feedback, plus a short pulse timeout. Markers are triggered only by actual building, vehicle, or pedestrian damage from player projectiles; misses and environmental chain blasts do not trigger them. Added hitmarker inspection state and affected-pedestrian counts.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for weapon colors, timeout behavior, and crowd hit counts. Existing decal, day/night, traffic, and crowd tests also pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: additional vehicle types; pedestrian ragdoll collisions; damage-number feedback.
+
+## 2026-12-18 — Six distinct vehicle classes
+- Added sedan, coupe, compact, city bus, cargo truck, and sport variants with class-specific procedural bodies, wheels, lights, dimensions, mass, health, acceleration, steering, cruise speed, and top speed. Traffic now cycles through every class and the starter vehicle is explicitly a coupe.
+- Wired class specs into drivable physics, traffic steering, respawns, building and vehicle collisions, pedestrian/player hits, projectile attachment, explosion falloff, exit clearance, debris size, and vehicle-scaled HUD health. Added oriented vehicle hitboxes and mass-weighted collision response.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for all six models/specs, oriented hitboxes, handling/respawn wiring, plus existing decal, day/night, traffic, crowd, and hitmarker tests. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: vehicle-specific engine audio; pedestrian ragdoll collisions; damage-number feedback.
+
+## 2026-12-18 — ARC-9 piercing railgun
+- Added a fourth weapon with a coil-glowing viewmodel, **4** selection, ammunition/reload support, strong recoil, synthesized charge/impact audio, cyan hitmarker, and a short additive beam with light, sparks, dust, and screen shake.
+- Implemented hitscan ray intersection against buildings, vehicles, and pedestrians: the shot pierces targets before the first building, deals class/mass-scaled vehicle damage, ragdolls pedestrians, damages and cracks structures, and leaves wall scorch marks. Added bounded beam cleanup and inspection state.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for ray intersections, piercing damage, hitmarkers, beam creation/cleanup, and HUD wiring. All existing decal, day/night, traffic, crowd, feedback, and vehicle tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: vehicle-specific engine audio; pedestrian ragdoll collisions; cluster munitions.
+
+## 2026-12-18 — Central park district
+- Replaced the central four-building block with a landscaped park: grass and cross paths, a tiered fountain with water jets, eight trees, four benches, flower beds, and two night lamps. Existing sidewalk trees and street furniture remain around the district.
+- Added physical colliders for the fountain, tree trunks, and benches so player, vehicle, debris, and projectile paths interact with the park. Park props are explicitly excluded from building-damage paths, preventing invalid owner/floor access during explosions or railgun shots.
+- Verified both inline scripts with `node --check`, structure sanity, and a Node VM park-construction test covering props, colliders, central-block replacement, and damage guards. All existing decal, day/night, traffic, crowd, feedback, vehicle, and railgun tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: vehicle-specific engine audio; pedestrian ragdoll collisions; cluster munitions.
+
+## 2026-12-18 — Cluster munitions
+- Added weapon **5** with a canister viewmodel, two-round magazine and reserve ammo, distinct launch/split audio, recoil, HUD slot, and orange hit feedback. Cluster shells use the existing rocket flight/trail path but split instead of exploding on impact or timeout.
+- Each shell releases ten independent bomblets with radial momentum and gravity (reduced count under heavy projectile load). Bomblets collide with ground, buildings, park props, and vehicles, then use the shared explosion path for small area damage, crowd panic, destruction, decals, and player hitmarkers. Added bomblet inspection counts.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for shell splitting, bomblet damage, rocket impact regression, and HUD wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, and park tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: vehicle-specific engine audio; pedestrian ragdoll collisions; damage-number feedback.
+
+## 2026-12-18 — Positional vehicle engine audio
+- Added a self-contained synthesized engine voice for every vehicle: sawtooth oscillator, low-pass filter, gain, and optional stereo panner. Pitch and filter cutoff respond to speed and vehicle class, with an extra lift for the drivable vehicle.
+- Engines attenuate with distance, pan relative to camera yaw, mute for destroyed vehicles and while paused, and resume on respawn. Audio initializes with the existing user-started Web Audio context and updates on a throttled frame path; added engine voice inspection count.
+- Verified both inline scripts with `node --check`, structure sanity, and a mocked Web Audio Node test for voice creation, idempotence, pitch, distance, camera-relative pan, death/pause muting, and wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, park, and cluster tests pass. No browser/render/input verification was performed under the safety boundary, so no direct audio or visual claim is made.
+- Next candidates: pedestrian ragdoll collisions; damage-number feedback; best-score persistence.
+
+## 2026-12-18 — Physical pedestrian ragdolls
+- Replaced the ground-only ragdoll fall with a sphere-vs-world solver covering buildings and park obstacles, including inside-box recovery, contact normals, restitution, friction, and angular damping.
+- Added oriented vehicle impacts with momentum transfer, upward knockback, rotational impulse, and a short per-pedestrian cooldown. Ground contact now bounces and settles naturally; added aggregate ragdoll collision inspection state.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for wall bounce, ground restitution, vehicle impact, and wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, park, cluster, and engine-audio tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: damage-number feedback; best-score persistence; debris-to-pedestrian collisions.
+
+## 2026-12-18 — Debris-to-pedestrian physics
+- Added fast-debris contact tests against pedestrians, including walking-to-ragdoll transitions, momentum transfer, upward knockback, rotational impulse, debris bounce/damping, and scoring for new ragdolls.
+- Added per-pedestrian debris cooldowns and slow-contact handling to prevent repeated overlap impulses. Existing ragdolls receive additional debris impulses, and aggregate debris-hit inspection state was added.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for momentum transfer, ragdoll creation, cooldown suppression, existing-ragdoll impulses, slow contacts, and wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, park, cluster, engine-audio, and ragdoll tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: damage-number feedback; best-score persistence; debris-to-debris collisions.
+
+## 2026-12-18 — Floating damage numbers
+- Added a bounded 28-label HUD pool with weapon-colored numbers, world-to-screen projection, rising motion, scaling, fading, and round-robin reuse. Added active-number inspection state.
+- Connected numbers to actual player-weapon damage on buildings, vehicles, and pedestrians through explosions and the railgun. Environmental chain blasts with no player source do not create numbers; crowd alerts now support an optional hit callback.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for pool bounds, colors, projection, fading, null-source suppression, and damage wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, park, cluster, engine-audio, ragdoll, and debris-people tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: best-score persistence; debris-to-debris collisions; slow-motion multi-kill feedback.
+
+## 2026-12-18 — Debris-to-debris rigid-body contacts
+- Added mass-weighted sphere collision response for debris with penetration correction, restitution, friction, angular response, and a spatial-hash broadphase instead of an all-pairs loop. Collapsing buildings now produce debris that exchanges momentum with nearby fragments.
+- Spawned debris carries volume-based mass; the collision pass runs after world and pedestrian integration and exposes a cumulative collision-contact inspection counter.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for impulses, mass weighting, separating contacts, coincident bodies, friction/spin, cross-cell broadphase, and wiring. All existing decal, day/night, traffic, crowd, feedback, vehicle, railgun, park, cluster, engine-audio, ragdoll, debris-people, and damage-feedback tests pass. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: best-score persistence; slow-motion multi-kill feedback; debris sleep and performance LOD.
+
+## 2026-12-18 — Multi-kill slow motion
+- Added a three-ragdoll player-weapon combo with a 2.6-second real-time window, retrigger guard, synthesized stinger, screen shake, cinematic letterbox overlay, and multi-kill banner. Simulation steps run at 28% speed for 1.35 real seconds while HUD/map timing remains real-time.
+- Connected combos to actual explosion and railgun ragdoll transitions through a dedicated crowd callback; gunfire panic and environmental chain blasts without a player source do not count. Added time-scale, combo, and multi-kill inspection state.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for combo thresholds, real-time expiry, retrigger suppression, time scaling, HUD state, crowd callbacks, and wiring. All existing static regression tests pass. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: best-score persistence; debris sleep and performance LOD; vehicle crash and part-tear feedback.
+
+## 2026-12-18 — Persistent best-score records
+- Added a versioned `localStorage` personal-best record with safe `file://` exception handling, session fallback, one-time new-record notification, throttled autosaves, and page-exit flushing. The start screen and HUD now show the saved best score, with inspection state for the record and storage availability.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for loading, invalid values, announcement count, throttled writes, exit flushing, reload restoration, and denied-storage fallback. All existing static regression tests pass. No browser/render/input/storage verification was performed under the safety boundary, so no direct visual or persistence claim beyond the mocked tests is made.
+- Next candidates: debris sleep and performance LOD; vehicle crash and part-tear feedback; additional district signage and landmarks.
+
+## 2026-12-18 — Flamethrower weapon
+- Added weapon **6** with a tank/nozzle viewmodel, 80-round magazine and 240 reserve, sustained fire, reload support, synthesized flame audio, orange hitmarkers/damage numbers, and HUD slot/key binding. Its 15 m cone damages buildings, vehicles, and pedestrians with occlusion, exposure-based ragdolls, scoring, and multi-kill slow-motion integration.
+- Added bounded procedural flame/smoke particles and a reusable decaying point light, plus flame activity/damage inspection state. Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for cone hits, building occlusion, vehicle damage/explosion, pedestrian ragdolls, particles, light decay, feedback colors, and wiring. All existing static regression tests pass. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: debris sleep and performance LOD; vehicle crash and part-tear feedback; additional district signage and landmarks.
+
+## 2026-12-18 — Physical vehicle wreckage
+- Vehicle explosions now clone the actual procedural car body into a tumbling wheel-less shell, detach all four wheel meshes with world transforms, and tear off hood/door panels. Parts use the existing debris gravity, world/debris collisions, pedestrian impacts, spin, mass, lifetime, and 360-body cap; remaining generic fragments reuse the car paint and were reduced to keep the pool bounded.
+- Added wreck-part inspection state and preserved the original car respawn/ejection flow. Verified both inline scripts with `node --check`, structure sanity, and a mocked Three.js VM test for body cloning, wheel detachment, panels, metadata, pool eviction, and explosion wiring. All existing static regression tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: debris sleep and performance LOD; additional district signage and landmarks; crash-impact damage tuning.
+
+## 2026-12-18 — Landmark towers and neon districts
+- Replaced four inner-block buildings with taller destructible landmark towers at deterministic sites around the central park. Added attached vertical neon signs, side signs, rooftop billboards, antennas, and emissive beacons; inverse-scaled attachments preserve real-world dimensions under scaled floor meshes and disappear with the top floor.
+- Landmarks reuse the normal floor health, colliders, collapse scheduling, and damage paths. Sign and beacon materials join the existing day/night emissive updates, and landmark count is available through inspection state.
+- Verified both inline scripts with `node --check`, structure sanity, and Node VM tests for site selection, emissive registration, attachment scale/position, and generation wiring. All existing static regression tests pass. No browser/render/input verification was performed under the safety boundary, so no direct visual claim is made.
+- Next candidates: debris sleep and performance LOD; crash-impact damage tuning; additional district signage and skyline variation.
+
+## 2026-12-18 — Shared vehicle crash response
+- Added a shared speed-sensitive impact path for traffic, drivable cars, building and world-boundary hits, and car-to-car contacts. Impacts now scale damage by speed, mass, and driving role with a bounded cap, use separate contact cooldowns, and emit sparks, smoke, throttled audio, and screen shake; respawns reset impact cooldowns and inspection state exposes impact counts.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 20 Node static regression tests, including damage caps, mass scaling, cooldown suppression, relative velocity, effects, and collision wiring. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: debris sleep and performance LOD; additional district signage and skyline variation; more varied crash audio.
+
+## 2026-12-18 — Debris sleep, distance LOD and steering correction
+- Added grounded sleep timers that zero residual linear/angular motion and skip integration for settled fragments. Explosions now apply radial impulses and wake nearby debris, while debris contacts wake sleeping bodies and fully sleeping piles skip collision broadphase work.
+- Added distance-based render and shadow LOD for debris and wreckage, plus sleeping/hidden inspection counters. Corrected drivable steering so **A steers left and D steers right**; traffic and on-foot controls are unchanged.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 21 Node static regression tests, including sleep integration, blast waking, LOD transitions, existing debris/wreck physics, and steering wiring. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: additional district signage and skyline variation; more varied crash audio; debris object pooling.
+
+## 2026-12-18 — District identities and skyline variation
+- Added five district profiles—Downtown, Neon Market, Financial Row, Ironworks, and Skyline Heights—with distinct height, floor-height, footprint, facade, and setback ranges. Added procedural district wayfinding signs, rooftop crowns, market billboards, industrial vents, and a few downtown roof signs; attachments reuse the destructible top-floor transform path.
+- Made the HUD district label and minimap building colors follow the player’s current district. Added district and wayfinding-count inspection state while preserving landmark behavior.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 22 Node static regression tests, including district profiles, sign creation, rooftop attachments, landmark preservation, and HUD/minimap wiring. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: more varied crash audio; debris object pooling; district-specific street lighting.
+
+## 2026-12-18 — District-specific street lighting
+- Street and park lamps now register their positions and district colors. Bulbs use district-tinted emissive materials, while the existing six-light budget is reassigned to the nearest lamps around the camera for colored night pools without adding more dynamic lights.
+- Lighting refreshes are throttled during normal frames but immediate on time advances; rain reduces the colored light intensity, and the original fallback remains when no lamp registry or camera is available.
+- Verified both inline scripts with `node --check`, HTML structure sanity, and all 23 Node static regression tests, including nearest-lamp assignment, colors, rain intensity, bounded lights, fallback behavior, and existing day/night regressions. No browser/render/input/audio verification was performed under the safety boundary, so no direct visual or audio claim is made.
+- Next candidates: more varied crash audio; debris object pooling; district interiors and lobby lighting.
