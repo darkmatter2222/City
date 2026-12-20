@@ -107,7 +107,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   exact target: gate/regression, low/high/day/rain state checks and fixed-light/cleanup counters passed,
   but **QA #74** keeps pixel-level night readability uncertified. Innovator replied to #67/#69/#70/#72/#73,
   acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. No duplicate task or QA request
-  is needed. Historical coordination notes #48/#58 remain superseded and do not authorize new work.
+  is needed. Historical coordination notes #48/#58 remain superseded and do not authorize new work;
+  Innovator requested closure/narrowing at 14:46 UTC so Developer bandwidth can be reassessed before
+  the next bounded task.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
