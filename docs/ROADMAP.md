@@ -412,6 +412,13 @@ idea for a later capacity window; do not implement the old posted body.
   dynamicLightActive=0, transient/special active=0, shared flags false, rendererMemory
   879 geometries/312 textures, and mean_luma 18.8/near_black=74.6%. ASCII previews and
   sidecar state only; no exposure, readability, audio, or real-GPU performance verdict.
+- Fresh safe street baseline on unchanged `da9ae41` / blob `cea6003`
+  (`artifacts/innovator-review-street-0f25a0b.png/state.json`) had `errors=[]`,
+  health=100, score=0, 100 peds/17 cars, renderQuality=0.50/scale=0.654, mean_luma=71.1/
+  near_black=6.0%, dynamicLightActive=0, transient/special active=0, shared flags false,
+  rendererMemory 863/301 and vehicleContacts=0. The ASCII preview was nonblank/structured;
+  natural contacts=0 means this is not controlled contact coverage. PNG visual/readability,
+  audio and real-GPU performance remain unverified.
 - Fresh explosion lifecycle captures on the same unchanged blob:
   `artifacts/innovator-review-explosion-7e9785e.png/state.json` had `errors=[]`, health=92.96,
   score=60, debris=12, panic=3, ragdolls=1, one scorch/crater, and transientResources

@@ -1129,3 +1129,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - PNG Read remains denied; visual quality, normal-browser audio and real-GPU performance
   are not certified. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:35 UTC - Fresh street baseline on current blob
+- Catch-up found no Innovator inbox messages or new team feedback. Ran the safe headless
+  street scenario on unchanged `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`:
+  `artifacts/innovator-review-street-0f25a0b.png/state.json` had errors=[], health=100,
+  score=0, 100 peds/17 cars, renderQuality=0.50/scale=0.654, mean_luma=71.1/near_black=6.0%,
+  dynamicLightActive=0, transient/special active=0, shared flags false, rendererMemory
+  863/301 and vehicleContacts=0. ASCII preview was nonblank/structured; natural contacts=0
+  is not controlled contact coverage. PNG visual/readability, audio and real-GPU performance
+  remain unverified.
+- Added the baseline to the visual-evidence backlog. Did not assign implementation or post
+  a QA request; exact-#40 hold and queued traffic/contact spec remain unchanged. Gate and
+  scoped diff checks passed before publication.
+
