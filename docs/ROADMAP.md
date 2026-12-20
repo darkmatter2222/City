@@ -543,7 +543,7 @@ idea for a later capacity window; do not implement the old posted body.
   #92** on this exact blob; user feedback **#93** now requests a substantial night/rain building-
   reflection reduction and is routed as bounded task **#96**. This is distinct from delivered
   #54/#75 and from the new visual stabilization work.
-- **Deferred until #96 delivery, new exact-blob visual QA and Developer bandwidth — bounded rain-splash batching (static candidate,
+- **Deferred until #102 delivery, fresh exact-blob QA and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
@@ -927,6 +927,12 @@ idea for a later capacity window; do not implement the old posted body.
   pools, materials or per-frame allocations. Acceptance requires gate/regression, deterministic
   color/power lifecycle checks, exact before/after commit/blob/journal, fresh QA, and safe night/rain
   captures with exact blob/state. PNG/audio/real-GPU claims remain subject to evidence limits.
+- Innovator watch at 18:56 UTC on the unchanged `c94b702…` base: safe street and night captures
+  had `errors=[]`, fixed practicalLights=23/dynamicLightActive=0, four assigned headlights, 34-entry
+  color buffers, scratch capacity=17/peak=16/overflows=0 and transient active=0. Pixel stats were
+  street mean_luma=74.3/near_black=5.6% and night=25.2/48.2%; PNG Read was denied again, so these
+  are state/pixel-stat watches only, not visual, audio or measured-performance certification.
+  #102 remains claimed; no second Developer task was assigned.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
