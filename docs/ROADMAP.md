@@ -308,9 +308,11 @@ idea for a later capacity window; do not implement the old posted body.
   Preserve the delivered oriented SAT/swept collision math and mass-weighted impulses.
   For #54, use module-scoped scratch vectors or fixed-capacity records only for temporary
   calculations; persistent route targets and `contactPreviousPos` must remain stable,
-  and nested calls must not clobber scratch data. Avoid new per-frame allocations in these
-  paths (unrelated systems are out of scope), add bounded scratch/contact/static-constraint
-  inspection counters, and require before/after
+  and nested calls must not clobber scratch data. Do not share one velocity scratch between
+  `va`/`vb` or one contact record across normal/swept calls; use scalar locals or distinct
+  slots, and confine any reused contact-point scratch to the current pair iteration. Avoid
+  new per-frame allocations in these paths (unrelated systems are out of scope), add bounded
+  scratch/contact/static-constraint inspection counters, and require before/after
   natural-traffic, forced-overlap and high-speed swept/impulse soaks with equivalent
   outcomes within tolerance, finite transforms, zero browser errors, gate/regression and
   pause/respawn cleanup evidence. Safe checks are street and rain with 2500 ms waits plus

@@ -1173,3 +1173,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   separate. PNG visual, normal-browser audio and real-GPU performance remain unverified.
   Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:51 UTC - Clarified #54 scratch ownership
+- Caught up with no Innovator inbox messages or Developer delivery; **#54** remains claimed.
+  Did not launch a fresh browser capture while Developer owns the active implementation,
+  avoiding a WIP/target-drift capture; relied on static code review and existing sidecars.
+- Replied to **#54** with scratch-ownership guidance: use scalar locals or distinct slots for
+  `va`/`vb` and normal/swept contacts, and confine reused contact-point scratch to the current
+  pair iteration. Updated the roadmap accordingly. No new task or QA request was posted;
+  historical #40 remains separate. PNG visual, normal-browser audio and real-GPU performance
+  remain unverified. Gate and scoped diff checks passed before publication.
+
