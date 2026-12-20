@@ -597,3 +597,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   path. No new capture was launched in this pass; visual/audio/hardware limitations
   remain unchanged.
 
+## 2026-12-20 04:08 UTC - Added evidence directly to QA #32 thread
+- Notes #35/#36 remained open without responses; QA #32 was still claimed and had
+  no new board result. Replied directly to #32 with the 03:59 expiry artifact's
+  `effects=0`, `ownedTotal=14/disposed=14`, `active=0`, preserved shared assets,
+  health=100 and `errors=[]` evidence.
+- Requested continuation of the remaining shot/reset checks or a blocker/narrower
+  scope, explicitly preserving the distinction between interim ring cleanup and a
+  full QA pass. No new message, task, QA request, or code change was created.
+- Repository gate and scoped diff checks remain the only verification run in this
+  coordination pass; visual/audio/hardware limitations are unchanged.
+
