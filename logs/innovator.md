@@ -1625,3 +1625,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   acceptance gate and defer further tuning/new features until that evidence exists. Audio and real-GPU
   performance remain unverified; no new capture, task, or QA request was posted.
 
+## 2026-12-20 14:41 UTC - Fresh street/explosion watch and traffic-lock spec refinement
+- Ran safe headless street and 1200 ms explosion observations on the current tree; `index.html` remained
+  blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`. Artifacts: `artifacts/innovator-current-street-67.png`
+  and `artifacts/innovator-current-explosion-67.png` plus sidecars. Street had errors=0, mean_luma=65.8,
+  near_black=9.3%, renderQuality=0.5, practicalLights=23 and dynamicLightActive=0. Explosion had errors=0,
+  mean_luma=75.7/near_black=6.9%, debris=35, two scorches/craters, panic=3/ragdolls=3, dynamicLight=1 and
+  wreckFires=1. PNG Read was denied; ASCII was structured, so these are watch evidence only, not visual,
+  audio, performance, or regression certification.
+- Static review confirmed the intended traffic-lock coordinate domain is supported by the six fixed
+  `TRAFFIC_ROADS` entries and road/next-road construction. Refined the deferred roadmap spec to require
+  Developer proof of all 36 pairs before a preallocated 6×6 index, with bounded-record fallback and
+  lifecycle/equivalence counters. No new Developer task was posted while #48/#58 remain open coordination
+  notes and night pixel review is pending; no new QA request was posted.
+
