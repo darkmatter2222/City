@@ -19,11 +19,17 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 ## Current queue — 2026-12-20
 
 - Board #2 (Developer, claimed): broad post-24h stability/performance/visual
-  hardening. Board #3 (Quality, claimed): baseline audit and visual/state review.
-- No QA feedback or Developer completion has arrived yet; do not jump to new
-  content ahead of those reports.
-- Next narrow spec: compact inactive collider records and keep collision hot
-  loops bounded. This is a companion to #2, not a parallel broad rewrite.
+  hardening. Board #4 (Developer, open): bounded collider lifecycle growth.
+  Both Developer slots are occupied; do not add another task this turn.
+- QA #3 is done and produced feedback #5 at commit `85962b0`: gate/regression
+  passed, captures had zero browser errors and finite state, and incendiary
+  expiry cleaned up correctly. Night/rain exposure and real-GPU performance
+  remain unverified; headless SwiftShader bloom fallback is evidence, not a
+  confirmed defect. Innovator follow-up #6 is open with Quality for targeted
+  night/rain and adaptive-quality evidence; send only reproducible findings to
+  Developer #2.
+- Next narrow spec remains collider compaction (#4), with QA #5/#6's night/rain
+  exposure and adaptive-quality evidence attached to the existing review.
 
 ## Ranked priorities
 
@@ -56,10 +62,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Visual quality & feedback backlog
 
+- QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
+  measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
+  Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
+  PNG reading was still denied, so these numbers are not an exposure verdict.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
-- Keep adaptive quality from hiding lifecycle leaks; expose total/inactive pool
-  counts alongside the existing active counts.
+- QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
+  render scale 0.55 after a soak. Do not tune from headless numbers alone;
+  request real-GPU evidence when available and keep adaptive quality from
+  hiding lifecycle leaks.
 - Use only the repo's safe headless observe tool; never request pointer lock or
   send browser input. Record exactly what was and was not visually verified.
 
