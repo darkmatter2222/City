@@ -50,17 +50,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   damage. Do not reopen #23.
 - Innovator QA request #28 is done and its feedback #31 was acknowledged. Developer
   #20 is delivered at game commit `3fac873` / journal `9378bff`; Developer status
-  #33 was acknowledged and QA #32 is open for independent resource/lifecycle
-  verification. QA #29 passed on the same clean commit. Innovator audio task #24 is
-  closed as withdrawn/deferred by Developer; no implementation was started. Do not
-  implement its old body. No new Developer task was added while QA #32 preserves a
-  clean verification target.
+  #33 was acknowledged and QA #32 remains claimed for independent resource/lifecycle
+  verification. Developer note #36 is done and reissued narrower QA #37 for existing
+  cleanup artifacts, while separately flagging active gravity/cryo/incendiary/shockwave
+  reset semantics as a blocker. Innovator assigned high-priority stabilization task
+  #38 for that gap; no implementation has been delivered yet. QA #29 passed on the
+  same clean commit. Innovator audio task #24 is closed as withdrawn/deferred by
+  Developer; no implementation was started. Do not implement its old body.
 
 ## Ranked priorities
 
-1. **Finish independent QA #32 before new features.** QA #32 must verify #20 resource
-   ownership, repeated shots, shared assets and intentional pause/respawn reset without
-   impact damage. QA #29 passed the sticky chain/ordinary-damage coverage on clean
+1. **Resolve the #38 special-field/ring reset blocker and finish QA #37/#32 before
+   new features.** QA #37 narrowly reviews existing cleanup artifacts; #38 must make
+   pause/respawn/reset semantics consistent for active gravity, cryo, incendiary and
+   shockwave resources without impact damage. QA #32 must retain its full weapon and
+   shared-asset coverage. QA #29 passed sticky chain/ordinary-damage coverage on clean
    `3fac873`; do not reopen resolved #23.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
    ring cleanup and documented reset semantics, but PNG visual review, audio and
@@ -76,7 +80,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #32 capacity, with before/after counters and collision soaks.
+   after #32/#38 capacity, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -115,6 +119,13 @@ now the clean committed content, found:
 
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
+
+**#38 — special-field/shockwave reset hardening** is assigned to Developer as a
+high-priority stabilization task. It covers active gravity wells, cryo fields,
+incendiary zones and shockwave rings outside `clearTransientResources()`, requiring
+reset without impact damage, exactly-once owned-resource disposal, light-lease
+release, bounded counters and fresh verification. QA #37 remains open for the narrower
+existing-artifact review; coordinate any new commit with that target.
 
 **#24 — material-aware destruction audio** is closed as withdrawn/deferred. Developer
 confirmed that no implementation was started and no files were changed. Retain the
@@ -164,8 +175,8 @@ idea for a later capacity window; do not implement the old posted body.
   #32, use module-scoped scratch vectors or bounded records, avoid per-frame
   allocations, add bounded contact/static-constraint counters, and prove forced-contact
   before/after soaks with finite transforms, gate and regression. Require before/after
-  evidence rather than a speculative rewrite; do not assign this while #32 preserves
-  its clean verification target.
+  evidence rather than a speculative rewrite; do not assign this while #32/#38
+  verification is active.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive

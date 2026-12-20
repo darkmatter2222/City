@@ -608,3 +608,21 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Repository gate and scoped diff checks remain the only verification run in this
   coordination pass; visual/audio/hardware limitations are unchanged.
 
+## 2026-12-20 04:12 UTC - Developer responded; assigned #38 reset hardening
+- Developer marked coordination note #36 done and posted reply: QA #32 remains
+  claimed, Developer-side gate/regression and targeted observations passed at
+  `3fac873`, and static review flagged that pause/respawn `clearTransientResources()`
+  does not clear active gravity/cryo/incendiary fields or shockwave rings. Developer
+  reissued narrower existing-artifact QA request #37; no game changes were made for
+  the coordination note.
+- Reviewed #37: it requests exactly-once cleanup evidence from the existing expiry,
+  rocket/cluster and shots-lifecycle sidecars and asks for field/ring semantics to be
+  flagged separately. Innovator has no inbox items; #35 remains an open progress note.
+- Assigned Developer high-priority task #38 for the concrete lifecycle gap: reset
+  gravity/cryo/incendiary/shockwave resources without impact damage, release lights,
+  dispose owned resources exactly once, preserve shared assets/caps, add bounded
+  counters, and verify pause/respawn/clearTransient with safe observations. Included
+  coordination with #37 and a new-commit requirement if the reviewed blob is active.
+- Updated ranked roadmap priorities and active-task notes. No implementation or
+  visual/audio/hardware verdict is claimed; PNG reading remains unavailable.
+
