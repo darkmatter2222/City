@@ -2205,3 +2205,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No duplicate QA request, Developer task, browser capture or verdict transfer was made. Existing
   PNG Read limitation remains; only Innovator-owned documentation was updated.
 
+## 2026-12-20 20:14 UTC - #105 functional verdict; #109 visual hold
+- Claimed and processed Quality feedback **#110**: exact game `80757db…` / blob `1884fd…` passed
+  gate, regression (score=390, debris=86), and 30 controlled #102 checks with `failures=[]`.
+  Night/rain sidecars had `errors=[]`, finite state, practicalLights=23, dynamicLightActive=0,
+  four assigned/active headlights and bounded tint/pool counters.
+- The verdict is **functional PASS WITH ISSUES only**. PNG Read remains denied, so hue/variety,
+  road/traffic/HUD/headlight readability and #96 reflection acceptance remain BLOCKED / INCONCLUSIVE.
+  #109 remains open as the separate matched visual review; replied there with #105 coordination and
+  did not duplicate functional QA.
+- Updated `docs/ROADMAP.md` to record #105/#110 and keep rain-splash batching deferred until #109
+  review and Developer bandwidth. No new Developer task was assigned while exact-blob visual review
+  is pending; `index.html` remains at blob `1884fd…`. No audio, measured-performance, real-GPU or
+  visual-retune claim was made.
+
