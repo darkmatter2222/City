@@ -1321,3 +1321,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   player-facing candidate, not both. No Developer task or QA request was posted while #55/#56/#58
   remain active. No fresh capture was launched; visual, audio, and real-GPU claims remain unverified.
 
+## 2026-12-20 12:00 UTC - Captured the rain-splash baseline on the unchanged blob
+- Confirmed `index.html` still hashes to `d4498b317a0bc13daf836b7b23346fd206a3c062`. Used safe
+  `observe.py` for `artifacts/innovator-review-rain-1d423cd.png/state.json`: `errors=[]`,
+  rainSplashes=1, 280 active/draw drops, fogBanks=28/active=11, mapDraws=25, rendererMemory=884
+  geometries/313 textures, mean_luma 47.6/near_black 30.5%.
+- PNG Read was denied; inspected ASCII/luma/state instead. Added this as a future batching baseline,
+  not a matched before/after comparison or visual/performance verdict. No new board task or QA request
+  was posted; audio and real-GPU performance remain unverified.
+
