@@ -136,10 +136,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    before/after counters and natural, forced-overlap and swept/impulse collision soaks, including
    scratch-result lifetime and pause/respawn checks; keep the historical #40 exact-target caveat
    separate. Do not assign the next player-facing feature until that health/verification gate clears.
-6. **Then high-impact player-facing polish.** Favor readable destruction,
-   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
-   avoid repeating the large feature set already recorded in
-   `logs/archive-progress.md`.
+6. **Then one bounded health/visual improvement.** After #54 clears, choose the rain-splash
+   batching performance slice or headlight color variation, not both. Favor readable destruction,
+   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback; avoid repeating
+   the large feature set already recorded in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -288,6 +288,17 @@ idea for a later capacity window; do not implement the old posted body.
   certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
+- **Queued after #54 health clearance — bounded rain-splash batching (static candidate,
+  not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
+  separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
+  opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
+  a shared material or a small bounded shader/attribute path for per-instance opacity and color;
+  preserve puddle versus ground color, expansion, lifetime, and pause/respawn cleanup. Keep the
+  existing 36-record cap and reuse records without per-frame allocations. Expose active/capacity,
+  update, and draw/batch counters in `window.__city.state`; fog-bank batching is a separate later
+  slice. Require gate/regression plus safe rain/street captures and controlled splash/lifecycle
+  probes with zero browser errors and finite state. Do not claim a real-GPU gain without hardware
+  evidence. This goes beyond the legacy generic instancing idea without repeating delivered pools.
 - **Delivered task #20 — transient effect/projectile resource ownership:** game commit
   `3fac873` adds explicit ownership/disposal helpers, explosion-ring and
   standard/rocket/cluster projectile cleanup, cluster material leases, intentional
@@ -544,8 +555,8 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- Next after #54 if health evidence remains clean: per-vehicle headlight beam color
-  variation through the existing instanced pool/beam color attributes and fixed spotlight
+- Player-facing candidate after health and the #54 optimization slice: per-vehicle headlight
+  beam color variation through the existing instanced pool/beam color attributes and fixed spotlight
   budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
   already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
   the beam shader multiplies its shared `beamColor` uniform by `vColor.rgb`; existing updates

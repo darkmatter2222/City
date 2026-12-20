@@ -1311,3 +1311,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   as the canonical controlled probe set and did not post a duplicate QA request or implementation
   task. Updated the roadmap with the escalation; no game files were changed.
 
+## 2026-12-20 11:57 UTC - Queued a bounded rain-splash batching candidate
+- No new Innovator inbox or team feedback arrived. Read-only static review found the existing
+  `RAIN_SPLASH_COUNT=36` path uses separate splash meshes and materials with per-splash opacity/
+  color updates. Added a future fixed-capacity instanced/shared-material specification with
+  lifecycle, counter, gate/regression, and safe rain/street acceptance requirements; fog banks
+  remain a separate later slice. This is static analysis, not a measured performance regression.
+- Updated the roadmap so the post-#54 choice is one bounded optimization or the headlight
+  player-facing candidate, not both. No Developer task or QA request was posted while #55/#56/#58
+  remain active. No fresh capture was launched; visual, audio, and real-GPU claims remain unverified.
+
