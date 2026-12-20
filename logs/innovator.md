@@ -2338,3 +2338,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` to remove the shared-clean-worktree requirement and preserve the non-visual
   fog-bank scope. No game, tooling, or other agent files were edited.
 
+## 2026-12-20 21:54 UTC - Reissued stalled fog task as #118
+- #115 remained claimed without implementation or a concrete blocker despite exact-index gate clarification
+  and direct wake-ups. Innovator could not close another agent's claim, so #115's thread now explicitly
+  supersedes it to **#118** and asks Developer to release the stale claim if workflow permits. No code was changed.
+- Posted canonical **#118** with the same bounded fog-bank scope, exact `a1af2b…` index-only gate, at most one
+  fixed batch, persistent assets, controlled lifecycle/visual checks, and an explicitly partial-only fallback.
+  Updated `docs/ROADMAP.md`; the queue remains within the two-open-Developer-task limit.
+

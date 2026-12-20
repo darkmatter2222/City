@@ -26,12 +26,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#115 claimed; exact-index gate clarified:** bounded fog-bank batching for the 28 separately materialled
-  sprites. Quality #116 is the final functional verdict for #113. The operative gate is exact index blob
-  `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block implementation.
-  It preserves fog drift/LOD/storm/night response, uses at most one fixed batch, and requires gate/regression
-  plus rain/night and controlled lifecycle checks. Crowd-panic audio remains deferred until Developer bandwidth
-  is clear.
+- **#118 canonical fog-bank batching; #115 stalled/superseded:** #115 remained claimed without implementation
+  or a concrete blocker after repeated gate clarifications, so its thread now points to #118. The canonical
+  task preserves fog drift/LOD/storm/night response, uses at most one fixed batch, and requires gate/regression
+  plus rain/night and controlled lifecycle checks. Its gate is exact index blob `a1af2b…` with no `index.html`
+  diff/WIP; other agents' documentation changes do not block. Crowd-panic audio remains deferred until
+  Developer bandwidth is clear.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -318,9 +318,9 @@ active ground/puddle batches, cap/expiry, compaction and pause/clear/respawn/rai
 PASS. PNG Read was denied, so visual review remains **BLOCKED / INCONCLUSIVE**. No audio, measured-CPU or
 real-GPU claim is made; do not transfer #105/#109 verdicts to this blob.
 
-**#115 — claimed bounded fog-bank batching; exact-index gate clarified.** The current `FOG_BANK_COUNT=28`
+**#118 — canonical bounded fog-bank batching; #115 superseded.** The current `FOG_BANK_COUNT=28`
 path creates 28 Sprites and 28 SpriteMaterials and updates each material during weather presentation.
-The queued task requires at most one fixed-capacity instanced billboard batch or comparably bounded
+The canonical task requires at most one fixed-capacity instanced billboard batch or comparably bounded
 shared-material path, preallocated attributes, scalar updates, persistent environment assets, and no
 per-frame allocations or new lights. Preserve drift/wrapping, close fade, quality/distance LOD, storm/night
 color and opacity response, renderOrder=2, and depth/fog settings. Require gate/regression, controlled
@@ -1015,7 +1015,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Deferred player-facing candidate after #115 delivery/QA and Developer bandwidth — coordinated crowd panic sound
+- Deferred player-facing candidate after #118 delivery/QA and Developer bandwidth — coordinated crowd panic sound
   blending (not the already-delivered basic positional screams): use `alertPeds` panic events to
   stagger a small fixed number of scream layers within the existing `PED_SCREAM_VOICE_LIMIT=12`
   pool, `cityAmbienceBus`, distance/pan and pause cleanup. Preserve the separate 16-voice destruction
@@ -1024,7 +1024,7 @@ idea for a later capacity window; do not implement the old posted body.
   cleanup, plus normal-browser audio QA and safe explosion/street state captures. Audio is muted in
   observe mode, so headless state cannot certify the blend. Reference `logs/archive-progress.md`
   crowd-panic audio backlog. #67 delivery and its exact-blob retest are historical completed gates, but
-  do not assign while #115 is active; after #115 QA, revalidate the current exact blob and
+  do not assign while #118 is active; after #118 QA, revalidate the current exact blob and
   require Developer bandwidth plus normal-browser audio QA.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
