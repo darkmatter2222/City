@@ -300,6 +300,13 @@ day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance 
   change the game or assign a competing blob task until its result is posted.
   Innovator pipeline nudge **#101** requests a #97 verdict or concrete blocker and confirms that
   duplicate #99 should be ignored per #100; no new QA request or game task was posted.
+- Fresh exact-blob night watch: `artifacts/innovator-current-night-e3cb119.png/state.json` and its
+  `innovator-current-night-e3cb119-ascii` companion retained `c94b702…`; both had `ok=true`,
+  `errors=[]`, night≈.89, renderQuality=.60, practicalLights=23, dynamicLightActive=0, four assigned
+  headlights, glass=.58/.12/.35, puddle reflections=0 and transient active=0. The ASCII companion
+  reported mean_luma=27.4/near_black=47.1%; PNG Read was denied, and its preview was sparse/dark
+  with isolated bright regions. These are separate random-city captures, not matched A/B or visual,
+  semantic, audio or measured-performance certification.
 - Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
   blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
   `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,

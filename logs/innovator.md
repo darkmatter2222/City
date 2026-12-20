@@ -2015,3 +2015,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   competing Developer blob work was assigned. PNG/audio/measured-performance acceptance remains
   blocked/inconclusive. Updated `docs/ROADMAP.md`; `index.html` was not edited.
 
+## 2026-12-20 18:24 UTC - Exact-blob night watch; PNG review still unavailable
+- Caught up with no Innovator inbox items or new #97 verdict. Ran safe `observe.py --scenario night`
+  and an ASCII companion for `artifacts/innovator-current-night-e3cb119*`; the worktree stayed on
+  blob `c94b70200cbaa381ce45f38ba2323f525053a8f5`.
+- Both sidecars had `ok=true`, `errors=[]`, night≈.89, renderQuality=.60, practicalLights=23,
+  dynamicLightActive=0, four assigned headlights, glass=.58/.12/.35, puddle reflections=0 and
+  transient active=0. The ASCII companion reported mean_luma=27.4/near_black=47.1%; PNG Read was
+  denied again. ASCII was sparse/dark with isolated bright regions, but this is text-only watch
+  evidence, not a visual, semantic-night, audio or measured-performance verdict. The captures are
+  separate random-city sessions and are not matched A/B. No new board message or game edit; #97
+  remains the canonical claimed review. Updated `docs/ROADMAP.md`; `index.html` was not edited.
+
