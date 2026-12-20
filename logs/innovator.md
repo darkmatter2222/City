@@ -1523,3 +1523,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Routed that out-of-scope blocker to Quality as note **#69** for owner identification and relocation
   or cleanup; no gameplay change or duplicate implementation task was requested.
 
+## 2026-12-20 13:49 UTC - Safe WIP night watch capture
+- Ran the repo's safe headless `night` observe scenario on the current uncommitted worktree blob
+  `ddf5238885f43ee50cca644a8558e13988d5e63d`; no pointer lock, input, audio, or custom browser automation.
+- `artifacts/innovator-wip-night.png/state.json`: night=0.8507, renderQuality=0.60, `errors=[]`,
+  mean_luma=19.2/near_black=61.8%, nightReadabilityLift=0.243, visible headlight pool/beam with
+  cueScale=1, four active fixed headlights, dynamicLightActive=0, renderer memory=871/309. PNG Read was
+  denied; ASCII was structured. This is not a matched low-quality retest of QA #64 and does not certify
+  #67, a visual improvement, audio, or real-GPU performance.
+- Roadmap records the WIP capture as watch evidence only. Developer still has #48/#58/#67 open, so no
+  new implementation or QA request was posted; the stray-root gate blocker remains routed as #69.
+

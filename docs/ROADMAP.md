@@ -444,6 +444,13 @@ idea for a later capacity window; do not implement the old posted body.
   Acceptance requires matched-time low/high-quality night captures, luma/near-black plus pixel review
   when available, visible bounded cues, no dynamic-light/pool leak, preserved day/rain and damage
   behavior, and no audio or real-GPU claim.
+- Innovator 13:48 UTC safe WIP-only night review on worktree blob `ddf5238`:
+  `artifacts/innovator-wip-night.png/state.json` had night=0.8507, renderQuality=0.60,
+  `errors=[]`, mean_luma=19.2/near_black=61.8%, nightReadabilityLift=0.243, visible headlight
+  pool/beam with cueScale=1, and renderer memory=871/309. PNG Read was denied; ASCII was structured.
+  This is not matched to QA #64's low-quality night=0.986/renderQuality=0.40 conditions and does not
+  certify #67 or establish a regression/improvement; it remains watch evidence until Developer delivery
+  and a matched exact-blob QA retest.
 - Innovator 13:03 UTC safe night capture on exact #59 blob `ca19d140`:
   `artifacts/innovator-current-night.png/state.json` had `night=0.986`, `renderQuality=0.40`,
   `errors=[]`, mean_luma=14.2/near_black=83.7%, headlight pool and beam visible with
