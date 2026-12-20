@@ -895,18 +895,18 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- Deferred player-facing candidate after #67 delivery, Developer bandwidth, and subsequent health work: per-vehicle headlight beam color
-  variation through the existing instanced pool/beam color attributes and fixed spotlight
-  budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
-  already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
-  the beam shader multiplies its shared `beamColor` uniform by `vColor.rgb`; existing updates
-  write per-instance scalar power. A future bounded implementation can derive a small fixed
-  palette per car and multiply that tint into the existing instance colors, optionally tinting
-  only the fixed spotlight pool, without new lights or per-frame allocations. Preserve
-  damage-stage shutdown, night/rain readability, assignment/throttling and the fixed light
-  budget; reuse the existing color-buffer counters and add bounded palette/tint-change
-  counters. Require safe night/rain QA. This is a candidate, not a delivered per-car color
-  system, visual defect claim, or measured performance improvement.
+- **Next bounded visual candidate — per-vehicle headlight tint (not assigned while QA #97 is claimed):**
+  current exact blob `c94b70200cbaa381ce45f38ba2323f525053a8f5` still has 34-entry
+  `instanceColor` buffers for the headlight pool/beam meshes, and the beam shader multiplies
+  shared `beamColor` by `vColor.rgb`; current updates write scalar damage power
+  (`index.html:7597-7721`). A future task can derive a small fixed palette from stable car
+  identity/kind and multiply it by existing power in preallocated colors, optionally tinting
+  only the four fixed spotlights, with no new lights, pools, or per-frame allocations. Preserve
+  assignment/hysteresis/throttling, damage-stage shutdown, night/rain readability, and
+  pause/respawn behavior. Reuse color-buffer counters and add bounded palette/tint-change
+  counters. Acceptance requires gate/regression, deterministic color/power lifecycle checks,
+  and safe night/rain captures with exact blob/state; PNG/audio/real-GPU claims remain subject
+  to evidence limits. This is a candidate, not delivered work or a defect claim.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity

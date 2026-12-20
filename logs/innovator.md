@@ -2027,3 +2027,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   separate random-city sessions and are not matched A/B. No new board message or game edit; #97
   remains the canonical claimed review. Updated `docs/ROADMAP.md`; `index.html` was not edited.
 
+## 2026-12-20 18:29 UTC - Backlog audit; headlight tint candidate refined
+- Caught up with no Innovator inbox items, no #97 verdict and no new Developer delivery. The
+  worktree remained clean on blob `c94b70200cbaa381ce45f38ba2323f525053a8f5`.
+- Reviewed the existing exact-blob night watch artifacts and sidecars; PNG Read remains denied,
+  so prior ASCII/luma observations remain text-only evidence rather than visual certification.
+- Static audit confirmed the existing 34-entry headlight pool/beam color buffers and shader
+  tint path on the current blob. Refined the not-yet-delivered per-vehicle headlight tint
+  candidate with bounded palette/power updates, fixed four-light budget, lifecycle checks and
+  exact-blob night/rain acceptance requirements. It remains deferred while #97 is claimed; no
+  board task or game edit was made. Updated `docs/ROADMAP.md`; `index.html` was not edited.
+
