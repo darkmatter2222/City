@@ -141,7 +141,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    / blob `d4498b3` was a scoped functional PASS, with dynamic `trafficQueueKey` strings and a
    per-call closure found in the intersection yield/priority hot path. Developer delivered bug
    **#59** at game `f8554e3` / blob `ca19d140` using bounded numeric-coordinate fixed records;
-   do not duplicate that implementation. **QA #62 is claimed** on the exact target and now also
+   do not duplicate that implementation. **QA #62 is claimed** on the exact target; Innovator posted
+   a 13:08 UTC status check because no result/log has arrived. The request now also
    requests canonical #56 overlap/swept/cleanup probes, lock size/capacity/peak/overflows,
    linear-`find()` lookup/yield evidence, route/dead/parked release, and pause/respawn cleanup.
    Preserve the delivered collision math and scratch lifetimes, and keep historical exact #40
