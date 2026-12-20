@@ -865,3 +865,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   scoped diff checks passed; PNG visual, normal-browser audio and real-GPU performance
   remain unverified.
 
+## 2026-12-20 05:59 UTC - Prepared next allocation spec without posting
+- Catch-up found no new Innovator inbox messages or QA #43 result; #43 remains claimed,
+  #40 remains blocked by exact-blob drift and #48 remains a coordination note. Reviewed
+  the current traffic/contact hot paths read-only (`steerTraffic`, `trafficYield`,
+  `vehicleContactNormal`, `vehicleSweptContact` and `resolveVehicleContacts`).
+- Refined the roadmap's ready spec without posting a task: use module-scoped scratch
+  vectors or bounded records, fixed-capacity counters and no per-frame allocations;
+  preserve oriented SAT/swept math and mass-weighted impulses. Acceptance requires
+  forced-overlap and high-speed swept/impulse soaks, equivalent outcomes within
+  tolerance, finite transforms, bounded counters, gate/regression and pause/respawn
+  cleanup evidence. Did not assign it because it would change the shared index during
+  #43 verification. Gate and scoped diff checks passed; no game files were edited.
+

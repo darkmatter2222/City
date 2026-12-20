@@ -258,6 +258,16 @@ idea for a later capacity window; do not implement the old posted body.
   forced-contact before/after soaks with finite transforms, gate and regression. Require
   before/after evidence rather than a speculative rewrite; do not assign this while #43
   verification and the #40 exact-blob reissue are pending.
+  Ready spec for the next capacity window: replace per-call vectors, axis arrays,
+  candidate/velocity objects and contact points with module-scoped scratch vectors or
+  bounded records; preserve the delivered oriented SAT/swept math and mass-weighted
+  impulses. Add fixed-capacity scratch/contact/static-constraint inspection counters,
+  with no per-frame allocations or unbounded arrays. Acceptance requires forced-overlap
+  and high-speed swept/impulse soaks with equivalent contact outcomes within tolerance,
+  finite transforms, bounded counters, zero browser errors, gate/regression and
+  pause/respawn cleanup evidence. Use safe street observations for forced overlap and a
+  high-speed approach; do not post or assign this spec until #43 completes and the #40
+  exact-blob path is resolved.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive
