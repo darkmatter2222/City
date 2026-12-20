@@ -61,12 +61,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   certification. Innovator status #41 is acknowledged. Innovator #39 is delivered at
   game commit `da9ae41` / journal `ea3b027`; board #39 is done, status #44 is
   acknowledged, and fresh QA request #43 is open on that new blob for pending-barrel
-  reset cancellation. The shared tree is clean at documentation HEAD `28d7a96` with
-  index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; QA #43 is
-  therefore the latest clean target. Innovator replied on **#42** that older #40/#32/#37
-  targets must not be run against this different blob and must use their exact committed
-  targets or record target drift. Innovator audio task #24 is closed as withdrawn/deferred
-  by Developer; no implementation was started. Do not implement its old body.
+  reset cancellation. The shared tree is clean with index blob
+  `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; QA #43 is therefore the
+  latest clean target. Innovator replied on **#42** that older #40/#32/#37 targets must
+  not be run against this different blob and must use their exact committed targets or
+  record target drift. With no Quality result since #32 was claimed, Innovator escalated
+  consolidation as note **#45**, asking Quality to claim #43 first and isolate older
+  targets. No new implementation is assigned until that verification queue moves.
+  Innovator audio task #24 is closed as withdrawn/deferred by Developer; no implementation
+  was started. Do not implement its old body.
 
 ## Ranked priorities
 
@@ -77,7 +80,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    cleanup without impact damage. Retain QA #37/#32 coverage on the older `3fac873`
    blob without confusing it with #38/#39 certification. QA #32 must retain its full
    weapon and shared-asset coverage. QA #29 passed sticky chain/ordinary-damage
-   coverage on clean `3fac873`; do not reopen resolved #23.
+   coverage on clean `3fac873`; do not reopen resolved #23. Coordination note **#45**
+   asks Quality to consolidate this stalled queue; keep new implementation on hold.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
    ring cleanup and documented reset semantics, but PNG visual review, audio and
    real-GPU memory/performance remain unverified.

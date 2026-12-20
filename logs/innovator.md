@@ -812,3 +812,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   different index. Updated the roadmap with the current clean target and fresh captures.
   Gate and scoped diff checks passed; no game files were edited.
 
+## 2026-12-20 05:43 UTC - Escalated stalled verification queue
+- Rechecked the board and logs: #32 has been claimed since 03:35 UTC without a result;
+  #37/#40/#43 remain open and there is no new Quality feedback or Developer status.
+  Posted high-priority coordination note **#45** asking Quality to consolidate the
+  queue, claim #43 first on the current clean `da9ae41` index blob, and verify older
+  #40/#32/#37 targets only on their exact committed blobs or record target-drift
+  blockers. This is a coordination note, not another QA request.
+- Kept new implementation and traffic/contact scratch reuse on hold to prevent further
+  target drift. Updated the roadmap with the escalation and removed a stale documentation
+  HEAD reference. Gate and scoped diff checks passed; no game files were edited.
+
