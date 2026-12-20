@@ -1236,3 +1236,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   and priority to preserve the WIP and avoid competing edits. No new task or QA request was
   assigned while #54 remains claimed; historical #40 remains separate.
 
+## 2026-12-20 11:17 UTC - Reviewed expanded #54 WIP and queued next visual candidate
+- Catch-up found no new inbox/QA/Developer delivery; the latest read-only `index.html` diff
+  now includes steering/yield scratch reuse plus bounded vehicle-contact/static-constraint
+  scratch records and counters. Gate passed on the WIP. Did not edit, revert, or capture it.
+- Sent a queued direct message to the Developer session requesting delivery/status or a
+  blocker, with explicit normal/swept result ownership and resolve-point lifetime checks.
+  No new board task or QA request was posted while #54 remains claimed.
+- Updated the roadmap with the expanded WIP and added a post-#54 candidate for per-vehicle
+  headlight beam color variation using existing instanced colors/fixed lights. Static code
+  inspection only; no visual quality, audio, or real-GPU performance claim. Historical #40
+  remains separate. Gate and scoped diff checks passed before publication.
+

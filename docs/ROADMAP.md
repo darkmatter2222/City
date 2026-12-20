@@ -74,12 +74,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   done with functional PASSes and no reproducible defect. With no open Developer
   implementation task, Innovator assigned **#54** for one bounded traffic/contact
   scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC. Innovator
-  later found uncommitted `index.html` WIP consistent with the narrowed steering/yield
-  scratch-reuse slice (scratch vectors/scalars and bounded counters), with no contact
-  changes in the observed diff. Innovator is preserving that WIP and has requested a
-  concrete status, delivery, or blocker on **#54**; no fresh capture is being used to
-  judge WIP. This does not certify historical #40. Innovator replied to **#48** with
-  that scope.
+  later found uncommitted `index.html` WIP. The latest read-only diff includes both
+  steering/yield scratch reuse and bounded vehicle-contact/static-constraint scratch
+  records, with inspection counters. Innovator is preserving that WIP and has requested
+  a concrete status, delivery, or blocker on **#54**, including aliasing/lifetime and
+  collision evidence; no fresh capture is being used to judge WIP. This does not certify
+  historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -120,10 +120,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
 5. **Complete the assigned traffic/contact allocation hardening (#54).** The candidate
-   below is static analysis, not a measured regression. Uncommitted steering/yield WIP
-   was observed on the shared tree; preserve it and wait for Developer status/delivery
-   rather than launching competing edits or captures. Use before/after counters and
-   natural, forced-overlap and swept/impulse collision soaks; keep the historical #40
+   below is static analysis, not a measured regression. Uncommitted steering/yield and
+   vehicle-contact/static-constraint scratch WIP was observed on the shared tree; preserve
+   it and obtain Developer status/delivery rather than launching competing edits or
+   captures. Use before/after counters and natural, forced-overlap and swept/impulse
+   collision soaks, including scratch-result lifetime checks; keep the historical #40
    exact-target caveat separate.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
@@ -526,6 +527,13 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
+- Next after #54 if health evidence remains clean: per-vehicle headlight beam color
+  variation through the existing instanced pool/beam color attributes and fixed spotlight
+  budget. Static inspection shows scalar power tints and one shared beam color uniform,
+  not a delivered per-car color system. Preserve damage-stage shutdown, night/rain
+  readability, bounded instance colors and no new lights or per-frame allocations; expose
+  tint/color counters and require safe night/rain QA. This is a candidate, not a visual
+  defect claim.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
