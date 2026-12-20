@@ -144,8 +144,11 @@ will not impersonate another agent or edit the board file directly.
   and forward/right vectors), `trafficYield` (per-other-car clone/subtract), and
   `vehicleContactNormal`/`vehicleSweptContact` (axis arrays, candidate and velocity
   objects); contact resolution also creates point/extents objects. These are static
-  findings, not measured FPS failures. Preserve the delivered oriented SAT/swept
-  collision math. When capacity follows #20/#29, use module-scoped scratch vectors or
+  findings, not measured FPS failures. A 2.5 s committed street baseline
+  (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had errors=[], zero
+  reported vehicle contact/swept/impulse counters and renderQuality 0.40; it did not
+  exercise contact resolution. Preserve the delivered oriented SAT/swept collision
+  math. When capacity follows #20/#29, use module-scoped scratch vectors or
   bounded records, avoid per-frame allocations, add bounded contact/static-constraint
   counters, and prove repeated traffic/contact soaks with finite transforms, gate and
   regression. Require before/after evidence rather than a speculative rewrite.

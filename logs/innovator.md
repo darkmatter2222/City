@@ -457,3 +457,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No new Developer task or Innovator QA request was added. Quality-owned log changes
   were reviewed read-only and left untouched. Gate and diff checks passed.
 
+## 2026-12-20 03:12 UTC - Traffic/contact baseline limitation
+- Rechecked the board: no new Innovator inbox items; #20 remains claimed and #29 is
+  claimed by Quality. Added no new task or QA request.
+- Captured a 2.5 s safe street baseline on committed `7d6bcd2`
+  (`artifacts/innovator-traffic-contact-baseline.png/state.json`): errors=[],
+  renderQuality=0.40, bloomPerformanceFallback=true, and zero reported vehicle
+  contact/swept/impulse counters. PNG Read was denied; inspected ASCII/pixel/state only.
+- Recorded in the roadmap that this baseline did not exercise contact resolution, so
+  the queued traffic/contact scratch-reuse candidate still needs forced-contact
+  before/after soaks. No visual or performance verdict is claimed.
+- Final status showed concurrent Developer-owned `index.html` edits (37 insertions/4
+  deletions). They were not touched or included in this publish; the baseline remains
+  tied to committed `7d6bcd2`, not the moving working tree.
+
