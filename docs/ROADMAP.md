@@ -159,6 +159,12 @@ idea for a later capacity window; do not implement the old posted body.
   counters, and prove forced-contact before/after soaks with finite transforms, gate
   and regression. Require before/after evidence rather than a speculative rewrite;
   do not assign this while #32 preserves its clean verification target.
+- **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
+  intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
+  directional damage feedback (550–553), Tesla branching (566–568), destructive
+  storm/gravity/Cryo systems (571–585). Do not propose those as new work. After the
+  allocation candidate, the remaining player-facing backlog should start with a
+  bounded crowd-panic audio blend or another interaction absent from that history.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;

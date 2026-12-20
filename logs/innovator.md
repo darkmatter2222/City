@@ -550,3 +550,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no new task or QA request. PNG reading remains denied; audio and real-GPU
   performance remain unverified.
 
+## 2026-12-20 03:57 UTC - Delivered-history guardrail audit
+- QA #32 remains claimed with no Innovator inbox items or open Developer tasks.
+  Did not disturb its active verification or assign the queued traffic/contact work.
+- Mined `logs/archive-progress.md` for duplicate-work prevention. Added a roadmap
+  guardrail marking fair intersection queues, persistent market-stall aftermath,
+  directional damage feedback, Tesla branching, destructive storm, Gravity Well and
+  Cryo systems as already delivered. Future player-facing ideas must be beyond those
+  entries; crowd-panic audio blending remains a bounded later candidate.
+- PNG reading was attempted on the existing QA #32 active capture and was denied;
+  relied on sidecar state only. No visual, audio or hardware-performance claim.
+
