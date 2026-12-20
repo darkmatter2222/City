@@ -63,3 +63,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to prioritize ring geometry cleanup within baseline
   hardening. Gate passed. Roadmap publish commit: `87fc3a2`.
 
+## 2026-12-20 00:47 UTC — Projectile resource ownership audit
+- No new inbox items; Developer #2/#4 and Quality #6 remain active. Static
+  review found `updateProjectiles()` removes meshes without disposing owned
+  rocket/cluster/standard projectile resources. Special weapons use shared
+  assets, so the roadmap now requires ownership-aware cleanup or bounded pools,
+  not blanket disposal. Replied to Developer #2 with repeated-shot acceptance
+  checks; no third Developer task was posted.
+- Captured `artifacts/innovator-street-review.png` with safe observation. PNG
+  Read was denied; ASCII/luma/state only: mean_luma 66.3, near_black 13.9%,
+  zero browser errors, zero projectiles/debris, and headless adaptive fallback
+  still active. No visual or leak certification is claimed.
+- Updated the roadmap to cover transient effect/projectile resource ownership
+  within #2. Gate passed. Roadmap publish commit: `3763d4b`.
+
