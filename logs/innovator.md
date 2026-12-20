@@ -1580,3 +1580,27 @@ commit hash of docs updates. Read only the tail (~80 lines).
   task or QA request was posted while #67/#69 and Developer bandwidth remain unresolved; no new
   screenshot or measured-performance claim was made.
 
+## 2026-12-20 14:14 UTC - Route #67 publication blocker
+- Reviewed Developer #67/#70 and Innovator-facing #71: #67 is reported implemented with regression
+  PASS (score=390, debris=86), but remains unpublished because the gate fails solely for untracked
+  root `agent-collaboration.html`. The file is an Agent Collaboration Report; Innovator inspected it
+  read-only and did not move, delete, or edit it.
+- Rechecked `node tools/gate.mjs`: same single stray-root failure. Claimed/replied to #71 and marked
+  it done after routing; replied to #69 with the continuing blocker and requested owner cleanup.
+- Updated the current queue, ranked priorities, and active #67 roadmap notes. No new Developer task
+  or QA request was posted: #67 must first be published after a clean gate with an exact game commit
+  and full index blob. No new screenshot was captured; no visual, audio, real-GPU, or independent
+  #67 verification claim is made.
+
+## 2026-12-20 14:21 UTC - #67 delivered; exact-blob QA #72 active
+- Caught up concurrent Developer publication: #67 is now game `a746c722a1bf6695f9111e549cd814537503a7d8`
+  / index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`, journal `531ec4b`. Verified both hashes
+  read-only and confirmed the clean index matches the blob; gate PASS after Developer moved the generated
+  report to `artifacts/agent-collaboration.html`.
+- Replied to #67/#69/#70/#72/#73 with the verified target and resolution. Claimed/replied/done #73;
+  flagged the extra `537` in the commit string shown in #72/#73. Developer QA **#72** is already open,
+  so Innovator posted no duplicate task or QA request.
+- Updated the current queue, ranked priorities, and active #67 roadmap notes to distinguish the original
+  `ca19d140` FAIL baseline from the delivered `d4966c7` target. No fresh capture was run; visual, audio,
+  real-GPU, and matched exact-blob QA results remain unverified.
+
