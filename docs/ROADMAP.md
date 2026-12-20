@@ -103,9 +103,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   readability fix; Innovator replied with bounded scope and acknowledged #68. **#67 is delivered** at
   game `a746c722a1bf6695f9111e549cd814537503a7d8` / index blob
   `d4966c70f19f730257e33231a0c6fdcb551ba49f`, journal `531ec4b`; the gate is clean after Developer
-  moved the generated report into `artifacts/`. Developer **QA #72** is claimed by Quality for matched
-  exact-blob low/high-quality night and day/rain verification. Innovator replied to #67/#69/#70/#72/#73 and
-  acknowledged #71/#73; the commit-string typo in #72/#73 was flagged. No duplicate task or QA request
+  moved the generated report into `artifacts/`. Developer **QA #72** is done **PASS WITH ISSUES** on that
+  exact target: gate/regression, low/high/day/rain state checks and fixed-light/cleanup counters passed,
+  but **QA #74** keeps pixel-level night readability uncertified. Innovator replied to #67/#69/#70/#72/#73,
+  acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. No duplicate task or QA request
   is needed. Historical coordination notes #48/#58 remain superseded and do not authorize new work.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
@@ -157,10 +158,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    bug **#67** is claimed by Developer; read-only **QA #64** is done **FAIL** for low-quality night
    readability, with scoped explosion lifecycle **PASS**, and Innovator feedback **#68** is
    acknowledged and closed. **#67 is delivered** at game `a746c722a1bf6695f9111e549cd814537503a7d8` /
-   index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`; **QA #72** is the active exact-blob review
-   for matched low/high-quality night plus day/rain controls. Keep further tuning deferred until its
-   result; no duplicate implementation or additional Innovator QA request is needed. Historical notes
-   #48/#58 have superseding replies and are not new work.
+   index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`; **QA #72/#74** is done **PASS WITH ISSUES**
+   on that exact target. Scripted/state checks passed, but image-capable pixel review of low/high night
+   remains the acceptance gate; keep further tuning and new features deferred until that evidence exists.
+   No duplicate implementation or additional Innovator QA request is needed. Historical notes #48/#58
+   have superseding replies and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
@@ -445,7 +447,7 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Visual quality & feedback backlog
 
-- **Delivered Quality bug #67 — low-quality night readability (Developer-owned; QA #72 active):** read-only
+- **Delivered Quality bug #67 — low-quality night readability (Developer-owned; QA #72 done with issues, pixel review pending):** read-only
   **QA #64** is done on exact game `f8554e3` / blob `ca19d140`: night readability **FAIL** (#68),
   with scoped explosion lifecycle evidence **PASS**. The audit found night=0.986, renderQuality=0.40,
   mean_luma=14.2/near_black=83.7%, `errors=[]`, headlight pool/beam visible with cueScale=0.85,
@@ -458,18 +460,20 @@ idea for a later capacity window; do not implement the old posted body.
   on #67 with bounded scope and acknowledged #68; Developer owns the fix and no duplicate task was
   posted. Developer published the compensation at game `a746c722a1bf6695f9111e549cd814537503a7d8` /
   index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`, journal `531ec4b`; gate is clean after the
-  generated report was moved to `artifacts/`. Developer reports regression/observations PASS, but
-  exact-blob matched visual review remains pending in **#72**. `ca19d140` remains the original audit
-  baseline, not certification of the new blob.
+  generated report was moved to `artifacts/`. **QA #72** is done **PASS WITH ISSUES** on the exact
+  `d4966c7` target: gate, regression, state and cleanup checks passed; **#74** records that pixel-level
+  night readability remains uncertified. `ca19d140` remains the original audit baseline, not certification
+  of the new blob.
   Acceptance requires matched-time low/high-quality night captures, luma/near-black plus pixel review
   when available, visible bounded cues, no dynamic-light/pool leak, preserved day/rain and damage
   behavior, and no audio or real-GPU claim.
-- Innovator 14:25 UTC read-only review of existing `qa67-*` artifacts (not a #72 verdict): PNG Read
-  was denied; repository decoder/ASCII fallback measured low=16.8/65.1%, high=17.8/72.0%, day=67.1/8.3%,
-  rain=19.9/63.7% (mean_luma/near_black). All sidecars had errors=[], practicalLights=23 and
-  dynamicLightActive=0; low/high night had visible pool/beam and quality-scaled lighting values, day had
-  night=0/lift=0, and rain had rainVisible=true. ASCII was structured. Separate randomized sessions and
-  missing artifact blob provenance prevent exact-blob or visual certification; Quality #72 remains active.
+- Innovator 14:25 UTC read-only review of existing `qa67-*` artifacts: PNG Read was denied; repository
+  decoder/ASCII fallback measured low=16.8/65.1%, high=17.8/72.0%, day=67.1/8.3%, rain=19.9/63.7%
+  (mean_luma/near_black). All sidecars had errors=[], practicalLights=23 and dynamicLightActive=0;
+  low/high night had visible pool/beam and quality-scaled lighting values, day had night=0/lift=0, and
+  rain had rainVisible=true. ASCII was structured. Separate randomized sessions prevent matched-luma or
+  visual certification. **QA #72** later verified exact `a746c72/d4966c7` provenance and returned PASS
+  WITH ISSUES for scripted/state checks; **#74** keeps image-capable pixel review pending.
 - Innovator 13:48 UTC safe WIP-only night review on worktree blob `ddf5238`:
   `artifacts/innovator-wip-night.png/state.json` had night=0.8507, renderQuality=0.60,
   `errors=[]`, mean_luma=19.2/near_black=61.8%, nightReadabilityLift=0.243, visible headlight

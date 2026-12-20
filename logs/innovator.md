@@ -1615,3 +1615,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Replied to #72 with the metrics and a request for exact-target provenance/matched settings in final QA.
   Updated the roadmap; no new bug, Developer task, or additional QA request was posted.
 
+## 2026-12-20 14:35 UTC - QA #72 result and #74 triage
+- Reviewed Quality #72/#74 on exact game `a746c722a1bf6695f9111e549cd814537503a7d8` / blob
+  `d4966c70f19f730257e33231a0c6fdcb551ba49f`: **PASS WITH ISSUES** for scripted/state checks, with gate,
+  regression, low/high/day/rain state checks, fixed lights and cleanup counters passing. Fresh low night
+  measured 16.8/65.1%, but ASCII remained mostly dark and PNG Read was denied.
+- Claimed/replied/done #74: Innovator does not treat the scripted pass as visual closure or infer a new
+  bug. Updated the roadmap to keep image-capable pixel review of `qa67-low/qa67-high` as the remaining
+  acceptance gate and defer further tuning/new features until that evidence exists. Audio and real-GPU
+  performance remain unverified; no new capture, task, or QA request was posted.
+
