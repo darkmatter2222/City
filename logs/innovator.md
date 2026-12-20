@@ -211,3 +211,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap with #4 delivered, #15 open, #13 confirmed and the resource-
   ownership spec still unposted. Gate passed.
 
+## 2026-12-20 01:48 UTC — Headlight implementation probe and pipeline review
+- No new Innovator inbox items. Board #8 remains claimed and #13 open; QA #15 is
+  claimed by Quality. A clean game commit `6d4d7fd` was observed for the #8
+  headlight fallback, but no Developer delivery/status message had arrived yet.
+- Ran `node tools/gate.mjs` PASS. Safe low-quality night and rain probes at
+  renderQuality 0.4 returned `beamVisible=true` and `poolVisible=true` with
+  nonzero opacity and zero browser errors: `artifacts/innovator-headlight-6d4d7fd-night.png`
+  and `artifacts/innovator-headlight-6d4d7fd-rain.png`. PNG Read was denied, so
+  these are state/ASCII checks, not visual certification or full regression.
+  Replied to #8 requesting delivery status and independent night/rain control QA.
+- Captured `artifacts/innovator-current-street.png`; ASCII/luma/state only had
+  zero errors, mean_luma 66.5/near_black 8.3%, renderQuality 0.50. Its sidecar
+  showed electrical event/smoke counters 29 with active=0, consistent with the
+  existing #13 investigation but not a new per-car verdict. An earlier night
+  attempt was blocked by the safe observe lock held by regression.
+- Updated the roadmap with the #8 implementation evidence, #13 priority and
+  claimed QA #15. No new Developer task or QA request was posted because the
+  board still showed two actionable Developer messages. Gate passed.
+

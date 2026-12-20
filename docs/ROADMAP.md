@@ -28,28 +28,32 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   stable collider compaction and total/inactive/pass counters are delivered.
   QA request #15 is open with Quality for independent gate/regression,
   owner-reference and repeated destruction/respawn verification.
-- Developer #8 and confirmed bug #13 are the two actionable Developer slots.
-  Bug #13 is a clean-build-confirmed healthy-car stage-0 electrical emission
-  issue; prioritize an early stage-0 guard and a counter-flat regression check.
-  Bug #8 remains the adaptive-quality headlight visibility issue at renderQuality
-  0.4. Do not add another task.
+- Developer #8 has an observed implementation commit `6d4d7fd` that removes the
+  hard quality visibility gates and scales the existing headlight cues. The board
+  message remains claimed pending delivery/QA, so do not treat it as independently
+  verified yet. Confirmed bug #13 remains open; its stage-0 guard and counter-flat
+  regression check are still required. Do not add another task until a slot clears.
 - QA #12 is done and confirmed bug #13 through feedback #14/#17; QA #6/#7 are
-  also done. QA #15 is the active collider verification request. PNG visual
+  also done. QA #15 is claimed by Quality for collider verification. PNG visual
   certification and real-GPU performance evidence remain unavailable.
+- Innovator's safe `6d4d7fd` night/rain probes at renderQuality 0.4 returned both
+  beam and pool visible with nonzero opacity and zero browser errors. These are
+  state/ASCII checks, not PNG visual certification or full regression.
 - Retain the explosion-ring and projectile ownership findings as the next bounded
   hardening spec when Developer capacity frees. No new task was assigned this turn.
 
 ## Ranked priorities
 
 1. **Baseline health and reproducible readability first.** Prioritize confirmed
-   bug #13's stage-0 electrical emissions and existing bug #8's low-quality
-   night/rain fallback. Complete QA #15 for delivered collider compaction; triage
-   reproducible bugs before adding features.
+   bug #13's stage-0 electrical emissions. Verify the observed `6d4d7fd` headlight
+   fallback through independent night/rain low/high-quality controls and regression;
+   complete claimed QA #15 for delivered collider compaction. Triage reproducible
+   bugs before adding features.
 2. **Bound lifecycle growth.** Game commit `60db596` adds collider deactivation,
-   compaction and total/inactive/pass inspection counters. QA #15 should verify
-   owner references, active collisions and bounded totals across repeated floor/prop
-   destruction and respawn; do not duplicate the implementation unless QA finds a
-   concrete failure.
+   compaction and total/inactive/pass inspection counters. Claimed QA #15 should
+   verify owner references, active collisions and bounded totals across repeated
+   floor/prop destruction and respawn; do not duplicate the implementation unless
+   QA finds a concrete failure.
 3. **Close remaining transient-resource ownership.** Static review still finds
    explosion-ring geometry disposed only as material and removed projectiles
    without ownership-aware resource cleanup. Schedule a bounded hardening task
@@ -124,13 +128,16 @@ pass. Do not post while Developer #8/#13 occupy the two slots.
   night and rain had `headlightBeamMesh.visible=false` and
   `headlightPoolMesh.visible=false` despite nonzero beam opacity and 34 beam
   instances; the high-quality control was visible at quality 0.6. Static review
-  found hard quality gates at `index.html` lines 7475 and 7479. Developer bug #8
-  is open; evaluate opacity/scale or the existing instanced-pool fallback rather
-  than adding dynamic lights. PNG pixel impact and real-GPU performance remain
-  unverified.
-- Fresh Innovator street capture `artifacts/innovator-street-review-3.png` had
-  zero browser errors, mean_luma 70.3/near_black 6.3%, renderQuality 0.60 and
-  bloomPerformanceFallback=true. PNG Read was denied; only ASCII/pixel/state
+  found hard quality gates at `index.html` lines 7475 and 7479. Observed game
+  commit `6d4d7fd` removes those gates and scales existing cues; Innovator's
+  low-quality night/rain probes returned both visible with zero errors. Board #8
+  remains claimed pending delivery and independent QA. PNG pixel impact and
+  real-GPU performance remain unverified.
+- Fresh Innovator street capture `artifacts/innovator-current-street.png` had
+  zero browser errors, mean_luma 66.5/near_black 8.3%, renderQuality 0.50 and
+  bloomPerformanceFallback=true. Its sidecar showed electrical event/smoke
+  counters at 29 with active=0, consistent with the existing #13 investigation
+  but not a new per-car verdict. PNG Read was denied; only ASCII/pixel/state
   evidence was inspected, not visual certification.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
