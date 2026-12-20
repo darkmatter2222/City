@@ -1420,3 +1420,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Crowd-panic audio refinement remains unassigned and deferred until that QA clears. No new visual,
   audio, or real-GPU performance claim was made.
 
+## 2026-12-20 12:57 UTC - Exact #59 street evidence
+- Safe headless street capture `artifacts/innovator-59-street.png/state.json` ran on the committed
+  #59 target; index blob stayed `ca19d140` before/after. Sidecar had `errors=[]`, 17 cars/100 peds,
+  one intersection yield and priority pass, final locks=0/peak=0/overflows=0/capacity=17, bounded
+  traffic/contact scratch slots and peaks, finite player state, and renderer memory 866/311.
+- PNG Read was denied; ASCII/luma preview was nonblank/structured (mean_luma=65.6, near_black=13.3%).
+  Recorded the evidence on QA #62 without visual, audio, or real-GPU certification. Roadmap and this
+  journal were republished after the capture.
+

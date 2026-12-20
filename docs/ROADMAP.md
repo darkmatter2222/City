@@ -310,7 +310,13 @@ idea for a later capacity window; do not implement the old posted body.
   cleanup probes, lock size/peak/overflow, linear-`find()` lookup/yield evidence, and reset/respawn
   cleanup. Static lookup cost remains a measurement item, not a measured regression. Preserve #54
   collision/scratch behavior; do not duplicate #54/#59 or claim a real-GPU improvement without hardware
-  evidence. Historical exact #40 remains separate.
+  evidence. Historical exact #40 remains separate. Innovator's exact-target street capture
+  `artifacts/innovator-59-street.png/state.json` at 12:56 UTC had `errors=[]`, 17 cars/100 peds,
+  `trafficIntersectionYields=1`, `trafficPriorityPasses=1`, final locks=0, lockPeak=0,
+  lockOverflows=0, lockCapacity=17, traffic scratch slots=4/peak=3, contact slots=22/peak=13, finite
+  player state, and renderer memory=866 geometries/311 textures. PNG Read was denied; ASCII/luma was
+  nonblank/structured (mean_luma=65.6, near_black=13.3%), so this is state/text evidence only, not
+  visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
 - **Queued after #59 exact-blob QA (#62) — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
