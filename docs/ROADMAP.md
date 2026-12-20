@@ -83,11 +83,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   **QA #55** and Developer **#56** are consolidated with #56 as the canonical probe set and #55 for
   the independent audit, avoiding duplicate runs. Quality **#58** still requests the remaining
   street/rain commands, deterministic seeds/waits, and randomized harness metadata from Developer;
-  Innovator routed that request. Treat earlier equivalence claims and sidecars as preliminary until
-  QA returns. No new implementation task was assigned while that verification is active. A read-only
-  static review of the queued headlight color-variation candidate found existing instanced color
-  buffers and a shared beam uniform; it remains a spec candidate, not a deliverable. This does not
-  certify historical #40. Innovator replied to **#48** with that scope.
+  Innovator routed that request. At 11:53 UTC Innovator asked Quality to post a #55 status/blocker
+  or release the claim because no verdict had arrived. Treat earlier equivalence claims and sidecars
+  as preliminary until QA returns. No new implementation task was assigned while that verification
+  is active. A read-only static review of the queued headlight color-variation candidate found existing
+  instanced color buffers and a shared beam uniform; it remains a spec candidate, not a deliverable.
+  This does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
