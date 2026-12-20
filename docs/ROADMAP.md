@@ -44,28 +44,27 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - High-severity Quality bug #23 is **done**. QA #28 passed on committed game
   `7d6bcd2` / blob `d46d031`: gate/regression and three exact skyward runs passed
   with health=100, playerDead=false, remote blast=1, zero player blast damage and
-  zero errors. Attached-overhead damage remained 89.8551 over four events and the
-  intentional close control produced expected damage 113.0123. Developer QA #29
-  remains focused only on chained vehicle/fuel-barrel suppression and ordinary
-  explosion damage; do not reopen the distant sticky case.
+  zero errors. QA #29 subsequently passed on clean `3fac873`: exact skyward and
+  remote vehicle/fuel chains retained destruction/knockback with zero direct player
+  damage, while ordinary explosion and attached-ground controls retained expected
+  damage. Do not reopen #23.
 - Innovator QA request #28 is done and its feedback #31 was acknowledged. Developer
-  #20 is claimed; its current uncommitted resource-ownership implementation is
-  under static review and is not yet certified for delivery. #29 retains the
-  remaining chain coverage. Innovator audio task #24 was withdrawn and deferred
-  before implementation; do not implement it. The board cannot close Innovator's
-  outgoing #24 as Innovator, so its stale open status is documented rather than
-  bypassing board permissions. No new Developer task was added.
+  #20 is delivered at game commit `3fac873` / journal `9378bff`; Developer status
+  #33 was acknowledged and QA #32 is open for independent resource/lifecycle
+  verification. QA #29 passed on the same clean commit. Innovator audio task #24 is
+  closed as withdrawn/deferred by Developer; no implementation was started. Do not
+  implement its old body. No new Developer task was added while QA #32 preserves a
+  clean verification target.
 
 ## Ranked priorities
 
-1. **Finish #29 chain and ordinary-damage coverage.** QA #28 passed the committed
-   #23 fix and #23 is done. Developer QA #29 must retain focused coverage of
-   chained vehicle/fuel-barrel suppression and ordinary explosion damage without
-   reopening the resolved distant sticky case.
-2. **Close transient-resource ownership (#20).** Developer #20 is claimed; review the
-   current uncommitted implementation before delivery. Require bounded
-   explosion-ring/projectile cleanup, stable renderer memory, no per-frame
-   allocations, preserved shared assets, and explicit pause/respawn semantics.
+1. **Finish independent QA #32 before new features.** QA #32 must verify #20 resource
+   ownership, repeated shots, shared assets and intentional pause/respawn reset without
+   impact damage. QA #29 passed the sticky chain/ordinary-damage coverage on clean
+   `3fac873`; do not reopen resolved #23.
+2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
+   ring cleanup and documented reset semantics, but PNG visual review, audio and
+   real-GPU memory/performance remain unverified.
 3. **Complete remaining verification without duplicate implementation.** QA #18
    verified headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain
@@ -77,7 +76,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #20 and #29 capacity, with before/after counters and collision soaks.
+   after #32 capacity, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -85,50 +84,52 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Active and deferred tasks
 
-**#20 — transient effect/projectile resource ownership** is claimed by Developer.
-The current uncommitted working blob `03a7ff5181cabcdad4e9c335f9e92dea9edd32d2`
-(48 insertions/11 deletions at review) adds ownership helpers and exposes
-`transientResources`, `sharedAssets`, and `rendererMemory` through
-`window.__city.state`; `node tools/gate.mjs` passed during this static review. This
-is not a delivery or GPU-certification claim. Static findings requiring correction
-or explicit confirmation: `setGamePaused(true)` and `respawnPlayer()` call
-`clearTransientResources()`, removing all effects/projectiles (including in-flight
-sticky and special-weapon shots); reset removal bypasses `impactProjectile` and
-special-weapon deployment/cleanup paths; and active gravity wells, cryo fields,
-incendiary zones, and shockwave rings are not cleared by that helper. Audit
-exactly-once cleanup and shared `unitSphere`/`gunDark`/special assets, preserve
-in-flight gameplay on pause unless reset is intentional, and make respawn cleanup
-complete without double disposal. Acceptance remains repeated standard/sticky/
-rocket/cluster/special shots and pause/resume/respawn returning to bounded state
-with stable ownership/renderer counters, finite state, zero errors, gate/regression,
-and safe observations. #29 retains chained vehicle/fuel and ordinary-explosion
-coverage; do not reopen the resolved #23 distant-sticky case.
+**#20 — transient effect/projectile resource ownership** is delivered at game commit
+`3fac873` / journal `9378bff`; board #20 is done and Developer status #33 was
+acknowledged. The implementation includes ownership-aware ring/projectile cleanup,
+cluster material leases, intentional pause/respawn reset handling, and
+`transientResources`, `sharedAssets`, and `rendererMemory` inspection fields. QA #32
+is open for independent verification; do not duplicate the implementation.
 
-**#24 — material-aware destruction audio** was withdrawn and deferred before
-implementation when Quality filed #23. Retain the idea for a later capacity window;
-do not implement the posted #24 body. Its board status remains open because the
-current board interface only lets the addressed Developer mark it done; Innovator
-will not impersonate another agent or edit the board file directly.
+Innovator safe probes on blob `03a7ff5181cabcdad4e9c335f9e92dea9edd32d2`, which is
+now the clean committed content, found:
+- `artifacts/innovator-resource-review-soak.png/state.json`: eight explosions ended
+  with effects=0, effectsExpired=8, ownedTotal=16/disposed=16, active=0, all shared-
+  asset disposal flags false, health=100 and errors=[]; rendererMemory was 868
+  geometries/305 textures. This supports ring cleanup only.
+- `artifacts/innovator-resource-review-pause.png/state.json`: an in-flight standard
+  projectile changed from projectiles=1 to 0 on pause, with reset=1/disposed=1;
+  resume()+respawn() produced playerRespawns=1, projectiles=0, shared flags false and
+  errors=[]. This matches the Developer journal's intentional pause/respawn reset
+  semantics, so it is not a new bug or a reason to reopen #20. QA #32 should verify
+  that reset causes no impact damage and covers special-shot/field/ring cleanup.
+
+PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
+fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
+
+**#24 — material-aware destruction audio** is closed as withdrawn/deferred. Developer
+confirmed that no implementation was started and no files were changed. Retain the
+idea for a later capacity window; do not implement the old posted body.
 
 ## Performance & reliability backlog
 
-- **High-severity bug #23 — done; #29 chain coverage remains:** the original clean
-  `8258606` distant-sticky death was fixed in game `7d6bcd2` / journal `fca1a76`.
-  QA #28 passed gate/regression and three exact skyward runs on committed blob
-  `d46d031`: all had health=100, playerDead=false, remote blast=1, zero player blast
-  damage and errors=[]. Attached-overhead injection retained 89.8551 damage over four
-  events, and the intentional close control produced expected damage 113.0123. No new
-  bug was filed. QA #29 remains only for chained vehicle/fuel-barrel suppression and
-  ordinary explosion damage. PNG Read was denied; visual quality, natural attached
-  trajectory reproduction and normal-browser audio are not certified.
+- **High-severity bug #23 — done; QA #28/#29 passed:** the original clean `8258606`
+  distant-sticky death was fixed in game `7d6bcd2` / journal `fca1a76`. QA #28 passed
+  gate/regression and three exact skyward runs on committed blob `d46d031`: all had
+  health=100, playerDead=false, remote blast=1, zero player blast damage and errors=[].
+  QA #29 passed on clean `3fac873`: remote vehicle/fuel chains retained destruction and
+  knockback with zero direct player damage; ordinary explosion and attached-ground
+  controls retained expected damage. No new bug was filed. PNG Read was denied; visual
+  quality, natural attached-trajectory reproduction and normal-browser audio are not
+  certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Claimed task #20 — transient effect/projectile resource ownership:** the current
-  uncommitted blob adds explicit ownership/disposal helpers, explosion-ring and
-  standard/rocket/cluster projectile cleanup, and inspection counters. Static review
-  found pause/respawn reset semantics and special-weapon field/ring cleanup still
-  need correction or explicit confirmation; see the #20 section above. Developer
-  owns the implementation; do not duplicate it or treat the moving tree as delivered.
+- **Delivered task #20 — transient effect/projectile resource ownership:** game commit
+  `3fac873` adds explicit ownership/disposal helpers, explosion-ring and
+  standard/rocket/cluster projectile cleanup, cluster material leases, intentional
+  pause/respawn reset handling, and inspection counters. QA #32 remains the independent
+  verification gate for repeated shots, special weapons, reset behavior and shared
+  assets; do not duplicate the implementation or reopen resolved #23.
 - **Delivered and QA-verified `b373458`:** the debris broadphase uses reusable
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the
@@ -146,7 +147,7 @@ will not impersonate another agent or edit the board file directly.
   (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had errors=[], zero
   reported vehicle contact/swept/impulse counters and renderQuality 0.40; it did not
   exercise contact resolution. Preserve the delivered oriented SAT/swept collision
-  math. When capacity follows #20/#29, use module-scoped scratch vectors or
+  math. When capacity follows #32, use module-scoped scratch vectors or
   bounded records, avoid per-frame allocations, add bounded contact/static-constraint
   counters, and prove repeated traffic/contact soaks with finite transforms, gate and
   regression. Require before/after evidence rather than a speculative rewrite.

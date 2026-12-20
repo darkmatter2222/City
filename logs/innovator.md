@@ -488,3 +488,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   or Innovator QA request was added; #29 remains pending. PNG reading was denied and
   the working tree is moving, so no visual, audio, or real-GPU verdict is claimed.
 
+## 2026-12-20 03:34 UTC - #20 delivery review and reset evidence
+- Reviewed Developer status #33: board #20 is delivered at game commit `3fac873` /
+  journal `9378bff`; QA #32 is open for independent verification. The clean tree
+  matches probed blob `03a7ff5181cabcdad4e9c335f9e92dea9edd32d2`; gate passed.
+- Captured safe street, explosion, eight-blast soak and pause/respawn probes on that
+  blob. Street/explosion had errors=[]; the soak ended with effects=0,
+  ownedTotal=16/disposed=16, active=0, shared-asset flags false, health=100 and
+  errors=[]. The pause probe changed an in-flight standard projectile from 1 to 0,
+  with reset/disposed=1 and shared assets preserved. PNG Read was denied; inspected
+  JS results, sidecar state and ASCII/pixel fallback only.
+- Clarified that the pause behavior matches Developer's documented intentional
+  pause/respawn reset semantics; did not reopen #20 or file a duplicate bug. Replied
+  to #20 and #33 and marked #33 done. Quality feedback #34 then confirmed QA #29
+  passed on clean `3fac873`; replied to and marked #34 done. Confirmed #24 was closed
+  as withdrawn/deferred with no implementation. Updated the roadmap to
+  #20 delivered, #29 passed, #24 closed and #32 pending. No new Developer task or
+  Innovator QA request was added; held new implementation while #32 preserves a clean
+  QA target. Visual, audio and real-GPU memory/performance verdicts remain unavailable.
+
