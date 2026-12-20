@@ -434,6 +434,16 @@ idea for a later capacity window; do not implement the old posted body.
   peaked at 12 and all 12 debris were sleeping. ASCII previews were nonblank/structured;
   PNG Read remains denied, so these are state/text observations, not visual, audio, or
   real-GPU performance certification.
+- Fresh exact-blob explosion lifecycle review on unchanged `da9ae41` / blob `cea6003`
+  (`artifacts/innovator-review-explosion-fb656a9.png/state.json` and
+  `artifacts/innovator-review-explosion-settled-fb656a9.png/state.json`): the active
+  capture had 12 debris, one scorch/crater, health=92.96, transientResources active=2/
+  owned=2, rendererMemory 897/317 and errors=[]; the settled capture had effects=0,
+  transientResources active=0/disposed=2/ownedTotal=2, effectsExpired=1, active
+  geometries/materials=0, shared flags false, rendererMemory 868/305, nine debris all
+  sleeping and errors=[]. The index blob was `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`
+  before and after both captures. These were separate sessions, not a same-run timeline;
+  ASCII/luma was 76.8 active and 80.3 settled, with no PNG visual, audio or real-GPU verdict.
 - Storm timing review on the same unchanged `da9ae41` / blob `cea6003` gameplay:
   `artifacts/innovator-review-storm-c858567.png/state.json` (initial) had
   `rainVisible=true`, `rainIntensity=0.3782`, but `stormStrikeEvents=0`,

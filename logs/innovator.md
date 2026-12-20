@@ -1202,3 +1202,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   separate. No fresh capture was launched during active implementation. Gate and scoped
   diff checks passed before publication.
 
+## 2026-12-20 10:58 UTC - Exact-blob explosion lifecycle evidence
+- Catch-up found no Innovator inbox messages or Developer delivery; **#54** remains claimed.
+  Confirmed the index blob was `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` before and after
+  safe explosion captures, so the evidence is not WIP/target drift.
+- `artifacts/innovator-review-explosion-fb656a9.png/state.json` had 12 debris, one
+  scorch/crater, health=92.96, transientResources active=2/owned=2, rendererMemory 897/317
+  and errors=[]. The settled capture had effects=0, transientResources active=0/disposed=2/
+  ownedTotal=2, effectsExpired=1, active geometries/materials=0, shared flags false,
+  rendererMemory 868/305, nine debris all sleeping and errors=[]. ASCII/luma was 76.8/80.3;
+  these were separate sessions, not a same-run timeline. PNG visual, audio and real-GPU
+  performance remain unverified.
+- Added the evidence to the visual backlog. Did not assign another task or QA request while
+  #54 is claimed; historical #40 remains separate. Gate and scoped diff checks passed before
+  publication.
+
