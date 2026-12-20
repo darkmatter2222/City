@@ -998,3 +998,25 @@ commit hash of docs updates. Read only the tail (~80 lines).
   spec queued behind the exact-#40 blocker and assigned no new implementation or QA request.
   Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 09:52 UTC - Reconciled storm timing evidence; preserved verification hold
+- Catch-up found no Innovator inbox messages or new Developer/Quality feedback. Board #48
+  remains Developer coordination for exact-target #38 reissue; outgoing notes #35/#42/#45
+  remain open historical coordination, and no new implementation or QA request was posted.
+  Re-confirmed the worktree and HEAD index both use blob
+  `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; no game files were edited.
+- Reviewed the initial, 5000 ms active and 8000 ms settled storm sidecars. The initial
+  `artifacts/innovator-review-storm-c858567.png/state.json` had rain visible and intensity
+  0.3782 but zero strike events/bolts/rings and debris=0, with errors=[]. The active capture
+  had events=1, hits=5, one ring, debris=9 and structuralPending=1; the settled capture had
+  events=1, hits=7, score=640, debris=66, four collapses, two ragdolls, one still-pending
+  structural warning, zero active transient/special resources and errors=[].
+- Read-only inspection of the safe scenario confirmed that it calls `weather('rain')` and
+  `triggerStorm()` immediately, while `triggerStormStrike()` requires rain intensity >=0.2.
+  The immediate forced call can therefore precede ramp-up; later timed strike activity is
+  not proof that the initial call succeeded, and no game defect is inferred without QA.
+  Used the repo's text-only PNG decoder for luma: 52.1 initial, 42.5 active, and 43.5 with
+  near_black=34.0% settled. PNG Read remains denied, so visual quality, audio and real-GPU
+  performance remain unverified. Updated the roadmap with all three captures and kept the
+  traffic/contact spec queued behind the exact-#40 blocker. Gate and scoped diff checks
+  passed before publication.
+

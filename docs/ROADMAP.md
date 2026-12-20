@@ -103,8 +103,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    concrete collider failure should reopen that implementation.
 4. **Visual evidence before visual changes.** Inspect title, street, rain, night,
    explosion and incendiary captures for artifacts, readability and pool/light
-   growth. PNG reading was blocked in the Innovator harness; ASCII/pixel stats
-   are evidence only, not visual certification.
+   growth. The storm sequence is a timing review, not a confirmed defect: the
+   immediate forced-trigger capture had zero strikes, while later timed captures
+   recorded strike and destruction activity. PNG reading was blocked in the
+   Innovator harness; ASCII/pixel stats are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
    after exact-#40 capacity is available, with before/after counters and collision soaks.
@@ -405,6 +407,24 @@ idea for a later capacity window; do not implement the old posted body.
   peaked at 12 and all 12 debris were sleeping. ASCII previews were nonblank/structured;
   PNG Read remains denied, so these are state/text observations, not visual, audio, or
   real-GPU performance certification.
+- Storm timing review on the same unchanged `da9ae41` / blob `cea6003` gameplay:
+  `artifacts/innovator-review-storm-c858567.png/state.json` (initial) had
+  `rainVisible=true`, `rainIntensity=0.3782`, but `stormStrikeEvents=0`,
+  `stormBoltCount=0`, `stormRingCount=0`, debris=0 and `errors=[]`. The scenario
+  calls `weather('rain')` and `triggerStorm()` immediately; `triggerStormStrike()`
+  requires rain intensity at least 0.2, so that immediate call can precede rain
+  ramp-up. This is not bolt coverage and does not establish a game defect.
+  `artifacts/innovator-review-storm-active-c858567.png/state.json` (5000 ms) had
+  `stormStrikeEvents=1`, `stormStrikeHits=5`, `stormRingCount=1`, debris=9,
+  structuralPending=1, renderQuality=0.35/scale=0.55 and `errors=[]`.
+  `artifacts/innovator-review-storm-settled-c858567.png/state.json` (8000 ms) had
+  `stormStrikeEvents=1`, `stormStrikeHits=7`, bolt/ring counts=0, score=640,
+  debris=66, structuralCollapses=4, ragdolls=2, structuralPending=1,
+  transient/special active=0, dynamicLightActive=0, rendererMemory 841/297 and
+  `errors=[]`. Later captures record subsequent strike activity; they do not prove
+  that the initial forced call succeeded. Text-only luma was 52.1 initial, 42.5
+  active, and 43.5/near_black=34.0% settled. PNG Read remains denied; no visual,
+  audio, or real-GPU performance verdict is claimed.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
