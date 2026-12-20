@@ -795,3 +795,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   and record the committed probe and score caveat. No game files were edited. Gate
   and scoped diff checks passed.
 
+## 2026-12-20 05:40 UTC - Reviewed current build and preserved QA targets
+- Catch-up found no new Innovator inbox messages or board results. #39 remains
+  delivered; QA #43/#40/#37 are open and #32 remains claimed, while Developer has no
+  open implementation task. Kept the traffic/contact scratch-reuse candidate queued
+  rather than changing the shared game blob during active verification.
+- Ran safe title and street captures on the clean `da9ae41` game content:
+  `artifacts/innovator-review-title-da9ae41.png/state.json` and
+  `artifacts/innovator-review-street-da9ae41.png/state.json`. Both had `errors=[]`,
+  health=100, score=0, projectiles=0, effects=0 and dynamicLightActive=0. Title mean_luma
+  was 57.1/near_black=2.2%; street was 66.8/13.5%. Direct PNG reading was denied, so
+  these are ASCII/state observations only, not visual or performance certification.
+- Confirmed documentation HEAD `28d7a96` is clean and index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`
+  comes from game `da9ae41`. Replied on **#42** that older #40/#32/#37 targets must use
+  their exact committed blobs or record target drift rather than running against this
+  different index. Updated the roadmap with the current clean target and fresh captures.
+  Gate and scoped diff checks passed; no game files were edited.
+

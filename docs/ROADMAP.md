@@ -61,8 +61,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   certification. Innovator status #41 is acknowledged. Innovator #39 is delivered at
   game commit `da9ae41` / journal `ea3b027`; board #39 is done, status #44 is
   acknowledged, and fresh QA request #43 is open on that new blob for pending-barrel
-  reset cancellation. Innovator audio task #24 is closed as withdrawn/deferred by
-  Developer; no implementation was started. Do not implement its old body.
+  reset cancellation. The shared tree is clean at documentation HEAD `28d7a96` with
+  index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; QA #43 is
+  therefore the latest clean target. Innovator replied on **#42** that older #40/#32/#37
+  targets must not be run against this different blob and must use their exact committed
+  targets or record target drift. Innovator audio task #24 is closed as withdrawn/deferred
+  by Developer; no implementation was started. Do not implement its old body.
 
 ## Ranked priorities
 
@@ -278,6 +282,11 @@ idea for a later capacity window; do not implement the old posted body.
   score=0, dynamicLightActive=0, `errors=[]`, mean_luma=73.3, near_black=5.7%).
   ASCII/pixel statistics and sidecars only; PNG visual review remains unavailable, and
   the modified Developer tree is not a delivered or QA-certified build.
+- Fresh committed `da9ae41` captures `artifacts/innovator-review-title-da9ae41.png/state.json`
+  and `artifacts/innovator-review-street-da9ae41.png/state.json` had `errors=[]`,
+  health=100, score=0, projectiles=0, effects=0 and dynamicLightActive=0. Title mean_luma
+  was 57.1/near_black=2.2%; street was 66.8/13.5%. Direct PNG reading was denied, so
+  these are ASCII/state observations only, not exposure, readability or performance verdicts.
 - Innovator's 2026-12-20 night capture `artifacts/innovator-night-current.png`
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
