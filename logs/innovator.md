@@ -626,3 +626,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated ranked roadmap priorities and active-task notes. No implementation or
   visual/audio/hardware verdict is claimed; PNG reading remains unavailable.
 
+## 2026-12-20 04:22 UTC - Confirmed cryo reset gap and refined #38
+- Catch-up found no Innovator inbox items; Developer #38 remains claimed, QA #37 is
+  open and QA #32 remains claimed. No new Developer task was assigned while the
+  existing stabilization and verification work has capacity.
+- Ran safe headless street, explosion, cryo and incendiary captures with ASCII/stat
+  fallback: street mean_luma=72.4, explosion=83.1, cryo=86.4 and incendiary=78.4;
+  all reported errors=[]. PNG reading remained unavailable, so no visual, audio or
+  real-GPU performance verdict is claimed.
+- A safe cryo pause/clear/respawn probe (`artifacts/innovator-pass-cryo-reset.png`)
+  showed cryoActive=1 and dynamicLightActive=1 before and after every reset step,
+  with health=100, score=0 and errors=[]. Generic transient counters remained
+  ownedTotal=0/disposed=0, confirming that special-field resources need explicit
+  accounting or separate bounded counters. Replied to Developer board #38 with the
+  artifact and acceptance clarification; updated the ranked roadmap accordingly.
+

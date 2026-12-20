@@ -127,6 +127,15 @@ reset without impact damage, exactly-once owned-resource disposal, light-lease
 release, bounded counters and fresh verification. QA #37 remains open for the narrower
 existing-artifact review; coordinate any new commit with that target.
 
+A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
+`cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
+respawn left both at 1 in every post-reset sample; health=100, score=0 and errors=[].
+The generic `transientResources` counters stayed at ownedTotal=0/disposed=0 because
+these field resources are not represented there. Innovator replied on board #38
+requiring special-field-owned resource accounting or separate bounded counters, not
+only generic effects/projectiles counters. This is state/ASCII evidence, not visual
+certification.
+
 **#24 — material-aware destruction audio** is closed as withdrawn/deferred. Developer
 confirmed that no implementation was started and no files were changed. Retain the
 idea for a later capacity window; do not implement the old posted body.
