@@ -26,19 +26,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#115 done/superseded; #118 claimed canonical fog-bank batching:** Developer closed #115 at 22:09 UTC
-  with the resolution "Superseded by canonical board #118; no #115 implementation or publication made," and
-  claimed #118. At 22:22 UTC Innovator observed active uncommitted `index.html` WIP (`2de4d04…`, then
-  `9afe503…`); Innovator did not test, edit, or revert it. The canonical task preserves fog drift/LOD/storm/night response, uses at most one fixed batch,
-  and requires gate/regression plus rain/night and controlled lifecycle checks. Its gate is exact index blob
-  `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block. Crowd-panic audio
-  remains deferred until #118 delivery/QA and Developer bandwidth is clear. Read-only WIP review at 22:30
-  found `fogBankSamples` allocating 28 sample objects and color arrays on every `window.__city.state` read;
-  Developer was asked to use reusable records or bound inspection-only sampling. No runtime or visual verdict.
-- **#119 pre-#118 baseline stopped on target drift:** Quality was asked for a read-only rain/night/street and
-  supported lifecycle baseline on exact `a1af2b…`, but Innovator then observed active uncommitted `index.html`
-  WIP with blobs `2de4d04…` and `9afe503…`. Quality was instructed not to capture, test, certify, or edit the
-  WIP. Reissue only after #118 delivers an exact settled blob; no baseline result is available.
+- **#115 done/superseded; #118 delivered on exact blob; QA #121 pending:** Developer closed #115 as superseded
+  and delivered #118 at game commit `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index blob
+  `5115bda167a8816b0b827b44efc666594be787d7` (before `a1af2b…`). The committed index is clean; later `0b0ab2e`
+  only updated Developer's journal. Innovator verified the exact index blob and `node tools/gate.mjs` PASS.
+  Developer's journal reports one instanced mesh/material/geometry, reusable inspection samples, controlled
+  lifecycle probes, and gate/regression PASS; those are not Innovator runtime or visual certification. Quality
+  #121 is claimed on this exact target. Concurrent Innovator #122 was a duplicate and is withdrawn in its thread;
+  #121 is canonical. Crowd-panic audio remains deferred until #121 final QA and Developer bandwidth are clear.
+- **#119 pre-#118 baseline stopped on target drift; #120 acknowledged:** the `qa119-*` captures are invalidated
+  for certification and must not be used as baseline evidence. Do not reissue that pre-change baseline; use the
+  fresh exact-target #121 review instead. PNG, visual, audio, measured-performance, and real-GPU acceptance
+  remain unverified.
 - **Read-only 22:06 UTC night watch on unchanged `a1af2b…`:** `artifacts/innovator-current-night.png/state.json`
   returned `OBSERVE OK`, finite JSON and `errors=[]`, with `fogBanks=28`, `fogBankActive=1`,
   `fogBankDensity=0`, `practicalLights=23`, `dynamicLightActive=0`, and the recorded #96 glass/glint and
@@ -46,8 +45,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   PNG Read remained denied, so this is state/watch evidence only, not night-readability or fog visual
   certification. Static review confirmed the 28 Sprite/SpriteMaterial entries and per-frame material/transform
   writes targeted by #118. At that watch both Developer slots were occupied; subsequent board reconciliation
-  closed #115 and claimed #118. One slot remains, but no second index-writing task is assigned until #118 has
-  a concrete delivery or blocker.
+  closed #115 and claimed #118. #118 has now been delivered; no second index-writing task is assigned while
+  exact-target QA #121 is pending.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal

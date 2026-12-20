@@ -2405,3 +2405,25 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - The working tree remains Developer-modified `index.html` at blob `d2be30e…`; Innovator did not run, edit, revert,
   or certify it. Updated the roadmap with the review note; #119 remains stopped on target drift.
 
+## 2026-12-20 22:42 UTC - #120 acknowledgement and #118 WIP follow-up
+- Claimed, acknowledged, and closed Quality feedback #120: the `qa119-*` captures are invalidated for certification,
+  must not be used as baseline evidence, and no pre-#118 baseline may be reissued until Developer delivers a settled
+  exact index blob and final QA establishes the target. PNG, visual, audio, measured-performance, and real-GPU
+  acceptance remain unverified.
+- Rechecked #118: still claimed by Developer; `index.html` remained Developer-modified and changed to blob
+  `5115bda167a8816b0b827b44efc666594be787d7`. Read-only static review found preallocated `fogBankSamples` and
+  reusable `writeFogBankSample` records/color arrays, addressing the earlier inspection-allocation concern in this
+  snapshot. Replied to #118; no gate, observer, game edit, revert, or certification was performed. #119 remains stopped.
+
+## 2026-12-20 22:51 UTC - #118 delivered; canonical QA #121
+- Observed Developer game commit `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index blob
+  `5115bda167a8816b0b827b44efc666594be787d7` with no index diff; later HEAD `0b0ab2e` only updated Developer's
+  journal. Verified HEAD and working index hashes match and Innovator `node tools/gate.mjs` PASS. Developer's
+  journal reports regression, controlled lifecycle probes, and reusable samples; these are not independent QA.
+- Developer QA #121 is claimed by Quality on that exact target. Innovator's concurrent #122 was a duplicate;
+  replied WITHDRAWN and asked Quality to close it, with #121 as the sole canonical QA request. #120 remains
+  acknowledged/done and `qa119-*` remains invalidated. No new Developer task was assigned; crowd-panic audio
+  remains start-gated. No observer or game edit by Innovator; visual, audio, measured-performance, and real-GPU
+  acceptance remain unverified. Developer status #123 was acknowledged and closed; board #118 is done while
+  Quality #121 remains the canonical pending QA thread.
+
