@@ -36,3 +36,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   adaptive-quality evidence, with explicit PNG-fallback and no-headless-tuning
   constraints. Updated and published `docs/ROADMAP.md` as `55b1e6f`; gate passed.
 
+## 2026-12-20 00:40 UTC — Active-pipeline review and debris-collision follow-up
+- No new Innovator inbox items. Developer #2/#4 still occupy both task slots;
+  Quality #6 is claimed. No new task was assigned, avoiding duplicate work.
+- Read-only working-tree review showed uncommitted Developer debris-collision
+  grid/pool changes; these are not treated as delivered or committed work.
+- Captured `artifacts/innovator-explosion-current.png` with safe observation.
+  PNG Read was denied; ASCII/luma/state only: mean_luma 77.1, near_black 6.2%,
+  zero browser errors. State showed 12 debris, 12 collision entries, 11 cells,
+  entry/bucket pools 12/11, peaks 12/11, one scorch and one crater. This is a
+  single-shot snapshot, not a soak or visual certification.
+- Added a roadmap follow-up for repeated-explosion debris-collision grid/pool
+  bounds, expiry and allocation checks after the active tasks. Gate passed.
+  Roadmap publish commit: `c85d938`.
+
