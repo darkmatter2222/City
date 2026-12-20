@@ -671,3 +671,9 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to distinguish these review findings from delivered work;
   QA #37/#32 and the clean committed `3fac873` verification target remain separate.
 
+## 2026-12-20 04:37 UTC - Ran WIP #38 reset probes
+- The Developer-owned working tree remained uncommitted at blob `c1d153770a79c45869d5149b0fe3b19ec21f3947`; gate passed, but this is not a delivered game commit. The earlier incendiary/state-integration gaps were present in the current WIP blob.
+- Safe async observe probes on that blob produced `artifacts/innovator-wip-cryo-reset.png`, `innovator-wip-gravity-reset.png`, and `innovator-wip-incendiary-reset.png` plus sidecars. Cryo, gravity, and incendiary pause/clear/respawn samples returned field arrays and `specialTransient.active` to zero, released field lights, reached `transientResources.active=0` with `disposed=ownedTotal`, and reported `errors=[]`.
+- The shockwave WIP probe (`innovator-wip-shockwave-reset.png`) cleared rings/flashes and transient resources, but the blast caused player death before reset and left one dynamic light while `wreckFires=1`. Treat that as a separate classification/cleanup question, not a clean no-damage pass. PNG reading remained unavailable; these are state/ASCII observations only.
+- Replied to board #38 with the WIP evidence and limitations; updated the roadmap without assigning another task or editing `index.html`.
+

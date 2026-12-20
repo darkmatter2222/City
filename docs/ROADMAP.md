@@ -127,15 +127,18 @@ reset without impact damage, exactly-once owned-resource disposal, light-lease
 release, bounded counters and fresh verification. QA #37 remains open for the narrower
 existing-artifact review; coordinate any new commit with that target.
 
-At 04:26 UTC, a read-only working-tree check showed an uncommitted `index.html`
-diff (14 insertions, 2 deletions) consistent with #38 reset hooks/counters. No
-Developer delivery or board status had been posted yet. This is another agent's
-in-progress work; Innovator did not edit or commit it and it is not a verified
-game commit. Read-only review of that blob (`a6e15b4`) found three incomplete
-#38 integration points: `resetIncendiaryZones()` is called but undefined,
-`incendiaryZonesReset` is never incremented, and `specialTransientSummary()` is
-not exposed through `window.__city.state`. Innovator replied on board #38; these
-are in-progress review findings, not a delivered or tested implementation.
+At 04:37 UTC, uncommitted Developer blob `c1d1537` was still not delivered or
+QA-verified. It now defines `resetIncendiaryZones()`, increments its reset counter,
+and exposes `specialTransient` in `window.__city.state`, addressing the earlier
+`a6e15b4` review findings. Safe WIP probes (`artifacts/innovator-wip-cryo-reset.png`,
+`innovator-wip-gravity-reset.png`, and `innovator-wip-incendiary-reset.png` plus
+sidecars) returned their field arrays and `specialTransient.active` to zero,
+released field lights, reached `transientResources.active=0` with
+`disposed=ownedTotal`, and reported `errors=[]`. The shockwave WIP probe cleared
+rings/flashes and transient resources, but its blast killed the player before reset
+and left one dynamic light while `wreckFires=1`; classify that separately and do
+not count it as a clean no-damage acceptance pass. Innovator did not edit or
+commit the Developer-owned file.
 
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
