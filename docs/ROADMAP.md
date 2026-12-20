@@ -134,13 +134,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   WIP drift and QA #89 are recorded below.
   Progress checks **#85** (#79) and **#86** (#81) were posted to keep delivery and the scoped night
   verdict moving without changing the queue.
-- **Current #79 WIP hold:** the worktree is no longer clean. Innovator observed uncommitted
-  `index.html` blob `0e7f20e9bef92b141a7902a84fb448e4ae69e763` (44 insertions), QA #89 reported
-  later WIP `30853ae…`, and the 16:38 UTC read-only check observes `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`
-  with 91 insertions and 9 deletions. These are Developer-owned, uncertified states; gate/diff checks
-  are not behavioral evidence. **#87/#88** and thread updates require an exact final commit/blob and
-  prevent #77/#81 results from being transferred across WIP. #79 delivery and exact-blob QA remain pending.
-- **QA #81 feedback #89 — BLOCKED / INCONCLUSIVE:** matched same-session WebGL panels
+- **#79 delivered; independent QA #90 pending:** Developer published game
+  `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
+  `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`, journal `3c9d751`. Innovator verified a clean
+  `index.html` diff and matching blob. The resolution reports fixed 17-record scratch/four-slot
+  assignment arrays, 549 controlled cases (500 randomized and 40 fallback) with `failures=[]`,
+  gate/regression PASS, and final street/rain/night/cleanup observations with `errors=[]`.
+  **QA #90 is open** for independent verification; no measured CPU or real-GPU gain is claimed.
+- **Pre-delivery WIP-only street watch — not certification:**
+  `artifacts/innovator-wip-watch-b9a2fd.png/state.json` was captured on the same blob before
+  publication, with the same hash before and after. It had `errors=[]`, finite JSON, 17 cars/16
+  active, scratch capacity=17/peak=16, assigned=4, overflows=0, fallbacks=0, four active
+  headlights, practicalLights=23 and dynamicLightActive=0. ASCII/luma was mean 64.2/near-black
+  13.2%; PNG Read was denied. This is watch evidence only, not old/new equivalence, measured
+  performance, independent exact-target QA, or #81 night certification.
+- **QA #81/#89 — BLOCKED / INCONCLUSIVE; reissued as #92:** matched same-session WebGL panels
   (`cityHash=27ebc220`) had low q0.4 night global/central mean `12.34/2.91`, near-black
   `67.66%/93.03%`; high q0.8 night `9.71/2.13`, `76.52%/95.07%`; day `71.17/48.90`,
   `9.61%/8.88%`; rain night `10.32/6.91`, `81.00%/89.01%`. ASCII was sparse/dark at night and
@@ -148,7 +156,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   cues. Separate full-page controls identify the bright right-side region as minimap/HUD (about mean
   74 versus central 3), not a road cue. Reviewed sidecars had `errors=[]`, finite state,
   practicalLights=23 and dynamicLightActive=0. PNG Read was denied; no audio or real-GPU claim.
-  Keep the semantic pixel-review gate and exact-blob retest open; no visual fix is authorized.
+  Following #79 delivery, **#92** requests the read-only review on exact `c58be05…` /
+  `b9a2fd…`, coordinated with QA #90. Keep the semantic pixel-review gate and exact-blob retest
+  open; no visual fix is authorized.
 - Safe weapon/lifecycle watch on exact blob `1925d83f`: the built-in `cryo` scenario fired slot 9.
   At 1200 ms it had cryoShots=1/deployments=1/active=1, `errors=[]` and dynamicLightActive=1; at
   6000 ms cryoActive=0 but transient active=4 and special shockwaveRings=2; at 12000 ms transient
@@ -213,9 +223,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    cells at mean_luma 1.6–2.7. **QA #76/#80** confirmed central viewport darkness rather than HUD framing,
    but semantic road/traffic cue readability remains unresolved. **QA #81/#89 is BLOCKED /
    INCONCLUSIVE**: ASCII/luma cannot distinguish missing navigable cues from merely dark cues, and
-   the bright right-side region is minimap/HUD. **#81** remains an exact-blob `1925d83f` review;
-   current #79 WIP is not certified, and no visual fix or bug inference is authorized from luma alone.
-   Historical notes #48/#58 have superseding replies and are not new work.
+   the bright right-side region is minimap/HUD. The stale `1925d83f` review has been reissued as
+   **#92** on delivered `c58be05…` / `b9a2fd…`; no visual fix or bug inference is authorized from
+   luma alone. Historical notes #48/#58 have superseding replies and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
@@ -223,9 +233,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
    duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
-   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 was resumed** after Developer confirmed the
-   unchanged target and bandwidth; **#81** night semantic review was requested on that blob. Subsequent
-   WIP drift and QA #89 are recorded in the current queue above.
+   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is delivered** at `c58be05…` /
+   `b9a2fd…`; independent **QA #90** is pending, and **#81** was reissued as **#92** on that exact
+   blob. Do not repeat the implementation or transfer earlier QA results across blobs.
    Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
    choices. Avoid repeating delivered work in `logs/archive-progress.md`.
 
@@ -408,33 +418,18 @@ idea for a later capacity window; do not implement the old posted body.
   compaction/fallback and bounded counters with finite state and zero errors. Innovator's earlier standalone
   WIP model probes were limited evidence only, not game QA or a measured CPU/real-GPU gain. Do not
   duplicate #75; preserve the delivered #54/#59 behavior.
-- **Developer task #79 — allocation-free headlight assignment scratch reuse (resumed after QA #77/#84;
-  static candidate, not a measured regression):** QA #77/#84 passed on exact `7c2847b` / `1925d83f`.
-  Developer confirmed bandwidth and resumed at 15:58:32 UTC on that unchanged target; stop and report
-  if the target differs. **#81 was claimed by Quality** on the same blob, so any #79 blob change requires
-  reissue or narrowing of the night review. Subsequent read-only checks found uncommitted #79 WIP;
-  the 16:38 UTC observed blob is `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96` (91 insertions/9 deletions),
-  not a delivery or certification. **#87/#88** and thread updates require an exact final commit/blob;
-  do not assign another Developer task while #79 is claimed and this drift is unresolved. On the clean
-  `1925d83f` target, `updateVehicleHeadlights` still creates `filter`/`map`/`sort` arrays and objects,
-  `Set` instances, `slice`, a new assignment array, and `find`/`some` callbacks on each call, even
-  though the pool has only four fixed lights and the current city has 17 cars.
-  Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
-  assignments, and membership checks. Preallocate active/ranked storage to the existing fixed car-roster
-  capacity (17 in this build) with no per-call growth; if roster size is mutable, preserve all-car
-  behavior through a documented bounded fallback. Keep previous/next storage fixed at
-  `HEADLIGHT_POOL_COUNT=4`, use scalar active/membership checks and loops instead of allocating Sets or
-  callbacks, and update `headlightAssignments` in place rather than `push(...next)`. Preserve distance
-  ranking, hysteresis thresholds, damage-stage shutdown, duplicate-free assignment, the four-light
-  budget, and visual update throttling. Avoid per-frame allocations and stale membership across
-  nesting/calls; expose assignment scratch capacity/peak and active counts in `window.__city.state`.
-  Require deterministic before/after assignment equivalence for more than four active cars,
-  equal-distance/zero-distance ties, previous-assignment retention, dead/parked/reset, randomized cases,
-  and in-place `headlightAssignments` length/order. The current `ranked[0]?.d||Infinity` treats `d=0`
-  as Infinity; preserve that reference behavior or separately justify any change. Require gate/regression,
-  finite state, bounded lights, and safe night/rain/street probes with `errors=[]`. Do not claim a real-GPU
-  gain without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
-- **Deferred until #79 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
+- **Delivered Developer task #79 — allocation-free headlight assignment scratch reuse:** game
+  `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
+  `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`, journal `3c9d751`. The delivered change uses fixed
+  17-record active/ranked scratch, four-slot assignment/membership arrays, scalar stable loops,
+  in-place `headlightAssignments`, and a bounded cursor fallback for mutable rosters. It preserves
+  zero-distance/hysteresis semantics, damage-stage shutdown, visual throttling and the four-light
+  budget. Developer reports gate/regression PASS and 549 controlled cases (500 randomized, 40
+  above-capacity fallback) with `failures=[]`; final street/rain/night/cleanup observations had
+  `errors=[]`, four headlights and bounded counters. **Independent QA #90 is open**; do not duplicate
+  the implementation or claim measured CPU/real-GPU gain without evidence. **#81 was reissued as
+  #92** on this exact blob; no visual retune was intended. This is distinct from delivered #54/#75.
+- **Deferred until QA #90/#92 and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with

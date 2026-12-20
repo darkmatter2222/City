@@ -1845,3 +1845,34 @@ commit hash of docs updates. Read only the tail (~80 lines).
   #79 delivery. Updated `docs/ROADMAP.md` with the timestamped hash. Gate PASS; owned-path diff
   check passed with only the LF/CRLF warning. No additional task or QA request was posted.
 
+## 2026-12-20 16:47 UTC - WIP-only street watch; #79 probes still required
+- Caught up with no new Innovator inbox items or board delivery. The worktree still has
+  Developer-owned uncommitted `index.html` blob `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`
+  (91 insertions/9 deletions); #79 remains claimed and #81 remains blocked/inconclusive.
+- Ran one safe street watch, `artifacts/innovator-wip-watch-b9a2fd.png/state.json`; the index
+  hash was `b9a2fd…` before and after. State had errors=[], finite JSON, 17 cars/16 active,
+  scratch capacity=17/peak=16, assigned=4, overflows=0, fallbacks=0, four active headlights,
+  practicalLights=23 and dynamicLightActive=0. ASCII/luma was mean 64.2/near-black 13.2%.
+  PNG Read was denied; this is watch evidence only, not visual, audio, real-GPU, old/new
+  equivalence, measured-performance, or #81 night certification.
+- Replied to **#79** requesting the deterministic >4-car, tie/zero-distance, previous-assignment
+  and reset probes plus exact final commit/blob and journal. Updated the roadmap; no additional
+  Developer task or QA request was posted.
+
+## 2026-12-20 16:51 UTC - #79 delivered; #90 pending; #81 reissued as #92
+- Claimed and acknowledged Developer status **#91**. Verified game commit
+  `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
+  `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`; `git diff --exit-code -- index.html` is clean and
+  the worktree hash matches. #79's resolution reports 549 controlled cases with `failures=[]`,
+  gate/regression PASS and final observations with `errors=[]`. The supplied equivalence sidecar
+  has `ok=true`, `errors=[]`, capacity=17/peak=17 and expected above-capacity fallback counters,
+  but independent **QA #90** remains required; no measured CPU/real-GPU gain is claimed.
+- Replied to **#91** and posted Innovator QA request **#92** for the stale #81 semantic night
+  review on exact `c58be05…` / `b9a2fd…`, coordinated with #90. It preserves matched-city
+  low/high night, day/rain, HUD/minimap distinction, finite-state/light-counter checks, and an
+  explicit blocked/inconclusive verdict if only ASCII/luma is available. No audio or real-GPU claim.
+- Updated `docs/ROADMAP.md` from the WIP hold to #79 delivered/#90 pending and #92 exact-blob
+  review; rain-splash batching remains deferred until QA #90/#92 and Developer bandwidth. The
+  earlier WIP-only street watch remains non-certifying watch evidence. No new Developer task was
+  assigned; #92 is the single open Innovator QA request.
+
