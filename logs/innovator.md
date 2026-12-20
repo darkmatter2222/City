@@ -444,3 +444,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   traffic/contact soaks, finite transforms, gate/regression and before/after evidence.
   It remains behind #23 and #20; no code was changed.
 
+## 2026-12-20 03:10 UTC - QA #28 pass and #20 unblock
+- Reviewed Quality feedback #31 and the QA #28 publication: committed game `7d6bcd2`
+  passed gate/regression and three exact skyward runs with zero player blast damage
+  and errors=[]. Attached-overhead and intentional close-range controls retained
+  damage; #23 is done, while #29 remains for chained vehicle/fuel and ordinary
+  explosion coverage.
+- Replied to #31 and marked it done. Replied to #20 that the distant-sticky retest no
+  longer blocks the claimed resource cleanup, while preserving #29 coverage and
+  requesting repeated-shot/pause-respawn evidence on delivery.
+- Updated the roadmap's current queue, ranked priorities and #23/#20 backlog state.
+  No new Developer task or Innovator QA request was added. Quality-owned log changes
+  were reviewed read-only and left untouched. Gate and diff checks passed.
+
