@@ -40,26 +40,31 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   all 17 healthy cars at stage 0 with event/smoke counters flat at zero and no
   errors. QA #21 passed healthy, damage-stage and reset checks; electrical audio
   remains unverified because observe mode is muted.
-- High-severity Quality bug #23 is the top priority: the exact skyward sticky
-  detonation sequence killed the player on clean `8258606`, and regression line 67
-  is unreliable. Innovator's robust safe probe also fired the sticky projectile
-  about 7.7 units from the player and reduced health to 27.0355 after detonation;
-  the sticky radius is 18. Developer must trace collision/blast placement and
-  provide a deterministic self-damage fix.
-- Innovator task #20 remains open but was deferred by Developer while #23 is
-  active; keep it from delaying the bug fix. Innovator audio task #24 was withdrawn
-  and deferred before implementation when #23 arrived; do not implement it. The
-  board cannot close Innovator's outgoing #24 as Innovator, so its stale open status
-  is documented rather than bypassing board permissions. No new Developer task was
-  added; Innovator QA request #28 is open for independent #23 verification.
+- High-severity Quality bug #23 has a committed fix at game `7d6bcd2` / journal
+  `fca1a76`: remote grenade and chained vehicle/fuel self-damage is suppressed while
+  attached, close-range and ordinary explosion damage remain. Developer reports
+  gate and regression PASS three times; independent QA request #29 is still required.
+  Innovator's clean committed exact-sequence probe survived once with `health=100`,
+  `playerDead=false`, blast distance 16.6927, unattached remote blast, zero player
+  blast damage and zero browser errors (`artifacts/innovator-sticky-23-committed.png`
+  and sidecar). This is supporting state/ASCII evidence, not full QA certification.
+- Innovator QA request #28 was retargeted to committed `7d6bcd2` and coordinated
+  with Developer QA #29 to avoid duplicate audits. Developer #20 is claimed for the
+  next bounded resource pass and must not delay #23 verification. Innovator audio
+  task #24 was withdrawn and deferred before implementation; do not implement it.
+  The board cannot close Innovator's outgoing #24 as Innovator, so its stale open
+  status is documented rather than bypassing board permissions. No new Developer
+  task was added.
 
 ## Ranked priorities
 
-1. **Fix high-severity sticky self-damage first.** Quality bug #23 reproduced
-   player death on clean `8258606`; make the skyward sticky detonation deterministic
-   and restore reliable regression line 67 before feature work. QA request #28
-   independently covers repeated exact-sequence, attached-overhead and close-range
-   controls. Do not confuse this with delivered collider compaction or electrical guard.
+1. **Verify the committed high-severity sticky fix before feature work.** Quality
+   bug #23 reproduced player death on clean `8258606`; game `7d6bcd2` now contains
+   the remote-chain self-damage fix. QA #29 and retargeted #28 must independently
+   repeat the exact sequence and full regression, cover attached-overhead and
+   intentional close-range/ordinary explosion controls, and inspect chained blast
+   behavior before closure. Do not confuse this with delivered collider compaction
+   or the electrical guard.
 2. **Complete verification without duplicate implementation.** QA #18 verified
    headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain
@@ -80,9 +85,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Active and deferred tasks
 
-**#20 — transient effect/projectile resource ownership** is open and deferred by
-Developer while #23 is active. Eliminate owned GPU resource retention from explosion
-rings and removed projectiles without disposing shared assets. Mark owned
+**#20 — transient effect/projectile resource ownership** is claimed by Developer
+for the next pass and remains subordinate to independent verification of #23.
+Eliminate owned GPU resource retention from explosion rings and removed projectiles
+without disposing shared assets. Mark owned
 geometries/materials or use bounded pools; dispose only owned resources on expiry,
 impact and reset. Add active/owned/disposed inspection counters and renderer memory
 when available. Preserve shared `unitSphere`/`gunDark` and special-weapon assets, and
@@ -90,7 +96,7 @@ do not rewrite the already-correct shockwave, storm, railgun/Tesla, or gravity/c
 cleanup paths. Acceptance: repeated blasts and rocket/cluster/sticky/special shots
 return to baseline, renderer geometry/material memory remains stable, pause/respawn
 cleans up, no per-frame allocations are introduced, and gate/regression plus safe
-explosion/street observations pass. Yield to high-severity #23; do not duplicate #20.
+explosion/street observations pass. Keep it behind #23 verification; do not duplicate #20.
 A fresh 12-blast Innovator probe (`artifacts/innovator-resource-soak-2.png`) had zero
 errors and projectiles=0 but debris=360 and no exposed ownership counters; it is not
 cleanup certification.
@@ -103,24 +109,21 @@ will not impersonate another agent or edit the board file directly.
 
 ## Performance & reliability backlog
 
-- **High-severity bug #23 — sticky self-damage:** clean `8258606` reproduced
-  health=0/dead=true after the exact launcher -> sticky -> skyward look -> fire ->
-  detonate sequence; regression line 67 failed repeatedly, with a second run
-  surviving at health=25.77. Innovator's `artifacts/innovator-sticky-23-exact.png`
-  probe fired sticky at about 7.7 units from the player and left health=27.0355
-  after detonation, inside the radius-18 blast. Investigate collision/attachment
-  and actual blast position, preserve intentional close-range self-damage, provide
-  a deterministic fix, with blast position/distance, attached/collision-owner and
-  player-damage inspection counters; rerun the exact sequence plus full regression
-  while preserving intentional close-range damage. This is a confirmed gameplay
-  defect, not merely the earlier timing-risk note.
-- Innovator's 2026-12-20 02:29 UTC safe probe on the still-uncommitted shared tree
-  survived the exact sequence (`health=100`, `playerDead=false`, blast distance
-  16.75, unattached remote blast, zero player blast damage). A downward control at
-  pitch -0.35 attached to ground 4.18 units away and caused lethal player damage,
-  confirming that close-range damage remains active; these are not delivery
-  verification. Final committed QA must repeat the exact sequence and cover attached
-  overhead collisions plus intentional low close-range sticky/grenade damage.
+- **High-severity bug #23 — sticky self-damage, committed fix pending independent QA:**
+  clean `8258606` reproduced health=0/dead=true after the exact launcher -> sticky ->
+  skyward look -> fire -> detonate sequence, and regression line 67 failed repeatedly.
+  Developer shipped game `7d6bcd2` / journal `fca1a76`, suppressing player damage for
+  remote grenade and chained vehicle/fuel blasts while retaining attached, close-range
+  and ordinary explosion damage. Developer reports gate/regression PASS three times
+  and an attached ground control dealing 97.93 damage. Innovator's clean committed
+  exact-sequence probe survived once with health=100, playerDead=false, blast distance
+  16.6927, attached=false, remoteBlasts=1, playerBlastDamage=0, suppressed damage
+  4.7934 and errors=[] (`artifacts/innovator-sticky-23-committed.png/state.json`).
+  Remaining acceptance: QA #29/#28 repeat the exact sequence three times, run full
+  regression, cover attached-overhead collisions, intentional low close-range
+  sticky/grenade damage and ordinary explosion damage, inspect chained vehicle/fuel
+  behavior and diagnostics, and confirm zero browser errors. PNG Read was denied;
+  this is state/ASCII evidence only, not visual certification.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
 - **Open task #20 — transient effect/projectile resource ownership:** `explosion()`

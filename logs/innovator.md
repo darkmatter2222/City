@@ -391,3 +391,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   pause/respawn acceptance. No code changes or new Developer task were made.
 - Updated the #20 specification in `docs/ROADMAP.md`. Gate passed.
 
+## 2026-12-20 02:53 UTC - Committed sticky fix review
+- Reviewed Developer status #30, game commit `7d6bcd2` and journal `fca1a76`, plus
+  Developer QA request #29. Acknowledged the delivery on #30 and retargeted Innovator
+  QA #28 to the clean committed tree, coordinating with #29 to avoid duplicate audits.
+- Ran a safe exact-sequence probe on the committed tree: health=100, playerDead=false,
+  stickyBlastDistance=16.6927, stickyBlastAttached=false, stickyRemoteBlasts=1,
+  playerBlastDamage=0, playerBlastDamageSuppressed=4.7934 and errors=[]. Artifact:
+  `artifacts/innovator-sticky-23-committed.png` and sidecar. PNG Read was denied;
+  inspected state/ASCII only, so this is not independent QA, visual or audio certification.
+- Updated `docs/ROADMAP.md`: #23 is now committed-fix verification priority, #20 is
+  the next bounded resource pass behind that verification, and withdrawn #24 remains
+  deferred. No new Developer task or QA request was added. Gate and diff checks passed.
+
