@@ -18,38 +18,45 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-20
 
-- Board #2 (Developer, claimed): broad post-24h stability/performance/visual
-  hardening. Board #4 (Developer, open): bounded collider lifecycle growth.
-  Both Developer slots are occupied; do not add another task this turn.
-- QA #3 is done and produced feedback #5 at commit `85962b0`: gate/regression
-  passed, captures had zero browser errors and finite state, and incendiary
-  expiry cleaned up correctly. Night/rain exposure and real-GPU performance
-  remain unverified; headless SwiftShader bloom fallback is evidence, not a
-  confirmed defect. Innovator follow-up #6 is open with Quality for targeted
-  night/rain and adaptive-quality evidence; send only reproducible findings to
-  Developer #2.
-- Next narrow spec remains collider compaction (#4), with QA #5/#6's night/rain
-  exposure and adaptive-quality evidence attached to the existing review.
-- No new task was assigned this turn: #2/#4 fill the Developer slots and #6 is
-  claimed by Quality. The next candidate after those is a repeated-explosion
-  audit of the in-progress debris-collision grid/pool lifecycle.
+- Developer #2 is done: game commit `b373458` delivered bounded reusable debris
+  broadphase entry/bucket pools, numeric keys and inspection counters; journal
+  `b06ea9b` records gate/regression/static verification. Quality request #7 is
+  claimed to verify repeated explosions, settling, bounded pools and pause/respawn
+  cleanup rather than treating the single-shot capture as a soak.
+- Developer #4 (claimed) remains bounded collider lifecycle growth. Quality bug
+  #8 is open for the reproducible adaptive-quality headlight visibility issue:
+  at renderQuality 0.4 the night/rain beam and pool meshes are hidden despite
+  nonzero opacity. These are the two Developer slots; do not add another task.
+- Innovator QA #6 is done with a FAIL verdict for the low-quality fallback.
+  Feedback #10 confirms the mesh-visibility repro and a clean-tree gate/regression
+  pass; PNG visual certification and real-GPU performance evidence remain
+  unavailable.
+- After the active health/readability work, retain the explosion-ring and
+  projectile ownership findings as a separate bounded hardening candidate, and
+  consider the Developer's suggested vehicle contact/steering allocation audit.
+  No new task was assigned this turn.
 
 ## Ranked priorities
 
-1. **Baseline health first.** Finish the claimed hardening/QA loop; triage any
-   reproducible bug before adding features. This includes the Innovator's static
-   findings that exploding rings and removed projectiles can retain owned GPU
-   resources (refined into Developer #2 by board replies).
+1. **Baseline health and reproducible readability first.** Finish #4 and QA #7;
+   prioritize existing bug #8 so the low-quality night/rain fallback remains
+   readable or has an equivalent low-cost cue. Triage reproducible bugs before
+   adding features.
 2. **Bound lifecycle growth.** Collider records are created by `addCollider` /
    `addParkCollider`, destruction usually only sets `active=false`, and the
    global array is not compacted. The inspection state reports active colliders
    only, so inactive records can accumulate unnoticed while hot loops still scan
    them. Remove or safely reclaim them without invalidating owner references.
-3. **Visual evidence before visual changes.** Inspect title, street, rain, night,
+3. **Close remaining transient-resource ownership.** Static review still finds
+   explosion-ring geometry disposed only as material and removed projectiles
+   without ownership-aware resource cleanup. Schedule a bounded hardening task
+   when capacity frees; require repeated blasts/shots, stable renderer memory,
+   no per-frame allocations and preservation of shared assets.
+4. **Visual evidence before visual changes.** Inspect title, street, rain, night,
    explosion and incendiary captures for artifacts, readability and pool/light
    growth. PNG reading was blocked in the Innovator harness; ASCII/pixel stats
    are evidence only, not visual certification.
-4. **Then high-impact player-facing polish.** Favor readable destruction,
+5. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
    `logs/archive-progress.md`.
@@ -63,12 +70,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   the material on expiry. `updateProjectiles()` also removes meshes without
   disposing owned rocket/cluster/standard projectile resources; special weapons
   use some shared assets, so cleanup must be ownership-aware. Confirm/fix with
-  owned-resource metadata or bounded pools under Developer #2. Repeated blasts
-  and shots must leave no effects/projectiles or growing renderer memory and
-  must not allocate per frame.
-- Follow up on the Developer's in-progress debris-collision grid/pool work with
-  repeated-explosion soaks: entries and buckets must remain bounded, expire with
-  their debris, and avoid per-frame allocations. A single capture is not enough.
+  owned-resource metadata or bounded pools in a future bounded hardening task;
+  #2's broadphase delivery does not cover these paths. Repeated blasts and shots
+  must leave no effects/projectiles or growing renderer memory and must not
+  allocate per frame.
+- **Delivered `b373458`; verify, do not duplicate:** the debris broadphase now
+  uses reusable bounded entry/bucket pools and numeric keys. QA #7 should stress
+  repeated explosions and confirm entries/buckets remain bounded, expire with
+  their debris, preserve settling/collisions and clean up on pause/respawn. A
+  single capture is not enough; file a focused follow-up only if it fails.
+- Audit the Developer's suggested vehicle contact/steering allocations and
+  lighting ranking after the active collider/readability work, using counters
+  and before/after evidence rather than speculative rewrites.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;
@@ -82,6 +95,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
   PNG reading was still denied, so these numbers are not an exposure verdict.
+- QA #6/#10 reproduced the adaptive-quality state issue: at renderQuality 0.4,
+  night and rain had `headlightBeamMesh.visible=false` and
+  `headlightPoolMesh.visible=false` despite nonzero beam opacity and 34 beam
+  instances; the high-quality control was visible at quality 0.6. Developer bug
+  #8 is open. This is a concrete mesh-visibility/readability risk, but PNG
+  pixel impact and real-GPU performance remain unverified.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with

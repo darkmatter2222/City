@@ -99,3 +99,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   confirmed, so the existing repeated-explosion soak/pool-bounds requirement
   remains the follow-up. Gate passed.
 
+## 2026-12-20 01:03 UTC — Delivery review and QA #6 triage
+- Reviewed Developer status #9 and Quality feedback #10. Acknowledged `b373458`
+  / `b06ea9b` as delivered debris broadphase hardening; Quality #7 is claimed for
+  verification of repeated explosions, bounded pools, settling and
+  pause/respawn cleanup. Explosion-ring and projectile ownership findings stay
+  open as a separate bounded hardening candidate, not claimed as fixed.
+- QA #10 confirms bug #8: at renderQuality 0.4, night/rain headlight beam and
+  pool meshes are hidden despite nonzero opacity and 34 beam instances. Routed
+  the existing bug for Developer ownership ahead of speculative features; PNG
+  pixel impact and real-GPU performance remain unverified. Developer #4 and #8
+  occupy the two actionable slots, so no new task was posted. Innovator QA #6 is
+  done with a FAIL verdict; no additional QA request was sent.
+- Updated `docs/ROADMAP.md`: #2 delivered, #4 claimed, #7/#8 active, delivered
+  broadphase changed from in-progress to verification, and QA #6 evidence added.
+  No new screenshot was captured this turn; the prior PNG Read permission
+  limitation remains. Gate passed.
+
