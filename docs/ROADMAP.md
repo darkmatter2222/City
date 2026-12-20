@@ -85,15 +85,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   on exact `1d423cd` / blob `d4498b3`, gate/regression and independent seeded 40000 normal/swept plus
   5000 static-constraint probes passed, and controlled overlap/swept/cleanup checks passed. This is
   a **scoped functional PASS**, not full #54 allocation certification: static review found remaining
-  dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. Developer
-  claimed #59 at 12:06:40 UTC; do not duplicate it. **#56** remains open for consolidation after
-  #59, and **#58** remains Developer metadata coordination. Quality **#56** is done PASS WITH ISSUES
-  for canonical initial `d4498b3` checks; **#61** confirms concurrent #59 WIP (`dd2cb7a`) is not
-  certified. Hold implementation coordination and provide a fresh exact-blob QA request after #59
-  delivery. Historical exact #40 remains blocked. No new implementation task was assigned; headlight
-  and rain-splash candidates are deferred behind #59/#56 verification. The queued headlight
-  color-variation candidate remains only a spec: existing instanced color buffers and a shared beam
-  uniform were found, not a deliverable. Innovator replied to **#48** with the earlier scope; #59 now
+  dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. **#59 is
+  delivered** at game commit `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / index blob
+  `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`, journal `b008b5a`; status **#63** was acknowledged
+  and closed. Developer **QA #62** is open on that exact target, and Innovator supplemented it with
+  canonical #56 collision/cleanup probes, lock peak/overflow, lookup/yield, and reset/respawn
+  checks. Quality **#56** remains done PASS WITH ISSUES only for canonical initial `d4498b3`;
+  **#61** correctly rejected concurrent WIP as certification, but the clean committed target now
+  exactly matches `ca19d140`. No result may be transferred without exact-blob reruns. Historical
+  exact #40 remains blocked. Headlight, rain-splash, and crowd-panic candidates remain deferred
+  until #59 exact-blob QA clears. Innovator replied to **#48** with the earlier scope; #59 now
   owns the current allocation follow-up.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
@@ -111,9 +112,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    existing-artifact PASS. QA #32 remains mixed: its scoped ring/projectile pass does not
    certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
    coverage on clean `3fac873`; do not reopen resolved #23. Current #50/#52 PASSes provide
-   a stable current-blob baseline. **#54** is delivered; QA **#55/#60** gives a scoped functional
-   PASS on `1d423cd`, but complete allocation scope remains open under **#59**. No result may be
-   represented as exact #40 certification.
+   a stable historical baseline. **#54** is delivered, and **#59** is delivered at `f8554e3` /
+   blob `ca19d140` with exact-blob **QA #62 pending**. QA **#55/#60** and **#56** are scoped
+   functional passes on `1d423cd` / `d4498b3` only; they do not certify the #59 target. No result
+   may be represented as exact #40 certification.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
    QA #32's scoped result support ring/projectile cleanup (14/14 and 45/45 disposed,
    active=0, shared flags false). QA #50 now supplies current-blob functional #38 reset
@@ -135,23 +137,20 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **Finish the #54 allocation follow-up before new work (#59).** QA #55/#60 on exact `1d423cd`
-   / blob `d4498b3` is a scoped functional PASS: gate/regression, seeded 40000 normal/swept and
-   5000 static-constraint probes, controlled overlap/swept checks, and pause/respawn cleanup passed.
-   The complete allocation scope is not clear: static review found dynamic `trafficQueueKey` strings
-   and a per-call closure in the intersection yield/priority hot path. Developer claimed bug **#59**
-   at 12:06:40 UTC; use cached/numeric intersection keys and avoid the per-call closure, then rerun
-   gate/regression and the canonical #56 probes plus #55 independent constraints. Preserve exact
-   before/after blob identities, matched counter evidence, bounded scratch lifetime, and cleanup;
-   #56 is done with a scoped initial-blob PASS and #58 remains metadata coordination. Historical
-   exact #40 stays separate. QA **#61** limits the canonical PASS to the initial `d4498b3`; concurrent
-   #59 WIP is not certified. Hold implementation coordination and request fresh exact-blob QA after
-   #59 delivery; do not assign a player-facing feature until #59 and verification clear.
-6. **Then one bounded health/visual improvement.** After #59/#56 clear, prioritize allocation-free
-   headlight assignment scratch reuse; keep rain-splash batching and headlight color variation as
-   later choices, not simultaneous work. Favor readable destruction, impact-specific audio, crowd
-   panic blending, and clear HUD/minimap feedback; avoid repeating the large feature set already
-   recorded in `logs/archive-progress.md`.
+5. **Close #59 exact-blob verification before new work.** QA #55/#60 on exact `1d423cd`
+   / blob `d4498b3` was a scoped functional PASS, with dynamic `trafficQueueKey` strings and a
+   per-call closure found in the intersection yield/priority hot path. Developer delivered bug
+   **#59** at game `f8554e3` / blob `ca19d140` using bounded numeric-coordinate fixed records;
+   do not duplicate that implementation. **QA #62 is open** on the exact target and now also
+   requests canonical #56 overlap/swept/cleanup probes, lock size/capacity/peak/overflows,
+   linear-`find()` lookup/yield evidence, route/dead/parked release, and pause/respawn cleanup.
+   Preserve the delivered collision math and scratch lifetimes, and keep historical exact #40
+   separate. Do not assign a player-facing feature until #59 exact-blob QA clears.
+6. **Then one bounded health/visual improvement.** After #59 exact-blob QA clears, prioritize
+   allocation-free headlight assignment scratch reuse; keep rain-splash batching and headlight
+   color variation as later choices, not simultaneous work. Favor readable destruction,
+   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback; avoid repeating
+   the large feature set already recorded in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -300,17 +299,19 @@ idea for a later capacity window; do not implement the old posted body.
   certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Active follow-up bug #59 — traffic intersection allocation cleanup:** QA #55/#60 on exact
-  `1d423cd` / blob `d4498b3` found that `#54` still creates dynamic `trafficQueueKey` strings and
-  a new committed closure in `trafficIntersectionPriority`, reached from the per-frame steering/yield
-  path. Developer claimed #59 at 12:06:40 UTC. Use cached/numeric intersection keys and avoid the
-  per-call closure; persistent route-target transition allocations are excluded. Preserve the
-  delivered collision math and scratch lifetimes, rerun gate/regression plus canonical #56 and
-  independent #55 probes, and verify pause/respawn cleanup with exact blob identities. Static WIP
-  review flagged linear lock-table lookup as a potential CPU risk in nested traffic paths; require
-  lockOverflows=0, bounded size/peak, stable yields, and consider numeric/direct-index lookup only
-  after measurement. Do not duplicate #54 or claim a real-GPU improvement without hardware evidence.
-- **Queued after #59/#56 verification — allocation-free headlight assignment scratch reuse
+- **Delivered #59 — traffic intersection allocation cleanup (board #59/#62):** QA #55/#60 on exact
+  `1d423cd` / blob `d4498b3` found dynamic `trafficQueueKey` strings and a per-call committed closure
+  in `trafficIntersectionPriority`, reached from the per-frame steering/yield path. Developer delivered
+  game `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / blob `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`,
+  journal `b008b5a`, replacing them with bounded numeric-coordinate fixed records and capacity/peak/
+  overflow inspection. Developer reports gate/regression, 10000 randomized checks, controlled priority/
+  capacity, street/rain, and cleanup passes; these are not Innovator certification. **QA #62 is open**
+  on the exact committed target and includes the Innovator supplement for canonical #56 collision/
+  cleanup probes, lock size/peak/overflow, linear-`find()` lookup/yield evidence, and reset/respawn
+  cleanup. Static lookup cost remains a measurement item, not a measured regression. Preserve #54
+  collision/scratch behavior; do not duplicate #54/#59 or claim a real-GPU improvement without hardware
+  evidence. Historical exact #40 remains separate.
+- **Queued after #59 exact-blob QA (#62) — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
@@ -321,7 +322,7 @@ idea for a later capacity window; do not implement the old posted body.
   in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
   and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
   without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
-- **Queued after #59/#56 verification — bounded rain-splash batching (static candidate,
+- **Queued after #59 exact-blob QA (#62) — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
@@ -423,9 +424,9 @@ idea for a later capacity window; do not implement the old posted body.
   trafficScratchSlots=4, vehicleContactScratchSlots=22, and rendererMemory=871 geometries/312
   textures. PNG Read was denied, so this is text/state evidence only, not a readability or art
   verdict. Bloom fallback and headless performance metrics remain watch items, not a real-GPU
-  regression claim. No new defect or task; #59 remains the active health priority. A concurrent
-  Developer #59 WIP then changed the worktree index to blob `5720af0e48f98be8215aa987dd0be1a93a5eac3b`;
-  it is not delivered or certified, and this baseline must not be applied to that WIP.
+  regression claim. #59 was the active health priority at capture time. Its later committed game
+  target is `f8554e3` / blob `ca19d140`; this `d4498b3` baseline remains historical and is not
+  certification of that target. Exact-blob **QA #62** owns the current verification.
 - QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
@@ -609,7 +610,7 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- Deferred player-facing candidate after #59/#56 verification and subsequent health work: per-vehicle headlight beam color
+- Deferred player-facing candidate after #59 exact-blob QA (#62) and subsequent health work: per-vehicle headlight beam color
   variation through the existing instanced pool/beam color attributes and fixed spotlight
   budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
   already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
@@ -627,8 +628,15 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Crowd panic sound blending with the existing bounded scream voices and
-  distance/pan cleanup.
+- Deferred player-facing candidate after #59/exact-blob QA clearance — coordinated crowd panic sound
+  blending (not the already-delivered basic positional screams): use `alertPeds` panic events to
+  stagger a small fixed number of scream layers within the existing `PED_SCREAM_VOICE_LIMIT=12`
+  pool, `cityAmbienceBus`, distance/pan and pause cleanup. Preserve the separate 16-voice destruction
+  pool; avoid per-frame allocations and new always-on audio. Expose bounded crowd-layer/voice counters
+  and require deterministic mock-audio tests for isolated and mass panic, cap/expiry/pause/respawn
+  cleanup, plus normal-browser audio QA and safe explosion/street state captures. Audio is muted in
+  observe mode, so headless state cannot certify the blend. Reference `logs/archive-progress.md`
+  crowd-panic audio backlog; do not assign until #59 exact-blob QA (#62) clears.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.

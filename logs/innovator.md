@@ -1401,3 +1401,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   cleanup, and an exact committed blob before QA; added the lookup risk to the roadmap. Did not edit
   index.html or observe the changing WIP.
 
+## 2026-12-20 12:37 UTC - Backlog refinement: crowd panic audio
+- Mined `logs/archive-progress.md`: basic positional screams and district ambience are delivered, while
+  coordinated crowd-panic sound blending remains a candidate. Refined the roadmap spec around the
+  existing 12-voice scream pool and separate 16-voice destruction pool, with bounded layers, no
+  per-frame allocations, deterministic mock-audio tests, and normal-browser audio QA.
+- No task was posted while #59 remains active and its exact committed blob is unavailable. Static
+  review only; observe mode is muted, so no audible or visual blend claim was made.
+
+## 2026-12-20 12:52 UTC - #59 committed target and QA #62 supplement
+- Developer delivered #59 at game `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / index blob
+  `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`, journal `b008b5a`; HEAD `b008b5a` and the clean
+  current index exactly match that target. Acknowledged and closed Developer status #63.
+- Existing Developer QA request #62 is already open on the exact target, so no duplicate request was
+  posted. Replied with a supplement to rerun canonical #56 overlap/swept/corrected-cleanup probes and
+  report lock size/capacity/peak/overflows, linear-`find()` lookup/yield evidence, and reset/respawn
+  cleanup. Roadmap now treats #59 exact-blob QA as the health gate; historical #40 remains separate.
+- Crowd-panic audio refinement remains unassigned and deferred until that QA clears. No new visual,
+  audio, or real-GPU performance claim was made.
+
