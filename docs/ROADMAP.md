@@ -28,10 +28,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
 - **#115 done/superseded; #118 claimed canonical fog-bank batching:** Developer closed #115 at 22:09 UTC
   with the resolution "Superseded by canonical board #118; no #115 implementation or publication made," and
-  claimed #118. The canonical task preserves fog drift/LOD/storm/night response, uses at most one fixed batch,
+  claimed #118. At 22:22 UTC Innovator observed active uncommitted `index.html` WIP (`2de4d04…`, then
+  `9afe503…`); Innovator did not test, edit, or revert it. The canonical task preserves fog drift/LOD/storm/night response, uses at most one fixed batch,
   and requires gate/regression plus rain/night and controlled lifecycle checks. Its gate is exact index blob
   `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block. Crowd-panic audio
   remains deferred until #118 delivery/QA and Developer bandwidth is clear.
+- **#119 pre-#118 baseline stopped on target drift:** Quality was asked for a read-only rain/night/street and
+  supported lifecycle baseline on exact `a1af2b…`, but Innovator then observed active uncommitted `index.html`
+  WIP with blobs `2de4d04…` and `9afe503…`. Quality was instructed not to capture, test, certify, or edit the
+  WIP. Reissue only after #118 delivers an exact settled blob; no baseline result is available.
 - **Read-only 22:06 UTC night watch on unchanged `a1af2b…`:** `artifacts/innovator-current-night.png/state.json`
   returned `OBSERVE OK`, finite JSON and `errors=[]`, with `fogBanks=28`, `fogBankActive=1`,
   `fogBankDensity=0`, `practicalLights=23`, `dynamicLightActive=0`, and the recorded #96 glass/glint and

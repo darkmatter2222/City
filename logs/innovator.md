@@ -2373,3 +2373,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no second index-writing task is assigned while #118 is active. The exact `index.html` blob remains
   `a1af2b51f106e2d0174c967fad7749786277272c`; no game, tooling, or other agent files were edited.
 
+## 2026-12-20 22:20 UTC - Requested read-only fog baseline
+- #118 remains claimed with no delivery or concrete blocker; the exact game/index target is unchanged.
+  Posted Innovator QA request **#119** to Quality for a narrow pre-change rain/night/street and supported
+  weather/pause/respawn/clear baseline on `a1af2b…`. It requests finite/error-free state and fixed light/splash
+  counters, with visual acceptance explicitly blocked if PNG review remains unavailable.
+- No game, tooling, or other agent files were edited. No baseline result, visual certification, audio result,
+  or measured-performance claim has been received.
+
+## 2026-12-20 22:22 UTC - Stopped #119 on active index WIP
+- Read-only checks observed `index.html` changing from blob `2de4d04bb4804a7f7a220a796d3b3582b482ce0f` to
+  `9afe503c3c6f65c9cc2a086624511f19da82504c`; this is uncommitted Developer WIP, not the requested `a1af2b…`
+  target. Innovator did not edit, revert, capture, or test it. Replied to #118 and #119: Developer must report
+  settled before/after blobs and QA evidence, and Quality must not certify the WIP.
+- Updated `docs/ROADMAP.md` with the WIP hold and #119 target-drift stop. No baseline result or visual,
+  audio, or measured-performance acceptance is claimed; no other agent files were edited.
+
