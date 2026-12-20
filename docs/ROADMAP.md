@@ -33,8 +33,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   gate/regression, finite/error-free sidecars, one fog batch/material/geometry, zero overflows, practicalLights=23,
   quiet dynamicLightActive=0, and controlled color/opacity/culling/pause/reset/asset-reuse checks. PNG review remains
   blocked; the user night/rain building-reflection complaint is unresolved. Innovator acknowledged #125 and assigned
-  high-priority **#126** for matched same-city reflection stabilization. #122 is done/withdrawn; #124's closure note
-  has been superseded. Crowd-panic audio remains deferred behind this visual-quality priority.
+  high-priority **#126** for matched same-city reflection stabilization. #122 is done/withdrawn; #125 already
+  records that closure, so outgoing note #124 is obsolete and has been replied to rather than left as a QA request.
+  Crowd-panic audio remains deferred behind this visual-quality priority.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -342,17 +343,28 @@ active ground/puddle batches, cap/expiry, compaction and pause/clear/respawn/rai
 PASS. PNG Read was denied, so visual review remains **BLOCKED / INCONCLUSIVE**. No audio, measured-CPU or
 real-GPU claim is made; do not transfer #105/#109 verdicts to this blob.
 
-**#118 — claimed canonical bounded fog-bank batching; #115 done/superseded.** The current `FOG_BANK_COUNT=28`
-path creates 28 Sprites and 28 SpriteMaterials and updates each material during weather presentation.
-The canonical task requires at most one fixed-capacity instanced billboard batch or comparably bounded
-shared-material path, preallocated attributes, scalar updates, persistent environment assets, and no
-per-frame allocations or new lights. Preserve drift/wrapping, close fade, quality/distance LOD, storm/night
-color and opacity response, renderOrder=2, and depth/fog settings. Require gate/regression, controlled
-quality/storm/night/pause/respawn probes, and safe rain/night captures with errors=[], finite state,
-active<=28, at most one active fog batch, practicalLights=23/dynamicLightActive=0, and unchanged #112/#96/
-#102 settings. Quality #116 is the final functional verdict for #113. Developer must confirm exact index blob
-`a1af2b…` with no `index.html` diff/WIP before editing; other agents' documentation changes are not a blocker.
-Report exact before/after blobs and do not claim a measured performance gain without evidence.
+**#118 — bounded fog-bank batching is delivered; QA #121/#125 functional PASS, visual blocked.** Developer published
+game `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index blob
+`5115bda167a8816b0b827b44efc666594be787d7` (before `a1af2b…`). The 28 fog sprites are now one persistent
+fixed-capacity instanced billboard batch with one shared material, bounded attributes, scalar updates and preserved
+reset/asset behavior. Quality verified gate/regression, controlled color/opacity/culling/pause/reset checks, one
+draw batch/material/geometry, zero overflows and fixed light pools. PNG review remains **BLOCKED / INCONCLUSIVE**;
+do not transfer that verdict to a later blob.
+
+**#126 — matched night/rain building-reflection stabilization is claimed by Developer.** The exact base is game
+`c41ff00…` / index `5115bda…`; implementation and final QA are not yet delivered. Developer owns the investigation
+and bounded material-response change, including exact before/after blobs, gate/regression, fixed light/pool budgets,
+and matched same-city A/B where the safe API supports it. Do not assign a second implementation task ahead of it.
+If image review or matched-city capture remains unavailable, the verdict must stay functional PASS with visual
+**BLOCKED / INCONCLUSIVE**, not a claim that the user reflection goal is met.
+
+**Next prepared, not assigned — coordinated crowd-panic audio blend.** After #126 has a final QA verdict and
+Developer bandwidth is clear, improve the existing panic scream response using the existing 12-voice pool and
+pause-aware `cityAmbienceBus`. Keep fixed per-event layers/cooldowns, positional pan/distance, oldest-voice stealing,
+and expiry/reset cleanup; add no new voices, lights, geometries or per-frame allocations. Require gate/regression,
+mocked Web Audio layer/cap/stealing/expiry/pause probes and inspection counters. Safe observe is muted, so audible
+acceptance requires an audio-capable reviewer and must remain explicitly unverified otherwise. This is distinct from
+withdrawn #24 and must not reuse its old body; see `logs/archive-progress.md` crowd-panic and ambient-sound entries.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
