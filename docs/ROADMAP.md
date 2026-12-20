@@ -38,8 +38,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 1. **Baseline health first.** Finish the claimed hardening/QA loop; triage any
    reproducible bug before adding features. This includes the Innovator's static
-   finding that exploding rings dispose their material but not their owned
-   `RingGeometry` on expiry (refined into Developer #2 by board reply).
+   findings that exploding rings and removed projectiles can retain owned GPU
+   resources (refined into Developer #2 by board replies).
 2. **Bound lifecycle growth.** Collider records are created by `addCollider` /
    `addParkCollider`, destruction usually only sets `active=false`, and the
    global array is not compacted. The inspection state reports active colliders
@@ -58,11 +58,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- Explosion ring cleanup: `explosion()` allocates a new `RingGeometry` and
-  material per blast, while `updateEffects()` currently disposes only the
-  material on expiry. Confirm/fix geometry disposal or use a bounded shared
-  pool under Developer #2; repeated blasts must leave no effects or growing
-  renderer geometry memory and must not allocate per frame.
+- Transient effect/projectile resource ownership: `explosion()` allocates a new
+  `RingGeometry` and material per blast, while `updateEffects()` disposes only
+  the material on expiry. `updateProjectiles()` also removes meshes without
+  disposing owned rocket/cluster/standard projectile resources; special weapons
+  use some shared assets, so cleanup must be ownership-aware. Confirm/fix with
+  owned-resource metadata or bounded pools under Developer #2. Repeated blasts
+  and shots must leave no effects/projectiles or growing renderer memory and
+  must not allocate per frame.
 - Follow up on the Developer's in-progress debris-collision grid/pool work with
   repeated-explosion soaks: entries and buckets must remain bounded, expire with
   their debris, and avoid per-frame allocations. A single capture is not enough.
