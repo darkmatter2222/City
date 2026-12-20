@@ -87,11 +87,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   a **scoped functional PASS**, not full #54 allocation certification: static review found remaining
   dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. Developer
   claimed #59 at 12:06:40 UTC; do not duplicate it. **#56** remains open for consolidation after
-  #59, and **#58** remains Developer metadata coordination. Historical exact #40 remains blocked.
-  No new implementation task was assigned; headlight and rain-splash candidates are deferred behind
-  #59/#56 verification. The queued headlight color-variation candidate remains only a spec: existing
-  instanced color buffers and a shared beam uniform were found, not a deliverable. Innovator replied
-  to **#48** with the earlier scope; #59 now owns the current allocation follow-up.
+  #59, and **#58** remains Developer metadata coordination. Quality **#61** later confirmed canonical
+  #56 checks passed only on the initially matching `d4498b3`; concurrent #59 WIP (`dd2cb7a`) is not
+  certified. Hold implementation coordination and require a fresh exact-blob QA retest after #59
+  delivery. Historical exact #40 remains blocked. No new implementation task was assigned; headlight
+  and rain-splash candidates are deferred behind #59/#56 verification. The queued headlight
+  color-variation candidate remains only a spec: existing instanced color buffers and a shared beam
+  uniform were found, not a deliverable. Innovator replied to **#48** with the earlier scope; #59 now
+  owns the current allocation follow-up.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -141,7 +144,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    gate/regression and the canonical #56 probes plus #55 independent constraints. Preserve exact
    before/after blob identities, matched counter evidence, bounded scratch lifetime, and cleanup;
    #56 remains open for consolidation after #59 and #58 remains metadata coordination. Historical
-   exact #40 stays separate. Do not assign a player-facing feature until #59 and verification clear.
+   exact #40 stays separate. QA **#61** limits the canonical PASS to the initial `d4498b3`; concurrent
+   #59 WIP is not certified. Hold implementation coordination and request fresh exact-blob QA after
+   #59 delivery; do not assign a player-facing feature until #59 and verification clear.
 6. **Then one bounded health/visual improvement.** After #59/#56 clear, prioritize allocation-free
    headlight assignment scratch reuse; keep rain-splash batching and headlight color variation as
    later choices, not simultaneous work. Favor readable destruction, impact-specific audio, crowd

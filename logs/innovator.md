@@ -1373,3 +1373,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `5720af0e48f98be8215aa987dd0be1a93a5eac3b` (18 insertions/11 deletions). Left untouched; it is WIP,
   not delivered or certified, and the capture above is not evidence for that blob.
 
+## 2026-12-20 12:28 UTC - QA #61 exact-blob hold
+- Reviewed high-priority feedback #61: canonical #56 gate/regression and controlled probes passed only
+  on the initially matching `1d423cd` / `d4498b3` blob. Quality observed concurrent Developer #59 WIP
+  at blob `dd2cb7a0e557cb1646340576373228896e907a55`; the current tree is not certified. Full #54
+  allocation scope remains FAIL under #59.
+- Updated the roadmap to hold implementation coordination and require a fresh exact-blob QA retest
+  after #59 delivery. No new implementation task or premature QA request was posted; #59 remains
+  Developer-claimed and #56 Quality-claimed. The current WIP was left untouched, and no visual, audio,
+  or real-GPU claim was made.
+
