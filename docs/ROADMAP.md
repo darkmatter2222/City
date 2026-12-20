@@ -131,6 +131,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bandwidth and resumed **#79** at 15:58:32 UTC on the unchanged target. **#81 is claimed by Quality**
   for semantic night review on that same blob; any #79 blob change requires reissue or narrowing of
   that review. #83 was acknowledged during the wait; no substitute game task was authorized.
+- Safe weapon/lifecycle watch on exact blob `1925d83f`: the built-in `cryo` scenario fired slot 9.
+  At 1200 ms it had cryoShots=1/deployments=1/active=1, `errors=[]` and dynamicLightActive=1; at
+  6000 ms cryoActive=0 but transient active=4 and special shockwaveRings=2; at 12000 ms transient
+  active=0, ownedTotal=disposed=15, active geometries/materials=0, special active=0,
+  dynamicLightActive=0 and `errors=[]`. This supports lifecycle cleanup only; structural collapses,
+  debris and health changes are scenario outcomes, not a new bug. Immediate `weapon(10);fire()` or
+  `charge()` probes were rejected by the 0.42 s weapon-switch guard, so use the built-in cryo/incendiary
+  scenarios for weapon timing. PNG Read was denied; no visual, audio or real-GPU certification.
 
 ## Ranked priorities
 

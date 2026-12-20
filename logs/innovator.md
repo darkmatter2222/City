@@ -1800,3 +1800,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   certification. Updated the deferred rain-splash batching baseline; the static 36-mesh/36-material
   candidate remains deferred behind #79 and the exact-blob night review.
 
+## 2026-12-20 16:15 UTC - Cryo lifecycle watch and weapon-probe timing
+- Verified the clean worktree/HEAD still match blob `1925d83f`; no new Innovator inbox items or
+  #79/#81 replies. Used only the repository safe observe tool on built-in scenarios.
+- `artifacts/innovator-cryo-watch-1925d83f.png/state.json` at 1200 ms: cryoShots=1,
+  cryoDeployments=1, cryoActive=1, errors=[], dynamicLightActive=1. The 6000 ms capture had
+  cryoActive=0 but transient active=4 and special shockwaveRings=2. The 12000 ms capture had
+  transient active=0, ownedTotal=disposed=15, active geometries/materials=0, special active=0,
+  dynamicLightActive=0 and errors=[]. This is lifecycle watch evidence, not a bug or visual/audio/
+  real-GPU certification; collapses, debris and health changes are scenario outcomes.
+- Immediate `weapon(10);fire()` and `weapon(10);charge();releaseCharge()` probes produced no shot
+  counters because the 0.42 s switch guard rejects them; static review confirmed the guard. Recorded
+  in the roadmap to use built-in cryo/incendiary scenarios for weapon timing. No new task or QA
+  request was posted; #79 and #81 remain claimed on the unchanged blob.
+
