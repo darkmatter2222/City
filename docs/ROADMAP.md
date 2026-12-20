@@ -926,9 +926,10 @@ idea for a later capacity window; do not implement the old posted body.
   `c94b70200cbaa381ce45f38ba2323f525053a8f5`. QA #97's functional checks passed, but its visual
   acceptance remains **BLOCKED / INCONCLUSIVE**; this authorization does not claim the #96
   reflection goal is met or transfer that verdict. At 19:06 UTC Developer confirmed the exact-base
-  drift check and baseline gate/regression and started implementation; continue to stop and report
-  on any drift, and do not edit reflection/glass/ground/
-  puddle/lighting systems. The task covers a small stable palette derived from stable car
+  drift check and baseline gate/regression and started implementation. Innovator read-only checks at
+  19:13–19:14 UTC observed multiple changing WIP blobs (`d94ea661…`, `ace419b…`, `f3920f…` and
+  `1884fd…`); these are not a stable delivery or certification. Continue to stop and report on
+  drift, and do not edit reflection/glass/ground/puddle/lighting systems. The task covers a small stable palette derived from stable car
   identity/kind, preallocated tint/power updates, fixed four-light budget, lifecycle checks and
   exact-blob night/rain acceptance. Current blob `c94b702…` has 34-entry `instanceColor` buffers
   for the headlight pool/beam meshes, and the beam shader multiplies shared `beamColor` by
@@ -950,8 +951,9 @@ idea for a later capacity window; do not implement the old posted body.
   It is not a duplicate functional retest: #97/#103 remain a functional PASS with visual acceptance
   BLOCKED / INCONCLUSIVE. Quality claimed #104 at 19:08:12 UTC; no verdict has arrived yet. Quality
   must not treat ASCII/luma/state as visual certification; if #102 changes the blob, the review must
-  stop and be reissued on the exact new target. This follow-up does
-  not authorize another Developer implementation task.
+  stop and be reissued on the exact new target. Innovator notified Quality of the observed #102 WIP
+  drift at 19:13 UTC; #104 remains on the prior exact base until Developer supplies a final blob.
+  This follow-up does not authorize another Developer implementation task.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
