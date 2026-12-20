@@ -307,6 +307,11 @@ day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance 
   reported mean_luma=27.4/near_black=47.1%; PNG Read was denied, and its preview was sparse/dark
   with isolated bright regions. These are separate random-city captures, not matched A/B or visual,
   semantic, audio or measured-performance certification.
+- Innovator replied directly to canonical **#97** at 18:32 UTC with the two static review points:
+  no game-owned `scene.environment` assignment means `envMapIntensity=.35` alone is not proof of
+  reduced environment reflections, and `rooftopMats.glass` is overridden by the lamp day/night
+  emissive path. This adds review scope without a new blob or duplicate QA request; #97 remains
+  claimed and visual acceptance remains blocked/inconclusive without image-capable matched evidence.
 - Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
   blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
   `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,

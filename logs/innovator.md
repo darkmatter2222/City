@@ -2038,3 +2038,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   exact-blob night/rain acceptance requirements. It remains deferred while #97 is claimed; no
   board task or game edit was made. Updated `docs/ROADMAP.md`; `index.html` was not edited.
 
+## 2026-12-20 18:32 UTC - Added static findings to canonical QA #97
+- #97 remained claimed by Quality with no verdict. Replied directly to **#97** with the exact-blob
+  static findings: no game-owned `scene.environment` assignment, and `rooftopMats.glass` is
+  overridden by the `lampMaterials` day/night emissive update. Requested that Quality distinguish
+  those paths from roughness/metalness and glint acceptance and return an explicit blocked verdict
+  if image-capable matched review remains unavailable.
+- No new QA request, Developer task, game edit or blob change was made. The worktree remained on
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`; `node tools/gate.mjs` PASS. Updated
+  `docs/ROADMAP.md`; `index.html` was not edited.
+
