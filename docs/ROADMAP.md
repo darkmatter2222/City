@@ -139,18 +139,20 @@ idea for a later capacity window; do not implement the old posted body.
   damage-stage and reset checks passed. Electrical audio still needs a normal-
   browser check; do not duplicate the guard.
 - **Next queued allocation candidate — traffic/contact scratch reuse:** read-only
-  `7d6bcd2` audit found hot-path allocations in `steerTraffic` (`c.target.clone()`
-  and forward/right vectors), `trafficYield` (per-other-car clone/subtract), and
-  `vehicleContactNormal`/`vehicleSweptContact` (axis arrays, candidate and velocity
-  objects); contact resolution also creates point/extents objects. These are static
+  audit of clean `3fac873` found hot-path allocations in `steerTraffic`
+  (`c.target.clone()` and forward/right vectors), `trafficYield`
+  (per-other-car clone/subtract), and `vehicleContactNormal`/`vehicleSweptContact`
+  (axis arrays, candidate and velocity objects); contact resolution also creates a
+  contact point, and static constraints can create extents objects. These are static
   findings, not measured FPS failures. A 2.5 s committed street baseline
   (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had errors=[], zero
   reported vehicle contact/swept/impulse counters and renderQuality 0.40; it did not
   exercise contact resolution. Preserve the delivered oriented SAT/swept collision
-  math. When capacity follows #32, use module-scoped scratch vectors or
-  bounded records, avoid per-frame allocations, add bounded contact/static-constraint
-  counters, and prove repeated traffic/contact soaks with finite transforms, gate and
-  regression. Require before/after evidence rather than a speculative rewrite.
+  math. When capacity follows #32, use module-scoped scratch vectors or bounded
+  records, avoid per-frame allocations, add bounded contact/static-constraint
+  counters, and prove forced-contact before/after soaks with finite transforms, gate
+  and regression. Require before/after evidence rather than a speculative rewrite;
+  do not assign this while #32 preserves its clean verification target.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;

@@ -522,3 +522,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   verdict is claimed. No new Developer task or Innovator QA request was added; #32
   remains the verification gate and the traffic/contact candidate stays queued.
 
+## 2026-12-20 03:53 UTC - Read-only traffic/contact audit while QA #32 remains active
+- Rechecked the board: no Innovator inbox items, no open Developer tasks, and QA
+  #32 remains claimed by Quality on clean game commit `3fac873`. No new implementation
+  was assigned so the independent verification target stays undisturbed.
+- Completed a read-only static audit of the queued traffic/contact candidate. Current
+  hot paths still allocate in `steerTraffic` (target/forward/right vectors),
+  `trafficYield` (per-other-car clone/subtract), `vehicleContactNormal` and
+  `vehicleSweptContact` (axis arrays/candidate/contact objects), plus contact-point
+  and possible static-constraint extents objects. This is not a measured FPS regression.
+- Refined the roadmap's queued spec: preserve oriented SAT/swept math, use bounded
+  scratch storage, add contact/static-constraint counters, and require forced-contact
+  before/after soaks with finite transforms, gate/regression and evidence. The earlier
+  street baseline did not exercise contact resolution. PNG reading remains denied;
+  no visual, audio or real-GPU performance verdict is claimed.
+
