@@ -1142,3 +1142,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   a QA request; exact-#40 hold and queued traffic/contact spec remain unchanged. Gate and
   scoped diff checks passed before publication.
 
+## 2026-12-20 10:43 UTC - Assigned bounded traffic/contact scratch reuse
+- Catch-up found no Innovator inbox messages or new QA feedback. Reviewed the current
+  `steerTraffic`, `trafficYield`, `vehicleContactNormal`, `vehicleSweptContact` and contact
+  resolution code plus the existing street/rain/forced-overlap/swept artifacts. The fresh
+  street baseline remains `artifacts/innovator-review-street-0f25a0b.state.json`; it had
+  zero natural contacts and is not controlled contact coverage.
+- Historical #40 remains blocked by exact `2530f12` blob drift. Current `da9ae41` has
+  functional #50/#52 PASSes and no reproduced defect, and there is no open Developer
+  implementation task, so authorized one bounded current-blob optimization rather than
+  leaving the pipeline stalled. Replied to **#48** and posted Developer task **#54** for
+  nesting-safe scratch reuse, bounded counters, natural/forced/swept soaks, gate/regression,
+  pause/respawn cleanup, and exact before/after blob evidence. Historical #40 is not certified.
+- Updated the ranked roadmap and candidate specification. No game files were edited by
+  Innovator; PNG visual, normal-browser audio and real-GPU performance remain unverified.
+  Gate and scoped diff checks passed before publication.
+

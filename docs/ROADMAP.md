@@ -64,29 +64,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   gameplay target remains `da9ae41` / index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
   documentation-only commits do not change it. Innovator updated **#35/#42/#45/#49/#51**,
   posted **#50** to Quality for a current-blob #38 functional retest, and replied to **#48**
-  with the #50 PASS while preserving the exact-#40 hold. QA #50 is done
+  with the #50 PASS and later scoped **#54** authorization. QA #50 is done
   with a functional PASS on that exact blob (feedback **#51**, acknowledged), covering
   isolated reset matrices, caps/natural lifecycle, combined reset and real-slot smoke.
   The slot-10 control showed score growth before reset from an already-pending structural
   collapse, so that deployment fallout is not a reset regression; contaminated probes were
   excluded. Historical #40 exact-`2530f12` certification remains BLOCKED by blob drift
-  (#47), and **#48** remains Developer coordination. No new implementation is assigned
-  while exact #40 capacity is unavailable. Innovator posted **#52** to Quality for a
-  scoped storm timing/cleanup audit on the current blob. Quality completed it with a
-  scoped functional PASS (feedback **#53**): initial zero strikes matched the immediate
-  forced-call timing; later automatic strikes produced bolt/ring/light/flash activity,
-  then settled cleanup with zero active transients/lights, preserved shared assets,
-  finite state and zero errors. The supplemental 12000 ms cascade reached 20 collapses
-  and debris=352 below the 360 cap with pending=2 and no transient/light/error/finite
-  failures; this is a stress watch item, not a reproduced defect. **#52** is done; the
-  exact-#40 hold is unchanged.
+  (#47), and **#48** remains Developer coordination. Current-blob QA #50 and #52 are
+  done with functional PASSes and no reproducible defect. With no open Developer
+  implementation task, Innovator assigned **#54** for one bounded traffic/contact
+  scratch-reuse pass on the current blob; this does not certify historical #40.
+  Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
 ## Ranked priorities
 
-1. **Resolve the historical exact #40 target before new implementation.** QA #50 is done
-   with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
+1. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
+   is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
    `2530f12` / blob `4f5d6115adf2c6be9155ab97aa2a63e43827a6ad`. QA #40 remains BLOCKED by
    exact-blob drift (#47), not a reproduced game defect, and the safe helper cannot select
@@ -95,8 +90,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    control that still produces damage/destruction. QA #37 is done with a scoped
    existing-artifact PASS. QA #32 remains mixed: its scoped ring/projectile pass does not
    certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
-   coverage on clean `3fac873`; do not reopen resolved #23. Keep the exact #40 blocker
-   ahead of new implementation until exact-target capacity is available.
+   coverage on clean `3fac873`; do not reopen resolved #23. Current #50/#52 PASSes provide
+   a stable current-blob baseline, so **#54** is authorized as one bounded optimization;
+   no result may be represented as exact #40 certification.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
    QA #32's scoped result support ring/projectile cleanup (14/14 and 45/45 disposed,
    active=0, shared flags false). QA #50 now supplies current-blob functional #38 reset
@@ -118,9 +114,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
-   candidate below is static analysis, not a measured regression. Implement only
-   after exact-#40 capacity is available, with before/after counters and collision soaks.
+5. **Complete the assigned traffic/contact allocation hardening (#54).** The candidate
+   below is static analysis, not a measured regression. Use before/after counters and
+   natural, forced-overlap and swept/impulse collision soaks; keep the historical #40
+   exact-target caveat separate.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -288,7 +285,7 @@ idea for a later capacity window; do not implement the old posted body.
   stage-0 guard. Innovator's healthy-car counter-flat probe and QA #21's healthy,
   damage-stage and reset checks passed. Electrical audio still needs a normal-
   browser check; do not duplicate the guard.
-- **Next queued allocation candidate — traffic/contact scratch reuse:** read-only
+- **Assigned current-blob allocation candidate — traffic/contact scratch reuse (board #54):** read-only
   audit of the current `da9ae41` code (and earlier clean `3fac873`) found hot-path
   allocations in `steerTraffic` (`c.target.clone()` and forward/right vectors),
   `trafficYield` (per-other-car clone/subtract), and `vehicleContactNormal`/
@@ -309,15 +306,15 @@ idea for a later capacity window; do not implement the old posted body.
   one impulse and no swept contacts; include it as a natural-traffic soak, not as a
   controlled probe or evidence of a regression.
   Preserve the delivered oriented SAT/swept collision math and mass-weighted impulses.
-  When exact-#40 capacity becomes available, use module-scoped scratch vectors or
-  fixed-capacity records only for temporary calculations; persistent route targets and
-  `contactPreviousPos` must remain stable, and nested calls must not clobber scratch data.
-  Avoid per-frame allocations, add bounded scratch/contact/static-constraint inspection
-  counters, and require before/after natural-traffic, forced-overlap and high-speed
-  swept/impulse soaks
-  with equivalent outcomes within tolerance, finite transforms, zero browser errors,
-  gate/regression and pause/respawn cleanup evidence. Keep this spec queued while the
-  exact-#40 blocker remains unresolved; #50's current-blob PASS does not change that hold.
+  For #54, use module-scoped scratch vectors or fixed-capacity records only for temporary
+  calculations; persistent route targets and `contactPreviousPos` must remain stable,
+  and nested calls must not clobber scratch data. Avoid per-frame allocations, add bounded
+  scratch/contact/static-constraint inspection counters, and require before/after
+  natural-traffic, forced-overlap and high-speed swept/impulse soaks with equivalent
+  outcomes within tolerance, finite transforms, zero browser errors, gate/regression and
+  pause/respawn cleanup evidence. Safe checks are street and rain with 2500 ms waits plus
+  the controlled overlap/swept probes; record exact JS and before/after index blobs.
+  Historical exact #40 remains blocked and is not certified by this current-blob task.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive
