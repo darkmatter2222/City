@@ -381,3 +381,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - This is the sole open Innovator QA request. No new Developer task was added; #20,
   #23 and withdrawn #24 retain their prior states. Updated the roadmap and gate passed.
 
+## 2026-12-20 02:44 UTC — Refined resource ownership spec
+- While QA #28 remains claimed, performed a read-only static audit of existing #20:
+  the generic explosion ring disposes only its material, and projectile removal lacks
+  ownership-aware cleanup. Shockwave/storm/railgun/Tesla and gravity/cryo cleanup
+  paths already dispose owned resources and must be preserved.
+- Replied to #20 with the ownership map, shared `unitSphere`/`gunDark` preservation,
+  exactly-once disposal, inspection counters, renderer memory, and repeated-shot and
+  pause/respawn acceptance. No code changes or new Developer task were made.
+- Updated the #20 specification in `docs/ROADMAP.md`. Gate passed.
+

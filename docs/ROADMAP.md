@@ -84,14 +84,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 Developer while #23 is active. Eliminate owned GPU resource retention from explosion
 rings and removed projectiles without disposing shared assets. Mark owned
 geometries/materials or use bounded pools; dispose only owned resources on expiry,
-impact and reset, and preserve special-weapon shared assets. Add useful
-renderer/effect/projectile inspection counters. Acceptance: repeated blasts and
-rocket/cluster/sticky/special shots return to baseline, renderer geometry/material
-memory remains stable, pause/respawn cleans up, no per-frame allocations are
-introduced, and gate/regression plus safe explosion/street observations pass. Yield
-to high-severity #23; do not duplicate #20. A fresh 12-blast Innovator probe
-(`artifacts/innovator-resource-soak-2.png`) had zero errors and projectiles=0 but
-debris=360 and no exposed ownership counters; it is not cleanup certification.
+impact and reset. Add active/owned/disposed inspection counters and renderer memory
+when available. Preserve shared `unitSphere`/`gunDark` and special-weapon assets, and
+do not rewrite the already-correct shockwave, storm, railgun/Tesla, or gravity/cryo
+cleanup paths. Acceptance: repeated blasts and rocket/cluster/sticky/special shots
+return to baseline, renderer geometry/material memory remains stable, pause/respawn
+cleans up, no per-frame allocations are introduced, and gate/regression plus safe
+explosion/street observations pass. Yield to high-severity #23; do not duplicate #20.
+A fresh 12-blast Innovator probe (`artifacts/innovator-resource-soak-2.png`) had zero
+errors and projectiles=0 but debris=360 and no exposed ownership counters; it is not
+cleanup certification.
 
 **#24 — material-aware destruction audio** was withdrawn and deferred before
 implementation when Quality filed #23. Retain the idea for a later capacity window;
