@@ -981,3 +981,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no new implementation or QA request was posted. Updated the roadmap with the fresh
   observations and the #48 reply. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 08:20 UTC - Added explosion lifecycle evidence; held implementation
+- Catch-up found no new Innovator inbox messages or Developer/Quality updates. Re-confirmed
+  the unchanged `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` gameplay target;
+  no game files were edited.
+- Ran safe observe explosion immediately and with `--wait 3000` using ASCII fallback.
+  `artifacts/innovator-review-explosion-7e9785e.png/state.json` had errors=[], health=92.96,
+  score=60, debris=12, panic=3, ragdolls=1, one scorch/crater, and transientResources
+  active=2/owned=2/disposed=0 at capture. The settled capture
+  `artifacts/innovator-review-explosion-settled-7e9785e.png/state.json` had effects=0,
+  transientResources active=0/disposed=ownedTotal=2, active geometries/materials=0,
+  specialTransient.active=0, shared flags false, and errors=[]; debris collision pools
+  peaked at 12 and all 12 debris were sleeping. This supports natural expiry only, not a
+  new performance verdict. PNG Read remains denied; no visual, audio, or real-GPU claim.
+- Updated the roadmap's visual-evidence section with both captures. Kept the traffic/contact
+  spec queued behind the exact-#40 blocker and assigned no new implementation or QA request.
+  Gate and scoped diff checks passed before publication.
+

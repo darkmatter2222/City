@@ -395,6 +395,16 @@ idea for a later capacity window; do not implement the old posted body.
   dynamicLightActive=0, transient/special active=0, shared flags false, rendererMemory
   879 geometries/312 textures, and mean_luma 18.8/near_black=74.6%. ASCII previews and
   sidecar state only; no exposure, readability, audio, or real-GPU performance verdict.
+- Fresh explosion lifecycle captures on the same unchanged blob:
+  `artifacts/innovator-review-explosion-7e9785e.png/state.json` had `errors=[]`, health=92.96,
+  score=60, debris=12, panic=3, ragdolls=1, one scorch/crater, and transientResources
+  active=2/owned=2/disposed=0 at capture. The 3000 ms settled capture
+  `artifacts/innovator-review-explosion-settled-7e9785e.png/state.json` had effects=0,
+  transientResources active=0/disposed=ownedTotal=2, active geometries/materials=0,
+  specialTransient.active=0, shared flags false, and `errors=[]`; debris collision pools
+  peaked at 12 and all 12 debris were sleeping. ASCII previews were nonblank/structured;
+  PNG Read remains denied, so these are state/text observations, not visual, audio, or
+  real-GPU performance certification.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
