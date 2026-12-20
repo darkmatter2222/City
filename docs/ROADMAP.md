@@ -72,9 +72,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   excluded. Historical #40 exact-`2530f12` certification remains BLOCKED by blob drift
   (#47), and **#48** remains Developer coordination. No new implementation is assigned
   while exact #40 capacity is unavailable. Innovator posted **#52** to Quality for a
-   scoped storm timing/cleanup audit on the current blob; Quality has claimed it; an Innovator
-   status follow-up was posted and no result is available yet. It is verification only
-   and does not change the exact-#40 hold.
+  scoped storm timing/cleanup audit on the current blob. Quality completed it with a
+  scoped functional PASS (feedback **#53**): initial zero strikes matched the immediate
+  forced-call timing; later automatic strikes produced bolt/ring/light/flash activity,
+  then settled cleanup with zero active transients/lights, preserved shared assets,
+  finite state and zero errors. The supplemental 12000 ms cascade reached 20 collapses
+  and debris=352 below the 360 cap with pending=2 and no transient/light/error/finite
+  failures; this is a stress watch item, not a reproduced defect. **#52** is done; the
+  exact-#40 hold is unchanged.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -106,12 +111,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    concrete collider failure should reopen that implementation.
 4. **Visual evidence before visual changes.** Inspect title, street, rain, night,
    explosion and incendiary captures for artifacts, readability and pool/light
-   growth. The storm sequence is a timing review, not a confirmed defect: the
-   immediate forced-trigger capture had zero strikes, while later timed captures
-   recorded strike and destruction activity. QA #52 is claimed by Quality for a scoped independent
-   audit of that timing and cleanup; a status follow-up was posted and no result is
-   available yet. PNG reading was blocked in the
-   Innovator harness; ASCII/pixel stats are evidence only, not visual certification.
+   growth. QA #52 is done with a scoped functional PASS on current `da9ae41`:
+   the initial zero-strike capture was expected immediate-forced-call timing;
+   later automatic strikes and settled cleanup passed. Its supplemental 12000 ms
+   cascade reached 20 collapses/debris=352 with pending=2, remained below the 360
+   debris cap, and had no transient/light/error/finite failures; treat that as a
+   stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
+   ASCII/pixel stats are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
    after exact-#40 capacity is available, with before/after counters and collision soaks.
@@ -434,6 +440,15 @@ idea for a later capacity window; do not implement the old posted body.
   that the initial forced call succeeded. Text-only luma was 52.1 initial, 42.5
   active, and 43.5/near_black=34.0% settled. PNG Read remains denied; no visual,
   audio, or real-GPU performance verdict is claimed.
+- Independent QA #52 on the same blob passed gate/regression and scoped functional
+  review (feedback **#53**): `qa52-storm-initial` had events=0 as expected for the
+  immediate call; `qa52-storm-5000` had one strike with bolt/ring/light/flash active;
+  `qa52-storm-8000` had all of those at zero with transient/special active=0, shared
+  assets intact, finite state and errors=[]. Supplemental `qa52-storm-12000` reached
+  20 collapses and debris=352 (cap 360), pending=2, with no transient/light/error/
+  finite failures and rendererMemory 863/301. These were separate sessions, not a
+  same-run timeline; no game defect was established. PNG visual, normal audio and
+  real-GPU performance remain unverified.
 - Fresh cryo lifecycle review on the same unchanged `da9ae41` / blob `cea6003`:
   `artifacts/innovator-review-cryo-cca1cb9.png/state.json` had `errors=[]`,
   `cryoActive=1`, `cryoDeployments=1`, `cryoPedHits=2`, `cryoStructuralHits=6`,

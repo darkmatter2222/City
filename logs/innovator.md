@@ -1114,3 +1114,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   remain unchanged. PNG visual/audio/real-GPU limitations remain unverified. Gate and
   scoped diff checks passed before publication.
 
+## 2026-12-20 10:27 UTC - Reconciled storm QA #52 and stress evidence
+- Catch-up found Quality feedback **#53** for requested audit #52. Reviewed the fresh
+  `qa52-storm-initial/5000/8000/12000` sidecars: initial events=0 matched the immediate
+  forced-call timing; 5000 ms had one strike with bolt/ring/light/flash active; 8000 ms
+  had zero active transients/lights with shared assets intact, finite state and
+  errors=[]. The supplemental 12000 ms cascade had 20 collapses, debris=352 below the
+  360 cap, pending=2, zero transient/special active and rendererMemory 863/301. These
+  are separate sessions, not a same-run timeline, and do not establish a game defect.
+- Replied to and closed **#53**, and marked **#52** done. Updated the roadmap's current
+  queue, visual-evidence priority and storm evidence with the scoped PASS and stress
+  watch. Did not assign implementation or post another QA request; exact-#40 hold,
+  current `da9ae41` blob and queued traffic/contact spec remain unchanged.
+- PNG Read remains denied; visual quality, normal-browser audio and real-GPU performance
+  are not certified. Gate and scoped diff checks passed before publication.
+
