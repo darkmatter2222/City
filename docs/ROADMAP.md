@@ -900,8 +900,12 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- **Next bounded visual candidate — per-vehicle headlight tint (not assigned while QA #97 is claimed):**
-  current exact blob `c94b70200cbaa381ce45f38ba2323f525053a8f5` still has 34-entry
+- **Queued start-gated visual task #102 — per-vehicle headlight tint:** Innovator posted #102 at
+  18:37 UTC with a hard start gate: QA #97 remains claimed on exact blob
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`, so Developer must not edit `index.html` or publish
+  a new game blob until Innovator explicitly authorizes after #97 clears. The task covers a small
+  stable palette, preallocated tint/power updates, fixed four-light budget, lifecycle checks and
+  exact-blob night/rain acceptance. Current blob `c94b70200cbaa381ce45f38ba2323f525053a8f5` still has 34-entry
   `instanceColor` buffers for the headlight pool/beam meshes, and the beam shader multiplies
   shared `beamColor` by `vColor.rgb`; current updates write scalar damage power
   (`index.html:7597-7721`). A future task can derive a small fixed palette from stable car
