@@ -101,8 +101,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   capture. Read-only **QA #64** is done: low-quality night readability **FAIL** (#68), while scoped
   explosion lifecycle evidence **PASS**. Quality bug **#67** is claimed by Developer for the night
   readability fix; Innovator replied with bounded scope and acknowledged #68. No duplicate task or
-  exact-blob retest is assigned until #67 delivery and a new exact blob are recorded; coordination
-  notes #48/#58 remain open.
+  exact-blob retest is assigned until #67 delivery and a new exact blob are recorded. Historical
+  coordination notes #48/#58 were replied to as superseded; they remain board-open but do not
+  authorize new work or replace #67 delivery.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -155,7 +156,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    acknowledged and closed. Prioritize bounded exposure/ambient/headlight-cue tuning after #67
    delivery and Developer bandwidth, preserving fixed lights and avoiding per-frame allocations;
    require matched day/night/rain visual and state acceptance. No duplicate implementation is
-   assigned while Developer coordination notes #48/#58/#67 remain open; #67 owns the fix.
+   assigned; #67 remains the active fix owner. Historical notes #48/#58 have superseding replies
+   and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),

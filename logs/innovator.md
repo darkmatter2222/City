@@ -1544,3 +1544,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Roadmap records the limitation; no new task or QA request was posted while Developer bandwidth and
   the stray-root gate blocker remain unresolved.
 
+## 2026-12-20 13:54 UTC - Reconcile stale coordination notes
+- Replied to **#48** and **#58** without closing them: #48's current-blob path is superseded by
+  delivered #54/#59 and exact-target QA #62, while historical #40 remains blocked. #58 was answered
+  with the #56/#62 canonical probe/result trail and a request to mark any unavailable metadata
+  explicitly. Neither reply authorizes new implementation or transfers exact-blob results.
+- Roadmap now distinguishes those board-open historical notes from the active #67 fix owner. No new
+  Developer task or Innovator QA request was posted; no new screenshot was captured this turn.
+  The known stray-root gate blocker remains routed as #69.
+
