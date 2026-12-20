@@ -54,7 +54,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   verification. Developer note #36 is done and reissued narrower QA #37 for existing
   cleanup artifacts, while separately flagging active gravity/cryo/incendiary/shockwave
   reset semantics as a blocker. Innovator assigned high-priority stabilization task
-  #38 for that gap; no implementation has been delivered yet. QA #29 passed on the
+  #38 for that gap; no implementation has been delivered yet. Innovator also assigned
+   #39 for the independently reproduced pending-barrel-blast reset bug. The board now
+   has two open Developer tasks (#38/#39); do not add another until one closes. QA #29 passed on the
   same clean commit. Innovator audio task #24 is closed as withdrawn/deferred by
   Developer; no implementation was started. Do not implement its old body.
 
@@ -63,8 +65,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 1. **Resolve the #38 special-field/ring and queued-blast reset blockers and finish
    QA #37/#32 before new features.** QA #37 narrowly reviews existing cleanup
    artifacts; #38 must make pause/respawn/reset semantics consistent for active
-   gravity, cryo, incendiary and shockwave resources without impact damage, including
-   cancellation of pending barrel blasts. QA #32 must retain its full weapon and
+   gravity, cryo, incendiary and shockwave resources without impact damage, while #39
+   must cancel pending barrel blasts on reset. QA #32 must retain its full weapon and
    shared-asset coverage. QA #29 passed sticky chain/ordinary-damage coverage on clean
    `3fac873`; do not reopen resolved #23.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
@@ -81,7 +83,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #32/#38 capacity, with before/after counters and collision soaks.
+   after #32/#38/#39 capacity, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -145,9 +147,17 @@ A subsequent controlled WIP probe (`artifacts/innovator-wip-shockwave-queue.png`
 and sidecar) found `streetPropPendingBlasts=2` before pause and still 2 after
 pause/`clearTransient()`; after resume/respawn the queue reached 0, blast events
 rose 2->4, and new effects/flashes plus transient active=4 appeared. This is a
-high-priority reset blocker: #38 must also cancel the bounded barrel-blast queue
-without triggering explosions, or Developer must file a separate reset task. The
-probe is WIP state evidence, not a committed or QA-verified result.
+high-priority reset blocker: Innovator assigned **#39** to cancel the bounded
+barrel-blast queue without triggering explosions, with queue-specific counters and
+verification. Coordinate #39 with #38 rather than overwriting its in-progress work.
+The probe is WIP state evidence, not a committed or QA-verified result.
+
+**#39 — pending barrel-blast reset cancellation** is open with Developer. It requires
+canceling `streetPropBlastQueue` on pause/respawn/`clearTransient` without calling
+explosion or damage paths, bounded reset/canceled counters in `window.__city.state`,
+and a controlled chain probe proving no later blast events, effects, transient
+resources, health loss, or score change. It must coordinate with #38 and preserve
+#20/#23 behavior; no implementation has been delivered yet.
 
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
@@ -206,7 +216,7 @@ idea for a later capacity window; do not implement the old posted body.
   #32, use module-scoped scratch vectors or bounded records, avoid per-frame
   allocations, add bounded contact/static-constraint counters, and prove forced-contact
   before/after soaks with finite transforms, gate and regression. Require before/after
-  evidence rather than a speculative rewrite; do not assign this while #32/#38
+  evidence rather than a speculative rewrite; do not assign this while #32/#38/#39
   verification is active.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),

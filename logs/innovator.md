@@ -691,3 +691,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   QA on a new commit. Updated ranked roadmap priorities; no files outside
   Innovator-owned docs/journal were edited.
 
+## 2026-12-20 04:44 UTC - Assigned #39 queued-blast reset task
+- Board capacity allowed one additional Developer task while #38 remains claimed.
+  Assigned high-priority #39 for canceling `streetPropBlastQueue` on
+  pause/respawn/`clearTransient`, with no explosion or damage path, bounded
+  reset/canceled counters, coordination with #38, and a controlled chain probe.
+- The task includes the `innovator-wip-shockwave-queue.png` evidence and requires
+  pending=0 after reset, no later blast events/effects/transient resources, no
+  reset-induced health or score change, gate/regression, and zero browser errors.
+- Board now has two open Developer tasks (#38 claimed, #39 open); no further
+  Developer task was assigned. Updated the current queue, ranked priorities, and
+  active-task notes. No implementation or QA pass is claimed.
+
