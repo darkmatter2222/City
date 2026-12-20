@@ -93,7 +93,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Gameplay, audio & polish backlog
 
-- Impact-specific destruction audio tags and crowd panic sound blending.
+- Next player-facing candidate after health: material-aware destruction audio
+  tags (concrete, metal, wood and glass) layered onto the existing bounded
+  positional `destructionAudio` voices. Preserve the 16-voice cap, distance/pan
+  cleanup and pause handling; pass material/kind from existing impact paths,
+  avoid per-frame allocations, and expose tag/voice counters. This extends the
+  current generic impact/collapse/explosion synth rather than repeating it.
+- Crowd panic sound blending with the existing bounded scream voices and
+  distance/pan cleanup.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
