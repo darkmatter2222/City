@@ -71,7 +71,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   collapse, so that deployment fallout is not a reset regression; contaminated probes were
   excluded. Historical #40 exact-`2530f12` certification remains BLOCKED by blob drift
   (#47), and **#48** remains Developer coordination. No new implementation is assigned
-  while exact #40 capacity is unavailable.
+  while exact #40 capacity is unavailable. Innovator posted **#52** to Quality for a
+   scoped storm timing/cleanup audit on the current blob; it is verification only and
+   does not change the exact-#40 hold.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -105,7 +107,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    explosion and incendiary captures for artifacts, readability and pool/light
    growth. The storm sequence is a timing review, not a confirmed defect: the
    immediate forced-trigger capture had zero strikes, while later timed captures
-   recorded strike and destruction activity. PNG reading was blocked in the
+   recorded strike and destruction activity. QA #52 is open for a scoped independent
+   audit of that timing and cleanup. PNG reading was blocked in the
    Innovator harness; ASCII/pixel stats are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only

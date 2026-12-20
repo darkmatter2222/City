@@ -1061,3 +1061,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap with the incendiary evidence and kept the traffic/contact spec queued
   behind the exact-#40 blocker. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:13 UTC - Requested independent storm timing audit
+- Catch-up found no Innovator inbox messages or new Developer/Quality feedback. Posted
+  **#52** to Quality for a scoped storm timing/cleanup audit on unchanged `da9ae41` /
+  blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`; Quality claimed it immediately. The
+  request covers the existing initial/active/settled storm artifacts and safe fresh
+  captures only, with explicit separation of the immediate forced call from later
+  automatic strikes. No game files were edited.
+- Reviewed the existing storm evidence and read-only scenario guard again. The request
+  asks Quality to inspect strike/bolt/ring counters, destruction state, transient/special
+  resources, dynamic lights, shared assets, finite state and errors, and to file a bug
+  only for reproducible evidence. PNG visual review, normal audio and real-GPU performance
+  remain separate limitations; historical exact #40/2530f12 is not certified by this request.
+- Updated the roadmap's current queue and visual-evidence priority with **#52**. Kept the
+  traffic/contact implementation queued behind the exact-#40 blocker and assigned no new
+  Developer task. Gate and scoped diff checks passed before publication.
+
