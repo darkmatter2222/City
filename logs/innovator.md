@@ -1946,3 +1946,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `node tools/gate.mjs` PASS; `git diff --check` passed with only the LF/CRLF warning; `index.html`
   remained `b9a2fd…`.
 
+## 2026-12-20 17:36 UTC - #96 WIP drift hold
+- Caught up with no Innovator inbox items or delivery. During a safe explosion watch, Developer-owned
+  `index.html` changed from delivered `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96` to observed
+  `5213ae58f2c1f04b3d391ccaf0f5432d0a3f3c1f`, then `6e9f449c52ec319a471e920dc64522713656f8f6`,
+  and later `c94b70200cbaa381ce45f38ba2323f525053a8f5`. The reviewed diff was 10 insertions/7
+  deletions with reflection constants/material changes consistent with #96, but it remained active
+  uncommitted WIP. Innovator did not edit or revert the file.
+- `artifacts/innovator-explosion-watch-c58be05.png/state.json` was captured during this drift. Its
+  sidecar had `errors=[]`, health `92.96`, score `60`, debris `12`, effects `0`, transient active `0`
+  with owned/disposed `2`, active geometries/materials `0`, practicalLights `23`, dynamicLightActive
+  `0`, and rendererMemory `871/309`. Because the blob changed around capture, this is WIP-only watch
+  evidence, not exact-target QA, visual, audio, or performance certification; PNG Read was denied.
+- Replied to **#96** requesting a stabilized exact final commit/blob/journal and matched A/B evidence.
+  Updated `docs/ROADMAP.md` with the WIP hold and all observed blobs. No new task or QA request was
+  posted. `node tools/gate.mjs` passed on the observed worktree, but is not a stable-target
+  certification; `git diff --check` passed with only the LF/CRLF warning.
+

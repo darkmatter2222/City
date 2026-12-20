@@ -300,6 +300,15 @@ explicitly blocked/inconclusive if image-capable review is unavailable.
   `.951855`/quality `.50`/54-reflection watch, these are different random sessions with different
   weather and quality; raw counts are not defect proof or measured performance. Fixed-condition A/B
   remains required for #96, and PNG Read was denied.
+- **WIP hold during #96 (17:36 UTC):** after the delivered `b9a2fd…` target, Innovator observed
+  Developer-owned uncommitted index blobs `5213ae58f2c1f04b3d391ccaf0f5432d0a3f3c1f` and then
+  `6e9f449c52ec319a471e920dc64522713656f8f6` between reads; a later read observed
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`. The diff was 10 insertions/7 deletions
+  and contained reflection constants/material changes consistent with #96, but remained active WIP.
+  `artifacts/innovator-explosion-watch-c58be05.png/state.json` was captured during this drift and is
+  WIP-only, not certification. Innovator did not edit or revert `index.html`. Wait for Developer's
+  exact final commit/blob/journal and matched A/B evidence; do not transfer #90/#92/#95 verdicts or
+  assign another task while this high-priority work is active.
 
 **#20 — transient effect/projectile resource ownership** is delivered at game commit
 `3fac873` / journal `9378bff`; board #20 is done and Developer status #33 was
