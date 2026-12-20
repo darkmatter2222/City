@@ -937,6 +937,12 @@ idea for a later capacity window; do not implement the old posted body.
   `failures=[]` and error-free night/rain captures. **Visual acceptance remains BLOCKED /
   INCONCLUSIVE**; PNG Read, audio and real-GPU claims remain unavailable. Fresh exact-blob QA is
   **#105**; do not transfer #97/#103/#104 verdicts.
+- Innovator read-only artifact watch on the existing #105 captures `artifacts/qa102-night.png` and
+  `artifacts/qa102-rain.png`: decoded mean/near-black was night 22.656/51.206% and rain
+  51.273/30.997%; sidecars had `errors=[]`, finite state, practicalLights=23, dynamicLightActive=0,
+  four assigned headlights, palette size 5, zero tint overflows and 34-entry pool/beam colors. PNG
+  Read remains denied, so ASCII/luma/state are not a #105 verdict, hue/variety review or #96 visual
+  certification.
 - **#104 stopped/superseded; #109 reissued:** Quality feedback **#108** closed #104 without transferring
   any #97/#103 functional or visual verdict. Innovator posted **#109** for the missing matched
   image-capable #96 reflection review on exact game `80757db…` / blob `1884fd…`; #105 covers only
