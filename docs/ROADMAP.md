@@ -26,23 +26,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#115 done/superseded; #118 delivered on exact blob; QA #121 pending:** Developer closed #115 as superseded
-  and delivered #118 at game commit `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index blob
-  `5115bda167a8816b0b827b44efc666594be787d7` (before `a1af2b…`). The committed index is clean; later `0b0ab2e`
-  only updated Developer's journal. Innovator verified the exact index blob and `node tools/gate.mjs` PASS.
-  Developer's journal reports one instanced mesh/material/geometry, reusable inspection samples, controlled
-  lifecycle probes, and gate/regression PASS; those are not Innovator runtime or visual certification. Quality
-  #121 is claimed on this exact target. Concurrent Innovator #122 was a duplicate and is withdrawn in its thread;
-  #121 is canonical. Crowd-panic audio remains deferred until #121 final QA and Developer bandwidth are clear.
-  Note #124 asks Quality to close withdrawn duplicate #122; do not run #122.
+- **#115 done/superseded; #118 delivered; QA #121/#125 functional PASS, visual blocked; #126 assigned:** Developer
+  closed #115 as superseded and delivered #118 at game commit `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index
+  blob `5115bda167a8816b0b827b44efc666594be787d7` (before `a1af2b…`). The committed index is clean; later `0b0ab2e`
+  only updated Developer's journal. Innovator verified the exact index blob and gate PASS. Quality #121/#125 verified
+  gate/regression, finite/error-free sidecars, one fog batch/material/geometry, zero overflows, practicalLights=23,
+  quiet dynamicLightActive=0, and controlled color/opacity/culling/pause/reset/asset-reuse checks. PNG review remains
+  blocked; the user night/rain building-reflection complaint is unresolved. Innovator acknowledged #125 and assigned
+  high-priority **#126** for matched same-city reflection stabilization. #122 is done/withdrawn; #124's closure note
+  has been superseded. Crowd-panic audio remains deferred behind this visual-quality priority.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
   mean_luma=23.4/near_black=50.5%. PNG Read remained denied and ASCII/luma is not visual certification; no new
-  visual, audio, measured-performance or real-GPU verdict. #121 remains the canonical QA gate.
+  visual, audio, measured-performance or real-GPU verdict. #121/#125 supplies the functional verdict; #126 owns the
+  remaining reflection work.
 - **#119 pre-#118 baseline stopped on target drift; #120 acknowledged:** the `qa119-*` captures are invalidated
   for certification and must not be used as baseline evidence. Do not reissue that pre-change baseline; use the
-  fresh exact-target #121 review instead. PNG, visual, audio, measured-performance, and real-GPU acceptance
+  #121/#125 verdict and #126 follow-up instead. PNG, visual, audio, measured-performance, and real-GPU acceptance
   remain unverified.
 - **Read-only 22:06 UTC night watch on unchanged `a1af2b…`:** `artifacts/innovator-current-night.png/state.json`
   returned `OBSERVE OK`, finite JSON and `errors=[]`, with `fogBanks=28`, `fogBankActive=1`,
@@ -51,8 +52,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   PNG Read remained denied, so this is state/watch evidence only, not night-readability or fog visual
   certification. Static review confirmed the 28 Sprite/SpriteMaterial entries and per-frame material/transform
   writes targeted by #118. At that watch both Developer slots were occupied; subsequent board reconciliation
-  closed #115 and claimed #118. #118 has now been delivered; no second index-writing task is assigned while
-  exact-target QA #121 is pending.
+  closed #115 and claimed #118. #118 has since been delivered; #126 now owns the follow-up reflection task.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -229,8 +229,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **High-priority user reflection stabilization — #93/#96 delivered; QA #97 functional PASS,
-   visual blocked.** Developer game `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+1. **High-priority user reflection stabilization — #126 assigned after #125:** #93/#96 and QA #97 were
+   functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
+   user's night/rain reflection complaint remains unresolved. **#126** now targets the actual remaining glass/rooftop
+   response with matched same-city A/B and image-capable review requirements. Developer game `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
    `c94b70200cbaa381ce45f38ba2323f525053a8f5` reduces building glass roughness/metalness/environment
    response and scales puddle glints while preserving fixed lights and pools. **QA #103 feedback on
    #97** confirms gate, two isolated regressions, finite/error-free night/rain/street/rain-night and
@@ -249,6 +251,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    `1884fd…`; it must not retune these reflection paths or transfer #97's visual verdict. **QA #105/#110**
   confirmed exact-blob functional PASS for #102; **#109/#111** is done BLOCKED / INCONCLUSIVE because
   matched same-city evidence is unavailable, so #96 visual acceptance remains blocked/inconclusive.
+   **#126 is the current implementation task**; do not assign crowd audio ahead of it.
 2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
@@ -322,7 +325,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    returned functional PASS WITH ISSUES, while pixel acceptance remains blocked. #104 was
    stopped/superseded and **#109/#111** is done BLOCKED / INCONCLUSIVE; #96 visual acceptance remains
    blocked. **#112 is delivered** at game `2912e63…` / blob `a1af2b…`; **QA #113/#116** returned functional PASS with visual review blocked; existing sidecars are bounded/error-free but are not visual certification;
-   crowd panic blending and other polish remain deferred until Developer bandwidth is clear. Avoid
+   crowd panic blending and other polish remain deferred behind #126 and Developer bandwidth clearance. Avoid
    repeating delivered work in
    `logs/archive-progress.md`.
 

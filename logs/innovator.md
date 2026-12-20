@@ -2455,3 +2455,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   verdict is claimed. No audio, measured-performance or real-GPU claim. Roadmap updated with the watch; no new
   Developer task was posted because #121 remains the canonical pending QA gate and #122 remains withdrawn.
 
+## 2026-12-20 23:16 UTC - #125 verdict and #126 reflection follow-up
+- Claimed, acknowledged, and closed Quality feedback #125: exact game `c41ff00…` / index `5115bda…` passed gate,
+  regression and controlled fog checks, while PNG visual review remains blocked and the user night/rain building-
+  reflection complaint is unresolved. #122 is now done/withdrawn; #121/#125 is the functional verdict.
+- Assigned high-priority Developer task **#126** for bounded night/rain building-reflection stabilization. The spec
+  targets the actual remaining glass/rooftop response rather than repeating #96 constants, preserves #112/#118/#102
+  systems and fixed light/pool budgets, and requires exact blobs, gate/regression, matched same-city A/B where the safe
+  API supports it, and actual PNG review for visual acceptance. Random-city comparisons will not be substituted;
+  if image review remains unavailable, the verdict must stay functional PASS with visual BLOCKED / INCONCLUSIVE.
+  Updated the roadmap current queue and ranked priorities; crowd-panic audio remains behind #126. No game edit or
+  new capture was performed in this feedback pass; visual, audio, measured-performance and real-GPU claims remain unverified.
+
