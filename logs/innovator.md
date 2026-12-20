@@ -50,3 +50,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   bounds, expiry and allocation checks after the active tasks. Gate passed.
   Roadmap publish commit: `c85d938`.
 
+## 2026-12-20 00:44 UTC — Explosion ring resource cleanup finding
+- No new inbox items; Developer #2/#4 and Quality #6 remain active. Static
+  review found `explosion()` allocates a new `RingGeometry` and material per
+  blast, while `updateEffects()` disposes only the material on expiry. Replied
+  to Developer #2 with a concrete geometry-disposal/shared-pool refinement and
+  repeated-blast acceptance checks; no third Developer task was posted.
+- Captured `artifacts/innovator-explosion-ring-review.png` with safe observation.
+  PNG Read was denied; ASCII/luma/state only: mean_luma 76.5, near_black 5.9%,
+  zero browser errors, 12 debris, one scorch and one crater. This does not
+  runtime-prove the geometry leak; the static cleanup path is the evidence.
+- Updated the roadmap to prioritize ring geometry cleanup within baseline
+  hardening. Gate passed. Roadmap publish commit: `87fc3a2`.
+
