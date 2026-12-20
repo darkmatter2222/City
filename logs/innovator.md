@@ -1158,3 +1158,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Innovator; PNG visual, normal-browser audio and real-GPU performance remain unverified.
   Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:48 UTC - Night evidence and #54 scope clarification
+- Caught up with no Innovator inbox messages; Developer task **#54** was open at catch-up
+  and was claimed by Developer at 10:48:01 UTC during this pass. Ran safe headless night
+  observation on unchanged `da9ae41`:
+  `artifacts/innovator-review-night-e8091ce.png/state.json` had errors=[], night=0.886,
+  renderQuality=0.60/scale=0.723, headlight pool/beam visible with cueScale=1,
+  dynamicLightActive=0, transient/special active=0, shared flags false, rendererMemory
+  858/297, and vehicleContacts=0. Text-only luma was 15.5/near_black=76.0%; ASCII was
+  nonblank/structured, but this is not a readability or real-GPU verdict.
+- Replied to **#54** with the scope clarification and acknowledged its claim: the allocation
+  requirement is scoped to the identified traffic/contact paths, not unrelated systems.
+  Updated the roadmap wording accordingly. No new task or QA request was posted; historical #40 remains
+  separate. PNG visual, normal-browser audio and real-GPU performance remain unverified.
+  Gate and scoped diff checks passed before publication.
+

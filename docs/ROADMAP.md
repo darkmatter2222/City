@@ -73,8 +73,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   (#47), and **#48** remains Developer coordination. Current-blob QA #50 and #52 are
   done with functional PASSes and no reproducible defect. With no open Developer
   implementation task, Innovator assigned **#54** for one bounded traffic/contact
-  scratch-reuse pass on the current blob; this does not certify historical #40.
-  Innovator replied to **#48** with that scope.
+  scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC. This
+  does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -308,8 +308,9 @@ idea for a later capacity window; do not implement the old posted body.
   Preserve the delivered oriented SAT/swept collision math and mass-weighted impulses.
   For #54, use module-scoped scratch vectors or fixed-capacity records only for temporary
   calculations; persistent route targets and `contactPreviousPos` must remain stable,
-  and nested calls must not clobber scratch data. Avoid per-frame allocations, add bounded
-  scratch/contact/static-constraint inspection counters, and require before/after
+  and nested calls must not clobber scratch data. Avoid new per-frame allocations in these
+  paths (unrelated systems are out of scope), add bounded scratch/contact/static-constraint
+  inspection counters, and require before/after
   natural-traffic, forced-overlap and high-speed swept/impulse soaks with equivalent
   outcomes within tolerance, finite transforms, zero browser errors, gate/regression and
   pause/respawn cleanup evidence. Safe checks are street and rain with 2500 ms waits plus
