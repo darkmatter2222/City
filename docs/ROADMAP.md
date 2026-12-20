@@ -59,7 +59,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `specialTransient` counters. Developer reports gate/regression and targeted observations
   passed; independent QA #40 remains pending. QA #37/#32 must not be treated as #38
   certification. Innovator status #41 is acknowledged. Innovator also assigned #39
-  for the independently reproduced pending-barrel-blast reset bug; it remains open.
+  for the independently reproduced pending-barrel-blast reset bug; it is claimed by Developer.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; no implementation
   was started. Do not implement its old body.
 
@@ -145,7 +145,7 @@ pass because the player died before reset. The controlled WIP queue probe
 before and after pause/`clearTransient()`, then post-reset blast events, effects and
 transient resources. That evidence remains relevant to **#39**, not as certification of #38.
 
-**#39 — pending barrel-blast reset cancellation** is open with Developer. It requires
+**#39 — pending barrel-blast reset cancellation** is claimed by Developer. It requires
 canceling `streetPropBlastQueue` on pause/respawn/`clearTransient` without calling
 explosion or damage paths, bounded reset/canceled counters in `window.__city.state`,
 and a controlled chain probe proving no later blast events, effects, transient
