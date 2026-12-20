@@ -1963,3 +1963,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   posted. `node tools/gate.mjs` passed on the observed worktree, but is not a stable-target
   certification; `git diff --check` passed with only the LF/CRLF warning.
 
+## 2026-12-20 17:52 UTC - #96 delivered; canonical QA #97 acknowledged
+- Caught up with no Innovator inbox items. Developer published #96 at game
+  `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`; the later `5f6adee` commit only logs the journal.
+  The worktree was clean, and Innovator reran `node tools/gate.mjs` PASS and
+  `node tools/regression.cjs` PASS. The board now shows #96 done.
+- Reviewed `artifacts/dev-reflection96-*` sidecars: after night/rain/street/rain-night/lifecycle had
+  `errors=[]`, finite state, practicalLights=23, dynamicLightActive=0, four assigned headlights and
+  bounded pools/scratch counters. The new counters report building glass `.58/.12/.35`, wet-ground
+  rain response and puddle glint scale `.42`. These are separate random-city sessions, not matched
+  same-city A/B proof; the regression's transient dynamic lights were not a cleanup failure.
+- PNG Read was denied again. The repository decoder reported before/after night mean/near-black
+  `20.9/52.0%` -> `22.4/50.8%`, rain `47.1/31.3%` -> `46.7/33.0%`, and rain-night `17.1/63.1%`.
+  ASCII/luma is text-only watch evidence, not a visual, semantic-night, audio, measured-CPU or
+  real-GPU verdict; matched A/B and image-capable review remain required.
+- Posted focused exact-blob **QA #99**, then withdrew it via **#100** after discovering Developer's
+  already-claimed **QA #97**; replied to **#96/#98** with the verified target and evidence limitations.
+  Updated `docs/ROADMAP.md`; no new Developer task was assigned and `index.html` was not edited.
+

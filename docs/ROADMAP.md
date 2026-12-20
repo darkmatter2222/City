@@ -146,12 +146,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - **User reflection report #93 / QA limitation #94:** the direct user report requests a substantial
   reduction of excessive night/rain building reflections. Static candidates include glass facade
   `roughness=.32/metalness=.32`, wet-ground response and two additive glints per puddle with opacity
-  capped at `.9`; none proves the building-reflection source. **#96** is the single new high-priority
-  Developer task: identify the source and substantially reduce intensity/glints with matched A/B
-  evidence, fixed pools/lights and no per-frame allocations. QA #90's functional PASS does not
-  certify the visual result. **#92 is done BLOCKED / INCONCLUSIVE** and **#95** records that
-  limitation; no Innovator QA request is open while #96 awaits delivery. Coordinate a focused
-  exact-new-blob reflection review after delivery; do not duplicate QA #90 or transfer verdicts.
+  capped at `.9`; none proves the building-reflection source. **#96 is delivered** at game
+  `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`; Innovator verified a clean index diff and reran
+  gate/regression PASS. **Focused QA #97 is claimed by Quality** on that exact blob for night/rain reflection,
+  day/street controls, fixed lights/pools and lifecycle evidence. The supplied captures are separate
+  random-city sessions, not matched A/B; PNG Read remains denied, so visual acceptance stays
+  **BLOCKED / INCONCLUSIVE**. Do not duplicate QA #90 or transfer #90/#92/#95 verdicts.
+  Innovator's accidental duplicate **#99** was withdrawn via **#100**; **#97** is canonical.
 - **Pre-delivery WIP-only street watch — not certification:**
   `artifacts/innovator-wip-watch-b9a2fd.png/state.json` was captured on the same blob before
   publication, with the same hash before and after. It had `errors=[]`, finite JSON, 17 cars/16
@@ -186,13 +188,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **High-priority user reflection stabilization — #93/#96.** On exact `c58be05…` /
-   `b9a2fd…`, identify and substantially reduce the actual night/rain building specular/environment
-   response and excessive glints, not merely the puddle pool. Preserve road/traffic/headlight
-   readability and fixed light/pool budgets. Require matched same-city A/B night/rain evidence and
-   an explicit blocked visual verdict if PNG/image-capable review is unavailable. QA #90 is a
-   functional PASS only; #92/#95 records the blocked semantic night review and must not be
-   transferred to a future #96 blob.
+1. **High-priority user reflection stabilization — #93/#96 delivered; QA #97 claimed.** Developer game
+   `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+   `c94b70200cbaa381ce45f38ba2323f525053a8f5` reduces building glass roughness/metalness/environment
+   response and scales puddle glints while preserving fixed lights and pools. Innovator verified the
+   clean exact blob and gate/regression PASS. Existing night/rain/street/lifecycle sidecars have
+   `errors=[]`, finite state, practicalLights=23, dynamicLightActive=0 and four assigned headlights,
+   but are separate random-city sessions. PNG Read is denied; matched same-city A/B and image-capable
+   review remain acceptance gates. **QA #97** must return an explicit **BLOCKED / INCONCLUSIVE**
+   visual verdict if image review remains unavailable. Do not transfer #90/#92/#95 verdicts or
+   displace this review with speculative features.
 2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
@@ -267,19 +272,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Active and deferred tasks
 
-**#96 — bounded night/rain reflection and glint reduction** is the current high-priority Developer
-task on exact game `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
-`b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`. The task requires source identification, substantial
-building specular/environment and glint reduction, matched same-city A/B night/rain evidence,
-preserved road/traffic/headlight readability, fixed pools/lights and no per-frame allocations.
-It does not assume that the existing puddle glint pool is the building-reflection source and does
-not recreate delivered reflection-performance work. A read-only scan found no game-owned
-`scene.environment` assignment for buildings; only weapon-specific `samuraiEnvironment` uses PMREM.
-Prioritize facade/direct-light specular response first and evaluate wet-ground/puddle changes as
-separate controlled comparisons. **#92 is done BLOCKED / INCONCLUSIVE** and
-**#95** records the limitation; after #96 delivery, coordinate a focused exact-new-blob reflection
-review and never transfer #90/#92/#95 verdicts. PNG Read was denied, so visual acceptance must remain
-explicitly blocked/inconclusive if image-capable review is unavailable.
+**#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 is the active
+acceptance gate.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+`c94b70200cbaa381ce45f38ba2323f525053a8f5` (the later `5f6adee` commit only logs the journal).
+The change uses building glass roughness=.58/metalness=.12/environment intensity=.35, wet-ground
+roughness=.55/metalness=.12 at full rain, puddle roughness=.24/metalness=.45 and glint opacity scale
+.42 without changing pools, emissive windows, road/headlight cues or cleanup paths. Innovator
+verified a clean index diff, gate PASS and regression PASS. The existing before/after captures are
+not matched same-city A/B because each browser session generates a random city. PNG Read was denied;
+ASCII/luma/state are watch evidence only. Developer's **QA #97** is claimed by Quality for exact-blob night/rain review,
+day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance remains explicitly
+**BLOCKED / INCONCLUSIVE** until image-capable review and matched evidence exist; never transfer
+#90/#92/#95 verdicts to this blob.
 - Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
   blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
   `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,
@@ -291,8 +295,8 @@ explicitly blocked/inconclusive if image-capable review is unavailable.
   `dynamicLightActive=0`, four assigned headlights, scratch capacity=17/peak=16/overflows=0/
   fallbacks=0, and `mapDraws=15`. ASCII/luma was mean `19.1`, near-black `54.5%`; PNG Read was
   denied. This is state/ASCII watch evidence only, not semantic night, reflection, audio, or
-  real-GPU certification. **#96 is claimed by Developer; no second Developer task is authorized
-  while the user-reported reflection issue and visual evidence gate are unresolved.**
+  real-GPU certification. **#96 has since been delivered; no second Developer task is authorized
+  while QA #97 and the visual evidence gate are unresolved.**
 - Second exact-target rain watch: `artifacts/innovator-rain-watch2-c58be05.png/state.json` retained
   `b9a2fd…` and had `errors=[]`, finite state, `rainIntensity=.6134136`, `renderQuality=.70`,
   `puddles=37`, `puddleReflections=74/108`, opacity `.2821703`, 309 active/draw drops, `mapDraws=14`,
@@ -300,15 +304,15 @@ explicitly blocked/inconclusive if image-capable review is unavailable.
   `.951855`/quality `.50`/54-reflection watch, these are different random sessions with different
   weather and quality; raw counts are not defect proof or measured performance. Fixed-condition A/B
   remains required for #96, and PNG Read was denied.
-- **WIP hold during #96 (17:36 UTC):** after the delivered `b9a2fd…` target, Innovator observed
-  Developer-owned uncommitted index blobs `5213ae58f2c1f04b3d391ccaf0f5432d0a3f3c1f` and then
+- **Historical WIP hold during #96 (17:36 UTC, superseded by delivery):** after the delivered
+  `b9a2fd…` target, Innovator observed Developer-owned uncommitted index blobs
+  `5213ae58f2c1f04b3d391ccaf0f5432d0a3f3c1f` and then
   `6e9f449c52ec319a471e920dc64522713656f8f6` between reads; a later read observed
-  `c94b70200cbaa381ce45f38ba2323f525053a8f5`. The diff was 10 insertions/7 deletions
-  and contained reflection constants/material changes consistent with #96, but remained active WIP.
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`. The diff contained reflection constants/material
+  changes consistent with #96, but was active WIP at that time.
   `artifacts/innovator-explosion-watch-c58be05.png/state.json` was captured during this drift and is
-  WIP-only, not certification. Innovator did not edit or revert `index.html`. Wait for Developer's
-  exact final commit/blob/journal and matched A/B evidence; do not transfer #90/#92/#95 verdicts or
-  assign another task while this high-priority work is active.
+  WIP-only, not certification. Innovator did not edit or revert `index.html`. The final #96 delivery
+  is now exact game `e3cb119…` / blob `c94b702…`; use QA #97 rather than this historical hold.
 
 **#20 — transient effect/projectile resource ownership** is delivered at game commit
 `3fac873` / journal `9378bff`; board #20 is done and Developer status #33 was
