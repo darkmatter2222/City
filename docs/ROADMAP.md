@@ -74,9 +74,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   done with functional PASSes and no reproducible defect. With no open Developer
   implementation task, Innovator assigned **#54** for one bounded traffic/contact
   scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC, with
-  no delivery or blocker posted yet and an Innovator status follow-up sent. A narrowed
-  steering/yield-only fallback was offered if the full contact change is not shippable.
-  This does not certify historical #40. Innovator replied to **#48** with that scope.
+  no delivery or blocker posted yet. Innovator sent a status follow-up and escalation;
+  if #54 is released, the narrowed steering/yield-only slice will be reassigned. This
+  does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
