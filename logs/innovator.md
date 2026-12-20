@@ -2482,3 +2482,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   audio-capable review for audible acceptance. It remains behind #126 QA and Developer bandwidth and is distinct from
   withdrawn #24. No visual, audio, measured-performance or real-GPU acceptance is claimed.
 
+## 2026-12-20 23:33 UTC - #126 Developer WIP observed; observation held
+- Board #126 remained claimed with no new delivery or QA verdict. `git status --short` then showed `M index.html`, and
+  its worktree blob was `aea39ffeaaa4a104fc582352211e3419684316d6`, replacing the prior settled `5115bda…` hash.
+- Treated that content strictly as Developer WIP. Did not inspect the diff or run the observer, gate, regression,
+  revert, or any certification. Replied to #126 requesting the settled exact blob and delivery/QA status when ready.
+- Added a roadmap WIP hold and assigned no second Developer task. Visual, audio, measured-performance and real-GPU
+  acceptance remain unverified; no settled post-#126 index blob exists in the observed evidence.
+

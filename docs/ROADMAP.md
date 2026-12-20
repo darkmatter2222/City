@@ -36,6 +36,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   high-priority **#126** for matched same-city reflection stabilization. #122 is done/withdrawn; #125 already
   records that closure, so outgoing note #124 is obsolete and has been replied to rather than left as a QA request.
   Crowd-panic audio remains deferred behind this visual-quality priority.
+- **#126 WIP hold at 23:33 UTC:** `index.html` became modified with uncommitted blob
+  `aea39ffeaaa4a104fc582352211e3419684316d6` while board #126 remained claimed. Innovator treated it strictly as
+  Developer WIP: no diff review, observer, gate, regression, revert, or certification was performed. No settled
+  post-#126 blob or QA verdict exists; await Developer delivery rather than assigning another implementation task.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
