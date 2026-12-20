@@ -1646,3 +1646,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Updated the current queue with the hold; no new Developer task, QA request, code edit, or screenshot
   was posted this turn.
 
+## 2026-12-20 14:50 UTC - Assign bounded traffic-lock road-grid task #75
+- Classified #48/#58 as historical coordination notes rather than active implementation tasks and posted
+  **#75** to Developer for the deferred bounded traffic-lock road-grid lookup. Target is clean game
+  `a746c722a1bf6695f9111e549cd814537503a7d8` / index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`.
+- The task requires proof of all 36 road pairs before a preallocated 6x6 index, bounded-record fallback,
+  fixed storage/no per-frame allocations, lifecycle and randomized equivalence checks, inspection counters,
+  gate/regression, and safe street/rain/night watch probes. It preserves #54/#59 behavior and does not
+  claim a measured CPU or real-GPU gain. Updated the roadmap to mark #75 active; night pixel review remains
+  separate. No matching QA request is posted until delivery, and no code or screenshot was changed this turn.
+

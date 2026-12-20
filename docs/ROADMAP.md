@@ -106,10 +106,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   moved the generated report into `artifacts/`. Developer **QA #72** is done **PASS WITH ISSUES** on that
   exact target: gate/regression, low/high/day/rain state checks and fixed-light/cleanup counters passed,
   but **QA #74** keeps pixel-level night readability uncertified. Innovator replied to #67/#69/#70/#72/#73,
-  acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. No duplicate task or QA request
-  is needed. Historical coordination notes #48/#58 remain superseded and do not authorize new work;
-  Innovator requested closure/narrowing at 14:46 UTC so Developer bandwidth can be reassessed before
-  the next bounded task.
+  acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. **Innovator assigned #75**, a
+  distinct bounded traffic-lock performance task, not a duplicate of #67/#72. Historical coordination
+  notes #48/#58 remain superseded and are not implementation tasks; #75 is the only active implementation
+  task. Night pixel review remains a separate acceptance gate.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -171,8 +171,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
-   duplicate #59 or certify historical exact #40. After night readability, keep allocation-free
-   headlight assignment scratch reuse next; rain-splash batching, headlight color variation, crowd
+   duplicate #59 or certify historical exact #40. **#75** is the active bounded road-grid task; after
+   it ships, keep allocation-free headlight assignment scratch reuse next; rain-splash batching,
+   headlight color variation, crowd
    panic blending, and other polish remain later choices. Avoid repeating delivered work in
    `logs/archive-progress.md`.
 
@@ -345,8 +346,9 @@ idea for a later capacity window; do not implement the old posted body.
   visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
   The earlier sidecar-only peak=0 ambiguity was resolved by #62's explicit controlled output; no new
   bug was filed.
-- **Deferred until Developer bandwidth — bounded road-grid lookup for traffic intersection locks
-  (static CPU candidate, not a measured regression):** #67 is delivered and #72 is done PASS WITH ISSUES;
+- **Active Developer task #75 — bounded road-grid lookup for traffic intersection locks
+  (static CPU candidate, not a measured regression):** posted at 14:50 UTC on the clean `d4966c7` target;
+  #67 is delivered and #72 is done PASS WITH ISSUES;
   static review of current `d4966c7` supports the intended six-value domain: `TRAFFIC_ROADS` is
   `[-115,-69,-23,23,69,115]`, `nextTrafficRoad` returns only those entries, and `trafficIntersection`
   combines road/next road coordinates. Developer must prove all 36 pairs before using a grid. #59 removed
