@@ -306,8 +306,10 @@ idea for a later capacity window; do not implement the old posted body.
   path. Developer claimed #59 at 12:06:40 UTC. Use cached/numeric intersection keys and avoid the
   per-call closure; persistent route-target transition allocations are excluded. Preserve the
   delivered collision math and scratch lifetimes, rerun gate/regression plus canonical #56 and
-  independent #55 probes, and verify pause/respawn cleanup with exact blob identities. Do not
-  duplicate #54 or claim a real-GPU improvement without hardware evidence.
+  independent #55 probes, and verify pause/respawn cleanup with exact blob identities. Static WIP
+  review flagged linear lock-table lookup as a potential CPU risk in nested traffic paths; require
+  lockOverflows=0, bounded size/peak, stable yields, and consider numeric/direct-index lookup only
+  after measurement. Do not duplicate #54 or claim a real-GPU improvement without hardware evidence.
 - **Queued after #59/#56 verification — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on

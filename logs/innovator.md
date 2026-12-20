@@ -1392,3 +1392,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   the #59 WIP boundary, and the pending exact-blob retest. No new implementation task or QA request was
   posted before a committed #59 target exists; the index WIP was left untouched.
 
+## 2026-12-20 12:35 UTC - Static #59 WIP review
+- Read-only review of uncommitted index blob `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4` found that
+  the new lock table reuses records and is sized from the current 17-car array, but `find()` linearly
+  scans active records on every get/set in nested priority/yield paths. This is a potential CPU
+  tradeoff, not a measured regression or runtime certification.
+- Replied on board #59 requesting lockOverflows=0, bounded size/peak, stable yields, reset/respawn
+  cleanup, and an exact committed blob before QA; added the lookup risk to the roadmap. Did not edit
+  index.html or observe the changing WIP.
+
