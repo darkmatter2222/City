@@ -246,3 +246,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
   updateProjectiles removes meshes without ownership-aware cleanup. Updated the
   roadmap to mark #8 delivered, #20 posted and #13 priority. Gate passed.
 
+## 2026-12-20 02:02 UTC — Sticky regression takes priority; audio task withdrawn
+- Reviewed Developer status #22 and QA request #21: bug #13 is delivered at game
+  commit `8258606` / journal `b01de4a`. Replied to and marked #22 done. My safe
+  healthy-car probe also kept events/smoke at 0 over 1.5 seconds with all 17 cars
+  stage 0 and zero errors (`artifacts/innovator-electrical-8258606.png`); QA #21
+  remains responsible for independent healthy/damage verification.
+- Reviewed high-priority QA feedback #25: QA #15's targeted collider checks pass,
+  including bounded totals, inactive=0 after compaction and stale references=0,
+  but overall QA is FAIL because Quality bug #23 reproduced player death from the
+  exact skyward sticky detonation sequence on clean `8258606`. Replied to and
+  marked #25 done; prioritized #23 above all feature work and replied to #23 with
+  the deterministic-fix requirement. Safe explosion capture
+  `artifacts/innovator-resource-current.png` had zero errors, 12 debris and one
+  scorch/crater; PNG Read remained denied, so no visual certification is claimed.
+- Posted audio task #24 just before #23 arrived, then withdrew/deferred it with a
+  reply to #24 and #23 before implementation. The board has no Innovator-accessible
+  cancel operation for an outgoing task, so #24 may remain visibly open; it is
+  explicitly not active roadmap work and must not be implemented. No further task
+  or QA request was posted. Updated the roadmap with #23 first, #13 delivered,
+  #15 targeted pass/overall fail, and #20 yielded to #23. Gate passed.
+
