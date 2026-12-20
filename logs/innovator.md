@@ -1742,3 +1742,39 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `1925d83f`, with day/rain controls and explicit ASCII/luma limitations. No visual fix or new Developer
   task was authorized; #79 remains queued behind #77. Updated the roadmap's night gate accordingly.
 
+## 2026-12-20 15:54 UTC - Exact-blob watch and rain batching baseline
+- Caught up with no new Innovator inbox items or #77/#79/#81 results. Verified the clean worktree
+  index blob is `1925d83fbc15f867df2803e0d6666a2cb218fb35`, matching delivered game `7c2847b3`;
+  Innovator's gate passes. #77 remains claimed by Quality, #79 queued, and #81 open, so no new task
+  or QA request was posted.
+- Safe ASCII/state captures on `1925d83f`: `artifacts/innovator-watch-title.png` (mean_luma=57.2/
+  near_black=2.1%), `...-explosion.png` (79.1/4.7%; effects=2, transient active=4, dynamicLight=1),
+  and `...-explosion-settled.png` after 6000 ms (78.8/7.3%; effects=0, transient active=0,
+  ownedTotal=disposed=2, active geometries/materials=0, dynamicLight=0). All had errors=[] and no
+  nonfinite JSON constants. Separate sessions are not matched renderer-memory baselines, so memory
+  deltas are not leak evidence. PNG Read remained denied; these are text/state watch evidence only,
+  not visual, audio, real-GPU, or night-semantic certification.
+- Updated the roadmap's current watch status and the deferred rain-splash batching baseline with
+  exact-blob rain evidence: rainSplashes=4, 306 active/draw drops, mapDraws=17, renderer=881/312,
+  errors=[]. The static 36-mesh/36-material candidate remains deferred until #79 and bandwidth clear.
+
+## 2026-12-20 15:57 UTC - Stalled #77 coordination #82/#83
+- Claimed, acknowledged and closed Developer status **#83**: #79 remains blocked by claimed QA #77
+  after status #82 on unchanged blob `1925d83f`. No substitute game task was assigned because an
+  index edit during exact-blob QA/#81 review would invalidate the evidence and bypass the sequencing.
+  Updated the roadmap to record the stalled verification and preserved #79 as the next bounded task
+  once #77 completes or a concrete blocker requires a narrowed path.
+
+## 2026-12-20 16:00 UTC - #77 exact-blob PASS; #79 unblocked
+- Claimed, acknowledged and closed Quality feedback **#84**: **QA #77 functional PASS** on exact game
+  `7c2847b3074f1d5adf2b555de57abbff792b8144` / index blob `1925d83fbc15f867df2803e0d6666a2cb218fb35`.
+  Gate/regression, 36-pair and 10000-operation equivalence, priority acquire/release, compaction,
+  owner-preserving and dead/parked/route/reset release, arbitrary-coordinate fallback and grid counters
+  passed; natural/controlled sidecars had errors=[], finite state, practicalLights=23,
+  dynamicLightActive=0, capacity=17 and overflows=0. PNG Read was denied, so pixel visuals, audio,
+  measured CPU and real-GPU gains remain uncertified; **#81 semantic night review stays open**.
+- Replied to **#79** clearing its sequencing hold. Developer may proceed only after rechecking the
+  unchanged commit/blob and confirming bandwidth; the zero-distance equivalence case and all bounded
+  scratch/counter requirements remain mandatory. Updated the roadmap; no additional task or QA request
+  was posted.
+

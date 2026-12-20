@@ -110,15 +110,27 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   distinct bounded traffic-lock performance task, not a duplicate of #67/#72. Historical coordination
   notes #48/#58 remain superseded and are not implementation tasks. **#75 is delivered** at game
   `7c2847b3074f1d5adf2b555de57abbff792b8144` / index blob
-  `1925d83fbc15f867df2803e0d6666a2cb218fb35`; Developer reports gate/regression and controlled
-  equivalence/priority/compaction/release probes passed, and **QA #77** is open for exact-blob
-  verification. The fixed 6×6 index retains bounded fallback for out-of-domain and mismatch cases.
+  `1925d83fbc15f867df2803e0d6666a2cb218fb35`; **QA #77/#84 is done PASS WITH ISSUES (functional
+  PASS)** on that exact target: gate/regression, 36-pair/10000-operation equivalence, priority/release/
+  compaction/fallback and bounded counters passed, with `errors=[]`, finite state, practicalLights=23/
+  dynamicLightActive=0 and capacity=17/overflows=0. The fixed 6×6 index retains bounded fallback for
+  out-of-domain and mismatch cases.
   Innovator acknowledged #78 and captured fresh safe street/rain/night watch evidence on `1925d83f`
   (`artifacts/innovator-final75-*.png`), all with errors=[] and practicalLights=23/dynamicLightActive=0;
   PNG Read was denied, so these are ASCII/state watch evidence only. Night pixel review **#76** remains
   a separate acceptance gate; no audio or real-GPU certification is claimed.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
+- Innovator watch on exact delivered blob `1925d83f`: the worktree index matches that blob and
+  the gate passes. Fresh title and separate early/settled explosion captures had `errors=[]` and
+  no nonfinite JSON constants. The settled capture had effects=0, transient active=0,
+  ownedTotal=disposed=2, active geometries/materials=0 and dynamicLightActive=0. These are
+  separate sessions, not matched renderer-memory baselines, so their geometry/texture deltas are
+  not leak evidence; PNG visual, audio and real-GPU performance remain unverified. **QA #77/#84 passed
+  on exact blob `1925d83f`**, clearing the #75 implementation-verification gate. **#79's sequencing
+  hold is cleared** and it may proceed after Developer rechecks the unchanged blob and bandwidth;
+  **#81 remains open** for semantic night review because #84 does not certify it. #83 was acknowledged
+  during the wait; no substitute game task was authorized.
 
 ## Ranked priorities
 
@@ -182,10 +194,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
-   duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77 is pending exact-blob
-   verification.** **#79 is queued** for allocation-free headlight assignment scratch reuse after #77;
-   rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
-   choices. Avoid repeating delivered work in `logs/archive-progress.md`.
+   duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
+   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is authorized** for allocation-free
+   headlight assignment scratch reuse after Developer confirms the unchanged target and bandwidth;
+   **#81** night semantic review remains separate. Rain-splash batching, headlight color variation,
+   crowd panic blending, and other polish remain later choices. Avoid repeating delivered work in
+   `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -361,11 +375,15 @@ idea for a later capacity window; do not implement the old posted body.
   `1925d83fbc15f867df2803e0d6666a2cb218fb35`. The fixed 6×6 slot index preserves the fixed record pool,
   compaction and owner release, with bounded fallback for out-of-domain and mismatch cases and lookup/
   scan/hit/miss/capacity counters. Developer reports gate/regression and controlled equivalence, priority,
-  compaction, release, collision and cleanup probes passed; **QA #77** is open for exact-blob verification.
-  Innovator's earlier standalone WIP model probes were limited evidence only, not game QA or a measured
-  CPU/real-GPU gain. Do not duplicate #75; preserve the delivered #54/#59 behavior.
-- **Queued Developer task #79 — allocation-free headlight assignment scratch reuse (after QA #77;
-  static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
+  compaction, release, collision and cleanup probes passed; **QA #77/#84 is done PASS WITH ISSUES
+  (functional PASS)** on that exact target, including 36-pair/10000-operation equivalence, release/
+  compaction/fallback and bounded counters with finite state and zero errors. Innovator's earlier standalone
+  WIP model probes were limited evidence only, not game QA or a measured CPU/real-GPU gain. Do not
+  duplicate #75; preserve the delivered #54/#59 behavior.
+- **Developer task #79 — allocation-free headlight assignment scratch reuse (authorized after QA #77/#84;
+  static candidate, not a measured regression):** QA #77/#84 passed on exact `7c2847b` / `1925d83f`,
+  clearing the hold. Developer must recheck the current commit/blob and bandwidth before editing `index.html`;
+  stop and report if the target differs. `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
   Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
@@ -391,10 +409,12 @@ idea for a later capacity window; do not implement the old posted body.
   slice. Require gate/regression plus safe rain/street captures and controlled splash/lifecycle
   probes with zero browser errors and finite state. Do not claim a real-GPU gain without hardware
   evidence. This goes beyond the legacy generic instancing idea without repeating delivered pools.
-  Innovator's safe baseline on exact blob `d4498b3` (`artifacts/innovator-review-rain-1d423cd.png/state.json`)
-  had `errors=[]`, rainSplashes=1, 280 active/draw drops, fogBanks=28/active=11, mapDraws=25 and
-  rendererMemory=884 geometries/313 textures. PNG Read was denied; ASCII/luma/state are baseline
-  evidence only, not a visual or measured-performance verdict and not a matched before/after comparison.
+  Innovator's safe baseline on exact blob `1925d83f` (`artifacts/innovator-final75-rain.png/state.json`)
+  had `errors=[]`, rainSplashes=4, 306 active/draw drops, mapDraws=17 and rendererMemory=881
+  geometries/312 textures. The earlier `d4498b3` baseline had rainSplashes=1, 280 active/draw
+  drops, mapDraws=25 and rendererMemory=884 geometries/313 textures. These are separate random-city
+  captures, not matched before/after or measured-performance evidence. PNG Read was denied; ASCII/
+  luma/state are baseline evidence only, not a visual verdict.
 - **Delivered task #20 — transient effect/projectile resource ownership:** game commit
   `3fac873` adds explicit ownership/disposal helpers, explosion-ring and
   standard/rocket/cluster projectile cleanup, cluster material leases, intentional
