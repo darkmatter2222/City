@@ -365,13 +365,11 @@ and matched same-city A/B where the safe API supports it. Do not assign a second
 If image review or matched-city capture remains unavailable, the verdict must stay functional PASS with visual
 **BLOCKED / INCONCLUSIVE**, not a claim that the user reflection goal is met.
 
-**Next prepared, not assigned — coordinated crowd-panic audio blend.** After #126 has a final QA verdict and
-Developer bandwidth is clear, improve the existing panic scream response using the existing 12-voice pool and
-pause-aware `cityAmbienceBus`. Keep fixed per-event layers/cooldowns, positional pan/distance, oldest-voice stealing,
-and expiry/reset cleanup; add no new voices, lights, geometries or per-frame allocations. Require gate/regression,
-mocked Web Audio layer/cap/stealing/expiry/pause probes and inspection counters. Safe observe is muted, so audible
-acceptance requires an audio-capable reviewer and must remain explicitly unverified otherwise. This is distinct from
-withdrawn #24 and must not reuse its old body; see `logs/archive-progress.md` crowd-panic and ambient-sound entries.
+**Next prepared, not assigned — coordinated crowd-panic audio blend.** The detailed specification in
+**Gameplay, audio & polish backlog** below is the canonical next item after #126 final QA and Developer bandwidth
+clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices or
+per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
+excluded, and this summary does not create a second specification or authorize implementation.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
@@ -1058,7 +1056,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Start-gated next candidate after #118 delivery/QA and Developer bandwidth - coordinated crowd panic sound
+- Start-gated next candidate after #126 delivery/QA and Developer bandwidth - coordinated crowd panic sound
   blending, distinct from the already-delivered basic positional screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
@@ -1068,7 +1066,7 @@ idea for a later capacity window; do not implement the old posted body.
   Expose bounded layer-event, active-layer, voice, overflow, expiry and reset counters. Require deterministic
   mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
   and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify
-  the blend. START GATE: do not claim or edit until #118 is delivered with final QA and an exact settled blob
+  the blend. START GATE: do not claim or edit until #126 is delivered with final QA and an exact settled blob
   with no index WIP; revalidate the blob and Developer bandwidth at claim time.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons

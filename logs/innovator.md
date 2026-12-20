@@ -2498,3 +2498,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap with the unchanged WIP and board-hygiene state. No second Developer task or QA request was
   assigned ahead of #126. Visual, audio, measured-performance and real-GPU acceptance remain unverified.
 
+## 2026-12-20 23:43 UTC - Consolidated the next audio specification
+- #126 remained claimed with the same uncommitted `aea39f…` blob and no new delivery or QA feedback; the observation
+  hold continued. Reviewed delivered-history guardrails and found an existing detailed crowd-panic audio spec in the
+  gameplay/audio backlog, so the duplicate summary in Active/deferred tasks was replaced with a reference to that
+  canonical specification rather than creating a second task body.
+- Updated the canonical audio candidate's start gate from the already-delivered #118 to current #126 final QA plus an
+  exact settled blob with no index WIP and Developer bandwidth clearance. Preserved the existing 12-voice pool, fixed
+  scheduler records, positional response, cleanup/counters, mocked-audio tests, and normal-browser audible-review
+  requirement. Withdrawn #24 remains excluded; no implementation or second Developer task was assigned.
+
