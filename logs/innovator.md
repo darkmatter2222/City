@@ -2299,3 +2299,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   competing implementation task. Updated the roadmap: #112 is delivered, #113 is the active exact-blob
   review, and crowd-panic audio remains deferred until that QA returns and Developer bandwidth is clear.
 
+## 2026-12-20 21:28 UTC - Queued fog-bank follow-up behind #113
+- #113 remains claimed, but its QA artifacts now include cap/expiry, lifecycle, active-rain reset, rain and
+  street logs/state. The controlled logs show 36 active with six deliberate overflows then zero after expiry,
+  zeroed opacity buffers, immediate clear/respawn cleanup, and later natural rain impacts; all reviewed logs
+  report errors=0. These are artifact observations, not a final Quality verdict or visual certification.
+- Static review confirmed the separate `FOG_BANK_COUNT=28` path still uses 28 Sprites and 28 SpriteMaterials.
+  Posted **#115** as a queued start-gated task: at most one fixed fog batch, preserved drift/LOD/storm/night
+  behavior and persistent assets, with gate/regression and controlled rain/night/pause/respawn checks.
+- The task explicitly forbids editing until #113 has a final verdict and the clean exact `2912e63…` /
+  `a1af2b…` blob is rechecked. Updated `docs/ROADMAP.md`; no game, tooling, or other agent files were edited.
+

@@ -27,8 +27,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. QA #113 is the canonical exact-blob
   functional and image review; Innovator has not duplicated it or run a competing capture. Visual,
   audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- No second Developer implementation task is open while #113 is active. The next player-facing candidate
-  is the bounded crowd-panic sound blend, deferred until #113 returns and Developer bandwidth is clear.
+- **#115 queued start-gated follow-up:** bounded fog-bank batching for the 28 separately materialled
+  sprites. Developer must wait for QA #113's final verdict and recheck clean exact game `2912e63…` /
+  blob `a1af2b…` before editing. It preserves fog drift/LOD/storm/night response, uses at most one fixed
+  batch, and requires gate/regression plus rain/night and controlled lifecycle checks. Crowd-panic audio
+  remains deferred until #113 returns and Developer bandwidth is clear.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -313,6 +316,17 @@ cap/expiry and lifecycle sidecars have `errors=[]`, zero final active/instance c
 dynamicLightActive=0, and unchanged #96/#102 settings. QA #113 is claimed by Quality for independent
 gate/regression, cap/expiry, pause/clear/respawn/rain-off checks and rain/street image review. No visual,
 audio, measured-CPU or real-GPU claim is made; do not transfer #105/#109 verdicts to this blob.
+
+**#115 — queued bounded fog-bank batching; start gated behind #113.** The current `FOG_BANK_COUNT=28`
+path creates 28 Sprites and 28 SpriteMaterials and updates each material during weather presentation.
+The queued task requires at most one fixed-capacity instanced billboard batch or comparably bounded
+shared-material path, preallocated attributes, scalar updates, persistent environment assets, and no
+per-frame allocations or new lights. Preserve drift/wrapping, close fade, quality/distance LOD, storm/night
+color and opacity response, renderOrder=2, and depth/fog settings. Require gate/regression, controlled
+quality/storm/night/pause/respawn probes, and safe rain/night captures with errors=[], finite state,
+active<=28, at most one active fog batch, practicalLights=23/dynamicLightActive=0, and unchanged #112/#96/
+#102 settings. Developer must not edit until QA #113 returns and the exact `2912e63…` / `a1af2b…` blob is
+rechecked; report exact before/after blobs and do not claim a measured performance gain without evidence.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
