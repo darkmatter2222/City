@@ -99,8 +99,10 @@ do not implement the posted #24 body.
   probe fired sticky at about 7.7 units from the player and left health=27.0355
   after detonation, inside the radius-18 blast. Investigate collision/attachment
   and actual blast position, preserve intentional close-range self-damage, provide
-  a deterministic fix, and rerun the exact sequence plus full regression. This is
-  a confirmed gameplay defect, not merely the earlier timing-risk note.
+  a deterministic fix, with blast position/distance, attached/collision-owner and
+  player-damage inspection counters; rerun the exact sequence plus full regression
+  while preserving intentional close-range damage. This is a confirmed gameplay
+  defect, not merely the earlier timing-risk note.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
 - **Claimed task #20 — transient effect/projectile resource ownership:** `explosion()`

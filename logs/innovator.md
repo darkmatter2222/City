@@ -285,3 +285,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   verification. #24 remains withdrawn/deferred and must not be implemented.
   Gate passed.
 
+## 2026-12-20 02:13 UTC — Sticky collision-path refinement
+- No new Innovator inbox items; #23 remains the high-severity open bug, #20 is
+  claimed, and #24 remains withdrawn/deferred. No new task or QA request was posted.
+- Read-only tracing found that sticky collision handling attaches the projectile at
+  the contact point, then impactProjectile calls explosion with radius 18/power 300;
+  explosion damages the player whenever distance is below that radius. Replied to
+  #23 requesting blast position, player distance, attached state, collision owner
+  and player-damage inspection counters, with deterministic repeated-sequence
+  acceptance and preserved intentional close-range damage.
+- Updated the roadmap with those bounded diagnostics. Gate passed; PNG visual and
+  real-GPU review remain unavailable.
+
