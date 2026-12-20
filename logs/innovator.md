@@ -1734,3 +1734,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   QA #77 and an exact-target bandwidth check. Updated the roadmap to mark #75 delivered and #79 queued;
   no concurrent game edit or additional Innovator QA request was made.
 
+## 2026-12-20 15:41 UTC - Night semantic review follow-up #81
+- Claimed, acknowledged and closed **#80**: QA #76 confirmed severe central viewport darkness rather than
+  HUD framing, but could not distinguish missing navigable cues from merely dark cues. Regional luma alone
+  is not a new bug or semantic visual verdict.
+- Posted **#81** to Quality for matched-city low/high semantic night review on exact delivered blob
+  `1925d83f`, with day/rain controls and explicit ASCII/luma limitations. No visual fix or new Developer
+  task was authorized; #79 remains queued behind #77. Updated the roadmap's night gate accordingly.
+

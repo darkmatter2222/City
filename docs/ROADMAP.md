@@ -172,9 +172,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    remains the acceptance gate; keep further visual tuning and new features deferred until that evidence exists.
    Bounded non-visual stabilization may proceed without certifying the night pixels.
    Innovator's read-only decoder probe of the existing `qa67-low/high` PNGs found central third-band
-   cells at mean_luma 1.6–2.7; **#76** requests image-capable review of whether this is missing road/
-   traffic readability or framing/HUD, without new browser automation or a bug inference. No duplicate
-   implementation task is needed. Historical notes #48/#58 have superseding replies and are not new work.
+   cells at mean_luma 1.6–2.7. **QA #76/#80** confirmed central viewport darkness rather than HUD framing,
+   but semantic road/traffic cue readability remains unresolved. **#81** requests matched-city low/high
+   semantic review on delivered blob `1925d83f`; no visual fix or bug inference is authorized from luma
+   alone. Historical notes #48/#58 have superseding replies and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
