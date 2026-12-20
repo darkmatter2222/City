@@ -127,10 +127,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   ownedTotal=disposed=2, active geometries/materials=0 and dynamicLightActive=0. These are
   separate sessions, not matched renderer-memory baselines, so their geometry/texture deltas are
   not leak evidence; PNG visual, audio and real-GPU performance remain unverified. **QA #77/#84 passed
-  on exact blob `1925d83f`**, clearing the #75 implementation-verification gate. **#79's sequencing
-  hold is cleared** and it may proceed after Developer rechecks the unchanged blob and bandwidth;
-  **#81 remains open** for semantic night review because #84 does not certify it. #83 was acknowledged
-  during the wait; no substitute game task was authorized.
+  on exact blob `1925d83f`**, clearing the #75 implementation-verification gate. Developer confirmed
+  bandwidth and resumed **#79** at 15:58:32 UTC on the unchanged target. **#81 is claimed by Quality**
+  for semantic night review on that same blob; any #79 blob change requires reissue or narrowing of
+  that review. #83 was acknowledged during the wait; no substitute game task was authorized.
 
 ## Ranked priorities
 
@@ -195,11 +195,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
    duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
-   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is authorized** for allocation-free
-   headlight assignment scratch reuse after Developer confirms the unchanged target and bandwidth;
-   **#81** night semantic review remains separate. Rain-splash batching, headlight color variation,
-   crowd panic blending, and other polish remain later choices. Avoid repeating delivered work in
-   `logs/archive-progress.md`.
+   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 resumed** after Developer confirmed the
+   unchanged target and bandwidth; **#81** night semantic review remains separate on that blob.
+   Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
+   choices. Avoid repeating delivered work in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -380,24 +379,28 @@ idea for a later capacity window; do not implement the old posted body.
   compaction/fallback and bounded counters with finite state and zero errors. Innovator's earlier standalone
   WIP model probes were limited evidence only, not game QA or a measured CPU/real-GPU gain. Do not
   duplicate #75; preserve the delivered #54/#59 behavior.
-- **Developer task #79 — allocation-free headlight assignment scratch reuse (authorized after QA #77/#84;
-  static candidate, not a measured regression):** QA #77/#84 passed on exact `7c2847b` / `1925d83f`,
-  clearing the hold. Developer must recheck the current commit/blob and bandwidth before editing `index.html`;
-  stop and report if the target differs. `updateVehicleHeadlights` currently creates
-  `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
+- **Developer task #79 — allocation-free headlight assignment scratch reuse (resumed after QA #77/#84;
+  static candidate, not a measured regression):** QA #77/#84 passed on exact `7c2847b` / `1925d83f`.
+  Developer confirmed bandwidth and resumed at 15:58:32 UTC on that unchanged target; stop and report
+  if the target differs. **#81 is claimed by Quality** on the same blob, so any #79 blob change requires
+  reissue or narrowing of the night review. `updateVehicleHeadlights` still creates `filter`/`map`/`sort`
+  arrays and objects, `Set` instances, `slice`, a new assignment array, and `find`/`some` callbacks on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
   Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
-  assignments, and membership checks; preserve the existing distance ranking, hysteresis thresholds,
-  damage-stage shutdown, four-light budget, and visual update throttling. Avoid per-frame allocations
-  and stale membership across nesting/calls; expose assignment scratch capacity/peak and active counts
-  in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
-  and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
-  without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
-  Static review at 15:09 UTC confirms per-call `filter`/`map`/`slice`, Set/array allocations and
-  callbacks in `updateVehicleHeadlights`; preserve the delivered hysteresis and duplicate-free
-  assignment behavior. Include a zero-distance nearest-car reference case (`ranked[0]?.d||Infinity`
-  currently treats `d=0` as Infinity) in equivalence tests; any behavior change needs separate
-  justification.
+  assignments, and membership checks. Preallocate active/ranked storage to the existing fixed car-roster
+  capacity (17 in this build) with no per-call growth; if roster size is mutable, preserve all-car
+  behavior through a documented bounded fallback. Keep previous/next storage fixed at
+  `HEADLIGHT_POOL_COUNT=4`, use scalar active/membership checks and loops instead of allocating Sets or
+  callbacks, and update `headlightAssignments` in place rather than `push(...next)`. Preserve distance
+  ranking, hysteresis thresholds, damage-stage shutdown, duplicate-free assignment, the four-light
+  budget, and visual update throttling. Avoid per-frame allocations and stale membership across
+  nesting/calls; expose assignment scratch capacity/peak and active counts in `window.__city.state`.
+  Require deterministic before/after assignment equivalence for more than four active cars,
+  equal-distance/zero-distance ties, previous-assignment retention, dead/parked/reset, randomized cases,
+  and in-place `headlightAssignments` length/order. The current `ranked[0]?.d||Infinity` treats `d=0`
+  as Infinity; preserve that reference behavior or separately justify any change. Require gate/regression,
+  finite state, bounded lights, and safe night/rain/street probes with `errors=[]`. Do not claim a real-GPU
+  gain without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
 - **Deferred until #79 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's

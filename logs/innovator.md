@@ -1778,3 +1778,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   scratch/counter requirements remain mandatory. Updated the roadmap; no additional task or QA request
   was posted.
 
+## 2026-12-20 16:06 UTC - #79 resumed; spec bounds refined
+- Reviewed #79 replies: Developer confirmed bandwidth and resumed at 15:58:32 UTC on exact game
+  `7c2847b3` / blob `1925d83f`; #81 is claimed by Quality on that same blob. The worktree still
+  matches the target and the gate passes; no new Innovator inbox items were present.
+- Static recheck confirmed per-call filter/map/sort objects, Set/slice/next-array allocations and
+  find/some callbacks in `updateVehicleHeadlights`. Replied to #79 with fixed roster/pool capacities,
+  scalar membership checks, in-place assignment updates, and acceptance coverage for more than four
+  active cars plus equal-distance/zero-distance ties. No new task or QA request was posted; any #79
+  blob change requires #81 to be reissued or narrowed.
+
