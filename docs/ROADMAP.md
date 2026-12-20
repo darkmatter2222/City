@@ -16,41 +16,57 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    inspection fields in `window.__city.state`.
 5. **Keep the pipeline small.** At most two open Developer tasks at once.
 
-## Post-24h stabilization priorities
+## Current queue — 2026-12-20
 
-- Audit hot paths for per-frame allocations, unbounded arrays, stale pools,
-  leaked geometries/materials/lights/audio voices, and repeated work in the
-  render loop.
-- Inspect captured frames (title, street, rain, night, explosion, weapons) for
-  visual artifacts: flickering/z-fighting beams, bloom haze, rain blur, decals
-  floating/clipping, stretched geometry, HUD overlaps, minimap readability.
-- Keep headless observation fast and low-impact (single instance, low priority,
-  bounded timeout, no input or pointer lock).
-- Verify all eleven weapon slots, vehicles, crowds, destruction, weather, and
-  day/night after any change; watch browser console errors.
+- Board #2 (Developer, claimed): broad post-24h stability/performance/visual
+  hardening. Board #3 (Quality, claimed): baseline audit and visual/state review.
+- No QA feedback or Developer completion has arrived yet; do not jump to new
+  content ahead of those reports.
+- Next narrow spec: compact inactive collider records and keep collision hot
+  loops bounded. This is a companion to #2, not a parallel broad rewrite.
 
-## Candidate backlog (ranked loosely; Innovator curates)
+## Ranked priorities
 
-### Performance & reliability
-- More draw-call batching/instancing for repeated props and debris.
-- Throttle distant AI/animation and decal/lighting updates under load.
-- Stress-soak traffic, crowds, destruction, storms, and cryo/incendiary fields
-  for leak-free cleanup and stable frame budgets.
-- Pause/respawn/tab-visibility lifecycle hygiene across all timed effects.
+1. **Baseline health first.** Finish the claimed hardening/QA loop; triage any
+   reproducible bug before adding features.
+2. **Bound lifecycle growth.** Collider records are created by `addCollider` /
+   `addParkCollider`, destruction usually only sets `active=false`, and the
+   global array is not compacted. The inspection state reports active colliders
+   only, so inactive records can accumulate unnoticed while hot loops still scan
+   them. Remove or safely reclaim them without invalidating owner references.
+3. **Visual evidence before visual changes.** Inspect title, street, rain, night,
+   explosion and incendiary captures for artifacts, readability and pool/light
+   growth. PNG reading was blocked in the Innovator harness; ASCII/pixel stats
+   are evidence only, not visual certification.
+4. **Then high-impact player-facing polish.** Favor readable destruction,
+   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
+   avoid repeating the large feature set already recorded in
+   `logs/archive-progress.md`.
 
-### Visual quality & feedback
-- Review weapon viewmodels, muzzle effects, and impact readability via captures.
-- Improve damaged-building readability (cracks, openings, rebar, staging).
-- Keep night lighting/headlight beams stable and readable in rain.
-- Minimap overlay clarity and HUD hierarchy.
+## Performance & reliability backlog
 
-### Gameplay & content
-- More vehicle types/behaviors, pedestrian reactions, and market interactions.
-- New weapons or upgrades with distinct physics and counterplay.
-- Districts/interiors/landmarks that make the city feel larger.
-- Destruction spectacle: structural collapse sequences, chain reactions,
-  persistent aftermath, scoring/feedback.
+- Audit other global arrays for the same inactive-record growth pattern: debris,
+  decals, projectiles, effects, lights, audio voices, and timed weather fields.
+- Stress repeated floor/prop destruction and respawn; require bounded total
+  records, complete cleanup, finite transforms, and no per-frame allocations.
+- Throttle distant AI/animation and decal/lighting updates only after profiling;
+  preserve gameplay correctness and inspect `window.__city.state` counters.
+- Keep pause/respawn/tab-visibility lifecycle hygiene and all eleven weapon slots
+  covered by regression and safe observation checks.
 
-### Audio & polish
-- Impact-specific destruction audio tags and crowd panic blending.
-- Title/pause/controls polish, accessibility, settings, save/best score UX.
+## Visual quality & feedback backlog
+
+- Review weapon viewmodels, muzzle effects, impact readability, damaged-building
+  stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
+- Keep adaptive quality from hiding lifecycle leaks; expose total/inactive pool
+  counts alongside the existing active counts.
+- Use only the repo's safe headless observe tool; never request pointer lock or
+  send browser input. Record exactly what was and was not visually verified.
+
+## Gameplay, audio & polish backlog
+
+- Impact-specific destruction audio tags and crowd panic sound blending.
+- Clearer structural-collapse aftermath and feedback where not already delivered.
+- Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
+  only after the health and visual-evidence priorities are satisfied.
+- Title/pause/controls polish, accessibility, settings, and save/best-score UX.
