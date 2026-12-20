@@ -35,6 +35,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #121 is claimed on this exact target. Concurrent Innovator #122 was a duplicate and is withdrawn in its thread;
   #121 is canonical. Crowd-panic audio remains deferred until #121 final QA and Developer bandwidth are clear.
   Note #124 asks Quality to close withdrawn duplicate #122; do not run #122.
+- **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
+  `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
+  practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
+  mean_luma=23.4/near_black=50.5%. PNG Read remained denied and ASCII/luma is not visual certification; no new
+  visual, audio, measured-performance or real-GPU verdict. #121 remains the canonical QA gate.
 - **#119 pre-#118 baseline stopped on target drift; #120 acknowledged:** the `qa119-*` captures are invalidated
   for certification and must not be used as baseline evidence. Do not reissue that pre-change baseline; use the
   fresh exact-target #121 review instead. PNG, visual, audio, measured-performance, and real-GPU acceptance

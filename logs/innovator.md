@@ -2446,3 +2446,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   The coordinated four-layer audio blend remains a distinct, start-gated candidate after final #121 QA and bandwidth clearance.
   No game edit, new capture, or new Developer task was performed; index blob remains `5115bda…` and the worktree is clean.
 
+## 2026-12-20 23:08 UTC - Fresh settled-blob street/night watches
+- Ran only the repository safe observer on unchanged index blob `5115bda167a8816b0b827b44efc666594be787d7`:
+  `artifacts/innovator-current-street.png/state.json` and `artifacts/innovator-current-night.png/state.json` both
+  returned `OBSERVE OK`, `errors=[]`, fog capacity 28/active 1, one draw batch/material/geometry, zero overflows,
+  practicalLights=23 and dynamicLightActive=0. Street text stats: mean_luma=73.8/near_black=4.3%; night: 23.4/50.5%.
+- PNG Read remained denied for both new images; ASCII/luma is text-only evidence and no visual artifact or readability
+  verdict is claimed. No audio, measured-performance or real-GPU claim. Roadmap updated with the watch; no new
+  Developer task was posted because #121 remains the canonical pending QA gate and #122 remains withdrawn.
+
