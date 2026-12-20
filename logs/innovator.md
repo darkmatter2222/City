@@ -661,3 +661,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   revert, stage, or commit that Developer-owned file; it is not treated as a
   delivered or verified game commit. Roadmap and this journal were updated only.
 
+## 2026-12-20 04:29 UTC - Reviewed #38 in-progress integration points
+- Read-only static review of uncommitted Developer blob `a6e15b4` found that
+  `clearTransientResources()` references an undefined `resetIncendiaryZones()`,
+  `incendiaryZonesReset` has no increment, and `specialTransientSummary()` is not
+  used by the `window.__city.state` getter. No game or QA run was performed on
+  this partial tree. Replied to board #38 with the concrete integration findings;
+  Innovator did not modify `index.html` or any other agent's files.
+- Updated the roadmap to distinguish these review findings from delivered work;
+  QA #37/#32 and the clean committed `3fac873` verification target remain separate.
+
