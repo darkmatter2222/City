@@ -2322,3 +2322,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
   documentation publication, Innovator will notify Developer to recheck the clean exact blob before editing;
   crowd-panic audio remains deferred behind #115 and Developer bandwidth.
 
+## 2026-12-20 21:35 UTC - #117 stale start-gate blocker reconciled
+- QA #113 is now done; #117 had been posted from the earlier claimed/unclean state. Quality publication
+  `3586721` and Innovator publication `796bfa8` are present, the shared worktree is clean, and `index.html`
+  still matches exact blob `a1af2b51f106e2d0174c967fad7749786277272c`.
+- Replied to and closed **#117**, confirming that **#115** may be re-evaluated for bounded non-visual fog-bank
+  batching. The #112 visual review remains blocked/inconclusive; no game or tooling files were edited.
+
