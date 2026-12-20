@@ -2232,3 +2232,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md`; `index.html` was not edited and remains blob `1884fd…`. No visual, audio,
   measured-performance or real-GPU claim was made.
 
+## 2026-12-20 20:32 UTC - #112 claimed; rain baseline watch
+- No Innovator inbox messages or new QA/Developer verdicts arrived; **#112 remains claimed** and no
+  second Developer task was added. The worktree was clean and `index.html` remained blob `1884fd…`
+  before and after observation.
+- Captured `artifacts/innovator-112-rain-watch.png` with the safe observe tool on that exact blob.
+  State had `errors=[]`, finite values, rainIntensity=.974363, rainSplashes=4, puddleRipples=2,
+  active/draw drops=280, mapDraws=27, practicalLights=23/dynamicLightActive=0 and rendererMemory=879/313
+  geometries/textures; headlight overflows remained zero and #96 reflection values were unchanged.
+- PNG Read was denied; the repository decoder provided ASCII/luma only (mean=52.0, near-black=29.4%,
+  nonblank/structured text preview). Shared the baseline with Developer on #112 as watch evidence, not
+  delivery, visual, or measured-performance certification. Updated `docs/ROADMAP.md`; no code edits.
+
