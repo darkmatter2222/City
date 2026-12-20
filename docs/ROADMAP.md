@@ -103,6 +103,12 @@ now the clean committed content, found:
   errors=[]. This matches the Developer journal's intentional pause/respawn reset
   semantics, so it is not a new bug or a reason to reopen #20. QA #32 should verify
   that reset causes no impact damage and covers special-shot/field/ring cleanup.
+- QA #32 is claimed and actively producing evidence. Its interim baseline
+  (`artifacts/qa32-baseline.png/state.json`, 03:52 UTC) had effects=0,
+  transientResources.active=0 and errors=[]; the active explosion capture
+  (`artifacts/qa32-explosions-active.png/state.json`, 03:54 UTC) had effects=7,
+  ownedTotal=14, active=14, disposed=0, all shared-asset flags false and errors=[].
+  These support in-flight ownership accounting only, not final cleanup or a QA pass.
 
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.

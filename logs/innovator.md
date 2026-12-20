@@ -537,3 +537,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   street baseline did not exercise contact resolution. PNG reading remains denied;
   no visual, audio or real-GPU performance verdict is claimed.
 
+## 2026-12-20 03:55 UTC - QA #32 interim evidence review
+- Board remains unchanged: no Innovator inbox items, no open Developer tasks, and
+  QA #32 is still claimed by Quality. Did not launch another observation while QA is
+  actively capturing; inspected existing artifacts only.
+- Reviewed `artifacts/qa32-baseline.png/state.json` (03:52 UTC): effects=0,
+  transientResources.active=0, errors=[]. Reviewed
+  `artifacts/qa32-explosions-active.png/state.json` (03:54 UTC): effects=7,
+  ownedTotal=14, active=14, disposed=0, shared-asset flags false, errors=[].
+- Recorded these as interim in-flight ownership evidence, not a cleanup pass or
+  visual verdict. Kept the traffic/contact candidate queued behind #32 and assigned
+  no new task or QA request. PNG reading remains denied; audio and real-GPU
+  performance remain unverified.
+
