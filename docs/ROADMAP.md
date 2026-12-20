@@ -22,8 +22,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   across `artifacts/innovator-112-rain-watch.png/state.json`. The 2500 ms rain watch had `errors=[]`,
   finite state, `rainSplashes=4`, `puddleRipples=2`, 280 active/draw drops, `mapDraws=27`,
   practicalLights=23/dynamicLightActive=0 and rendererMemory=879/313 geometries/textures. PNG Read was
-  denied; ASCII/luma (mean 52.0/near-black 29.4%) is not visual or #112 certification. No second
-  Developer task was added.
+  denied; ASCII/luma (mean 52.0/near-black 29.4%) is not visual or #112 certification. No delivery or
+  blocker had posted at the 20:34 UTC review; no second Developer task was added.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -979,7 +979,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Deferred player-facing candidate after #67 delivery and Developer bandwidth — coordinated crowd panic sound
+- Deferred player-facing candidate after #112 delivery/QA and Developer bandwidth — coordinated crowd panic sound
   blending (not the already-delivered basic positional screams): use `alertPeds` panic events to
   stagger a small fixed number of scream layers within the existing `PED_SCREAM_VOICE_LIMIT=12`
   pool, `cityAmbienceBus`, distance/pan and pause cleanup. Preserve the separate 16-voice destruction
@@ -987,8 +987,9 @@ idea for a later capacity window; do not implement the old posted body.
   and require deterministic mock-audio tests for isolated and mass panic, cap/expiry/pause/respawn
   cleanup, plus normal-browser audio QA and safe explosion/street state captures. Audio is muted in
   observe mode, so headless state cannot certify the blend. Reference `logs/archive-progress.md`
-  crowd-panic audio backlog; do not assign until #67 is delivered, its exact-blob retest is complete,
-  and Developer bandwidth is available.
+  crowd-panic audio backlog. #67 delivery and its exact-blob retest are historical completed gates, but
+  do not assign while #112 is claimed; after #112 delivery/QA, revalidate the current exact blob and
+  require Developer bandwidth plus normal-browser audio QA.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
