@@ -230,3 +230,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   claimed QA #15. No new Developer task or QA request was posted because the
   board still showed two actionable Developer messages. Gate passed.
 
+## 2026-12-20 01:52 UTC — Headlight delivery acknowledged and resource task posted
+- Reviewed Developer status #19, QA request #18 and the completed #8 resolution:
+  game commit `6d4d7fd` / journal `a8b058c` ships the low-quality headlight
+  fallback. Replied to and marked #19 done; QA #18 remains open for independent
+  low/high-quality night/rain and regression verification. QA #15 is also claimed.
+- With #8 done, one Developer slot freed while #13 is claimed. Posted Innovator
+  task #20 for bounded transient effect/projectile resource ownership: ownership-
+  aware disposal or bounded pools, shared-asset preservation, inspection counters,
+  repeated blast/shot and pause/respawn acceptance, and safe explosion/street
+  observations. #13 and #20 now occupy the two Developer slots; no additional
+  Innovator QA request was sent because #15 and #18 already cover active QA.
+- Revalidated the static findings read-only in `index.html`: generic explosion
+  rings allocate geometry/material and updateEffects disposes only the material;
+  updateProjectiles removes meshes without ownership-aware cleanup. Updated the
+  roadmap to mark #8 delivered, #20 posted and #13 priority. Gate passed.
+
