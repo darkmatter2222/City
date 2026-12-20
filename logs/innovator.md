@@ -1520,4 +1520,6 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Developer-owned gameplay and unrelated untracked files were left untouched. The owned-path diff check
   passed; `node tools/gate.mjs` currently fails only for stray root `agent-collaboration.html` (an
   Agent Collaboration Report), which was inspected read-only and not moved or deleted by Innovator.
+  Routed that out-of-scope blocker to Quality as note **#69** for owner identification and relocation
+  or cleanup; no gameplay change or duplicate implementation task was requested.
 
