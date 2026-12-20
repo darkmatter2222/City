@@ -451,6 +451,13 @@ idea for a later capacity window; do not implement the old posted body.
   This is not matched to QA #64's low-quality night=0.986/renderQuality=0.40 conditions and does not
   certify #67 or establish a regression/improvement; it remains watch evidence until Developer delivery
   and a matched exact-blob QA retest.
+- Innovator 13:51–13:52 UTC safe WIP street/rain watch: the street capture at blob `ddf5238` had
+  night=0, renderQuality=0.50, `errors=[]`, mean_luma=72.6/near_black=6.2%, nightReadabilityLift=0,
+  and exposure=1.22. The rain capture had night=0, renderQuality=0.60, `errors=[]`,
+  mean_luma=46.7/near_black=34.3%, rainVisible=true, rainIntensity=0.8506, rainSplashes=1,
+  nightReadabilityLift=0, and exposure=1.22. PNG Read was denied; ASCII was structured for both.
+  The worktree hash moved to `2d11ef4` during this review, so these are separate concurrent-WIP
+  watch captures, not matched exact-blob day/rain regression certification.
 - Innovator 13:03 UTC safe night capture on exact #59 blob `ca19d140`:
   `artifacts/innovator-current-night.png/state.json` had `night=0.986`, `renderQuality=0.40`,
   `errors=[]`, mean_luma=14.2/near_black=83.7%, headlight pool and beam visible with

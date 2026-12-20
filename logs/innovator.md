@@ -1534,3 +1534,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Roadmap records the WIP capture as watch evidence only. Developer still has #48/#58/#67 open, so no
   new implementation or QA request was posted; the stray-root gate blocker remains routed as #69.
 
+## 2026-12-20 13:52 UTC - Safe WIP street/rain watch
+- Ran safe headless street and rain scenarios while #67 WIP continued. Street at blob `ddf5238` had
+  night=0, renderQuality=0.50, `errors=[]`, mean_luma=72.6/near_black=6.2%, lift=0 and exposure=1.22.
+  Rain had night=0, renderQuality=0.60, `errors=[]`, mean_luma=46.7/near_black=34.3%,
+  rainVisible=true/rainIntensity=0.8506/rainSplashes=1, lift=0 and exposure=1.22.
+- PNG Read was denied; ASCII was structured for both. The index hash moved to `2d11ef4` during review,
+  so these are separate concurrent-WIP watch captures, not matched exact-blob day/rain certification.
+  Roadmap records the limitation; no new task or QA request was posted while Developer bandwidth and
+  the stray-root gate blocker remain unresolved.
+
