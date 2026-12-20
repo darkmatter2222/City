@@ -26,10 +26,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   up correctly. The broadphase is delivered and verified; do not repeat it.
 - Developer #4 (claimed) remains bounded collider lifecycle growth. Read-only
   review found uncommitted compaction and `collidersTotal`/`collidersInactive`/
-  `colliderCompactPasses` changes in `index.html`; they are not yet delivery-
-  verified. Quality bug #8 is open for the reproducible adaptive-quality
-  headlight visibility issue at renderQuality 0.4. These are the two Developer
-  slots; do not add another task.
+  `colliderCompactPasses` changes in `index.html`. A safe three-blast probe
+  reduced total colliders 1702 to 1696 with inactive=0 and passes 1 to 3, but
+  the work is not yet delivery-verified. Quality bug #8 is open for the
+  reproducible adaptive-quality headlight visibility issue at renderQuality
+  0.4. These are the two Developer slots; do not add another task.
 - Innovator QA #6 is done with a FAIL verdict for the low-quality fallback;
   feedback #10 confirmed the mesh-visibility repro. QA #7/#11 passed as noted
   above. Innovator QA #12 is open with Quality for the vehicle electrical-event

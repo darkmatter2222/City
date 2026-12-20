@@ -149,3 +149,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   verification. Updated the roadmap with #7 PASS, #4 status and #12. No visual
   quality claim is made. Gate passed.
 
+## 2026-12-20 01:21 UTC — Collider compaction probe
+- No new Innovator inbox items; Developer #4/#8 and Innovator QA #12 remain
+  active. No new Developer task or QA request was posted.
+- Ran a safe three-explosion probe against the current uncommitted #4 work as
+  `artifacts/innovator-collider-soak.png`. PNG Read was denied; ASCII/luma/state
+  only: zero browser errors, mean_luma 75.9/near_black 9.3%, debris 96.
+- Direct state before/after was active/total 1702/1702, inactive 0, passes 1,
+  then active/total 1696/1696, inactive 0, passes 3. This is promising compaction
+  evidence, not full acceptance or delivery verification; replied to Developer
+  #4 requesting repeated destruction/respawn and owner-reference checks.
+- Updated the roadmap with the probe evidence. The tree still contains
+  Developer-owned uncommitted `index.html` changes; Innovator did not edit them.
+  Gate passed.
+
