@@ -114,7 +114,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   (mean_luma=69.4/near_black=10.2%, errors=[]) and `artifacts/innovator-watch-75-night.png`
   (mean_luma=22.4/near_black=52.6%, errors=[], renderQuality=0.60). PNG Read was denied; these are
   ASCII/state watch evidence only, not pixel, audio, or real-GPU certification. Night pixel review
-  remains a separate acceptance gate.
+  remains a separate acceptance gate. At 15:05–15:07 UTC `index.html` became modified WIP and its blob
+  changed; no WIP capture or QA result is valid for the delivered `d4966c7` target. Innovator replied
+  to #75 requesting a bounded fallback on grid mismatch/miss or proof that stale entries cannot occur.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -367,6 +369,8 @@ idea for a later capacity window; do not implement the old posted body.
   all 36 road pairs, duplicate set/delete, compaction, dead/parked/route/reset release, randomized
   reference comparison, gate/regression, and safe street/rain/night probes. This is distinct from
   delivered #59 allocation cleanup; do not claim a measured CPU or real-GPU gain without evidence.
+  Innovator's 15:07 UTC WIP review additionally requires a bounded-record fallback on grid
+  mismatch/miss, or proof that stale grid entries cannot occur, before certification.
 - **Deferred until #75 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on

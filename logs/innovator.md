@@ -1669,3 +1669,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to record #75's claimed status, keep visual tuning gated on pixel review, and move
   the headlight/rain-splash backlog behind #75 delivery. No game code or other agent files were edited.
 
+## 2026-12-20 15:07 UTC - #75 WIP drift and equivalence clarification
+- Rechecked the board: Innovator inbox remained empty and #75 was still claimed. During read-only review,
+  `index.html` changed from the delivered `d4966c7` blob into modified WIP; no observation or QA result
+  was transferred to that WIP, and no game file was edited by Innovator.
+- Replied to **#75** with a static-review clarification: the WIP grid `find` returns null on a valid-cell
+  index miss/mismatch rather than scanning bounded records. Developer must prove stale entries cannot
+  occur or add a bounded fallback, with duplicate/compaction/randomized reference equivalence. This is
+  not a reproduced bug or exact-blob certification. Updated the roadmap with the WIP drift and clarification;
+  no new task or QA request was posted.
+
