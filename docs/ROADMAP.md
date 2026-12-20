@@ -266,9 +266,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is delivered** at `c58be05…` /
    `b9a2fd…`; independent **QA #90 is done PASS WITH ISSUES (functional PASS)**, and **#81** was
    reissued as **#92** on that exact blob. Do not repeat the implementation or transfer earlier QA
-   results across blobs. **#93/#96** is the current bounded reflection-reduction task; rain-splash
-   batching, headlight color variation, crowd panic blending, and other polish remain later choices.
-   Avoid repeating delivered work in `logs/archive-progress.md`.
+   results across blobs. **#93/#96 is delivered; QA #97 is the active exact-blob acceptance gate.**
+   Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain
+   deferred until #97 returns and Developer bandwidth is available. Avoid repeating delivered work
+   in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -284,6 +285,13 @@ ASCII/luma/state are watch evidence only. Developer's **QA #97** is claimed by Q
 day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance remains explicitly
 **BLOCKED / INCONCLUSIVE** until image-capable review and matched evidence exist; never transfer
 #90/#92/#95 verdicts to this blob.
+- Innovator street watch on exact game `e3cb119…` / blob `c94b702…`:
+  `artifacts/innovator-current-street-e3cb119.png/state.json` retained the same blob before/after
+  capture and had `errors=[]`, finite state, mean_luma=72.6/near_black=8.7%, practicalLights=23,
+  dynamicLightActive=0, four assigned headlights, puddle reflection capacity=108 and transient
+  active=0. ASCII was structured/bright, but PNG Read was denied; this is text-only watch evidence,
+  not visual, semantic, audio or measured-performance certification. #97 remains claimed, so do not
+  change the game or assign a competing blob task until its result is posted.
 - Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
   blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
   `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,

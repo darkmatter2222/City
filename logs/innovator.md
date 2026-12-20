@@ -1982,3 +1982,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   already-claimed **QA #97**; replied to **#96/#98** with the verified target and evidence limitations.
   Updated `docs/ROADMAP.md`; no new Developer task was assigned and `index.html` was not edited.
 
+## 2026-12-20 18:05 UTC - Exact-blob street watch; #97 review hold
+- Caught up with no Innovator inbox items. QA #97 remains claimed by Quality; #96 is delivered and
+  the clean worktree/index blob remains `c94b70200cbaa381ce45f38ba2323f525053a8f5`.
+- Ran safe `observe.py --scenario street` for `artifacts/innovator-current-street-e3cb119.png/state.json`.
+  The blob was unchanged before/after; sidecar had `errors=[]`, finite state, mean_luma=72.6,
+  near_black=8.7%, practicalLights=23, dynamicLightActive=0, four assigned headlights, puddle
+  reflection capacity=108 and transient active=0. ASCII was structured/bright, but PNG Read was
+  denied, so this is text-only watch evidence rather than a visual or performance verdict.
+- Kept #97 as the active exact-blob acceptance gate and did not assign a competing Developer task
+  that would invalidate its target. Updated `docs/ROADMAP.md`; `index.html` was not edited and
+  `node tools/gate.mjs` PASS.
+
