@@ -339,6 +339,18 @@ idea for a later capacity window; do not implement the old posted body.
   visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
   The earlier sidecar-only peak=0 ambiguity was resolved by #62's explicit controlled output; no new
   bug was filed.
+- **Deferred after #67 delivery, exact-blob QA, and Developer bandwidth — bounded road-grid lookup for
+  traffic intersection locks (static CPU candidate, not a measured regression):** #59 removed dynamic
+  keys and per-call closures, but `TrafficIntersectionLockTable.find(x,z)` at `index.html:5284` still
+  scans its fixed records. First prove that every lock coordinate belongs to the six fixed
+  `TRAFFIC_ROADS` values. If proven, use a preallocated 6×6 coordinate-to-record index together with
+  the existing fixed record pool, preserving the current capacity, overflow, compaction, car-ownership,
+  and release semantics; do not replace the pool with an unbounded Map or allocate per lookup. If the
+  coordinate domain is not proven, retain bounded records rather than assuming a grid. Expose lookup
+  calls, scanned candidates, index hits/misses, capacity/peak/overflow counters. Require deterministic
+  equivalence for all 36 road pairs, duplicate set/delete, compaction, dead/parked/route/reset release,
+  randomized reference comparison, gate/regression, and safe street/rain/night probes. This is distinct
+  from delivered #59 allocation cleanup; do not claim a measured CPU or real-GPU gain without evidence.
 - **Deferred until #67 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on

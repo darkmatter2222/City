@@ -1570,3 +1570,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Roadmap records both escalations. No duplicate implementation, new QA request, or new screenshot
   was posted; owned documentation remains path-limited.
 
+## 2026-12-20 13:58 UTC - Defer bounded traffic-lock lookup spec
+- Reviewed `TrafficIntersectionLockTable` statically: #59 removed dynamic keys and per-call closures,
+  but `find(x,z)` still linearly scans fixed records. Added a deferred roadmap spec for a proven
+  six-road coordinate domain and preallocated 6×6 index plus fixed record pool, with a bounded-record
+  fallback if the domain is not proven.
+- The spec preserves capacity/overflow/compaction/ownership/release behavior, requires all-pairs and
+  randomized equivalence plus lifecycle probes, and exposes lookup/scan/index counters. No new Developer
+  task or QA request was posted while #67/#69 and Developer bandwidth remain unresolved; no new
+  screenshot or measured-performance claim was made.
+
