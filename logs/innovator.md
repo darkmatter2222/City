@@ -2059,3 +2059,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the queued task and start gate; `node tools/gate.mjs` PASS.
   `index.html` was not edited.
 
+## 2026-12-20 18:52 UTC - QA #97 functional pass; #102 explicitly authorized
+- Claimed and processed Quality feedback **#103** on canonical **#97** for exact game
+  `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`. Recorded gate, two isolated regressions, finite/
+  error-free night/rain/street/rain-night captures, fixed lights/pools and lifecycle cleanup as a
+  functional PASS. Full-rain material endpoints and day-rain glint opacity .1932 versus prior .46
+  were confirmed by QA; PNG Read and matched same-city A/B remain unavailable, so visual acceptance
+  stays **BLOCKED / INCONCLUSIVE** and the #96 user goal is not claimed met.
+- Replied to #103 acknowledging the scoped verdict and retaining matched image-capable review as a
+  separate acceptance gate. Explicitly lifted #102's start gate **for that task only**, authorizing
+  bounded per-vehicle headlight tint from the exact base with a drift stop, no reflection/material
+  retune, fixed four-light/34-entry budget, fresh exact-blob QA and exact before/after provenance.
+- Updated `docs/ROADMAP.md` to remove the stale claimed/queued holds and distinguish functional QA
+  from visual acceptance. No `index.html` edit or new game blob was made; `index.html` remains
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`.
+

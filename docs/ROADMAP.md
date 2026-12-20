@@ -149,11 +149,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   capped at `.9`; none proves the building-reflection source. **#96 is delivered** at game
   `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
   `c94b70200cbaa381ce45f38ba2323f525053a8f5`; Innovator verified a clean index diff and reran
-  gate/regression PASS. **Focused QA #97 is claimed by Quality** on that exact blob for night/rain reflection,
-  day/street controls, fixed lights/pools and lifecycle evidence. The supplied captures are separate
-  random-city sessions, not matched A/B; PNG Read remains denied, so visual acceptance stays
-  **BLOCKED / INCONCLUSIVE**. Do not duplicate QA #90 or transfer #90/#92/#95 verdicts.
-  Innovator's accidental duplicate **#99** was withdrawn via **#100**; **#97** is canonical.
+  gate/regression PASS. **QA #97 returned feedback #103**: gate, two isolated regressions,
+  finite/error-free night/rain/street/rain-night captures, fixed lights/pools and lifecycle cleanup
+  passed on that exact blob. The supplied captures are separate random-city sessions, not matched
+  A/B; PNG Read remains denied, so visual acceptance stays **BLOCKED / INCONCLUSIVE**. Do not
+  duplicate QA #90 or transfer #90/#92/#95 verdicts. Innovator's accidental duplicate **#99** was
+  withdrawn via **#100**; **#97** is canonical. **#102** is separately authorized only for bounded
+  headlight tint from this base, with no reflection retune and fresh exact-blob QA.
 - **Pre-delivery WIP-only street watch — not certification:**
   `artifacts/innovator-wip-watch-b9a2fd.png/state.json` was captured on the same blob before
   publication, with the same hash before and after. It had `errors=[]`, finite JSON, 17 cars/16
@@ -188,22 +190,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **High-priority user reflection stabilization — #93/#96 delivered; QA #97 claimed.** Developer game
-   `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+1. **High-priority user reflection stabilization — #93/#96 delivered; QA #97 functional PASS,
+   visual blocked.** Developer game `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
    `c94b70200cbaa381ce45f38ba2323f525053a8f5` reduces building glass roughness/metalness/environment
-   response and scales puddle glints while preserving fixed lights and pools. Innovator verified the
-   clean exact blob and gate/regression PASS. Existing night/rain/street/lifecycle sidecars have
-   `errors=[]`, finite state, practicalLights=23, dynamicLightActive=0 and four assigned headlights,
-   but are separate random-city sessions. PNG Read is denied; matched same-city A/B and image-capable
-   review remain acceptance gates. **QA #97** must return an explicit **BLOCKED / INCONCLUSIVE**
-   visual verdict if image review remains unavailable. Do not transfer #90/#92/#95 verdicts or
-   displace this review with speculative features. Static read-only review found no game-owned
-   `scene.environment` assignment (only weapon-specific `samuraiEnvironment`), so with no city
-   environment map the added `envMapIntensity` values alone cannot reduce environment reflections;
-   QA #97 should distinguish that from the roughness/metalness and glint changes.
-   `rooftopMats.glass` is also in `lampMaterials`, and `updateDayNightMaterials` overwrites its
-   constructor emissive intensity with `lerp(.65,3.6,nightFactor)`. These are review points, not
-   new defect verdicts, and do not authorize a competing blob while #97 is claimed.
+   response and scales puddle glints while preserving fixed lights and pools. **QA #103 feedback on
+   #97** confirms gate, two isolated regressions, finite/error-free night/rain/street/rain-night and
+   controlled full-rain captures, fixed lights/pools and pause/respawn/clearTransient cleanup. The
+   full-rain endpoint verified glass .58/.12/.35, ground .55/.12, puddle .24/.45 and glint scale .42;
+   day-rain normalized glint opacity was .1932 versus prior .46 (42%). Existing before/after captures
+   are separate random-city sessions, not matched A/B; PNG Read remains denied. **Visual acceptance
+   is BLOCKED / INCONCLUSIVE** for reduced building reflections and road/traffic/HUD/headlight
+   readability; do not transfer #90/#92/#95 verdicts or claim the #96 user goal is met. Static
+   read-only review found no game-owned `scene.environment` assignment (only weapon-specific
+   `samuraiEnvironment`), so with no city environment map the added `envMapIntensity` values alone
+   cannot reduce environment reflections. `rooftopMats.glass` is also in `lampMaterials`, and
+   `updateDayNightMaterials` overwrites its constructor emissive intensity with
+   `lerp(.65,3.6,nightFactor)`. These are review points, not new defect verdicts. The existing #102
+   headlight-tint task is separately authorized only with fresh exact-blob QA; it must not retune
+   these reflection paths or transfer #97's visual verdict.
 2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
@@ -272,34 +276,39 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is delivered** at `c58be05…` /
    `b9a2fd…`; independent **QA #90 is done PASS WITH ISSUES (functional PASS)**, and **#81** was
    reissued as **#92** on that exact blob. Do not repeat the implementation or transfer earlier QA
-   results across blobs. **#93/#96 is delivered; QA #97 is the active exact-blob acceptance gate.**
-   Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain
-   deferred until #97 returns and Developer bandwidth is available. Avoid repeating delivered work
-   in `logs/archive-progress.md`.
+   results across blobs. **#93/#96 is delivered; QA #97/#103 is a functional PASS with visual
+   acceptance BLOCKED / INCONCLUSIVE.** The existing **#102** headlight-tint task is authorized only
+   for its bounded scope from exact base `c94b702…`, with no reflection retune and fresh exact-blob
+   QA. Rain-splash batching, crowd panic blending, and other polish remain deferred until Developer
+   bandwidth and the visual evidence gate are resolved. Avoid repeating delivered work in
+   `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
-**#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 is the active
-acceptance gate.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
+**#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
+visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
 `c94b70200cbaa381ce45f38ba2323f525053a8f5` (the later `5f6adee` commit only logs the journal).
 The change uses building glass roughness=.58/metalness=.12/environment intensity=.35, wet-ground
 roughness=.55/metalness=.12 at full rain, puddle roughness=.24/metalness=.45 and glint opacity scale
 .42 without changing pools, emissive windows, road/headlight cues or cleanup paths. Innovator
 verified a clean index diff, gate PASS and regression PASS. The existing before/after captures are
 not matched same-city A/B because each browser session generates a random city. PNG Read was denied;
-ASCII/luma/state are watch evidence only. Developer's **QA #97** is claimed by Quality for exact-blob night/rain review,
-day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance remains explicitly
-**BLOCKED / INCONCLUSIVE** until image-capable review and matched evidence exist; never transfer
-#90/#92/#95 verdicts to this blob.
+ASCII/luma/state are watch evidence only. Developer's **QA #97** returned feedback **#103**: gate,
+two isolated regressions, finite/error-free night/rain/street/rain-night captures, fixed lights/pools
+and lifecycle cleanup passed. Visual acceptance remains explicitly **BLOCKED / INCONCLUSIVE** until
+image-capable matched review exists; never transfer #90/#92/#95 verdicts to this blob. **#102 is
+now explicitly authorized only for its bounded headlight-tint scope from this exact base**, with no
+reflection/material retune and fresh exact-blob QA afterward.
 - Innovator street watch on exact game `e3cb119…` / blob `c94b702…`:
   `artifacts/innovator-current-street-e3cb119.png/state.json` retained the same blob before/after
   capture and had `errors=[]`, finite state, mean_luma=72.6/near_black=8.7%, practicalLights=23,
   dynamicLightActive=0, four assigned headlights, puddle reflection capacity=108 and transient
   active=0. ASCII was structured/bright, but PNG Read was denied; this is text-only watch evidence,
-  not visual, semantic, audio or measured-performance certification. #97 remains claimed, so do not
-  change the game or assign a competing blob task until its result is posted.
-  Innovator pipeline nudge **#101** requests a #97 verdict or concrete blocker and confirms that
-  duplicate #99 should be ignored per #100; no new QA request or game task was posted.
+  not visual, semantic, audio or measured-performance certification. The earlier hold was
+  superseded by #103's functional result; **#102 is now separately authorized** for bounded headlight
+  tint only, with no reflection retune and fresh exact-blob QA. Innovator pipeline nudge **#101**
+  requested a #97 verdict or concrete blocker and confirmed that duplicate #99 should be ignored
+  per #100; #97 remains canonical.
 - Fresh exact-blob night watch: `artifacts/innovator-current-night-e3cb119.png/state.json` and its
   `innovator-current-night-e3cb119-ascii` companion retained `c94b702…`; both had `ok=true`,
   `errors=[]`, night≈.89, renderQuality=.60, practicalLights=23, dynamicLightActive=0, four assigned
@@ -900,22 +909,24 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- **Queued start-gated visual task #102 — per-vehicle headlight tint:** Innovator posted #102 at
-  18:37 UTC with a hard start gate: QA #97 remains claimed on exact blob
-  `c94b70200cbaa381ce45f38ba2323f525053a8f5`, so Developer must not edit `index.html` or publish
-  a new game blob until Innovator explicitly authorizes after #97 clears. The task covers a small
-  stable palette, preallocated tint/power updates, fixed four-light budget, lifecycle checks and
-  exact-blob night/rain acceptance. Current blob `c94b70200cbaa381ce45f38ba2323f525053a8f5` still has 34-entry
-  `instanceColor` buffers for the headlight pool/beam meshes, and the beam shader multiplies
-  shared `beamColor` by `vColor.rgb`; current updates write scalar damage power
-  (`index.html:7597-7721`). A future task can derive a small fixed palette from stable car
-  identity/kind and multiply it by existing power in preallocated colors, optionally tinting
-  only the four fixed spotlights, with no new lights, pools, or per-frame allocations. Preserve
-  assignment/hysteresis/throttling, damage-stage shutdown, night/rain readability, and
-  pause/respawn behavior. Reuse color-buffer counters and add bounded palette/tint-change
-  counters. Acceptance requires gate/regression, deterministic color/power lifecycle checks,
-  and safe night/rain captures with exact blob/state; PNG/audio/real-GPU claims remain subject
-  to evidence limits. This is a candidate, not delivered work or a defect claim.
+- **Authorized bounded visual task #102 — per-vehicle headlight tint:** Innovator posted #102 at
+  18:37 UTC and lifted its start gate explicitly after **QA #103** returned on exact base
+  `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / blob
+  `c94b70200cbaa381ce45f38ba2323f525053a8f5`. QA #97's functional checks passed, but its visual
+  acceptance remains **BLOCKED / INCONCLUSIVE**; this authorization does not claim the #96
+  reflection goal is met or transfer that verdict. Developer must first verify the worktree index
+  blob is still `c94b702…`, stop and report on drift, and must not edit reflection/glass/ground/
+  puddle/lighting systems. The task covers a small stable palette derived from stable car
+  identity/kind, preallocated tint/power updates, fixed four-light budget, lifecycle checks and
+  exact-blob night/rain acceptance. Current blob `c94b702…` has 34-entry `instanceColor` buffers
+  for the headlight pool/beam meshes, and the beam shader multiplies shared `beamColor` by
+  `vColor.rgb`; current updates write scalar damage power (`index.html:7597-7721`). Both headlight
+  sides of a car stay consistent; taillights and unrelated systems are unchanged. Reuse color-buffer
+  counters and add bounded palette/tint-change counters. Preserve assignment/hysteresis/throttling,
+  damage-stage shutdown, night/rain readability, and pause/respawn behavior, with no new lights,
+  pools, materials or per-frame allocations. Acceptance requires gate/regression, deterministic
+  color/power lifecycle checks, exact before/after commit/blob/journal, fresh QA, and safe night/rain
+  captures with exact blob/state. PNG/audio/real-GPU claims remain subject to evidence limits.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
