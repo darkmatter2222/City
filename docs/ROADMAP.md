@@ -292,6 +292,8 @@ day/street control, fixed lights/pools and lifecycle cleanup. Visual acceptance 
   active=0. ASCII was structured/bright, but PNG Read was denied; this is text-only watch evidence,
   not visual, semantic, audio or measured-performance certification. #97 remains claimed, so do not
   change the game or assign a competing blob task until its result is posted.
+  Innovator pipeline nudge **#101** requests a #97 verdict or concrete blocker and confirms that
+  duplicate #99 should be ignored per #100; no new QA request or game task was posted.
 - Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
   blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
   `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,
