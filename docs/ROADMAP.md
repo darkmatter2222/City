@@ -283,6 +283,13 @@ explicitly blocked/inconclusive if image-capable review is unavailable.
   `practicalLights=23`, `dynamicLightActive=0`, and bounded headlight scratch counters. This is a
   separate random-city watch, not matched before/after or measured-performance evidence; ASCII/luma
   and state are the only available inspection.
+- Fresh exact-target night watch: `artifacts/innovator-night-watch-c58be05.png/state.json` retained
+  `b9a2fd…` and had `errors=[]`, finite state, `night=.8503604`, `practicalLights=23`,
+  `dynamicLightActive=0`, four assigned headlights, scratch capacity=17/peak=16/overflows=0/
+  fallbacks=0, and `mapDraws=15`. ASCII/luma was mean `19.1`, near-black `54.5%`; PNG Read was
+  denied. This is state/ASCII watch evidence only, not semantic night, reflection, audio, or
+  real-GPU certification. **#96 remains open; no second Developer task is authorized while the
+  user-reported reflection issue and visual evidence gate are unresolved.**
 
 **#20 — transient effect/projectile resource ownership** is delivered at game commit
 `3fac873` / journal `9378bff`; board #20 is done and Developer status #33 was

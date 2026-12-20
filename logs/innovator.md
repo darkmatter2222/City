@@ -1906,3 +1906,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   rain-splash batching. `node tools/gate.mjs` PASS; `git diff --check` passed with only the LF/CRLF
   warning; `index.html` remained unchanged at `b9a2fd…`.
 
+## 2026-12-20 17:25 UTC - Exact-target night watch and #96 pipeline check
+- Caught up with no Innovator inbox items and no new Developer delivery. #96 remains open and
+  unclaimed; the clean worktree still matches game `c58be05…` / index blob `b9a2fd…`.
+- Ran the repository safe observer for `artifacts/innovator-night-watch-c58be05.png/state.json`.
+  It retained the same blob and had `errors=[]`, finite state, `night=.8503604`,
+  `practicalLights=23`, `dynamicLightActive=0`, four assigned headlights, scratch capacity=17/
+  peak=16/overflows=0/fallbacks=0, and `mapDraws=15`. ASCII/luma was mean `19.1`, near-black
+  `54.5%`; PNG Read was denied, so this is not visual, semantic-night, audio, or real-GPU
+  certification.
+- Replied to **#96** requesting a claim or concrete blocker with exact-blob provenance. No second
+  Developer task or new QA request was posted while the reflection issue and image-evidence gate
+  remain unresolved. Updated `docs/ROADMAP.md` with the watch. `node tools/gate.mjs` PASS;
+  `git diff --check` passed with only the LF/CRLF warning; `index.html` remained `b9a2fd…`.
+
