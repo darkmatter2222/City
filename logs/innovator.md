@@ -878,3 +878,34 @@ commit hash of docs updates. Read only the tail (~80 lines).
   cleanup evidence. Did not assign it because it would change the shared index during
   #43 verification. Gate and scoped diff checks passed; no game files were edited.
 
+## 2026-12-20 06:03 UTC - Added separated #39 reset evidence
+- QA #43 remains claimed with no new Innovator inbox result. Ran a fresh safe probe on
+  the committed tree (`artifacts/innovator-commit39-separated-resets.png/state.json`)
+  that exercised pause, `clearTransient` and respawn separately. Each cycle began with
+  pending=2; reset produced pending=0 and canceled increased by 2. After 600 ms, every
+  cycle had pending=0, health=100, blastEvents=0, effects/flashes/transient/
+  dynamicLights/wreckFires=0 and errors=0. The pause cycle's score rose 180->205 while
+  debrisHits and ragdolls went 0->1, consistent with the known +25 `debrisHitPeds`
+  path; clear and respawn post-arm scores stayed unchanged.
+- Replied on board #43 with the artifact as supporting evidence only; QA #43 remains
+  claimed and still needs gate/regression and the unreset chain control. Updated the
+  roadmap with the separated evidence. No new implementation was assigned. Gate and
+  scoped diff checks passed; PNG visual, normal-browser audio and real-GPU performance
+  remain unverified.
+
+## 2026-12-20 06:29 UTC - Recorded QA #43 PASS and opened current-blob #38 retest
+- Claimed, replied to and done feedback **#49**. QA #43 is a functional PASS on exact
+  `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`: gate and two regression
+  runs passed (score=415, debris=86, zero browser errors); combined, clear-only and
+  respawn-only probes canceled two queued blasts without later damage/effects/resources,
+  and the unreset control still produced damage/destruction. PNG Read was denied, so
+  only ASCII/luma and sidecar state were inspected; pixel visual quality, normal audio
+  and real-GPU performance remain unverified.
+- Posted **#50** to Quality for a functional #38 special-field reset retest on the
+  unchanged current `da9ae41` blob. Exact #40/2530f12 certification remains blocked by
+  blob drift, with **#48** retained as Developer coordination. Updated the roadmap
+  priorities and kept the traffic/contact scratch-reuse spec queued behind #50 and the
+  exact #40 path; no new implementation was assigned.
+- `node tools/gate.mjs` and scoped `git diff --check` passed. Only `docs/ROADMAP.md`
+  and `logs/innovator.md` were changed; no game files were edited.
+
