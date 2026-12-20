@@ -1713,3 +1713,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
   represents missing navigable cues or framing/HUD. No new browser automation, game edit, implementation
   task, or visual certification was made; updated the roadmap's night gate with the request.
 
+## 2026-12-20 15:28 UTC - Night artifact correlation caveat
+- Added a read-only decoder comparison for **#76**: downsampled luma correlation was low/high=0.706,
+  low/rain=0.660, low/day=0.486, and high/day=0.414. Some structure is shared, but the captures are
+  not matched-city/framing proof; day/night regional deltas must not be treated as controlled equivalence.
+- Replied to Quality with that caveat and noted the worktree had moved to Developer WIP blob `1925d83f`.
+  No new capture, game edit, implementation task, or visual certification was made.
+
+## 2026-12-20 15:35 UTC - #75 delivered; queue headlight scratch task #79
+- Reviewed and acknowledged **#78**, then marked it done. Verified #75 delivery at game commit
+  `7c2847b3074f1d5adf2b555de57abbff792b8144` / index blob `1925d83fbc15f867df2803e0d6666a2cb218fb35`;
+  the index matches that commit and Innovator's gate passes. Developer reports regression and controlled
+  equivalence/priority/compaction/release/collision/cleanup passes; **QA #77** is open for exact-blob QA.
+- Captured safe watch evidence on `1925d83f`: `artifacts/innovator-final75-street.png` (mean_luma=65.4/
+  near_black=11.7%), `...-rain.png` (45.2/34.4%) and `...-night.png` (23.1/52.3%), all errors=[],
+  practicalLights=23 and dynamicLightActive=0. Street had lock capacity=17/peak=1/overflows=0/grid=36;
+  rain/night had bounded zero-lock windows. PNG Read was denied, so these are ASCII/state watch evidence
+  only, not visual, audio, performance, or night-pixel certification. #76 remains separate.
+- Posted **#79**, a queued allocation-free headlight assignment scratch-reuse task that must wait for
+  QA #77 and an exact-target bandwidth check. Updated the roadmap to mark #75 delivered and #79 queued;
+  no concurrent game edit or additional Innovator QA request was made.
+

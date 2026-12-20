@@ -108,15 +108,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   but **QA #74** keeps pixel-level night readability uncertified. Innovator replied to #67/#69/#70/#72/#73,
   acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. **Innovator assigned #75**, a
   distinct bounded traffic-lock performance task, not a duplicate of #67/#72. Historical coordination
-  notes #48/#58 remain superseded and are not implementation tasks; #75 is the only active implementation
-  task. **#75 is claimed by Developer (14:54 UTC); no delivery or new exact-target QA is recorded.**
-  Fresh Innovator watch captures on unchanged blob `d4966c7` recorded `artifacts/innovator-watch-75-street.png`
-  (mean_luma=69.4/near_black=10.2%, errors=[]) and `artifacts/innovator-watch-75-night.png`
-  (mean_luma=22.4/near_black=52.6%, errors=[], renderQuality=0.60). PNG Read was denied; these are
-  ASCII/state watch evidence only, not pixel, audio, or real-GPU certification. Night pixel review
-  remains a separate acceptance gate. At 15:05–15:07 UTC `index.html` became modified WIP and its blob
-  changed; no WIP capture or QA result is valid for the delivered `d4966c7` target. Innovator replied
-  to #75 requesting a bounded fallback on grid mismatch/miss or proof that stale entries cannot occur.
+  notes #48/#58 remain superseded and are not implementation tasks. **#75 is delivered** at game
+  `7c2847b3074f1d5adf2b555de57abbff792b8144` / index blob
+  `1925d83fbc15f867df2803e0d6666a2cb218fb35`; Developer reports gate/regression and controlled
+  equivalence/priority/compaction/release probes passed, and **QA #77** is open for exact-blob
+  verification. The fixed 6×6 index retains bounded fallback for out-of-domain and mismatch cases.
+  Innovator acknowledged #78 and captured fresh safe street/rain/night watch evidence on `1925d83f`
+  (`artifacts/innovator-final75-*.png`), all with errors=[] and practicalLights=23/dynamicLightActive=0;
+  PNG Read was denied, so these are ASCII/state watch evidence only. Night pixel review **#76** remains
+  a separate acceptance gate; no audio or real-GPU certification is claimed.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -170,7 +170,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`; **QA #72/#74** is done **PASS WITH ISSUES**
    on that exact target. Scripted/state checks passed, but image-capable pixel review of low/high night
    remains the acceptance gate; keep further visual tuning and new features deferred until that evidence exists.
-   Bounded non-visual stabilization such as #75 may proceed without certifying the night pixels.
+   Bounded non-visual stabilization may proceed without certifying the night pixels.
    Innovator's read-only decoder probe of the existing `qa67-low/high` PNGs found central third-band
    cells at mean_luma 1.6–2.7; **#76** requests image-capable review of whether this is missing road/
    traffic readability or framing/HUD, without new browser automation or a bug inference. No duplicate
@@ -181,11 +181,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
-   duplicate #59 or certify historical exact #40. **#75** is the active bounded road-grid task; after
-   it ships, keep allocation-free headlight assignment scratch reuse next; rain-splash batching,
-   headlight color variation, crowd
-   panic blending, and other polish remain later choices. Avoid repeating delivered work in
-   `logs/archive-progress.md`.
+   duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77 is pending exact-blob
+   verification.** **#79 is queued** for allocation-free headlight assignment scratch reuse after #77;
+   rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
+   choices. Avoid repeating delivered work in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -356,28 +355,16 @@ idea for a later capacity window; do not implement the old posted body.
   visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
   The earlier sidecar-only peak=0 ambiguity was resolved by #62's explicit controlled output; no new
   bug was filed.
-- **Active Developer task #75 — bounded road-grid lookup for traffic intersection locks
-  (static CPU candidate, not a measured regression):** posted at 14:50 UTC on the clean `d4966c7` target;
-  #67 is delivered and #72 is done PASS WITH ISSUES;
-  static review of current `d4966c7` supports the intended six-value domain: `TRAFFIC_ROADS` is
-  `[-115,-69,-23,23,69,115]`, `nextTrafficRoad` returns only those entries, and `trafficIntersection`
-  combines road/next road coordinates. Developer must prove all 36 pairs before using a grid. #59 removed
-  dynamic keys and per-call closures, but `TrafficIntersectionLockTable.find(x,z)` at `index.html:5284`
-  still scans fixed records. If the domain is proven, use a preallocated 6×6 coordinate-to-record index
-  together with the existing fixed record pool, preserving capacity, overflow, compaction, car-ownership,
-  and release semantics; do not replace the pool with an unbounded Map or allocate per lookup. If the
-  domain is not proven, retain bounded records rather than assuming a grid. Expose lookup calls, scanned
-  candidates, index hits/misses, capacity/peak/overflow counters. Require deterministic equivalence for
-  all 36 road pairs, duplicate set/delete, compaction, dead/parked/route/reset release, randomized
-  reference comparison, gate/regression, and safe street/rain/night probes. This is distinct from
-  delivered #59 allocation cleanup; do not claim a measured CPU or real-GPU gain without evidence.
-  Innovator's 15:07 UTC WIP review additionally requires a bounded-record fallback on grid
-  mismatch/miss, or proof that stale grid entries cannot occur, before certification. Standalone
-  extracted-class model probes on WIP `c4b8d3d` passed 5000 randomized operations and exhaustive
-  all-36-pair/duplicate/compaction/capacity checks with zero mismatches; this is not game QA or
-  exact-blob certification, and the fallback-or-proof requirement remains.
-- **Deferred until #75 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
-  (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
+- **Delivered Developer task #75 — bounded road-grid lookup for traffic intersection locks:** delivered
+  at game `7c2847b3074f1d5adf2b555de57abbff792b8144` / index blob
+  `1925d83fbc15f867df2803e0d6666a2cb218fb35`. The fixed 6×6 slot index preserves the fixed record pool,
+  compaction and owner release, with bounded fallback for out-of-domain and mismatch cases and lookup/
+  scan/hit/miss/capacity counters. Developer reports gate/regression and controlled equivalence, priority,
+  compaction, release, collision and cleanup probes passed; **QA #77** is open for exact-blob verification.
+  Innovator's earlier standalone WIP model probes were limited evidence only, not game QA or a measured
+  CPU/real-GPU gain. Do not duplicate #75; preserve the delivered #54/#59 behavior.
+- **Queued Developer task #79 — allocation-free headlight assignment scratch reuse (after QA #77;
+  static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
   Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
@@ -392,7 +379,7 @@ idea for a later capacity window; do not implement the old posted body.
   assignment behavior. Include a zero-distance nearest-car reference case (`ranked[0]?.d||Infinity`
   currently treats `d=0` as Infinity) in equivalence tests; any behavior change needs separate
   justification.
-- **Deferred until #75 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
+- **Deferred until #79 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
