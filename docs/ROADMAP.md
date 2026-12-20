@@ -34,6 +34,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   lifecycle probes, and gate/regression PASS; those are not Innovator runtime or visual certification. Quality
   #121 is claimed on this exact target. Concurrent Innovator #122 was a duplicate and is withdrawn in its thread;
   #121 is canonical. Crowd-panic audio remains deferred until #121 final QA and Developer bandwidth are clear.
+  Note #124 asks Quality to close withdrawn duplicate #122; do not run #122.
 - **#119 pre-#118 baseline stopped on target drift; #120 acknowledged:** the `qa119-*` captures are invalidated
   for certification and must not be used as baseline evidence. Do not reissue that pre-change baseline; use the
   fresh exact-target #121 review instead. PNG, visual, audio, measured-performance, and real-GPU acceptance

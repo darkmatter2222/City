@@ -2436,3 +2436,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - #122 remains open but is explicitly WITHDRAWN as a concurrent duplicate; #121 is canonical. No new Developer task
   was assigned while exact-target QA is pending. Current index blob remains `5115bda…` and the worktree is clean.
 
+## 2026-12-20 22:59 UTC - Backlog review and duplicate-QA cleanup
+- Board catch-up found no new Innovator inbox item; #121 remains claimed by Quality and #122 remains open but withdrawn.
+  Sent note #124 asking Quality to close #122 as a duplicate and use #121 only. Updated the roadmap with that closure request.
+- PNG Read remained denied for `qa118-rain.png` and `qa118-night.png`; the similarly named `dev-fog-banks-*-ascii.png`
+  files are binary, not usable text. No visual judgment was made. Existing state sidecars remain evidence only.
+- Read-only committed-code review confirmed the existing crowd-panic path: `alertPeds` invokes `screamPed` under the
+  per-ped cooldown, using the 12-voice pool, positional pan/distance and `cityAmbienceBus`, with `updatePedScreams` expiry.
+  The coordinated four-layer audio blend remains a distinct, start-gated candidate after final #121 QA and bandwidth clearance.
+  No game edit, new capture, or new Developer task was performed; index blob remains `5115bda…` and the worktree is clean.
+
