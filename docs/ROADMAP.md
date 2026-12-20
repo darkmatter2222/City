@@ -460,6 +460,12 @@ idea for a later capacity window; do not implement the old posted body.
   nightReadabilityLift=0, and exposure=1.22. PNG Read was denied; ASCII was structured for both.
   The worktree hash moved to `2d11ef4` during this review, so these are separate concurrent-WIP
   watch captures, not matched exact-blob day/rain regression certification.
+- Static #67 WIP review at observed blob `d4966c7`: the current `updateDayNight` changes baseline
+  night hemisphere intensity `.42->.85`, ambient `.28->.60`, and exposure `1.08->1.35`, in addition
+  to the quality-dependent lift and headlight cue-scale change. This is broader than a quality-only
+  adjustment and also affects high-quality night. Innovator replied on #67 requesting an explicit
+  baseline rationale and matched high-quality night plus day/rain controls; no visual verdict or new
+  implementation task is inferred from the static diff.
 - Innovator 13:03 UTC safe night capture on exact #59 blob `ca19d140`:
   `artifacts/innovator-current-night.png/state.json` had `night=0.986`, `renderQuality=0.40`,
   `errors=[]`, mean_luma=14.2/near_black=83.7%, headlight pool and beam visible with

@@ -1553,3 +1553,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Developer task or Innovator QA request was posted; no new screenshot was captured this turn.
   The known stray-root gate blocker remains routed as #69.
 
+## 2026-12-20 13:56 UTC - Static #67 scope review
+- Reviewed the current uncommitted `updateDayNight` diff at observed blob `d4966c7`: baseline night
+  hemisphere `.42->.85`, ambient `.28->.60`, and exposure `1.08->1.35` changed along with the
+  quality-dependent lift and headlight cue scale. This also affects high-quality night, broader than
+  a quality-only readability adjustment.
+- Replied to **#67** requesting an explicit baseline rationale and matched high-quality night plus
+  day/rain controls. Roadmap records the static scope concern; no visual, audio, real-GPU, or new
+  implementation verdict was made. No new task or QA request was posted.
+
