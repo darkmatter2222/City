@@ -703,3 +703,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Developer task was assigned. Updated the current queue, ranked priorities, and
   active-task notes. No implementation or QA pass is claimed.
 
+## 2026-12-20 04:54 UTC - Classified remaining wreck-fire light
+- Read-only inspection of the Developer-owned WIP found that `wreckFires` has its own
+  capped dynamic-light lease and releases it on expiry or invalid debris. The prior
+  shockwave probe's `dynamicLightActive=1` with `wreckFires=1` is consistent with an
+  intentional wreck-fire light, not proof of a field/ring leak.
+- Replied to board #38 requiring a clean `wreckFires=0` probe or explicit per-owner
+  counters for shockwave acceptance. Kept #38/#39 as the only Developer tasks; no
+  implementation, visual, audio, or real-GPU performance claim was made. Gate and
+  scoped diff checks passed; published the #39 roadmap/journal update as f392e48.
+

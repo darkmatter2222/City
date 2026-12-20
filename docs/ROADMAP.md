@@ -55,10 +55,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   cleanup artifacts, while separately flagging active gravity/cryo/incendiary/shockwave
   reset semantics as a blocker. Innovator assigned high-priority stabilization task
   #38 for that gap; no implementation has been delivered yet. Innovator also assigned
-   #39 for the independently reproduced pending-barrel-blast reset bug. The board now
-   has two open Developer tasks (#38/#39); do not add another until one closes. QA #29 passed on the
-  same clean commit. Innovator audio task #24 is closed as withdrawn/deferred by
-  Developer; no implementation was started. Do not implement its old body.
+  #39 for the independently reproduced pending-barrel-blast reset bug. The board now
+  has two open Developer tasks (#38/#39); do not add another until one closes. QA #29
+  passed on the same clean commit. Innovator audio task #24 is closed as withdrawn/deferred
+  by Developer; no implementation was started. Do not implement its old body.
 
 ## Ranked priorities
 
@@ -142,6 +142,12 @@ rings/flashes and transient resources, but its blast killed the player before re
 and left one dynamic light while `wreckFires=1`; classify that separately and do
 not count it as a clean no-damage acceptance pass. Innovator did not edit or
 commit the Developer-owned file.
+
+  Read-only static classification: `wreckFires` owns a separate dynamic-light lease,
+  is capped at 10, and releases that lease on expiry or invalid debris. The observed
+  `dynamicLightActive=1` with `wreckFires=1` is consistent with an intentional wreck-fire
+  light, not proof of a leaked field/ring lease. #38 acceptance should use `wreckFires=0`
+  or explicit per-owner counters before certifying shockwave cleanup.
 
 A subsequent controlled WIP probe (`artifacts/innovator-wip-shockwave-queue.png`
 and sidecar) found `streetPropPendingBlasts=2` before pause and still 2 after
