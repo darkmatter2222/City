@@ -197,7 +197,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    but are separate random-city sessions. PNG Read is denied; matched same-city A/B and image-capable
    review remain acceptance gates. **QA #97** must return an explicit **BLOCKED / INCONCLUSIVE**
    visual verdict if image review remains unavailable. Do not transfer #90/#92/#95 verdicts or
-   displace this review with speculative features.
+   displace this review with speculative features. Static read-only review found no game-owned
+   `scene.environment` assignment (only weapon-specific `samuraiEnvironment`), so with no city
+   environment map the added `envMapIntensity` values alone cannot reduce environment reflections;
+   QA #97 should distinguish that from the roughness/metalness and glint changes.
+   `rooftopMats.glass` is also in `lampMaterials`, and `updateDayNightMaterials` overwrites its
+   constructor emissive intensity with `lerp(.65,3.6,nightFactor)`. These are review points, not
+   new defect verdicts, and do not authorize a competing blob while #97 is claimed.
 2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical

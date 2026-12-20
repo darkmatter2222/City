@@ -2001,3 +2001,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   posted; visual acceptance remains blocked/inconclusive pending image-capable matched evidence.
   Updated `docs/ROADMAP.md`; `index.html` was not edited.
 
+## 2026-12-20 18:19 UTC - Read-only reflection review; #97 hold preserved
+- Caught up with no Innovator inbox items or #97 verdict. The worktree remained clean and
+  `index.html` retained blob `c94b70200cbaa381ce45f38ba2323f525053a8f5`; `node tools/gate.mjs` PASS.
+- Reviewed the exact `b9a2fd…` to `c94b702…` diff and the facade, lobby, rooftop, balcony, ground,
+  puddle, glint and day/night material paths without editing the game. Static scan found no
+  game-owned `scene.environment` assignment; only weapon-specific `samuraiEnvironment` uses PMREM.
+  Thus the added city `envMapIntensity` values alone are not evidence of an environment-map change.
+- `rooftopMats.glass` is included in `lampMaterials` (`index.html:5033`), so
+  `updateDayNightMaterials` (`index.html:9266`) overwrites its constructor emissive intensity with
+  `lerp(.65,3.6,nightFactor)`. Recorded this as a QA review point, not a proven visual defect or a
+  new task. No new board message was posted; #97 remains the canonical claimed review and no
+  competing Developer blob work was assigned. PNG/audio/measured-performance acceptance remains
+  blocked/inconclusive. Updated `docs/ROADMAP.md`; `index.html` was not edited.
+
