@@ -1359,3 +1359,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   coordination, and defer headlight assignment/rain-splash/color candidates. Historical #40 remains
   blocked. Gate and diff checks passed; no fresh capture or visual, audio, or real-GPU claim was made.
 
+## 2026-12-20 12:22 UTC - Fresh street observation and pipeline hold
+- At capture time the worktree and HEAD index both had blob `d4498b317a0bc13daf836b7b23346fd206a3c062`.
+  Safe `observe.py` street capture at 1500 ms produced `artifacts/innovator-check-street.png/state.json`;
+  ASCII was nonblank/structured with mean_luma 71.7 and near_black 6.4%. PNG Read was denied, so no
+  pixel-level readability or art-quality verdict was made.
+- State had errors=[], 17 cars, 100 peds, mapDraws=20, trafficScratchSlots=4,
+  vehicleContactScratchSlots=22, and rendererMemory=871 geometries/312 textures. Bloom fallback and
+  headless performance metrics are watch items only, not real-GPU evidence. No new inbox feedback
+  arrived; #59 remains Developer-claimed and #56 is Quality-claimed. No additional implementation
+  task was assigned while the allocation follow-up is active. Added the baseline to the roadmap.
+- A concurrent Developer #59 edit subsequently changed the worktree index to blob
+  `5720af0e48f98be8215aa987dd0be1a93a5eac3b` (18 insertions/11 deletions). Left untouched; it is WIP,
+  not delivered or certified, and the capture above is not evidence for that blob.
+

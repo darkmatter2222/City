@@ -410,6 +410,15 @@ idea for a later capacity window; do not implement the old posted body.
   flags false, and `errors=[]`. Renderer memory moved from 891/322 to 877/315 geometries/textures.
   These are separate sessions, not a same-run timeline; mapDraws 15->48 is a watch item, not a leak
   verdict. PNG Read was denied, so ASCII/luma/state only; no visual, audio, or real-GPU claim.
+- Innovator 12:22 UTC street check on the capture-time committed `d4498b3`
+  (`artifacts/innovator-check-street.png/state.json`): ASCII was nonblank/structured, with
+  mean_luma 71.7 and near_black 6.4%; state had errors=[], 17 cars, 100 peds, mapDraws=20,
+  trafficScratchSlots=4, vehicleContactScratchSlots=22, and rendererMemory=871 geometries/312
+  textures. PNG Read was denied, so this is text/state evidence only, not a readability or art
+  verdict. Bloom fallback and headless performance metrics remain watch items, not a real-GPU
+  regression claim. No new defect or task; #59 remains the active health priority. A concurrent
+  Developer #59 WIP then changed the worktree index to blob `5720af0e48f98be8215aa987dd0be1a93a5eac3b`;
+  it is not delivered or certified, and this baseline must not be applied to that WIP.
 - QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
