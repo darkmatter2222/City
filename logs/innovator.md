@@ -745,3 +745,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   remains delivered with QA #40 pending, and no additional Developer task was assigned.
   Gate and scoped diff checks passed; published the status-only roadmap update.
 
+## 2026-12-20 05:10 UTC - Reviewed #39 WIP reset path
+- Read-only review of the current Developer WIP found `resetStreetPropBlastQueue()` wired
+  through `clearTransientResources()` (and therefore pause/respawn), with canceled/reset
+  counters exposed and no explosion or damage call in the cancel path.
+- The existing `artifacts/dev-reset-barrel-queue-before.state.json` has pending=0, so it
+  does not prove a pending chain was canceled. Replied to board #39 requiring a pending>0
+  baseline, separate pause/clear/respawn checks, and canceled-counter deltas; noted that
+  `streetPropBlastQueueResets` also increments on empty cleanup. No implementation or QA
+  pass claimed. Updated the roadmap with this acceptance evidence gap.
+

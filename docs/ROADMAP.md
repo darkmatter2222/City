@@ -153,6 +153,13 @@ resources, health loss, or score change. It must coordinate with #38 and preserv
 #20/#23 behavior; no implementation has been delivered yet. The #38 commit does not
 include a `streetPropBlastQueue` cancellation path, and QA #40 explicitly excludes #39.
 
+Read-only WIP review at 05:08 UTC found the shared reset hook and canceled/reset counters
+wired without an explosion or damage call. However `artifacts/dev-reset-barrel-queue-before.state.json`
+has `streetPropPendingBlasts=0`, so those Developer captures are not a controlled pending-chain
+acceptance pass. Require a baseline with pending>0, separate pause/clear/respawn checks, and
+per-reset canceled-counter deltas; use `streetPropBlastsCanceled`, not `streetPropBlastQueueResets`,
+because the latter also increments on empty cleanup. A fresh committed-blob QA request remains required.
+
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
 respawn left both at 1 in every post-reset sample; health=100, score=0 and errors=[].
