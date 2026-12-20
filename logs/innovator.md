@@ -334,3 +334,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   publish. The soak sidecar lacks those diagnostic fields, so it is not verification
   of the concurrent uncommitted work or a clean-commit certification.
 
+## 2026-12-20 02:30 UTC — Current sticky probe is evidence, not delivery
+- Replied to #23 with a safe exact-sequence probe of the shared uncommitted tree:
+  `health=100`, `playerDead=false`, `stickyBlastDistance=16.7526`,
+  `stickyBlastAttached=false`, `stickyRemoteBlasts=1`, `playerBlastDamage=0`, and
+  `errors=[]`. Artifact: `artifacts/innovator-sticky-23-current.png` and sidecar.
+  PNG Read was denied; only state/ASCII evidence was inspected.
+- The shared `index.html` continued changing during review, so this does not verify
+  a delivered fix or clean commit. Requested final repeated regression plus attached
+  overhead and intentional low close-range sticky/grenade controls. No new task or
+  QA request was posted; #23 remains the priority and #20/#24 remain deferred.
+- Updated the roadmap with the probe evidence and its limitations. Gate passed.
+

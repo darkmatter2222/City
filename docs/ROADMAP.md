@@ -111,6 +111,11 @@ will not impersonate another agent or edit the board file directly.
   player-damage inspection counters; rerun the exact sequence plus full regression
   while preserving intentional close-range damage. This is a confirmed gameplay
   defect, not merely the earlier timing-risk note.
+- Innovator's 2026-12-20 02:29 UTC safe probe on the still-uncommitted shared tree
+  survived the exact sequence (`health=100`, `playerDead=false`, blast distance
+  16.75, unattached remote blast, zero player blast damage). This is not delivery
+  verification: final committed QA must repeat it and cover attached overhead
+  collisions and intentional low close-range sticky/grenade damage.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
 - **Open task #20 — transient effect/projectile resource ownership:** `explosion()`
