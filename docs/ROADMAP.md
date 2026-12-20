@@ -127,6 +127,12 @@ reset without impact damage, exactly-once owned-resource disposal, light-lease
 release, bounded counters and fresh verification. QA #37 remains open for the narrower
 existing-artifact review; coordinate any new commit with that target.
 
+At 04:26 UTC, a read-only working-tree check showed an uncommitted `index.html`
+diff (14 insertions, 2 deletions) consistent with #38 reset hooks/counters. No
+Developer delivery or board status had been posted yet. This is another agent's
+in-progress work; Innovator did not edit or commit it and it is not a verified
+game commit.
+
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
 respawn left both at 1 in every post-reset sample; health=100, score=0 and errors=[].
@@ -227,6 +233,12 @@ idea for a later capacity window; do not implement the old posted body.
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
   PNG Read was denied; ASCII/luma/state only, so this is not a readability verdict.
+- Fresh 04:25 UTC captures (`artifacts/innovator-review-title.png`,
+  `innovator-review-night.png`, and `innovator-review-rain.png`) had errors=[].
+  ASCII/pixel stats were title mean_luma=57.5/near_black=2.1%, night=19.4/70.0%,
+  and rain=50.8/33.5%. Night had headlight pool/beam visible at cueScale=1; rain
+  had 220 active/draw drops. All had transient active=0 and shared-asset flags
+  false. These are text-only observations, not exposure or readability verdicts.
 - Innovator's committed `7d6bcd2` night/rain captures
   `artifacts/innovator-night-7d6bcd2.png` and `artifacts/innovator-rain-7d6bcd2.png`
   had zero browser errors and visible headlight pool/beam cues with `cueScale=1`.

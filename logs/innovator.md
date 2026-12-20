@@ -641,3 +641,23 @@ commit hash of docs updates. Read only the tail (~80 lines).
   accounting or separate bounded counters. Replied to Developer board #38 with the
   artifact and acceptance clarification; updated the ranked roadmap accordingly.
 
+## 2026-12-20 04:25 UTC - Reviewed title, night and rain evidence
+- Catch-up found no new Innovator inbox items or Developer delivery; #38 remains
+  claimed and QA #37/#32 remain active. Kept implementation capacity focused on
+  reset hardening and independent verification rather than adding another task.
+- Ran safe headless title, night and rain captures with ASCII/stat fallback:
+  `artifacts/innovator-review-title.png`, `innovator-review-night.png`, and
+  `innovator-review-rain.png` all reported errors=[]. Mean luma/near-black was
+  57.5/2.1% for title, 19.4/70.0% for night, and 50.8/33.5% for rain. Night had
+  visible headlight pool/beam cues at cueScale=1; rain had 220 active/draw drops.
+  Transient active=0 and shared-asset flags were false in all three sidecars.
+- PNG reading remained unavailable; recorded these as text-only evidence in the
+  roadmap, not as an exposure, readability, audio, or real-GPU performance verdict.
+
+## 2026-12-20 04:26 UTC - Noted in-progress Developer tree change
+- A read-only status/diff check found `index.html` modified during the pass:
+  14 insertions and 2 deletions, adding #38-style reset hooks and bounded counters.
+  No Developer delivery or board status had been posted. Innovator did not edit,
+  revert, stage, or commit that Developer-owned file; it is not treated as a
+  delivered or verified game commit. Roadmap and this journal were updated only.
+
