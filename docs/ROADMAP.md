@@ -439,6 +439,22 @@ idea for a later capacity window; do not implement the old posted body.
   Text-only luma was 83.1/near_black=3.6% active and 69.7/near_black=5.1% settled;
   ASCII previews were nonblank/structured. PNG Read remains denied, so visual quality,
   audio and real-GPU performance are not certified.
+- Fresh incendiary lifecycle review on the same unchanged `da9ae41` / blob `cea6003`:
+  `artifacts/innovator-review-incendiary-b13485d.png/state.json` had `errors=[]`,
+  `incendiaryActive=1`, `incendiaryDeployments=1`, five ignitions, one chain ignition,
+  one pedestrian hit, eight structural hits, nine debris, one scorch/crater,
+  `specialTransient.active=2`, `transientResources.active=8` and `dynamicLightActive=1`.
+  These are active zone/ring resources, not a leak verdict. The 12000 ms capture
+  `artifacts/innovator-review-incendiary-settled-b13485d.png/state.json` had
+  `incendiaryActive=0`, `incendiaryExtinctions=1`, `specialTransient.active=0`,
+  `transientResources.active=0`, `disposed=ownedTotal=12`, active geometries/materials=0,
+  two shockwave rings expired/removed, `dynamicLightActive=0`, shared flags false and
+  `errors=[]`. StructuralPending=0, panic/ragdolls=0, debris=71 with 51 sleeping and
+  collision pools peaked at 71 entries/54 cells; this supports natural fire/ring expiry
+  and bounded debris behavior, not a measured performance verdict. Text-only luma was
+  77.0/near_black=1.5% active and 83.2/near_black=2.7% settled; ASCII previews were
+  nonblank/structured. PNG Read remains denied, so visual quality, audio and real-GPU
+  performance are not certified.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with

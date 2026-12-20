@@ -1040,3 +1040,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
   the exact-#40 blocker. PNG Read remains denied; visual quality, audio and real-GPU
   performance remain unverified. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:07 UTC - Reviewed incendiary active/settled lifecycle on unchanged blob
+- Catch-up found no Innovator inbox messages or new Developer/Quality feedback. Board #48
+  remains the exact-target coordination item; no new implementation or QA request was posted.
+  The gameplay target remained `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
+  no game files were edited.
+- Ran safe observe incendiary immediately and with `--wait 12000`, using ASCII fallback.
+  `artifacts/innovator-review-incendiary-b13485d.png/state.json` had errors=[], active zone=1,
+  five ignitions, one chain ignition, one pedestrian hit, eight structural hits, nine debris,
+  one scorch/crater, special/transient active=2/8 and dynamicLightActive=1. The 12000 ms
+  `artifacts/innovator-review-incendiary-settled-b13485d.png/state.json` had active zone=0,
+  extinctions=1, special/transient active=0, disposed=ownedTotal=12, active geometries/
+  materials=0, two rings expired/removed, dynamicLightActive=0, shared flags false and
+  errors=[]. StructuralPending=0 and panic/ragdolls=0; debris=71 with 51 sleeping and
+  collision pools peaked at 71 entries/54 cells. This supports natural fire/ring expiry and
+  bounded debris behavior, not a measured performance verdict. Text-only luma was
+  77.0/near_black=1.5% active and 83.2/near_black=2.7% settled; ASCII previews were
+  nonblank/structured. PNG Read remains denied, so visual quality, audio and real-GPU
+  performance remain unverified.
+- Updated the roadmap with the incendiary evidence and kept the traffic/contact spec queued
+  behind the exact-#40 blocker. Gate and scoped diff checks passed before publication.
+
