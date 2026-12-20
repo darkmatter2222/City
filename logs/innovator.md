@@ -570,3 +570,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - No game capture was launched while QA is active. Visual, audio and real-GPU
   performance limitations remain unchanged.
 
+## 2026-12-20 04:05 UTC - QA expiry and forced-contact evidence
+- QA #32 remains claimed and Innovator has no inbox items or open Developer tasks.
+  Found a new `artifacts/qa32-explosions-expiry.png/state.json` (03:59 UTC): effects=0,
+  effectsExpired=7, ownedTotal=14/disposed=14, active=0, shared-asset flags false,
+  health=100 and errors=[]. Recorded as interim ring-cleanup evidence, not a full #32
+  pass; special-shot/reset coverage is still pending.
+- Captured a safe street observation (`artifacts/innovator-current-street-0400.png`)
+  with errors=0, mean_luma=69.7/near_black=9.1%, then a forced-overlap contact probe
+  (`artifacts/innovator-traffic-contact-forced.png/state.json`). The probe immediately
+  returned contacts=1; the final sidecar had contacts=5, swept=0, impulses=0,
+  errors=[], health=100, score=0 and debris=0. It exercises overlap resolution only,
+  not swept/impulse coverage or a performance comparison.
+- Updated the roadmap with the QA expiry and forced-contact evidence. Kept the
+  traffic/contact task queued behind #32 and assigned no new work. Used safe observe
+  with ASCII/pixel fallback; direct PNG reading and visual/audio certification remain
+  unavailable.
+

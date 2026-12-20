@@ -108,7 +108,10 @@ now the clean committed content, found:
   transientResources.active=0 and errors=[]; the active explosion capture
   (`artifacts/qa32-explosions-active.png/state.json`, 03:54 UTC) had effects=7,
   ownedTotal=14, active=14, disposed=0, all shared-asset flags false and errors=[].
-  These support in-flight ownership accounting only, not final cleanup or a QA pass.
+  Its later expiry capture (`artifacts/qa32-explosions-expiry.png/state.json`, 03:59
+  UTC) had effects=0, effectsExpired=7, ownedTotal=14/disposed=14, active=0, shared
+  flags false, health=100 and errors=[]. This supports ring cleanup, but #32 remains
+  claimed and full shot/reset coverage is not complete.
 
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
@@ -152,13 +155,17 @@ idea for a later capacity window; do not implement the old posted body.
   contact point, and static constraints can create extents objects. These are static
   findings, not measured FPS failures. A 2.5 s committed street baseline
   (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had errors=[], zero
-  reported vehicle contact/swept/impulse counters and renderQuality 0.40; it did not
-  exercise contact resolution. Preserve the delivered oriented SAT/swept collision
-  math. When capacity follows #32, use module-scoped scratch vectors or bounded
-  records, avoid per-frame allocations, add bounded contact/static-constraint
-  counters, and prove forced-contact before/after soaks with finite transforms, gate
-  and regression. Require before/after evidence rather than a speculative rewrite;
-  do not assign this while #32 preserves its clean verification target.
+  reported vehicle contact/swept/impulse counters and renderQuality 0.40. A new safe
+  forced-overlap probe (`artifacts/innovator-traffic-contact-forced.png/state.json`,
+  04:02 UTC) immediately returned contacts=1; its final sidecar had contacts=5,
+  swept=0, impulses=0, errors=[], health=100, score=0 and debris=0. This exercises
+  overlap resolution but not swept/impulse coverage and is not a performance verdict.
+  Preserve the delivered oriented SAT/swept collision math. When capacity follows
+  #32, use module-scoped scratch vectors or bounded records, avoid per-frame
+  allocations, add bounded contact/static-constraint counters, and prove forced-contact
+  before/after soaks with finite transforms, gate and regression. Require before/after
+  evidence rather than a speculative rewrite; do not assign this while #32 preserves
+  its clean verification target.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive
