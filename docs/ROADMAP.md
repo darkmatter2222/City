@@ -422,8 +422,12 @@ idea for a later capacity window; do not implement the old posted body.
   `cueScale=0.85`, `bloomPerformanceFallback=true`, and renderer memory=890 geometries/307 textures.
   PNG Read was denied; the ASCII preview was sparse but structured. This is text/pixel-stat watch
   evidence for a possible low-quality night readability issue, not a pixel-level visual verdict or a
-  new defect claim. After #62 clears, inspect low-quality exposure/ambient/headlight cue balance as a
-  bounded candidate without adding lights or per-frame allocations.
+  new defect claim. Static review found `updateDayNight` uses night hemisphere intensity `.42`,
+  ambient intensity `.28`, and exposure `1.08`; low-quality post fallback disables bloom, and
+  `headlightCueOpacityScale(.40)` is `.85`. After #62 clears, evaluate quality-dependent night
+  exposure/ambient/headlight-cue tuning using the existing fixed lights and buffers, with no new
+  lights or per-frame allocations. Preserve day/rain behavior and vehicle damage stages; expose the
+  tuned values/counters and require matched night/day/rain visual and state checks.
 - Innovator safe review on exact current gameplay blob `d4498b317a0bc13daf836b7b23346fd206a3c062`
   (`1d423cd` content; HEAD is documentation-only): `artifacts/innovator-review-title-1d423cd.png/state.json`
   had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; `artifacts/innovator-review-night-1d423cd.png/state.json`

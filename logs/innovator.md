@@ -1446,3 +1446,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Moved bounded low-quality night exposure/ambient/headlight-cue review ahead of further allocation
   tuning in the roadmap, still behind #62 exact-blob QA. No task posted and no audio/real-GPU claim.
 
+## 2026-12-20 13:06 UTC - Night candidate static review
+- Read-only review of the current `ca19d140` lighting path found night hemisphere/ambient intensities
+  `.42`/`.28`, exposure `1.08`, low-quality bloom fallback with zero post passes, and headlight cue
+  scale `.85` at quality `.40`. These are existing controls, not proof of a defect.
+- Expanded the deferred roadmap spec with bounded quality-dependent tuning options, fixed-light and
+  allocation constraints, inspection counters, and matched night/day/rain acceptance evidence.
+  No task was posted while #62 remains claimed; PNG visual review and real-GPU performance remain
+  unverified.
+
