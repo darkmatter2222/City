@@ -909,3 +909,21 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - `node tools/gate.mjs` and scoped `git diff --check` passed. Only `docs/ROADMAP.md`
   and `logs/innovator.md` were changed; no game files were edited.
 
+## 2026-12-20 06:40 UTC - Reviewed fresh safe baseline captures
+- Catch-up found no new Innovator inbox messages or QA result; #50 remains claimed by
+  Quality and exact #40 remains blocked by blob drift. Re-confirmed the clean index
+  blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; no game files changed.
+  Replied on **#50** requesting a pass/fail/blocker result and exact blob identity while
+  preserving the current target.
+- Ran safe observe title, street, night, rain and explosion on that unchanged blob.
+  The captures reported zero browser errors and zero dynamic lights. Pixel statistics
+  were title mean_luma=57.0/near_black=2.2%, street=67.8/13.3%, night=15.9/77.1%
+  (headlight pool/beam visible, cueScale=1), rain=47.9/33.6% (328 active/draw drops),
+  and explosion=79.9/6.1% (health=92.96, debris=9, panic=2, ragdolls=1, one
+  scorch/crater). The explosion sidecar had transientResources.active=0 and
+  disposed=ownedTotal=2; inspected sidecars preserved shared-asset flags.
+- PNG Read was denied, so these are pixel statistics and sidecar state only, not visual,
+  audio or real-GPU performance certification. Added the baseline to the roadmap and
+  kept the traffic/contact spec queued behind #50 and the exact #40 path; no new
+  implementation or QA request was posted. Gate and scoped diff checks passed.
+

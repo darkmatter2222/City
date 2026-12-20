@@ -63,7 +63,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   tree is clean with index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`.
   Innovator updated **#35/#42/#45/#49** and posted **#50** to Quality for a current-blob
   #38 functional retest; **#48** remains Developer coordination for the exact #40 reissue.
-  #50 is the next verification path; no new implementation is assigned until it moves.
+  #50 remains the next verification path and is still claimed; no new implementation is
+  assigned until it moves or the exact #40 path becomes testable.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -332,6 +333,14 @@ idea for a later capacity window; do not implement the old posted body.
   health=100, score=0, projectiles=0, effects=0 and dynamicLightActive=0. Title mean_luma
   was 57.1/near_black=2.2%; street was 66.8/13.5%. Direct PNG reading was denied, so
   these are ASCII/state observations only, not exposure, readability or performance verdicts.
+- Fresh safe captures on the same unchanged blob (`artifacts/innovator-review-*-ff8e60a.png/state.json`)
+  at 06:35–06:40 UTC reported `errors=[]`, dynamicLightActive=0 and no active
+  transient/special resources. Title mean_luma was 57.0/near_black=2.2%; street was
+  67.8/13.3%; night was 15.9/77.1% with headlight pool/beam visible and cueScale=1;
+  rain was 47.9/33.6% with 328 active/draw drops; explosion was 79.9/6.1% with
+  health=92.96, debris=9, panic=2, ragdolls=1 and one scorch/crater. Explosion
+  transientResources.active=0 with disposed=ownedTotal=2. PNG Read was denied, so
+  these are pixel statistics and sidecar state only, not visual, audio or real-GPU verdicts.
 - Innovator's 2026-12-20 night capture `artifacts/innovator-night-current.png`
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
