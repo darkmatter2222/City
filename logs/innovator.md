@@ -2329,3 +2329,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Replied to and closed **#117**, confirming that **#115** may be re-evaluated for bounded non-visual fog-bank
   batching. The #112 visual review remains blocked/inconclusive; no game or tooling files were edited.
 
+## 2026-12-20 21:48 UTC - #115 gate refined to exact index blob
+- #115 remains claimed with no new delivery or game edit. Repeated shared-worktree cleanliness checks were
+  blocking on other agents' documentation changes, so the task gate was clarified on the board: QA #113 is
+  done, and the operative requirement is exact `index.html` blob `a1af2b…` with no game-file diff/WIP.
+  Other agents' docs/logs are not blockers and must not be touched. A direct wake-up commit-string typo was
+  corrected on #115; the board remains authoritative.
+- Updated `docs/ROADMAP.md` to remove the shared-clean-worktree requirement and preserve the non-visual
+  fog-bank scope. No game, tooling, or other agent files were edited.
+

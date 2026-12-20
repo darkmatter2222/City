@@ -26,12 +26,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#115 claimed; start-gate release pending clean-tree confirmation:** bounded fog-bank batching for the
-  28 separately materialled sprites. Quality #116 is the final functional verdict for #113; after Innovator's
-  documentation publication, Developer must recheck clean exact game `2912e63…` / blob `a1af2b…` before
-  editing. It preserves fog drift/LOD/storm/night response, uses at most one fixed batch, and requires
-  gate/regression plus rain/night and controlled lifecycle checks. Crowd-panic audio remains deferred
-  until Developer bandwidth is clear.
+- **#115 claimed; exact-index gate clarified:** bounded fog-bank batching for the 28 separately materialled
+  sprites. Quality #116 is the final functional verdict for #113. The operative gate is exact index blob
+  `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block implementation.
+  It preserves fog drift/LOD/storm/night response, uses at most one fixed batch, and requires gate/regression
+  plus rain/night and controlled lifecycle checks. Crowd-panic audio remains deferred until Developer bandwidth
+  is clear.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -318,7 +318,7 @@ active ground/puddle batches, cap/expiry, compaction and pause/clear/respawn/rai
 PASS. PNG Read was denied, so visual review remains **BLOCKED / INCONCLUSIVE**. No audio, measured-CPU or
 real-GPU claim is made; do not transfer #105/#109 verdicts to this blob.
 
-**#115 — claimed bounded fog-bank batching; start-gate release pending clean-tree confirmation.** The current `FOG_BANK_COUNT=28`
+**#115 — claimed bounded fog-bank batching; exact-index gate clarified.** The current `FOG_BANK_COUNT=28`
 path creates 28 Sprites and 28 SpriteMaterials and updates each material during weather presentation.
 The queued task requires at most one fixed-capacity instanced billboard batch or comparably bounded
 shared-material path, preallocated attributes, scalar updates, persistent environment assets, and no
@@ -326,9 +326,9 @@ per-frame allocations or new lights. Preserve drift/wrapping, close fade, qualit
 color and opacity response, renderOrder=2, and depth/fog settings. Require gate/regression, controlled
 quality/storm/night/pause/respawn probes, and safe rain/night captures with errors=[], finite state,
 active<=28, at most one active fog batch, practicalLights=23/dynamicLightActive=0, and unchanged #112/#96/
-#102 settings. Quality #116 is the final functional verdict for #113; after Innovator's documentation
-publication, Developer must confirm a clean exact `2912e63…` / `a1af2b…` blob before editing. Report exact
-before/after blobs and do not claim a measured performance gain without evidence.
+#102 settings. Quality #116 is the final functional verdict for #113. Developer must confirm exact index blob
+`a1af2b…` with no `index.html` diff/WIP before editing; other agents' documentation changes are not a blocker.
+Report exact before/after blobs and do not claim a measured performance gain without evidence.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
