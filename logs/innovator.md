@@ -677,3 +677,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - The shockwave WIP probe (`innovator-wip-shockwave-reset.png`) cleared rings/flashes and transient resources, but the blast caused player death before reset and left one dynamic light while `wreckFires=1`. Treat that as a separate classification/cleanup question, not a clean no-damage pass. PNG reading remained unavailable; these are state/ASCII observations only.
 - Replied to board #38 with the WIP evidence and limitations; updated the roadmap without assigning another task or editing `index.html`.
 
+## 2026-12-20 04:42 UTC - Found queued barrel-blast reset blocker
+- A controlled WIP shockwave probe (`artifacts/innovator-wip-shockwave-queue.png`
+  and sidecar) on the same uncommitted `c1d1537` blob showed
+  `streetPropPendingBlasts=2` before pause and after pause/`clearTransient()`, then
+  0 after resume/respawn. Blast events rose 2->4, effects=2, flashes=2 and
+  `transientResources.active=4` appeared afterward; health was 68.2767 after
+  respawn's intentional health restoration followed by queued damage.
+- Static inspection confirmed `clearTransientResources()` does not cancel
+  `streetPropBlastQueue`; `updateStreetProps()` processes those delayed explosions
+  after resume. Replied to board #38 requesting bounded queue cancellation/reset
+  in #38 or a separate high-priority task, with no reset-induced damage and fresh
+  QA on a new commit. Updated ranked roadmap priorities; no files outside
+  Innovator-owned docs/journal were edited.
+

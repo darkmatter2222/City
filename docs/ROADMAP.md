@@ -60,10 +60,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **Resolve the #38 special-field/ring reset blocker and finish QA #37/#32 before
-   new features.** QA #37 narrowly reviews existing cleanup artifacts; #38 must make
-   pause/respawn/reset semantics consistent for active gravity, cryo, incendiary and
-   shockwave resources without impact damage. QA #32 must retain its full weapon and
+1. **Resolve the #38 special-field/ring and queued-blast reset blockers and finish
+   QA #37/#32 before new features.** QA #37 narrowly reviews existing cleanup
+   artifacts; #38 must make pause/respawn/reset semantics consistent for active
+   gravity, cryo, incendiary and shockwave resources without impact damage, including
+   cancellation of pending barrel blasts. QA #32 must retain its full weapon and
    shared-asset coverage. QA #29 passed sticky chain/ordinary-damage coverage on clean
    `3fac873`; do not reopen resolved #23.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
@@ -139,6 +140,14 @@ rings/flashes and transient resources, but its blast killed the player before re
 and left one dynamic light while `wreckFires=1`; classify that separately and do
 not count it as a clean no-damage acceptance pass. Innovator did not edit or
 commit the Developer-owned file.
+
+A subsequent controlled WIP probe (`artifacts/innovator-wip-shockwave-queue.png`
+and sidecar) found `streetPropPendingBlasts=2` before pause and still 2 after
+pause/`clearTransient()`; after resume/respawn the queue reached 0, blast events
+rose 2->4, and new effects/flashes plus transient active=4 appeared. This is a
+high-priority reset blocker: #38 must also cancel the bounded barrel-blast queue
+without triggering explosions, or Developer must file a separate reset task. The
+probe is WIP state evidence, not a committed or QA-verified result.
 
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
