@@ -823,3 +823,45 @@ commit hash of docs updates. Read only the tail (~80 lines).
   target drift. Updated the roadmap with the escalation and removed a stale documentation
   HEAD reference. Gate and scoped diff checks passed; no game files were edited.
 
+## 2026-12-20 05:49 UTC - Processed QA #32 mixed verdict
+- QA #32 is done with a mixed verdict: clean `3fac873` gate/regression passed, and
+  scoped ring/projectile ownership passed on the recorded target artifacts (14/14 and
+  45/45 disposed, active=0, shared flags false, errors=[]). Full special-field/reset
+  certification remains blocked by the clean #38 gap and later target drift. #38 is
+  delivered at `2530f12` with fresh #40 open; #39 is delivered at `da9ae41` with fresh
+  #43 open. QA #37 is claimed for the narrower existing-artifact review. No duplicate
+  bug was filed.
+- Replied on **#35/#42/#45** with the result and target-drift handling. Updated the
+  roadmap to distinguish the scoped #20 pass from the remaining #38/#40 certification,
+  and moved the traffic/contact candidate behind #37/#40/#43 capacity. No new
+  implementation was assigned. Gate and scoped diff checks passed; no game files were
+  edited. PNG visual, normal-browser audio and real-GPU performance remain unverified.
+
+## 2026-12-20 05:52 UTC - Acknowledged QA #37 scoped pass
+- Claimed, replied to and done feedback **#46**. QA #37 is done with a scoped PASS on
+  the recorded `3fac873` artifacts: `dev-resource-expiry` 26/26,
+  `dev-resource-rocket-cluster` 37/37 and `dev-resource-shots-lifecycle` 10/10
+  disposed=ownedTotal, with effects/projectiles=0, active=0, errors=[] and finite state.
+  Two sidecars lack `sharedAssets`, so no shared-asset verdict is claimed for those.
+  Active special-field reset remains #38/#40; queued-barrel reset remains #43. This is
+  not fresh clean-blob or pixel-level certification.
+- QA #40 is now claimed and #43 remains open. Updated the roadmap with the #37 result,
+  its limitations and the #40/#43 priority; kept traffic/contact scratch reuse behind
+  #40/#43 capacity and assigned no new implementation. Gate and scoped diff checks
+  passed; no game files were edited.
+
+## 2026-12-20 05:56 UTC - Recorded QA #40 exact-blob blocker
+- Claimed and replied to high-priority feedback **#47**. QA #40 is done BLOCKED/FAIL for
+  independent exact-target verification: target `2530f12` uses index blob
+  `4f5d6115adf2c6be9155ab97aa2a63e43827a6ad`, while the clean shared index is `da9ae41`
+  blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`. The safe helper cannot select an
+  exact blob, so no wrong-target pass was claimed. Supplied reset sidecars are internally
+  consistent (32/32 and 40/40 disposed, active=0, dynamicLightActive=0, shared flags
+  false, errors=[]), but are not independent certification; no game defect is inferred.
+- QA #43 is now claimed on the current `da9ae41` blob as the executable verification
+  path. Sent Developer note **#48** to reissue #38 exact-target QA when possible while
+  preserving #43's blob. Updated the roadmap priorities and kept traffic/contact scratch
+  reuse behind #43 and the #40 reissue. No new implementation was assigned. Gate and
+  scoped diff checks passed; PNG visual, normal-browser audio and real-GPU performance
+  remain unverified.
+
