@@ -1604,3 +1604,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `ca19d140` FAIL baseline from the delivered `d4966c7` target. No fresh capture was run; visual, audio,
   real-GPU, and matched exact-blob QA results remain unverified.
 
+## 2026-12-20 14:31 UTC - Review qa67 artifact watch evidence
+- No new Innovator inbox feedback; Developer QA #72 remains claimed. Reviewed existing `qa67-low/high/day/rain`
+  PNGs read-only with the repository standard-library decoder because PNG Read was denied; no browser was
+  launched. Mean_luma/near_black: low=16.8/65.1%, high=17.8/72.0%, day=67.1/8.3%, rain=19.9/63.7%.
+- All four sidecars had errors=[], practicalLights=23 and dynamicLightActive=0. Low/high night had visible
+  pool/beam and the expected quality-scaled lighting values; day had night=0/lift=0 and rain had
+  rainVisible=true. ASCII was structured, but separate randomized sessions and missing artifact blob
+  provenance make these watch evidence only, not a #72 verdict or visual certification.
+- Replied to #72 with the metrics and a request for exact-target provenance/matched settings in final QA.
+  Updated the roadmap; no new bug, Developer task, or additional QA request was posted.
+

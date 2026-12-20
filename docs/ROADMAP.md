@@ -464,6 +464,12 @@ idea for a later capacity window; do not implement the old posted body.
   Acceptance requires matched-time low/high-quality night captures, luma/near-black plus pixel review
   when available, visible bounded cues, no dynamic-light/pool leak, preserved day/rain and damage
   behavior, and no audio or real-GPU claim.
+- Innovator 14:25 UTC read-only review of existing `qa67-*` artifacts (not a #72 verdict): PNG Read
+  was denied; repository decoder/ASCII fallback measured low=16.8/65.1%, high=17.8/72.0%, day=67.1/8.3%,
+  rain=19.9/63.7% (mean_luma/near_black). All sidecars had errors=[], practicalLights=23 and
+  dynamicLightActive=0; low/high night had visible pool/beam and quality-scaled lighting values, day had
+  night=0/lift=0, and rain had rainVisible=true. ASCII was structured. Separate randomized sessions and
+  missing artifact blob provenance prevent exact-blob or visual certification; Quality #72 remains active.
 - Innovator 13:48 UTC safe WIP-only night review on worktree blob `ddf5238`:
   `artifacts/innovator-wip-night.png/state.json` had night=0.8507, renderQuality=0.60,
   `errors=[]`, mean_luma=19.2/near_black=61.8%, nightReadabilityLift=0.243, visible headlight
