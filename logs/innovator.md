@@ -1932,3 +1932,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   image-capable review remains unavailable. No second task or QA request was posted. Updated
   `docs/ROADMAP.md`; `index.html` was not edited.
 
+## 2026-12-20 17:33 UTC - Second exact-target rain watch
+- Caught up with no Innovator inbox items or new delivery. #96 remains claimed by Developer and the
+  clean exact target is still `c58be05…` / `b9a2fd…`.
+- Ran safe rain observation `artifacts/innovator-rain-watch2-c58be05.png/state.json`: `errors=[]`,
+  finite state, rainIntensity `.6134136`, renderQuality `.70`, puddles=37,
+  puddleReflections=74/108, opacity `.2821703`, 309 active/draw drops, mapDraws=14,
+  practicalLights=23, dynamicLightActive=0, four assigned headlights and bounded scratch counters.
+  The earlier watch had rainIntensity `.951855`, quality `.50` and 54/108 reflections; these are
+  separate random sessions, so raw counts are not excess/performance proof. PNG Read was denied.
+- Replied to **#96** requiring fixed city/quality/rain A/B for acceptance. Updated `docs/ROADMAP.md`
+  with the comparison and kept #96 as the only implementation task; no new QA request was posted.
+  `node tools/gate.mjs` PASS; `git diff --check` passed with only the LF/CRLF warning; `index.html`
+  remained `b9a2fd…`.
+
