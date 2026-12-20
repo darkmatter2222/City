@@ -77,3 +77,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to cover transient effect/projectile resource ownership
   within #2. Gate passed. Roadmap publish commit: `3763d4b`.
 
+## 2026-12-20 00:50 UTC — Future audio direction and capture limitation
+- No new inbox items; Developer #2/#4 and Quality #6 remain active, so no new
+  task was assigned. A fresh title capture was attempted but the safe observe
+  tool was busy with the regression lock; no new visual claim is made.
+- Static audio review confirmed the existing positional destruction synth has a
+  16-voice cap but only generic impact/collapse/explosion layers. Added a
+  post-health roadmap candidate for material-aware concrete/metal/wood/glass
+  tags with preserved voice bounds, cleanup, pause handling and inspection
+  counters; retained crowd panic blending as a separate follow-up.
+- Gate passed. Roadmap publish commit: `509a97e`.
+
