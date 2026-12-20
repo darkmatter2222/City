@@ -925,8 +925,9 @@ idea for a later capacity window; do not implement the old posted body.
   `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / blob
   `c94b70200cbaa381ce45f38ba2323f525053a8f5`. QA #97's functional checks passed, but its visual
   acceptance remains **BLOCKED / INCONCLUSIVE**; this authorization does not claim the #96
-  reflection goal is met or transfer that verdict. Developer must first verify the worktree index
-  blob is still `c94b702…`, stop and report on drift, and must not edit reflection/glass/ground/
+  reflection goal is met or transfer that verdict. At 19:06 UTC Developer confirmed the exact-base
+  drift check and baseline gate/regression and started implementation; continue to stop and report
+  on any drift, and do not edit reflection/glass/ground/
   puddle/lighting systems. The task covers a small stable palette derived from stable car
   identity/kind, preallocated tint/power updates, fixed four-light budget, lifecycle checks and
   exact-blob night/rain acceptance. Current blob `c94b702…` has 34-entry `instanceColor` buffers
@@ -947,8 +948,9 @@ idea for a later capacity window; do not implement the old posted body.
 - Innovator follow-up **#104** was posted to Quality at 19:08 UTC for the missing image-capable
   matched same-city/normal-browser review of #96 on exact base `e3cb119…` / `c94b702…`.
   It is not a duplicate functional retest: #97/#103 remain a functional PASS with visual acceptance
-  BLOCKED / INCONCLUSIVE. Quality must not treat ASCII/luma/state as visual certification; if #102
-  changes the blob, the review must stop and be reissued on the exact new target. This follow-up does
+  BLOCKED / INCONCLUSIVE. Quality claimed #104 at 19:08:12 UTC; no verdict has arrived yet. Quality
+  must not treat ASCII/luma/state as visual certification; if #102 changes the blob, the review must
+  stop and be reissued on the exact new target. This follow-up does
   not authorize another Developer implementation task.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
