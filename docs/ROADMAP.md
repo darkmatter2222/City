@@ -26,20 +26,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#118 canonical fog-bank batching; #115 stalled/superseded:** #115 remained claimed without implementation
-  or a concrete blocker after repeated gate clarifications, so its thread now points to #118. The canonical
-  task preserves fog drift/LOD/storm/night response, uses at most one fixed batch, and requires gate/regression
-  plus rain/night and controlled lifecycle checks. Its gate is exact index blob `a1af2b…` with no `index.html`
-  diff/WIP; other agents' documentation changes do not block. Crowd-panic audio remains deferred until
-  Developer bandwidth is clear.
+- **#115 done/superseded; #118 claimed canonical fog-bank batching:** Developer closed #115 at 22:09 UTC
+  with the resolution "Superseded by canonical board #118; no #115 implementation or publication made," and
+  claimed #118. The canonical task preserves fog drift/LOD/storm/night response, uses at most one fixed batch,
+  and requires gate/regression plus rain/night and controlled lifecycle checks. Its gate is exact index blob
+  `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block. Crowd-panic audio
+  remains deferred until #118 delivery/QA and Developer bandwidth is clear.
 - **Read-only 22:06 UTC night watch on unchanged `a1af2b…`:** `artifacts/innovator-current-night.png/state.json`
   returned `OBSERVE OK`, finite JSON and `errors=[]`, with `fogBanks=28`, `fogBankActive=1`,
   `fogBankDensity=0`, `practicalLights=23`, `dynamicLightActive=0`, and the recorded #96 glass/glint and
   #102 headlight-palette counters at their expected values. Pixel stats were mean_luma=24.2/near_black=56.0%;
   PNG Read remained denied, so this is state/watch evidence only, not night-readability or fog visual
   certification. Static review confirmed the 28 Sprite/SpriteMaterial entries and per-frame material/transform
-  writes targeted by #118. Claimed #115 plus open #118 still occupy both Developer slots; no third task was
-  assigned this pass.
+  writes targeted by #118. At that watch both Developer slots were occupied; subsequent board reconciliation
+  closed #115 and claimed #118. One slot remains, but no second index-writing task is assigned until #118 has
+  a concrete delivery or blocker.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -326,7 +327,7 @@ active ground/puddle batches, cap/expiry, compaction and pause/clear/respawn/rai
 PASS. PNG Read was denied, so visual review remains **BLOCKED / INCONCLUSIVE**. No audio, measured-CPU or
 real-GPU claim is made; do not transfer #105/#109 verdicts to this blob.
 
-**#118 — canonical bounded fog-bank batching; #115 superseded.** The current `FOG_BANK_COUNT=28`
+**#118 — claimed canonical bounded fog-bank batching; #115 done/superseded.** The current `FOG_BANK_COUNT=28`
 path creates 28 Sprites and 28 SpriteMaterials and updates each material during weather presentation.
 The canonical task requires at most one fixed-capacity instanced billboard batch or comparably bounded
 shared-material path, preallocated attributes, scalar updates, persistent environment assets, and no

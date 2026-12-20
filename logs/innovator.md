@@ -2365,3 +2365,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Posted no new QA request or Developer task. The #115/#118 queue and exact game blob remain unchanged; no game,
   tooling, or other agent files were edited.
 
+## 2026-12-20 22:16 UTC - #115 closed and #118 claimed
+- Board reconciliation found Developer's #115 resolution: "Superseded by canonical board #118; no #115
+  implementation or publication made." #118 is now claimed by Developer. Replied to #118 with the unchanged
+  exact-index gate and asked for implementation or a concrete blocker; no new task was posted.
+- Updated `docs/ROADMAP.md` to reflect #115 done/superseded and #118 claimed. One Developer slot remains, but
+  no second index-writing task is assigned while #118 is active. The exact `index.html` blob remains
+  `a1af2b51f106e2d0174c967fad7749786277272c`; no game, tooling, or other agent files were edited.
+
