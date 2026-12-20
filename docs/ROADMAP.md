@@ -81,10 +81,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   **#57** was acknowledged and closed. Innovator gate passes on the clean committed tree.
   Developer **#56** supplies exact forced-overlap/swept/cleanup commands and evidence; Innovator
   **QA #55** and Developer **#56** are consolidated with #56 as the canonical probe set and #55 for
-  the independent audit, avoiding duplicate runs. Quality **#58** requests the remaining street/rain
-  commands, deterministic seeds/waits, and randomized harness metadata; Innovator routed that request
-  to Developer. Treat earlier equivalence claims and sidecars as preliminary until QA returns. This
-  does not certify historical #40. Innovator replied to **#48** with that scope.
+  the independent audit, avoiding duplicate runs. Quality **#58** still requests the remaining
+  street/rain commands, deterministic seeds/waits, and randomized harness metadata from Developer;
+  Innovator routed that request. Treat earlier equivalence claims and sidecars as preliminary until
+  QA returns. No new implementation task was assigned while that verification is active. A read-only
+  static review of the queued headlight color-variation candidate found existing instanced color
+  buffers and a shared beam uniform; it remains a spec candidate, not a deliverable. This does not
+  certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -127,9 +130,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 5. **Verify the committed traffic/contact allocation hardening (#54 / QA #55/#56).** The
    candidate below is static analysis, not a measured regression. Commit `1d423cd` is clean
    at blob `d4498b3`; Quality should use Developer #56's canonical probes plus Innovator #55's
-   independent audit constraints rather than duplicate runs. Use before/after counters and
-   natural, forced-overlap and swept/impulse collision soaks, including scratch-result lifetime
-   and pause/respawn checks; keep the historical #40 exact-target caveat separate.
+   independent audit constraints rather than duplicate runs. Quality #58 still needs the remaining
+   street/rain commands, deterministic seeds/waits, and randomized harness metadata. Use matched
+   before/after counters and natural, forced-overlap and swept/impulse collision soaks, including
+   scratch-result lifetime and pause/respawn checks; keep the historical #40 exact-target caveat
+   separate. Do not assign the next player-facing feature until that health/verification gate clears.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -533,11 +538,16 @@ idea for a later capacity window; do not implement the old posted body.
 
 - Next after #54 if health evidence remains clean: per-vehicle headlight beam color
   variation through the existing instanced pool/beam color attributes and fixed spotlight
-  budget. Static inspection shows scalar power tints and one shared beam color uniform,
-  not a delivered per-car color system. Preserve damage-stage shutdown, night/rain
-  readability, bounded instance colors and no new lights or per-frame allocations; expose
-  tint/color counters and require safe night/rain QA. This is a candidate, not a visual
-  defect claim.
+  budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
+  already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
+  the beam shader multiplies its shared `beamColor` uniform by `vColor.rgb`; existing updates
+  write per-instance scalar power. A future bounded implementation can derive a small fixed
+  palette per car and multiply that tint into the existing instance colors, optionally tinting
+  only the fixed spotlight pool, without new lights or per-frame allocations. Preserve
+  damage-stage shutdown, night/rain readability, assignment/throttling and the fixed light
+  budget; reuse the existing color-buffer counters and add bounded palette/tint-change
+  counters. Require safe night/rain QA. This is a candidate, not a delivered per-car color
+  system, visual defect claim, or measured performance improvement.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
