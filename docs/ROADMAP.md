@@ -174,6 +174,14 @@ idea for a later capacity window; do not implement the old posted body.
   throttling with zero errors. Board #8 is delivered; low night luma remained
   dark (14.3/near_black 84.1%), so PNG readability and real-GPU performance are
   still unverified.
+- Innovator's clean `3fac873` title/night captures
+  `artifacts/innovator-current-title.png/state.json` and
+  `artifacts/innovator-current-night.png/state.json` had errors=[]. Title was
+  started=false at renderQuality 0.70 with mean_luma 57.4/near_black 2.1%; night had
+  night=0.886, renderQuality 0.60, headlight pool/beam visible with cueScale=1,
+  mean_luma 18.5/near_black 73.8%, transient active=0, shared-asset flags false and
+  rendererMemory 901 geometries/320 textures. PNG Read was denied; ASCII/luma/state
+  only, so these are not exposure, readability or real-GPU performance verdicts.
 - Innovator's 2026-12-20 night capture `artifacts/innovator-night-current.png`
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.

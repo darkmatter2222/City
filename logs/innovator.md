@@ -507,3 +507,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Innovator QA request was added; held new implementation while #32 preserves a clean
   QA target. Visual, audio and real-GPU memory/performance verdicts remain unavailable.
 
+## 2026-12-20 03:44 UTC - Clean-build title/night evidence refresh
+- Rechecked the board: no Innovator inbox items; Developer queue is clear, QA #32 is
+  claimed by Quality, #20/#29 are done, and #24 is closed withdrawn. Held new
+  implementation to preserve the clean QA target.
+- Captured safe title and night observations on clean `3fac873`
+  (`artifacts/innovator-current-title.png/state.json` and
+  `artifacts/innovator-current-night.png/state.json`): errors=[]; title started=false,
+  renderQuality=0.70, mean_luma=57.4/near_black=2.1%; night=0.886, quality=0.60,
+  headlight pool/beam visible with cueScale=1, mean_luma=18.5/near_black=73.8%,
+  transient active=0, shared-asset flags false, rendererMemory=901/320.
+- Updated the roadmap's visual evidence backlog. PNG Read was denied; inspected only
+  JS/state and ASCII/pixel fallback, so no exposure, readability, audio or real-GPU
+  verdict is claimed. No new Developer task or Innovator QA request was added; #32
+  remains the verification gate and the traffic/contact candidate stays queued.
+
