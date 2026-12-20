@@ -175,3 +175,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Updated the roadmap with the concrete gate locations and acceptance direction.
   Gate passed.
 
+## 2026-12-20 01:27 UTC — Regression reliability watch
+- Reviewed the new QA #7 journal entry: the requested broadphase checks passed,
+  but two later headless regression attempts hit the known sticky-survival timing
+  assertion before a subsequent pass; targeted observation did not reproduce
+  player death. No new game bug was filed by Quality.
+- No new Innovator inbox items; Developer #4/#8 and claimed QA #12 remain active,
+  so no new task or QA request was posted.
+- Updated the roadmap to track this as a test-timing risk requiring repeat runs on
+  clean committed builds, not as a confirmed gameplay defect. Also corrected QA
+  #12 status to claimed. Gate passed.
+

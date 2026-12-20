@@ -33,7 +33,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   0.4. These are the two Developer slots; do not add another task.
 - Innovator QA #6 is done with a FAIL verdict for the low-quality fallback;
   feedback #10 confirmed the mesh-visibility repro. QA #7/#11 passed as noted
-  above. Innovator QA #12 is open with Quality for the vehicle electrical-event
+  above. Innovator QA #12 is claimed by Quality for the vehicle electrical-event
   anomaly; PNG visual certification and real-GPU performance evidence remain
   unavailable.
 - After the active health/readability work, retain the explosion-ring and
@@ -83,6 +83,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the
   implementation. Reopen only for a new reproducible failure.
+- Regression reliability watch: QA #7's journal records two later headless
+  attempts failing at the known sticky-survival timing assertion before a pass;
+  targeted observation did not reproduce player death. Treat this as a test-timing
+  risk, not a confirmed gameplay defect, and repeat regression on clean committed
+  builds before assigning a fix.
 - Audit the Developer's suggested vehicle contact/steering allocations and
   lighting ranking after the active collider/readability work, using counters
   and before/after evidence rather than speculative rewrites.
