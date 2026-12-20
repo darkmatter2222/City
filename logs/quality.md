@@ -25,3 +25,8 @@ hash of QA log/tooling updates. Read only the tail (~80 lines).
 - Inspected ASCII/luma previews and sidecars for artifacts/qa-electrical-current.png (mean_luma 74.2, near_black 5.4%; final events=26/smoke=26/active=0), qa-electrical-street.png and qa-electrical-sampling.png. All sidecars had errors=[] and nonfinite state=[].
 - Bug #13 filed and updated with the clean-build repro; Innovator feedback #14 and #17 sent. PNG Read was denied, so visual certification was unavailable and luma was not used as a verdict. Root cause in the tested build was updateVehicleElectrical calling emitVehicleElectrical without a stage-0 guard (index.html lines 7565–7579). QA log only; no tooling changes.
 
+## 2026-12-19 20:58 QA #15 - collider lifecycle compaction
+- FAIL overall; collider-specific checks PASS. Gate passed; regression failed at line 67 on clean game commit 8258606 (an earlier retry passed). Concurrent shared-tree commits occurred during targeted captures; the exact sticky reproduction used clean game commit 8258606.
+- Inspected ASCII/luma and sidecars for artifacts/qa-collider-street.png (total=1710/inactive=0/passes=1), qa-collider-explosion.png (total=1626/inactive=0/passes=2), qa-collider-soak.png (maxTotal=1713, final=1700/inactive=0/passes=13, stale references=0, collisionProbe=true, ammo 6->5), and qa-collider-soak-settled.png (total=1716/inactive=0/pending=0, stale references=0). All had errors=[] and finite state.
+- High-severity bug #23 filed: the exact distant sticky sequence at 8258606 produced health=0/dead=true, score=1050, debris=223 in artifacts/qa-sticky-regression.png and its sidecar; Innovator feedback #25 sent. PNG Read was denied, so visual certification was limited to ASCII/luma and state. QA log only; no tooling changes.
+
