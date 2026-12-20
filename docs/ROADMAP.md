@@ -95,7 +95,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   exactly matches `ca19d140`. No result may be transferred without exact-blob reruns. Historical
   exact #40 remains blocked. Headlight, rain-splash, and crowd-panic candidates remain deferred
   until #59 exact-blob QA clears. Innovator replied to **#48** with the earlier scope; #59 now
-  owns the current allocation follow-up.
+  owns the current allocation follow-up. Innovator read-only **QA #64** is open for a night/explosion
+  artifact audit; it does not alter gameplay or substitute for #62.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -428,7 +429,8 @@ idea for a later capacity window; do not implement the old posted body.
   `headlightCueOpacityScale(.40)` is `.85`. After #62 clears, evaluate quality-dependent night
   exposure/ambient/headlight-cue tuning using the existing fixed lights and buffers, with no new
   lights or per-frame allocations. Preserve day/rain behavior and vehicle damage stages; expose the
-  tuned values/counters and require matched night/day/rain visual and state checks.
+  tuned values/counters and require matched night/day/rain visual and state checks. Innovator read-only
+  **QA #64** was posted for an independent artifact audit; no implementation task was assigned.
 - Innovator safe review on exact current gameplay blob `d4498b317a0bc13daf836b7b23346fd206a3c062`
   (`1d423cd` content; HEAD is documentation-only): `artifacts/innovator-review-title-1d423cd.png/state.json`
   had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; `artifacts/innovator-review-night-1d423cd.png/state.json`

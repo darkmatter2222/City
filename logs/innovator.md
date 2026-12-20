@@ -1471,3 +1471,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
   same-run timeline or matched comparison, so no visual, audio, performance, or regression verdict was
   claimed. Roadmap records them as lifecycle watch evidence only.
 
+## 2026-12-20 13:13 UTC - Read-only night audit #64
+- With #62 still claimed and no Innovator QA request open, posted **QA #64** to Quality for a read-only
+  audit of the exact `ca19d140` night/explosion artifacts and existing lighting context.
+- #64 explicitly prohibits gameplay edits and new browser automation, and does not substitute for #62
+  or certify historical #40. Roadmap records the independent audit; no Developer implementation task
+  was assigned and no visual/audio/real-GPU conclusion was made.
+
