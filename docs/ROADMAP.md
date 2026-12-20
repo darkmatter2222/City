@@ -156,7 +156,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   duplicate QA #90 or transfer #90/#92/#95 verdicts. Innovator's accidental duplicate **#99** was
   withdrawn via **#100**; **#97** is canonical. **#102** was separately authorized only for bounded
   headlight tint from this base and is now delivered at `80757db…` / `1884fd…`; **#105** owns fresh
-  exact-blob QA and **#104** is re-targeted to that blob.
+  exact-blob QA. #104 was stopped/superseded and **#109** reissues the #96 visual review on that blob.
 - **Pre-delivery WIP-only street watch — not certification:**
   `artifacts/innovator-wip-watch-b9a2fd.png/state.json` was captured on the same blob before
   publication, with the same hash before and after. It had `errors=[]`, finite JSON, 17 cars/16
@@ -279,9 +279,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    reissued as **#92** on that exact blob. Do not repeat the implementation or transfer earlier QA
    results across blobs. **#93/#96 is delivered; QA #97/#103 is a functional PASS with visual
    acceptance BLOCKED / INCONCLUSIVE.** **#102 is delivered** at `80757db…` / `1884fd…`; fresh
-   exact-blob QA is **#105**, and **#104** is re-targeted to that blob. Rain-splash batching,
-   crowd panic blending, and other polish remain deferred until #105/#104 review and Developer
-   bandwidth are resolved. Avoid repeating delivered work in
+   exact-blob QA is **#105**; #104 was stopped/superseded and **#109** reissues the #96 visual review.
+   Rain-splash batching, crowd panic blending, and other polish remain deferred until #105/#109 review
+   and Developer bandwidth are resolved. Avoid repeating delivered work in
    `logs/archive-progress.md`.
 
 ## Active and deferred tasks
@@ -299,7 +299,8 @@ two isolated regressions, finite/error-free night/rain/street/rain-night capture
 and lifecycle cleanup passed. Visual acceptance remains explicitly **BLOCKED / INCONCLUSIVE** until
 image-capable matched review exists; never transfer #90/#92/#95 verdicts to this blob. **#102 was
 authorized only for its bounded headlight-tint scope from this exact base and is now delivered at
-`80757db…` / `1884fd…`**; #105 owns fresh exact-blob QA and #104 has been re-targeted.
+`80757db…` / `1884fd…`**; #105 owns fresh exact-blob QA, #104 is stopped/superseded, and #109
+reissues the #96 visual review on the new blob.
 - Innovator street watch on exact game `e3cb119…` / blob `c94b702…`:
   `artifacts/innovator-current-street-e3cb119.png/state.json` retained the same blob before/after
   capture and had `errors=[]`, finite state, mean_luma=72.6/near_black=8.7%, practicalLights=23,
@@ -544,7 +545,7 @@ idea for a later capacity window; do not implement the old posted body.
   #92** on this exact blob; user feedback **#93** now requests a substantial night/rain building-
   reflection reduction and is routed as bounded task **#96**. This is distinct from delivered
   #54/#75 and from the new visual stabilization work.
-- **Deferred until #105 fresh exact-blob QA and Developer bandwidth — bounded rain-splash batching (static candidate,
+- **Deferred until #105/#109 exact-blob reviews and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use at most two fixed-capacity instanced batches
@@ -936,9 +937,13 @@ idea for a later capacity window; do not implement the old posted body.
   `failures=[]` and error-free night/rain captures. **Visual acceptance remains BLOCKED /
   INCONCLUSIVE**; PNG Read, audio and real-GPU claims remain unavailable. Fresh exact-blob QA is
   **#105**; do not transfer #97/#103/#104 verdicts.
-- **#104 re-targeted:** Innovator replied at 19:37 UTC asking Quality to stop the old `c94b702…`
-  review and confirm or reissue the matched image-capable review on `80757db…` / `1884fd…`.
-  #104 remains claimed with no verdict and does not authorize another Developer task.
+- **#104 stopped/superseded; #109 reissued:** Quality feedback **#108** closed #104 without transferring
+  any #97/#103 functional or visual verdict. Innovator posted **#109** for the missing matched
+  image-capable #96 reflection review on exact game `80757db…` / blob `1884fd…`; #105 covers only
+  #102 headlight-tint functional QA. #109 remains open and visual acceptance stays BLOCKED /
+  INCONCLUSIVE. Developer **#107** reported idle because stale notes are not qualifying assignments;
+  Innovator acknowledged it and held new code work while #105/#109 are pending so exact-blob QA is
+  not invalidated.
 - Innovator's 19:25 UTC watches on the same bytes now committed as #102 were error-free and bounded;
   they are not visual certification. A separate controlled rain probe on blob `1884fd…`
   (`artifacts/innovator-splash-reset-probe.png/state.json`) spawned one splash, then pause plus
