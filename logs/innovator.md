@@ -1679,3 +1679,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   not a reproduced bug or exact-blob certification. Updated the roadmap with the WIP drift and clarification;
   no new task or QA request was posted.
 
+## 2026-12-20 15:09 UTC - Prepare the next bounded headlight scratch spec
+- #75 remained claimed with no delivery or Innovator inbox; `index.html` remained Developer-modified WIP,
+  so no new capture or QA certification was attempted. Read-only inspection of `updateVehicleHeadlights`
+  confirmed per-call `filter`/`map`/`slice`, Set/array allocations and callbacks, while the archived
+  headlight hysteresis work must remain distinct from this future allocation task.
+- Refined the deferred roadmap spec with fixed-scratch preservation requirements and a zero-distance
+  nearest-car equivalence case (`d=0` currently falls through `||Infinity`). No behavior change or new
+  Developer task was authorized while #75 is active; no QA request was posted.
+

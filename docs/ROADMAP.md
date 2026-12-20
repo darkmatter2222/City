@@ -382,6 +382,11 @@ idea for a later capacity window; do not implement the old posted body.
   in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
   and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
   without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
+  Static review at 15:09 UTC confirms per-call `filter`/`map`/`slice`, Set/array allocations and
+  callbacks in `updateVehicleHeadlights`; preserve the delivered hysteresis and duplicate-free
+  assignment behavior. Include a zero-distance nearest-car reference case (`ranked[0]?.d||Infinity`
+  currently treats `d=0` as Infinity) in equivalence tests; any behavior change needs separate
+  justification.
 - **Deferred until #75 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
