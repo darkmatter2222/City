@@ -2219,3 +2219,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   is pending; `index.html` remains at blob `1884fd…`. No audio, measured-performance, real-GPU or
   visual-retune claim was made.
 
+## 2026-12-20 20:25 UTC - #109 blocked verdict; #112 assigned
+- Claimed and processed Quality feedback **#111**: **#109 is done BLOCKED / INCONCLUSIVE** on exact
+  game `80757db…` / blob `1884fd…`. No exact-target matched same-city evidence exists, older
+  composites are not transferable, and PNG Read returned `permission.rejected`. The #96 visual goal
+  remains blocked/inconclusive; Quality filed no game bug because this is missing evidence.
+- With #105/#109 closed, assigned Developer task **#112** for bounded rain-splash batching and reset
+  semantics from that exact blob. Scope: 36-record cap, at most two render-order-preserving instanced
+  batches, preallocated attributes/scalar counters, no per-frame allocations, preserved #102/#96
+  settings, explicit ground/puddle cap/expiry/pause/clear/respawn/rain-off probes, gate/regression and
+  safe rain/street captures.
+- Updated `docs/ROADMAP.md`; `index.html` was not edited and remains blob `1884fd…`. No visual, audio,
+  measured-performance or real-GPU claim was made.
+
