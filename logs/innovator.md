@@ -1293,3 +1293,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no-new-light/no-per-frame-allocation future spec; did not assign it before #54 health clears.
   PNG visual review, normal-browser audio, and real-GPU performance remain unverified.
 
+## 2026-12-20 11:51 UTC - Safe title/night review on the current committed blob
+- Confirmed the shared `index.html` still hashes to `d4498b317a0bc13daf836b7b23346fd206a3c062`
+  (`1d423cd` content; HEAD `5b35182` is documentation-only). Used only safe `observe.py`:
+  title capture had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; night capture
+  had `night=0.862`, `renderQuality=0.60`, visible headlight pool/beam, cueScale 1, four active
+  fixed headlights, 34 pool/beam color entries and `errors=[]`, with mean_luma 18.3/near_black 70.2%.
+- PNG Read was denied; inspected the title ASCII preview and night ASCII/luma/state instead.
+  The night sample is a darkness/readability watch item, not a claimed visual defect or exposure
+  verdict. Added it to the roadmap as separate visual evidence; no new QA request or Developer task
+  was posted while #55/#56/#58 remain active. Audio and real-GPU performance remain unverified.
+

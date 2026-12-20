@@ -353,6 +353,13 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Visual quality & feedback backlog
 
+- Innovator safe review on exact current gameplay blob `d4498b317a0bc13daf836b7b23346fd206a3c062`
+  (`1d423cd` content; HEAD is documentation-only): `artifacts/innovator-review-title-1d423cd.png/state.json`
+  had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; `artifacts/innovator-review-night-1d423cd.png/state.json`
+  had `night=0.862`, `renderQuality=0.60`, headlight pool/beam visible with `cueScale=1`, four active
+  fixed headlights, 34 pool/beam color entries, `errors=[]`, mean_luma 18.3/near_black 70.2%. PNG Read
+  was denied, so ASCII/luma/state are watch evidence only: the night sample is dark, but no pixel-level
+  readability verdict or new visual defect is claimed. Keep this separate from #54's functional QA.
 - QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
