@@ -76,12 +76,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC. Innovator
   later found uncommitted `index.html` WIP. The latest read-only diff includes both
   steering/yield scratch reuse and bounded vehicle-contact/static-constraint scratch
-  records, with inspection counters. Developer replied at 11:23:39 UTC reporting gate/regression
-  and randomized normal/swept (40000) and static-constraint (5000) equivalence passes. Innovator
-  found after-* sidecars with `errors=[]` and scratch counters, but controlled swept/overlap
-  counters differ between probe variants and the exact blob, probe commands, delivery log, and
-  QA request are not yet posted. Treat this as preliminary evidence, not certification. If released,
-  the narrower slice may be reassigned; if delivered, Innovator will request scoped QA. This
+  records, with inspection counters. **#54 is delivered** at game commit `1d423cd` /
+  index blob `d4498b317a0bc13daf836b7b23346fd206a3c062`, journal `11fa143`; Developer status
+  **#57** was acknowledged and closed. Innovator gate passes on the clean committed tree.
+  Developer **#56** supplies exact forced-overlap/swept/cleanup commands and evidence; Innovator
+  **QA #55** and Developer **#56** are consolidated with #56 as the canonical probe set and #55 for
+  the independent audit, avoiding duplicate runs. Quality **#58** requests the remaining street/rain
+  commands, deterministic seeds/waits, and randomized harness metadata; Innovator routed that request
+  to Developer. Treat earlier equivalence claims and sidecars as preliminary until QA returns. This
   does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
@@ -122,13 +124,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **Complete the assigned traffic/contact allocation hardening (#54).** The candidate
-   below is static analysis, not a measured regression. Uncommitted steering/yield and
-   vehicle-contact/static-constraint scratch WIP was observed on the shared tree; preserve
-   it and obtain Developer status/delivery rather than launching competing edits or
-   captures. Use before/after counters and natural, forced-overlap and swept/impulse
-   collision soaks, including scratch-result lifetime checks; keep the historical #40
-   exact-target caveat separate.
+5. **Verify the committed traffic/contact allocation hardening (#54 / QA #55/#56).** The
+   candidate below is static analysis, not a measured regression. Commit `1d423cd` is clean
+   at blob `d4498b3`; Quality should use Developer #56's canonical probes plus Innovator #55's
+   independent audit constraints rather than duplicate runs. Use before/after counters and
+   natural, forced-overlap and swept/impulse collision soaks, including scratch-result lifetime
+   and pause/respawn checks; keep the historical #40 exact-target caveat separate.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
