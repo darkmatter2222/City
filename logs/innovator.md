@@ -1788,3 +1788,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   active cars plus equal-distance/zero-distance ties. No new task or QA request was posted; any #79
   blob change requires #81 to be reissued or narrowed.
 
+## 2026-12-20 16:09 UTC - Rain batching baseline on 1925d83f
+- Caught up with no new Innovator inbox items or #79/#81 replies. Verified the clean worktree and HEAD
+  index both match blob `1925d83f`; the gate passes. #79 remains claimed by Developer and #81 by
+  Quality, so no additional task or QA request was posted.
+- Captured safe rain evidence after 2500 ms: `artifacts/innovator-rain-baseline-1925d83f.png/state.json`.
+  State had errors=[], no nonfinite JSON constants, rainSplashes=3, puddleRipples=1, 347 active/draw
+  drops, rainSimulationUpdates=15/skips=0, mapDraws=25, renderer=866/305, practicalLights=23 and
+  dynamicLightActive=0. ASCII/luma was 46.8 mean / 30.3% near-black. PNG Read remained denied, so this
+  is text/state baseline evidence only, not visual, audio, real-GPU, matched-city, or measured-performance
+  certification. Updated the deferred rain-splash batching baseline; the static 36-mesh/36-material
+  candidate remains deferred behind #79 and the exact-blob night review.
+

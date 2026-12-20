@@ -412,12 +412,14 @@ idea for a later capacity window; do not implement the old posted body.
   slice. Require gate/regression plus safe rain/street captures and controlled splash/lifecycle
   probes with zero browser errors and finite state. Do not claim a real-GPU gain without hardware
   evidence. This goes beyond the legacy generic instancing idea without repeating delivered pools.
-  Innovator's safe baseline on exact blob `1925d83f` (`artifacts/innovator-final75-rain.png/state.json`)
-  had `errors=[]`, rainSplashes=4, 306 active/draw drops, mapDraws=17 and rendererMemory=881
-  geometries/312 textures. The earlier `d4498b3` baseline had rainSplashes=1, 280 active/draw
-  drops, mapDraws=25 and rendererMemory=884 geometries/313 textures. These are separate random-city
-  captures, not matched before/after or measured-performance evidence. PNG Read was denied; ASCII/
-  luma/state are baseline evidence only, not a visual verdict.
+  Innovator's safe 2500 ms rain baseline on exact blob `1925d83f`
+  (`artifacts/innovator-rain-baseline-1925d83f.png/state.json`) had `errors=[]`, rainSplashes=3,
+  puddleRipples=1, 347 active/draw drops, rainSimulationUpdates=15/skips=0, mapDraws=25,
+  rendererMemory=866 geometries/305 textures, practicalLights=23 and dynamicLightActive=0. The earlier
+  `1925d83f` final75 rain capture had rainSplashes=4, 306 active/draw drops, mapDraws=17 and
+  rendererMemory=881 geometries/312 textures. These are separate random-city captures, not matched
+  before/after or measured-performance evidence. PNG Read was denied; ASCII/luma/state are baseline
+  evidence only, not a visual verdict.
 - **Delivered task #20 — transient effect/projectile resource ownership:** game commit
   `3fac873` adds explicit ownership/disposal helpers, explosion-ring and
   standard/rocket/cluster projectile cleanup, cluster material leases, intentional
