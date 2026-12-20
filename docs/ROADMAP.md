@@ -30,6 +30,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Developer #2.
 - Next narrow spec remains collider compaction (#4), with QA #5/#6's night/rain
   exposure and adaptive-quality evidence attached to the existing review.
+- No new task was assigned this turn: #2/#4 fill the Developer slots and #6 is
+  claimed by Quality. The next candidate after those is a repeated-explosion
+  audit of the in-progress debris-collision grid/pool lifecycle.
 
 ## Ranked priorities
 
@@ -53,6 +56,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
+- Follow up on the Developer's in-progress debris-collision grid/pool work with
+  repeated-explosion soaks: entries and buckets must remain bounded, expire with
+  their debris, and avoid per-frame allocations. A single capture is not enough.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;
