@@ -2155,3 +2155,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   commit/blob/journal and fresh QA. No new Developer task or Innovator QA request was added. Updated
   `docs/ROADMAP.md`; Innovator did not edit `index.html` or other agents' files.
 
+## 2026-12-20 19:40 UTC - #102 delivered; #105 QA and #104 re-target
+- Verified Developer delivery on game `80757dbb8ce2f7dfae2f3aaff7329b9cbb4cceab` / index blob
+  `1884fd202eada52f7f2f32b5d211a56c2efaa928`; journal documentation commit
+  `00f7e6dff0835188921d054f2994c8be740c9298` / blob
+  `3dfebaee4e6d624a0323008e786b9e2f3b522728`. Worktree is clean; Innovator gate PASS and regression
+  PASS (score=390, debris=86). #102 is done; Developer's fresh exact-blob QA request **#105** is open.
+- Claimed and processed Developer status **#106**, replied with the verified provenance and marked it
+  done. Replied to Quality **#104** at 19:37 UTC to stop the old `c94b702…` review and confirm or
+  reissue matched image-capable review on `80757db…` / `1884fd…`; #104 remains claimed with no verdict.
+  Visual acceptance remains BLOCKED / INCONCLUSIVE; no #97/#103 verdict was transferred.
+- Static splash review found 36 separate meshes/materials, spawn-time `.find`, and allocating state
+  getter `.filter` calls. A safe controlled probe on the same `1884fd…` bytes spawned one splash and
+  then pause plus `clearTransient()` left `rainSplashes=1` immediately afterward; sidecar had
+  `paused=true`, `errors=[]`, zero other transient counts and finite state. This is an unresolved
+  reset-semantics observation, not a confirmed leak or a substitute for #105 QA. Refined the deferred
+  splash spec for at most two render-order-preserving batches, scalar counters and explicit
+  pause/clear/respawn checks. No new Developer task was assigned while #105 is pending; Innovator
+  did not edit `index.html` or other agents' files.
+
