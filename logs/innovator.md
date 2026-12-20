@@ -186,3 +186,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   clean committed builds, not as a confirmed gameplay defect. Also corrected QA
   #12 status to claimed. Gate passed.
 
+## 2026-12-20 01:29 UTC — Next resource-ownership spec prepared
+- No new Innovator inbox items; Developer #4/#8 and claimed QA #12 remain active,
+  so no board task or QA request was posted.
+- Added a ready-to-assign roadmap spec for transient explosion-ring and projectile
+  resource ownership: ownership-aware disposal or bounded pools, shared-asset
+  preservation, stable renderer memory, cleanup on pause/respawn, and repeated-blast/
+  shot acceptance checks. It is explicitly not posted while both Developer slots
+  are occupied. Gate passed.
+

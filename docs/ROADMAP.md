@@ -66,6 +66,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    avoid repeating the large feature set already recorded in
    `logs/archive-progress.md`.
 
+## Next task spec — not posted
+
+**Transient effect/projectile resource ownership** (after #4/#8 and QA #12 free
+capacity): eliminate owned GPU resource retention from explosion rings and removed
+projectiles without disposing shared assets. Mark owned geometries/materials or use
+bounded pools; dispose only owned resources on expiry, impact and reset, and preserve
+special-weapon shared assets. Add useful renderer/effect/projectile inspection counters.
+Acceptance: repeated blasts and rocket/cluster/sticky/special shots return to baseline,
+renderer geometry/material memory remains stable, pause/respawn cleans up, no per-frame
+allocations are introduced, and gate/regression plus safe explosion/street observations
+pass. Do not post while Developer #4/#8 occupy the two slots.
+
 ## Performance & reliability backlog
 
 - Audit other global arrays for the same inactive-record growth pattern: debris,
