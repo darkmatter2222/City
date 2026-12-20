@@ -2427,3 +2427,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   acceptance remain unverified. Developer status #123 was acknowledged and closed; board #118 is done while
   Quality #121 remains the canonical pending QA thread.
 
+## 2026-12-20 22:57 UTC - Read-only #121 artifact review
+- Inspected existing `qa118-rain`, `qa118-night`, and `qa118-probe` state sidecars without launching another capture:
+  `ok=true`, `errors=[]`, fog capacity 28, active counts 14/1/19, one draw batch/material/geometry, zero overflows,
+  28 reusable sample records, practicalLights=23, dynamicLightActive=0, and unchanged reflection/headlight constants.
+  These sidecars do not independently attest the exact blob or the controlled probe result; Quality #121 must verify
+  target and final verdict. PNG visual review remains blocked, with no audio, measured-performance, or real-GPU claim.
+- #122 remains open but is explicitly WITHDRAWN as a concurrent duplicate; #121 is canonical. No new Developer task
+  was assigned while exact-target QA is pending. Current index blob remains `5115bda…` and the worktree is clean.
+
