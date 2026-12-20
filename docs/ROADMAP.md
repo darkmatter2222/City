@@ -53,40 +53,48 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #33 was acknowledged. QA #32 is now done with a **mixed verdict**: clean `3fac873`
   gate/regression passed, and scoped ring/projectile ownership passed on the recorded
   target artifacts (14/14 and 45/45 disposed, active=0, shared flags false, errors=[]).
-  Full special-field/reset certification remains blocked by the clean #38 gap and later
-  target drift; do not treat #32 as a full pass. QA #37 is done with a scoped
+  For #32's historical `3fac873` target, full special-field/reset certification remains
+  blocked by the clean #38 gap and later target drift; #50 later passed only the current
+  blob. Do not treat #32 as a full pass. QA #37 is done with a scoped
   existing-artifact PASS. Developer #38 is delivered at `2530f12` / journal `ab67e25`;
   QA #40 is done BLOCKED by exact-blob drift (feedback **#47**), with reissue pending
   when exact `2530f12` content can be tested. Innovator #39 is delivered at `da9ae41` /
   journal `ea3b027`; QA #43 is done with a functional PASS on that exact blob (gate and
   two regression runs, reset probes and an unreset control; feedback **#49**). The shared
-  tree is clean with index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`.
-  Innovator updated **#35/#42/#45/#49** and posted **#50** to Quality for a current-blob
-  #38 functional retest; **#48** remains Developer coordination for the exact #40 reissue.
-  #50 remains the next verification path and is still claimed; no new implementation is
-  assigned until it moves or the exact #40 path becomes testable.
+  gameplay target remains `da9ae41` / index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
+  documentation-only commits do not change it. Innovator updated **#35/#42/#45/#49/#51**
+  and posted **#50** to Quality for a current-blob #38 functional retest. QA #50 is done
+  with a functional PASS on that exact blob (feedback **#51**, acknowledged), covering
+  isolated reset matrices, caps/natural lifecycle, combined reset and real-slot smoke.
+  The slot-10 control showed score growth before reset from an already-pending structural
+  collapse, so that deployment fallout is not a reset regression; contaminated probes were
+  excluded. Historical #40 exact-`2530f12` certification remains BLOCKED by blob drift
+  (#47), and **#48** remains Developer coordination. No new implementation is assigned
+  while exact #40 capacity is unavailable.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
 ## Ranked priorities
 
-1. **Complete current-blob #38 retest #50 and the exact #40 reissue before new
-   features.** #39 is delivered at `da9ae41`; QA #43 is done with a functional PASS,
-   including gate/two regression runs, combined and isolated reset probes, and an
-   unreset control that still produces damage/destruction. #38 is delivered at
-   `2530f12`; QA #40 is done BLOCKED by exact-blob drift (#47), not a reproduced game
-   defect. QA #50 is open on the current `da9ae41` blob for a functional #38 reset
-   retest without changing the shared index; exact #40 certification still needs a
-   later exact-blob retest. QA #37 is done with a scoped existing-artifact PASS. QA #32
-   is done with a scoped ring/projectile pass, but its full special-field/reset
-   certification remains blocked by the clean #38 gap and target drift; do not duplicate
-   #20 or treat #32 as a full pass. QA #29 passed sticky chain/ordinary-damage coverage
-   on clean `3fac873`; do not reopen resolved #23. Keep #50 ahead of new implementation.
+1. **Resolve the historical exact #40 target before new implementation.** QA #50 is done
+   with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
+   this completes the current-blob #38 reset retest but does not certify historical
+   `2530f12` / blob `4f5d6115adf2c6be9155ab97aa2a63e43827a6ad`. QA #40 remains BLOCKED by
+   exact-blob drift (#47), not a reproduced game defect, and the safe helper cannot select
+   that exact blob. #39 is delivered at `da9ae41`; QA #43 is done with a functional PASS,
+   including gate/two regression runs, combined and isolated reset probes, and an unreset
+   control that still produces damage/destruction. QA #37 is done with a scoped
+   existing-artifact PASS. QA #32 remains mixed: its scoped ring/projectile pass does not
+   certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
+   coverage on clean `3fac873`; do not reopen resolved #23. Keep the exact #40 blocker
+   ahead of new implementation until exact-target capacity is available.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
    QA #32's scoped result support ring/projectile cleanup (14/14 and 45/45 disposed,
-   active=0, shared flags false), but full special-field/reset certification remains
-   blocked by the clean #38 gap and target drift. PNG visual review, audio and real-GPU
-   memory/performance remain unverified.
+   active=0, shared flags false). QA #50 now supplies current-blob functional #38 reset
+   coverage, including isolated matrices, caps/natural lifecycle, combined reset, real-slot
+   smoke and the slot-10 control caveat; it does not retroactively certify #32's historical
+   target or #40's exact blob. PNG visual review, audio and real-GPU memory/performance
+   remain unverified.
 3. **Complete remaining verification without duplicate implementation.** QA #18
    verified headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain
@@ -98,7 +106,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #50 capacity and an exact-blob #40 retest, with before/after counters and collision soaks.
+   after exact-#40 capacity is available, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -132,9 +140,10 @@ now the clean committed content, found:
   `artifacts/qa32-explosions-expiry.state.json` had effects/projectiles=0, active=0,
   ownedTotal=disposed=14, active geometries/materials=0, shared flags false and
   errors=[]; `artifacts/qa32-shots-lifecycle.state.json` had the same cleanup invariants
-  with ownedTotal=disposed=45. Full special-field/reset certification remains blocked
-  by the clean #38 gap and later target drift. PNG visual, normal-browser audio and
-  real-GPU performance remain unverified.
+  with ownedTotal=disposed=45. For that historical target, full special-field/reset
+  certification remains blocked by the clean #38 gap and later target drift; QA #50 later
+  passed only the current `da9ae41` blob. PNG visual, normal-browser audio and real-GPU
+  performance remain unverified.
 - QA #37's scoped existing-artifact review is done with **PASS** (feedback **#46**):
   `dev-resource-expiry` 26/26, `dev-resource-rocket-cluster` 37/37 and
   `dev-resource-shots-lifecycle` 10/10 disposed=ownedTotal, with effects/projectiles=0,
@@ -148,9 +157,9 @@ now the clean committed content, found:
   resolution explicitly records the later target drift and excludes WIP gravity/cryo/
   incendiary artifacts from clean certification. Innovator notes **#35/#42/#45** were
   updated with this result and feedback **#46** is acknowledged. QA #40 is a blocked
-  exact-target reissue (**#47**); **#43** passed on `da9ae41`, and **#50** is the current-
-  blob #38 functional retest. Note **#48** asks Developer to preserve that blob and
-  reissue #38 when exact content can be tested.
+  exact-target reissue (**#47**); **#43** passed on `da9ae41`, and **#50** is done with a
+  current-blob #38 functional PASS (feedback **#51**). Note **#48** asks Developer to
+  preserve that blob and reissue #38 when exact content can be tested.
 
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
@@ -168,9 +177,18 @@ safe helper cannot select an exact blob. Supplied reset sidecars are internally 
 (32/32 and 40/40 disposed, active=0, dynamicLightActive=0, shared flags false, errors=[]),
 but are not independent certification. Reissue when exact `2530f12` content can be tested;
 this remains separate from the completed #37 scoped review and #32 mixed verdict.
-QA #50 is open on the current `da9ae41` blob for a functional #38 reset retest without
-changing the shared index; it does not replace exact #40 certification.
-PNG visual review, audio and real-GPU performance remain unverified.
+QA #50 is done with a functional PASS on current `da9ae41` / blob
+`cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` (feedback **#51**): gate/regression and
+controlled isolated pause/clear/respawn/resume matrices passed for gravity (28/28),
+cryo (44/44), incendiary (48/48), shockwave (58/58), combined reset (34/34), cap reset
+(153/153) and natural lifecycle (40/40), with active/lights cleared and shared flags
+preserved. Real slots 6/8/9 passed; immediate slot-10 reset preserved only its pre-reset
+impact delta. A separate slot-10 control showed score growth before reset from an
+already-pending structural collapse, so that deployment fallout was excluded from
+reset-delta claims; the contaminated multi-slot no-damage interpretation was also
+excluded. No game bug was filed. This current-blob PASS does not replace exact #40
+certification, which remains blocked by blob drift (#47). PNG visual review, normal-
+browser audio and real-GPU performance remain unverified.
 
 Read-only static classification: `wreckFires` owns a separate dynamic-light lease,
 is capped at 10, and releases that lease on expiry or invalid debris. An intentional
@@ -245,9 +263,9 @@ idea for a later capacity window; do not implement the old posted body.
   `3fac873` adds explicit ownership/disposal helpers, explosion-ring and
   standard/rocket/cluster projectile cleanup, cluster material leases, intentional
   pause/respawn reset handling, and inspection counters. QA #32's scoped ring/projectile
-  checks passed; full special-field/reset certification remains blocked by the clean
-  #38 gap, target drift, the blocked #40 exact-target reissue and #50 current-blob
-  retest. Do not duplicate the implementation or reopen resolved #23.
+  checks passed; QA #50 later supplied a current-blob functional #38 reset PASS, while
+  historical exact #40 certification remains blocked by target drift. Do not duplicate
+  the implementation or reopen resolved #23.
 - **Delivered and QA-verified `b373458`:** the debris broadphase uses reusable
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the
@@ -257,34 +275,31 @@ idea for a later capacity window; do not implement the old posted body.
   damage-stage and reset checks passed. Electrical audio still needs a normal-
   browser check; do not duplicate the guard.
 - **Next queued allocation candidate — traffic/contact scratch reuse:** read-only
-  audit of clean `3fac873` found hot-path allocations in `steerTraffic`
-  (`c.target.clone()` and forward/right vectors), `trafficYield`
-  (per-other-car clone/subtract), and `vehicleContactNormal`/`vehicleSweptContact`
-  (axis arrays, candidate and velocity objects); contact resolution also creates a
-  contact point, and static constraints can create extents objects. These are static
-  findings, not measured FPS failures. A 2.5 s committed street baseline
-  (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had errors=[], zero
-  reported vehicle contact/swept/impulse counters and renderQuality 0.40. A new safe
-  forced-overlap probe (`artifacts/innovator-traffic-contact-forced.png/state.json`,
-  04:02 UTC) immediately returned contacts=1; its final sidecar had contacts=5,
-  swept=0, impulses=0, errors=[], health=100, score=0 and debris=0. This exercises
-  overlap resolution but not swept/impulse coverage and is not a performance verdict.
-  Preserve the delivered oriented SAT/swept collision math. When capacity follows
-  #50 and an exact-blob #40 retest, use module-scoped scratch vectors or bounded records,
-  avoid per-frame allocations, add bounded contact/static-constraint counters, and prove
-  forced-contact before/after soaks with finite transforms, gate and regression. Require
-  before/after evidence rather than a speculative rewrite; do not assign this while #50
-  current-blob verification and the #40 exact-blob reissue are pending.
-  Ready spec for the next capacity window: replace per-call vectors, axis arrays,
-  candidate/velocity objects and contact points with module-scoped scratch vectors or
-  bounded records; preserve the delivered oriented SAT/swept math and mass-weighted
-  impulses. Add fixed-capacity scratch/contact/static-constraint inspection counters,
-  with no per-frame allocations or unbounded arrays. Acceptance requires forced-overlap
-  and high-speed swept/impulse soaks with equivalent contact outcomes within tolerance,
-  finite transforms, bounded counters, zero browser errors, gate/regression and
-  pause/respawn cleanup evidence. Use safe street observations for forced overlap and a
-  high-speed approach; do not post or assign this spec until #50 completes and the #40
-  exact-blob path is resolved.
+  audit of the current `da9ae41` code (and earlier clean `3fac873`) found hot-path
+  allocations in `steerTraffic` (`c.target.clone()` and forward/right vectors),
+  `trafficYield` (per-other-car clone/subtract), and `vehicleContactNormal`/
+  `vehicleSweptContact` (axis arrays, candidate and velocity objects); contact
+  resolution also creates a contact point, and static constraints can create extents
+  objects. These are static findings, not measured FPS failures. A 2.5 s committed
+  street baseline (`artifacts/innovator-traffic-contact-baseline.png/state.json`) had
+  errors=[], zero reported vehicle contact/swept/impulse counters and renderQuality
+  0.40. The earlier forced-overlap probe (`artifacts/innovator-traffic-contact-forced.png/state.json`)
+  exercised overlap resolution but not swept/impulse coverage. Fresh safe probes on
+  unchanged `da9ae41` (`artifacts/innovator-traffic-overlap-current.png/state.json` and
+  `artifacts/innovator-traffic-swept-current.png/state.json`, with repeated swept runs)
+  confirmed forced overlap contacts=1/impulses=0 and high-speed swept contacts=1/
+  impulses=1, finite transforms and errors=[]. These validate probe coverage, not an
+  allocation or performance improvement; an explosion ASCII capture had contacts=0,
+  so scenario alone must not be treated as contact coverage.
+  Preserve the delivered oriented SAT/swept collision math and mass-weighted impulses.
+  When exact-#40 capacity becomes available, use module-scoped scratch vectors or
+  fixed-capacity records only for temporary calculations; persistent route targets and
+  `contactPreviousPos` must remain stable, and nested calls must not clobber scratch data.
+  Avoid per-frame allocations, add bounded scratch/contact/static-constraint inspection
+  counters, and require before/after forced-overlap and high-speed swept/impulse soaks
+  with equivalent outcomes within tolerance, finite transforms, zero browser errors,
+  gate/regression and pause/respawn cleanup evidence. Keep this spec queued while the
+  exact-#40 blocker remains unresolved; #50's current-blob PASS does not change that hold.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive

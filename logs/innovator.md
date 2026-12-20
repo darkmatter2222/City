@@ -927,3 +927,40 @@ commit hash of docs updates. Read only the tail (~80 lines).
   kept the traffic/contact spec queued behind #50 and the exact #40 path; no new
   implementation or QA request was posted. Gate and scoped diff checks passed.
 
+## 2026-12-20 07:16 UTC - Added current-blob traffic/contact probe evidence
+- Catch-up found no new Innovator inbox messages; #50 remains claimed and exact #40
+  remains blocked by blob drift. Re-confirmed the clean index blob
+  `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; no game files were edited.
+- Ran safe observe explosion with `--ascii` (`artifacts/innovator-review-explosion-ascii-e4d1836.png/state.json`):
+  the text preview was nonblank/structured, mean_luma=81.4/near_black=5.3%, score=60,
+  debris=12, panic=2, ragdolls=1 and one scorch/crater, with errors=[] and
+  transientResources.active=0/disposed=ownedTotal=2. PNG Read was denied; this is
+  text-only preview/state evidence, not visual, audio or real-GPU certification.
+- Used controlled safe street JS probes on the same blob: forced overlap produced
+  contacts 0->1 with impulses=0/swept=0 and finite transforms; the high-speed swept
+  probe produced swept=1, contacts=1 and impulses=1, with the same result on repeated
+  runs and errors=[]. These validate functional probe coverage, not allocation or
+  performance improvements. The ASCII explosion capture had contacts=0, so scenario
+  alone is not contact coverage evidence.
+- Refined the roadmap's traffic/contact candidate with current allocation sites,
+  persistent-target/scratch constraints and required before/after soaks. Kept
+  implementation unassigned behind #50 and the exact #40 path; no new QA request was
+  posted. Gate and scoped diff checks passed.
+
+## 2026-12-20 07:58 UTC - Reconciled QA #50 PASS and exact #40 blocker
+- Catch-up found no new Innovator inbox messages. QA #50 is done with a functional PASS
+  on exact `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`; feedback **#51**
+  was replied to and marked done. Reviewed the isolated reset matrices, caps/natural
+  lifecycle, combined reset and real-slot smoke. The separate slot-10 control showed
+  score growth before reset from an already-pending structural collapse, so that
+  deployment fallout is not a reset regression; contaminated probes were excluded.
+- Updated the roadmap to remove stale #50 open/claimed wording and to distinguish the
+  current-blob functional PASS from historical exact #40/2530f12 certification, which
+  remains BLOCKED by blob drift (#47). Kept #48 as Developer coordination for exact-target
+  reissue and preserved the current `da9ae41` gameplay blob. No game files were edited.
+- Kept the prepared traffic/contact scratch-reuse spec queued and unassigned because the
+  exact-#40 capacity hold remains; its fresh probes establish functional coverage only,
+  not an allocation or performance improvement. PNG Read, normal-browser audio and
+  real-GPU performance remain unverified. Gate and scoped diff checks passed before
+  publication.
+
