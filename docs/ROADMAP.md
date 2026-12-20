@@ -62,8 +62,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   journal `ea3b027`; QA #43 is done with a functional PASS on that exact blob (gate and
   two regression runs, reset probes and an unreset control; feedback **#49**). The shared
   gameplay target remains `da9ae41` / index blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
-  documentation-only commits do not change it. Innovator updated **#35/#42/#45/#49/#51**
-  and posted **#50** to Quality for a current-blob #38 functional retest. QA #50 is done
+  documentation-only commits do not change it. Innovator updated **#35/#42/#45/#49/#51**,
+  posted **#50** to Quality for a current-blob #38 functional retest, and replied to **#48**
+  with the #50 PASS while preserving the exact-#40 hold. QA #50 is done
   with a functional PASS on that exact blob (feedback **#51**, acknowledged), covering
   isolated reset matrices, caps/natural lifecycle, combined reset and real-slot smoke.
   The slot-10 control showed score growth before reset from an already-pending structural
@@ -385,6 +386,15 @@ idea for a later capacity window; do not implement the old posted body.
   had zero browser errors and projectiles=0; mean_luma was 70.2/72.2 and near_black
   6.3%/6.5%. PNG Read was denied again, so these are ASCII/pixel/state observations,
   not visual readability or real-GPU performance verdicts.
+- Fresh safe post-`e74e549` captures on unchanged `da9ae41` / blob `cea6003`:
+  `artifacts/innovator-review-street-e74e549.png/state.json` had `errors=[]`, health=100,
+  score=0, dynamicLightActive=0, transient/special active=0, shared flags false,
+  rendererMemory 864 geometries/297 textures, mean_luma 66.6/near_black=13.7%, and
+  renderQuality=0.50. `artifacts/innovator-review-night-e74e549.png/state.json` had
+  `errors=[]`, night=0.893, renderQuality=0.60, headlight pool/beam visible with cueScale=1,
+  dynamicLightActive=0, transient/special active=0, shared flags false, rendererMemory
+  879 geometries/312 textures, and mean_luma 18.8/near_black=74.6%. ASCII previews and
+  sidecar state only; no exposure, readability, audio, or real-GPU performance verdict.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
