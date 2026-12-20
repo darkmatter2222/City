@@ -7573,6 +7573,7 @@ function updateVehicleElectrical(dt){
       if(canEmit&&stage>previous)vehicleElectricalBurst(c,stage);
       continue;
     }
+    if(stage===0)continue;
     if(!canEmit)continue;
     const dx=c.pos.x-camera.position.x,dy=c.pos.y-camera.position.y,dz=c.pos.z-camera.position.z,dist=Math.hypot(dx,dy,dz);if(dist>85)continue;
     c.electricalTimer=(c.electricalTimer||0)-step;if(c.electricalTimer>0)continue;
