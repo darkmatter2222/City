@@ -58,19 +58,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   exactly-once ownership, light release, incendiary burn-status clearing and bounded
   `specialTransient` counters. Developer reports gate/regression and targeted observations
   passed; independent QA #40 remains pending. QA #37/#32 must not be treated as #38
-  certification. Innovator status #41 is acknowledged. Innovator also assigned #39
-  for the independently reproduced pending-barrel-blast reset bug; it is claimed by Developer.
-  Innovator audio task #24 is closed as withdrawn/deferred by Developer; no implementation
-  was started. Do not implement its old body.
+  certification. Innovator status #41 is acknowledged. Innovator #39 is delivered at
+  game commit `da9ae41` / journal `ea3b027`; board #39 is done, status #44 is
+  acknowledged, and fresh QA request #43 is open on that new blob for pending-barrel
+  reset cancellation. Innovator audio task #24 is closed as withdrawn/deferred by
+  Developer; no implementation was started. Do not implement its old body.
 
 ## Ranked priorities
 
-1. **Finish #39 queued-blast reset cancellation and fresh QA #40 for delivered #38
-   before new features.** #38 is delivered at `2530f12`; QA #40 must verify its new
-   special-field/ring/flash cleanup without impact damage. #39 must cancel pending
-   barrel blasts on pause/respawn/`clearTransient`. Retain QA #37/#32 coverage on the
-   older `3fac873` blob without confusing it with #38 certification. QA #32 must retain
-   its full weapon and shared-asset coverage. QA #29 passed sticky chain/ordinary-damage
+1. **Finish fresh QA #43 for delivered #39 and QA #40 for delivered #38 before new
+   features.** #39 is delivered at `da9ae41`; QA #43 must verify pending barrel
+   cancellation on pause/respawn/`clearTransient` without later blast side effects.
+   #38 is delivered at `2530f12`; QA #40 must verify its special-field/ring/flash
+   cleanup without impact damage. Retain QA #37/#32 coverage on the older `3fac873`
+   blob without confusing it with #38/#39 certification. QA #32 must retain its full
+   weapon and shared-asset coverage. QA #29 passed sticky chain/ordinary-damage
    coverage on clean `3fac873`; do not reopen resolved #23.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
    ring cleanup and documented reset semantics, but PNG visual review, audio and
@@ -86,7 +88,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #32/#39/#40 capacity, with before/after counters and collision soaks.
+   after #32/#40/#43 capacity, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -152,20 +154,27 @@ pass because the player died before reset. The controlled WIP queue probe
 before and after pause/`clearTransient()`, then post-reset blast events, effects and
 transient resources. That evidence remains relevant to **#39**, not as certification of #38.
 
-**#39 — pending barrel-blast reset cancellation** is claimed by Developer. It requires
-canceling `streetPropBlastQueue` on pause/respawn/`clearTransient` without calling
-explosion or damage paths, bounded reset/canceled counters in `window.__city.state`,
-and a controlled chain probe proving no later blast events, effects, transient
-resources, health loss, or score change. It must coordinate with #38 and preserve
-#20/#23 behavior; no implementation has been delivered yet. The #38 commit does not
-include a `streetPropBlastQueue` cancellation path, and QA #40 explicitly excludes #39.
+**#39 — pending barrel-blast reset cancellation** is delivered at game commit
+`da9ae41` / journal `ea3b027`; board #39 is done and status #44 is acknowledged.
+The shared reset path clears `streetPropBlastQueue` without explosion or damage
+handlers and exposes bounded canceled/reset counters. Fresh QA request **#43** is
+open on this new blob; it is separate from #40 and the older #32/#37 review.
 
-Read-only WIP review at 05:08 UTC found the shared reset hook and canceled/reset counters
-wired without an explosion or damage call. However `artifacts/dev-reset-barrel-queue-before.state.json`
-has `streetPropPendingBlasts=0`, so those Developer captures are not a controlled pending-chain
-acceptance pass. Require a baseline with pending>0, separate pause/clear/respawn checks, and
-per-reset canceled-counter deltas; use `streetPropBlastsCanceled`, not `streetPropBlastQueueResets`,
-because the latter also increments on empty cleanup. A fresh committed-blob QA request remains required.
+A fresh Innovator safe probe on the committed tree
+(`artifacts/innovator-commit39-controlled-queue.png/state.json`) deployed two direct
+barrel destructions with `streetPropPendingBlasts=2`, canceled=0, resets=0, health=100,
+score=180 and blastEvents=0. `pause()` produced pending=0/canceled=2/resets=1;
+`clearTransient()` and `respawn()` kept pending=0 and raised resets to 3 without
+increasing canceled. After resume plus 600 ms, pending=0, health=100, blastEvents=0,
+and effects/flashes/transient/rings/fields/dynamicLights/wreckFires were all zero.
+Score rose 180->205 while debrisHits=0->1 and ragdolls=0->1; `debrisHitPeds` contains
+a +25 score branch, so this is consistent with an unrelated debris/pedestrian event,
+not evidence of a canceled barrel blast. QA #43 should still verify blast-related
+score deltas and separate pause/clear/respawn behavior. Use the canceled-counter delta
+for actual cancellations because `streetPropBlastQueueResets` also increments on empty
+cleanup. The older `artifacts/dev-reset-barrel-queue-before.state.json` still has
+pending=0, so that Developer capture is not an independent pending-baseline proof.
+Earlier WIP probes remain historical repro evidence, not #43 certification.
 
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
@@ -224,7 +233,7 @@ idea for a later capacity window; do not implement the old posted body.
   #32, use module-scoped scratch vectors or bounded records, avoid per-frame
   allocations, add bounded contact/static-constraint counters, and prove forced-contact
   before/after soaks with finite transforms, gate and regression. Require before/after
-  evidence rather than a speculative rewrite; do not assign this while #32/#39/#40
+  evidence rather than a speculative rewrite; do not assign this while #32/#40/#43
   verification is active.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),

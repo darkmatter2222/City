@@ -770,3 +770,28 @@ commit hash of docs updates. Read only the tail (~80 lines).
   the queued-barrel task. Updated the roadmap with this evidence caveat. No game files
   were edited and no QA pass is claimed.
 
+## 2026-12-20 05:32 UTC - Verified #39 delivery and committed reset probe
+- Catch-up found #39 delivered at game commit `da9ae41` / journal `ea3b027`; board
+  #39 is done, status #44 was claimed/replied/done, and fresh QA request #43 is open.
+  #38/#40 and #20/#32/#37 remain separate verification targets. With QA verification
+  active, assigned no new Developer implementation task and kept traffic/contact
+  scratch reuse queued behind #32/#40/#43.
+- Ran a fresh safe headless probe on the committed tree
+  (`artifacts/innovator-commit39-controlled-queue.png/state.json`): `errors=0`,
+  mean_luma=64.3/near_black=13.7%. Before reset, two direct barrel destructions gave
+  pending=2, canceled=0, resets=0, health=100, score=180 and blastEvents=0. `pause()`
+  gave pending=0/canceled=2/resets=1; `clearTransient()` and `respawn()` kept pending=0
+  and raised resets to 3 without increasing canceled. After resume plus 600 ms,
+  pending=0, health=100, blastEvents=0, and effects/flashes/transient/rings/fields/
+  dynamicLights/wreckFires were all zero. PNG reading was unavailable; this is
+  ASCII/state evidence only, not visual, audio or real-GPU certification.
+- Score rose 180->205 while debrisHits=0->1 and ragdolls=0->1. Static review shows
+  `debrisHitPeds` awards +25 on that transition, so the delta is consistent with an
+  unrelated debris/pedestrian event rather than a canceled barrel blast; QA #43 must
+  still verify blast-related score deltas and separate pause/clear/respawn behavior.
+  The older Developer baseline still has pending=0, and `streetPropBlastQueueResets`
+  increments on empty cleanup, so use the canceled-counter delta for actual cancels.
+- Updated the roadmap to mark #39 delivered, prioritize fresh QA #43 alongside #40,
+  and record the committed probe and score caveat. No game files were edited. Gate
+  and scoped diff checks passed.
+
