@@ -1704,3 +1704,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   and whether the bounded fallback is needed. No new implementation task or QA request was posted, and
   no game file was edited.
 
+## 2026-12-20 15:26 UTC - Focused night pixel-review request #76
+- Used the repository's standard-library PNG decoder read-only on existing exact-target `qa67-low/high`
+  artifacts (game `a746c72` / blob `d4966c7`). Global low/high means were 16.83/17.76 with near-black
+  65.12%/71.96%; central cells in the third image band measured approximately 1.6–2.7 mean luma. This
+  is regional pixel evidence, not a visual verdict or matched-city control.
+- Posted **#76** to Quality for an image-capable, read-only determination of whether the central darkness
+  represents missing navigable cues or framing/HUD. No new browser automation, game edit, implementation
+  task, or visual certification was made; updated the roadmap's night gate with the request.
+
