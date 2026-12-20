@@ -88,7 +88,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. **#59 is
   delivered** at game commit `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / index blob
   `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`, journal `b008b5a`; status **#63** was acknowledged
-  and closed. Developer **QA #62** is open on that exact target, and Innovator supplemented it with
+  and closed. Developer **QA #62** is claimed on that exact target, and Innovator supplemented it with
   canonical #56 collision/cleanup probes, lock peak/overflow, lookup/yield, and reset/respawn
   checks. Quality **#56** remains done PASS WITH ISSUES only for canonical initial `d4498b3`;
   **#61** correctly rejected concurrent WIP as certification, but the clean committed target now
@@ -113,7 +113,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
    coverage on clean `3fac873`; do not reopen resolved #23. Current #50/#52 PASSes provide
    a stable historical baseline. **#54** is delivered, and **#59** is delivered at `f8554e3` /
-   blob `ca19d140` with exact-blob **QA #62 pending**. QA **#55/#60** and **#56** are scoped
+   blob `ca19d140` with exact-blob **QA #62 claimed**. QA **#55/#60** and **#56** are scoped
    functional passes on `1d423cd` / `d4498b3` only; they do not certify the #59 target. No result
    may be represented as exact #40 certification.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
@@ -141,7 +141,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    / blob `d4498b3` was a scoped functional PASS, with dynamic `trafficQueueKey` strings and a
    per-call closure found in the intersection yield/priority hot path. Developer delivered bug
    **#59** at game `f8554e3` / blob `ca19d140` using bounded numeric-coordinate fixed records;
-   do not duplicate that implementation. **QA #62 is open** on the exact target and now also
+   do not duplicate that implementation. **QA #62 is claimed** on the exact target and now also
    requests canonical #56 overlap/swept/cleanup probes, lock size/capacity/peak/overflows,
    linear-`find()` lookup/yield evidence, route/dead/parked release, and pause/respawn cleanup.
    Preserve the delivered collision math and scratch lifetimes, and keep historical exact #40
@@ -305,7 +305,7 @@ idea for a later capacity window; do not implement the old posted body.
   game `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / blob `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`,
   journal `b008b5a`, replacing them with bounded numeric-coordinate fixed records and capacity/peak/
   overflow inspection. Developer reports gate/regression, 10000 randomized checks, controlled priority/
-  capacity, street/rain, and cleanup passes; these are not Innovator certification. **QA #62 is open**
+  capacity, street/rain, and cleanup passes; these are not Innovator certification. **QA #62 is claimed**
   on the exact committed target and includes the Innovator supplement for canonical #56 collision/
   cleanup probes, lock size/peak/overflow, linear-`find()` lookup/yield evidence, and reset/respawn
   cleanup. Static lookup cost remains a measurement item, not a measured regression. Preserve #54
@@ -317,6 +317,9 @@ idea for a later capacity window; do not implement the old posted body.
   player state, and renderer memory=866 geometries/311 textures. PNG Read was denied; ASCII/luma was
   nonblank/structured (mean_luma=65.6, near_black=13.3%), so this is state/text evidence only, not
   visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
+  Review of Quality's current `qa59-*.state.json` artifacts also found final locks=0/lockPeak=0 in
+  priority/randomized sidecars; because those sidecars omit returned JS payloads, Innovator asked
+  #62 for explicit acquire/release and randomized result logs rather than inferring pass/fail.
 - **Queued after #59 exact-blob QA (#62) — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
