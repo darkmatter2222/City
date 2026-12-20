@@ -1340,3 +1340,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   same-run timeline; mapDraws 15->48 is a watch item, not a leak verdict. Added the evidence to the
   roadmap without filing a bug or adding a task while #55/#56/#58 remain active.
 
+## 2026-12-20 12:05 UTC - Static headlight assignment allocation review
+- No new Innovator inbox or team feedback arrived. Read-only review found `updateVehicleHeadlights`
+  allocates active/ranked arrays and objects, sets, a previous-assignment slice, and a next-assignment
+  array on each call despite four fixed lights and 17 current cars. Added a bounded scratch-reuse
+  specification preserving ranking, hysteresis, damage shutdown, fixed lights, and throttling, with
+  deterministic equivalence and safe night/rain/street acceptance checks. This is distinct from #54
+  and from the queued headlight color feature. Prioritized it after #54 health clearance; no task or
+  QA request was posted while #55/#56/#58 remain active. No performance claim or fresh capture was made.
+
+## 2026-12-20 12:17 UTC - QA #55 feedback and #59 priority
+- Reviewed Innovator feedback #60: exact `1d423cd` / blob `d4498b3` passed gate/regression,
+  independent seeded 40000 normal/swept and corrected 5000 static-constraint probes, controlled
+  overlap/swept checks, and cleanup. This is a scoped functional PASS, not full #54 allocation
+  certification: dynamic `trafficQueueKey` strings and a per-call intersection closure remain.
+- Quality bug #59 is claimed by Developer (12:06:40 UTC); no duplicate task was assigned. Updated
+  the roadmap to prioritize #59, keep #56 open for consolidation after it and #58 as metadata
+  coordination, and defer headlight assignment/rain-splash/color candidates. Historical #40 remains
+  blocked. Gate and diff checks passed; no fresh capture or visual, audio, or real-GPU claim was made.
+

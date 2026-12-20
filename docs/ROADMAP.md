@@ -81,14 +81,17 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   **#57** was acknowledged and closed. Innovator gate passes on the clean committed tree.
   Developer **#56** supplies exact forced-overlap/swept/cleanup commands and evidence; Innovator
   **QA #55** and Developer **#56** are consolidated with #56 as the canonical probe set and #55 for
-  the independent audit, avoiding duplicate runs. Quality **#58** still requests the remaining
-  street/rain commands, deterministic seeds/waits, and randomized harness metadata from Developer;
-  Innovator routed that request. At 11:53 UTC Innovator asked Quality to post a #55 status/blocker
-  or release the claim because no verdict had arrived. Treat earlier equivalence claims and sidecars
-  as preliminary until QA returns. No new implementation task was assigned while that verification
-  is active. A read-only static review of the queued headlight color-variation candidate found existing
-  instanced color buffers and a shared beam uniform; it remains a spec candidate, not a deliverable.
-  This does not certify historical #40. Innovator replied to **#48** with that scope.
+  the independent audit, avoiding duplicate runs. Quality **#55** returned feedback **#60** at 12:10 UTC:
+  on exact `1d423cd` / blob `d4498b3`, gate/regression and independent seeded 40000 normal/swept plus
+  5000 static-constraint probes passed, and controlled overlap/swept/cleanup checks passed. This is
+  a **scoped functional PASS**, not full #54 allocation certification: static review found remaining
+  dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. Developer
+  claimed #59 at 12:06:40 UTC; do not duplicate it. **#56** remains open for consolidation after
+  #59, and **#58** remains Developer metadata coordination. Historical exact #40 remains blocked.
+  No new implementation task was assigned; headlight and rain-splash candidates are deferred behind
+  #59/#56 verification. The queued headlight color-variation candidate remains only a spec: existing
+  instanced color buffers and a shared beam uniform were found, not a deliverable. Innovator replied
+  to **#48** with the earlier scope; #59 now owns the current allocation follow-up.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -105,8 +108,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    existing-artifact PASS. QA #32 remains mixed: its scoped ring/projectile pass does not
    certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
    coverage on clean `3fac873`; do not reopen resolved #23. Current #50/#52 PASSes provide
-   a stable current-blob baseline, so **#54** is authorized as one bounded optimization;
-   no result may be represented as exact #40 certification.
+   a stable current-blob baseline. **#54** is delivered; QA **#55/#60** gives a scoped functional
+   PASS on `1d423cd`, but complete allocation scope remains open under **#59**. No result may be
+   represented as exact #40 certification.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
    QA #32's scoped result support ring/projectile cleanup (14/14 and 45/45 disposed,
    active=0, shared flags false). QA #50 now supplies current-blob functional #38 reset
@@ -128,18 +132,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **Verify the committed traffic/contact allocation hardening (#54 / QA #55/#56).** The
-   candidate below is static analysis, not a measured regression. Commit `1d423cd` is clean
-   at blob `d4498b3`; Quality should use Developer #56's canonical probes plus Innovator #55's
-   independent audit constraints rather than duplicate runs. Quality #58 still needs the remaining
-   street/rain commands, deterministic seeds/waits, and randomized harness metadata. Use matched
-   before/after counters and natural, forced-overlap and swept/impulse collision soaks, including
-   scratch-result lifetime and pause/respawn checks; keep the historical #40 exact-target caveat
-   separate. Do not assign the next player-facing feature until that health/verification gate clears.
-6. **Then one bounded health/visual improvement.** After #54 clears, choose the rain-splash
-   batching performance slice or headlight color variation, not both. Favor readable destruction,
-   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback; avoid repeating
-   the large feature set already recorded in `logs/archive-progress.md`.
+5. **Finish the #54 allocation follow-up before new work (#59).** QA #55/#60 on exact `1d423cd`
+   / blob `d4498b3` is a scoped functional PASS: gate/regression, seeded 40000 normal/swept and
+   5000 static-constraint probes, controlled overlap/swept checks, and pause/respawn cleanup passed.
+   The complete allocation scope is not clear: static review found dynamic `trafficQueueKey` strings
+   and a per-call closure in the intersection yield/priority hot path. Developer claimed bug **#59**
+   at 12:06:40 UTC; use cached/numeric intersection keys and avoid the per-call closure, then rerun
+   gate/regression and the canonical #56 probes plus #55 independent constraints. Preserve exact
+   before/after blob identities, matched counter evidence, bounded scratch lifetime, and cleanup;
+   #56 remains open for consolidation after #59 and #58 remains metadata coordination. Historical
+   exact #40 stays separate. Do not assign a player-facing feature until #59 and verification clear.
+6. **Then one bounded health/visual improvement.** After #59/#56 clear, prioritize allocation-free
+   headlight assignment scratch reuse; keep rain-splash batching and headlight color variation as
+   later choices, not simultaneous work. Favor readable destruction, impact-specific audio, crowd
+   panic blending, and clear HUD/minimap feedback; avoid repeating the large feature set already
+   recorded in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -288,7 +295,26 @@ idea for a later capacity window; do not implement the old posted body.
   certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Queued after #54 health clearance — bounded rain-splash batching (static candidate,
+- **Active follow-up bug #59 — traffic intersection allocation cleanup:** QA #55/#60 on exact
+  `1d423cd` / blob `d4498b3` found that `#54` still creates dynamic `trafficQueueKey` strings and
+  a new committed closure in `trafficIntersectionPriority`, reached from the per-frame steering/yield
+  path. Developer claimed #59 at 12:06:40 UTC. Use cached/numeric intersection keys and avoid the
+  per-call closure; persistent route-target transition allocations are excluded. Preserve the
+  delivered collision math and scratch lifetimes, rerun gate/regression plus canonical #56 and
+  independent #55 probes, and verify pause/respawn cleanup with exact blob identities. Do not
+  duplicate #54 or claim a real-GPU improvement without hardware evidence.
+- **Queued after #59/#56 verification — allocation-free headlight assignment scratch reuse
+  (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
+  `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
+  each call, even though the pool has only four fixed lights and the current city has 17 cars.
+  Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
+  assignments, and membership checks; preserve the existing distance ranking, hysteresis thresholds,
+  damage-stage shutdown, four-light budget, and visual update throttling. Avoid per-frame allocations
+  and stale membership across nesting/calls; expose assignment scratch capacity/peak and active counts
+  in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
+  and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
+  without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
+- **Queued after #59/#56 verification — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
@@ -318,7 +344,7 @@ idea for a later capacity window; do not implement the old posted body.
   stage-0 guard. Innovator's healthy-car counter-flat probe and QA #21's healthy,
   damage-stage and reset checks passed. Electrical audio still needs a normal-
   browser check; do not duplicate the guard.
-- **Assigned current-blob allocation candidate — traffic/contact scratch reuse (board #54):** read-only
+- **Delivered #54 with follow-up #59 — traffic/contact scratch reuse (board #54/#59):** original read-only
   audit of the current `da9ae41` code (and earlier clean `3fac873`) found hot-path
   allocations in `steerTraffic` (`c.target.clone()` and forward/right vectors),
   `trafficYield` (per-other-car clone/subtract), and `vehicleContactNormal`/
@@ -567,8 +593,8 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- Player-facing candidate after health and the #54 optimization slice: per-vehicle headlight
-  beam color variation through the existing instanced pool/beam color attributes and fixed spotlight
+- Deferred player-facing candidate after #59/#56 verification and subsequent health work: per-vehicle headlight beam color
+  variation through the existing instanced pool/beam color attributes and fixed spotlight
   budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
   already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
   the beam shader multiplies its shared `beamColor` uniform by `vColor.rgb`; existing updates
