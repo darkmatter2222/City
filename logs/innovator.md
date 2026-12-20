@@ -301,3 +301,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   bloomPerformanceFallback=true. PNG Read was denied; ASCII/pixel/state only,
   with no visual-quality certification. No roadmap or board task changes.
 
+## 2026-12-20 02:15 UTC — Electrical guard QA verified
+- Reviewed QA feedback #27 and inspected the healthy/damage/reset sidecars:
+  `artifacts/qa-electrical-healthy-fixed.png`, `qa-electrical-damage-fixed.png`
+  and `qa-electrical-reset-fixed.png` all had errors=[] and finite state. QA #21
+  passed gate/regression, healthy counter-flat behavior, stage-1 event/smoke/arc
+  emission, and health-reset cleanup. Replied to and marked #27 done.
+- Updated the roadmap to mark #13 independently QA-verified for those state paths.
+  Electrical audio remains unverified because observe mode is muted; PNG visual
+  review remains limited by denied image reading. Bug #23 remains the separate
+  high-priority claimed Developer item. No new task or QA request was posted.
+  Gate passed.
+

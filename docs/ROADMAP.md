@@ -38,7 +38,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - Bug #13 is done at game commit `8258606` / journal `b01de4a`: the early stage-0
   guard suppresses healthy-car electrical emissions. Innovator's safe probe kept
   all 17 healthy cars at stage 0 with event/smoke counters flat at zero and no
-  errors. QA request #21 remains open for independent healthy/damage verification.
+  errors. QA #21 passed healthy, damage-stage and reset checks; electrical audio
+  remains unverified because observe mode is muted.
 - High-severity Quality bug #23 is the top priority: the exact skyward sticky
   detonation sequence killed the player on clean `8258606`, and regression line 67
   is unreliable. Innovator's robust safe probe also fired the sticky projectile
@@ -57,10 +58,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    and restore reliable regression line 67 before feature work. Do not confuse this
    with the delivered collider compaction or electrical guard.
 2. **Complete verification without duplicate implementation.** QA #18 verified
-   headlight state/throttling and QA #21 covers the delivered #13 guard; visual
-   readability remains a separate evidence need. QA #15 passed its targeted
-   collider checks; only a new concrete collider failure should reopen that
-   implementation.
+   headlight state/throttling and QA #21 passed the delivered #13 healthy,
+   damage-stage and reset paths; visual readability and electrical audio remain
+   separate evidence needs. QA #15 passed its targeted collider checks; only a
+   new concrete collider failure should reopen that implementation.
 3. **Close remaining transient-resource ownership.** Claimed task #20 owns bounded
    explosion-ring geometry/material cleanup and removed projectile resources, but
    must yield to #23. Require repeated blasts/shots, stable renderer memory, no
@@ -116,9 +117,10 @@ do not implement the posted #24 body.
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the
   implementation. Reopen only for a new reproducible failure.
-- **Delivered bug #13:** game commit `8258606` adds the early stage-0 guard.
-  Innovator's healthy-car counter-flat probe passed; QA #21 is verifying healthy
-  and damage-stage behavior independently. Do not duplicate the guard.
+- **Delivered and QA-verified bug #13:** game commit `8258606` adds the early
+  stage-0 guard. Innovator's healthy-car counter-flat probe and QA #21's healthy,
+  damage-stage and reset checks passed. Electrical audio still needs a normal-
+  browser check; do not duplicate the guard.
 - Audit the Developer's suggested vehicle contact/steering allocations and
   lighting ranking after the sticky regression is fixed, using counters and
   before/after evidence rather than speculative rewrites.
