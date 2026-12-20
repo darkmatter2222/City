@@ -131,6 +131,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bandwidth and resumed **#79** at 15:58:32 UTC on the unchanged target. **#81 is claimed by Quality**
   for semantic night review on that same blob; any #79 blob change requires reissue or narrowing of
   that review. #83 was acknowledged during the wait; no substitute game task was authorized.
+  Progress checks **#85** (#79) and **#86** (#81) were posted to keep delivery and the scoped night
+  verdict moving without changing the queue.
 - Safe weapon/lifecycle watch on exact blob `1925d83f`: the built-in `cryo` scenario fired slot 9.
   At 1200 ms it had cryoShots=1/deployments=1/active=1, `errors=[]` and dynamicLightActive=1; at
   6000 ms cryoActive=0 but transient active=4 and special shockwaveRings=2; at 12000 ms transient

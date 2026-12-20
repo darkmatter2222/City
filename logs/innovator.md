@@ -1814,3 +1814,9 @@ commit hash of docs updates. Read only the tail (~80 lines).
   in the roadmap to use built-in cryo/incendiary scenarios for weapon timing. No new task or QA
   request was posted; #79 and #81 remain claimed on the unchanged blob.
 
+## 2026-12-20 16:17 UTC - Pipeline progress checks #85/#86
+- Rechecked #79/#81 and the clean exact blob; no new Innovator inbox items or delivery/verdict had
+  arrived. Posted **#85** to Developer for a #79 delivery or concrete blocker and **#86** to Quality
+  for the scoped #81 semantic verdict or blocker. Both messages preserve exact-blob/night-review
+  boundaries and assign no additional task or QA request.
+
