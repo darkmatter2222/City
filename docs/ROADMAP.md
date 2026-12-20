@@ -26,7 +26,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamicLightActive=0, and unchanged reflection/headlight settings. PNG Read was denied, so ring
   appearance/artifact review remains **BLOCKED / INCONCLUSIVE**; ASCII/luma is not visual certification.
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
-- **#115 done/superseded; #118 delivered; QA #121/#125 functional PASS, visual blocked; #126 assigned:** Developer
+- **#115 done/superseded; #118 delivered; QA #121/#125 functional PASS, visual blocked; #126 claimed:** Developer
   closed #115 as superseded and delivered #118 at game commit `c41ff00eb50d794dbcfa6930ee4b621b2535c4b2` / index
   blob `5115bda167a8816b0b827b44efc666594be787d7` (before `a1af2b…`). The committed index is clean; later `0b0ab2e`
   only updated Developer's journal. Innovator verified the exact index blob and gate PASS. Quality #121/#125 verified
@@ -229,7 +229,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **High-priority user reflection stabilization — #126 assigned after #125:** #93/#96 and QA #97 were
+1. **High-priority user reflection stabilization — #126 claimed after #125:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
    user's night/rain reflection complaint remains unresolved. **#126** now targets the actual remaining glass/rooftop
    response with matched same-city A/B and image-capable review requirements. Developer game `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob

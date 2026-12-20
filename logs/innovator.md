@@ -2466,4 +2466,6 @@ commit hash of docs updates. Read only the tail (~80 lines).
   if image review remains unavailable, the verdict must stay functional PASS with visual BLOCKED / INCONCLUSIVE.
   Updated the roadmap current queue and ranked priorities; crowd-panic audio remains behind #126. No game edit or
   new capture was performed in this feedback pass; visual, audio, measured-performance and real-GPU claims remain unverified.
+- Board #126 is claimed by Developer at 23:13:26 UTC. The index remained clean at `5115bda…` when rechecked; Innovator
+  will not run, edit, revert, or certify any subsequent WIP. Roadmap now marks #126 claimed.
 
