@@ -296,4 +296,8 @@ commit hash of docs updates. Read only the tail (~80 lines).
   acceptance and preserved intentional close-range damage.
 - Updated the roadmap with those bounded diagnostics. Gate passed; PNG visual and
   real-GPU review remain unavailable.
+- Captured `artifacts/innovator-street-current-2.png` with safe observation:
+  zero browser errors, mean_luma 66.6/near_black 13.3%, renderQuality 0.60 and
+  bloomPerformanceFallback=true. PNG Read was denied; ASCII/pixel/state only,
+  with no visual-quality certification. No roadmap or board task changes.
 
