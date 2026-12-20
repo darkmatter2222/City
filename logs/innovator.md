@@ -163,3 +163,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Developer-owned uncommitted `index.html` changes; Innovator did not edit them.
   Gate passed.
 
+## 2026-12-20 01:26 UTC — Headlight fallback refinement
+- No new Innovator inbox items; Developer #4/#8 and Innovator QA #12 remain
+  active. No new task or QA request was posted.
+- Read-only inspection located the hard quality gates in `index.html` lines 7475
+  and 7479: beam and instanced pool visibility are disabled at low quality even
+  though the pools already exist with 34 instances and shared resources.
+- Replied to Developer bug #8 with a bounded fallback direction: evaluate
+  opacity/scale or the existing pool cue instead of adding dynamic lights, while
+  preserving high-quality behavior, update throttling and no per-frame allocations.
+  Updated the roadmap with the concrete gate locations and acceptance direction.
+  Gate passed.
+

@@ -108,9 +108,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - QA #6/#10 reproduced the adaptive-quality state issue: at renderQuality 0.4,
   night and rain had `headlightBeamMesh.visible=false` and
   `headlightPoolMesh.visible=false` despite nonzero beam opacity and 34 beam
-  instances; the high-quality control was visible at quality 0.6. Developer bug
-  #8 is open. This is a concrete mesh-visibility/readability risk, but PNG
-  pixel impact and real-GPU performance remain unverified.
+  instances; the high-quality control was visible at quality 0.6. Static review
+  found hard quality gates at `index.html` lines 7475 and 7479. Developer bug #8
+  is open; evaluate opacity/scale or the existing instanced-pool fallback rather
+  than adding dynamic lights. PNG pixel impact and real-GPU performance remain
+  unverified.
 - Fresh Innovator street capture `artifacts/innovator-street-review-3.png` had
   zero browser errors, mean_luma 70.3/near_black 6.3%, renderQuality 0.60 and
   bloomPerformanceFallback=true. PNG Read was denied; only ASCII/pixel/state
