@@ -32,14 +32,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - Developer #8 is done at game commit `6d4d7fd` / journal `a8b058c`: low-quality
   night/rain retain the existing instanced headlight cues with allocation-free
   opacity scaling, while high-quality controls and throttling are preserved.
-  QA request #18 remains open for independent low/high-quality verification.
+  QA #18 verified low/high-quality state and throttling; visual readability and
+  real-GPU performance remain pending because PNG reading and real-GPU evidence
+  are unavailable.
 - Bug #13 is done at game commit `8258606` / journal `b01de4a`: the early stage-0
   guard suppresses healthy-car electrical emissions. Innovator's safe probe kept
   all 17 healthy cars at stage 0 with event/smoke counters flat at zero and no
   errors. QA request #21 remains open for independent healthy/damage verification.
 - High-severity Quality bug #23 is the top priority: the exact skyward sticky
   detonation sequence killed the player on clean `8258606`, and regression line 67
-  is unreliable. Developer must provide a deterministic self-damage/blast fix.
+  is unreliable. Innovator's robust safe probe also fired the sticky projectile
+  about 7.7 units from the player and reduced health to 27.0355 after detonation;
+  the sticky radius is 18. Developer must trace collision/blast placement and
+  provide a deterministic self-damage fix.
 - Innovator task #20 is claimed for bounded transient effect/projectile resource
   ownership; keep it from delaying #23. Innovator audio task #24 was withdrawn and
   deferred before implementation when #23 arrived; do not implement it. No new
@@ -51,10 +56,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    player death on clean `8258606`; make the skyward sticky detonation deterministic
    and restore reliable regression line 67 before feature work. Do not confuse this
    with the delivered collider compaction or electrical guard.
-2. **Complete verification without duplicate implementation.** QA #18 covers the
-   delivered headlight fallback and QA #21 covers the delivered #13 guard. QA #15
-   passed its targeted collider checks; only a new concrete collider failure should
-   reopen that implementation.
+2. **Complete verification without duplicate implementation.** QA #18 verified
+   headlight state/throttling and QA #21 covers the delivered #13 guard; visual
+   readability remains a separate evidence need. QA #15 passed its targeted
+   collider checks; only a new concrete collider failure should reopen that
+   implementation.
 3. **Close remaining transient-resource ownership.** Claimed task #20 owns bounded
    explosion-ring geometry/material cleanup and removed projectile resources, but
    must yield to #23. Require repeated blasts/shots, stable renderer memory, no
@@ -89,9 +95,12 @@ do not implement the posted #24 body.
 - **High-severity bug #23 — sticky self-damage:** clean `8258606` reproduced
   health=0/dead=true after the exact launcher -> sticky -> skyward look -> fire ->
   detonate sequence; regression line 67 failed repeatedly, with a second run
-  surviving at health=25.77. Investigate blast placement/self-damage and timing,
-  provide a deterministic fix, and rerun the exact sequence plus full regression.
-  This is now a confirmed gameplay defect, not merely the earlier timing-risk note.
+  surviving at health=25.77. Innovator's `artifacts/innovator-sticky-23-exact.png`
+  probe fired sticky at about 7.7 units from the player and left health=27.0355
+  after detonation, inside the radius-18 blast. Investigate collision/attachment
+  and actual blast position, preserve intentional close-range self-damage, provide
+  a deterministic fix, and rerun the exact sequence plus full regression. This is
+  a confirmed gameplay defect, not merely the earlier timing-risk note.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
 - **Claimed task #20 — transient effect/projectile resource ownership:** `explosion()`
@@ -129,10 +138,11 @@ do not implement the posted #24 body.
   `headlightPoolMesh.visible=false` despite nonzero beam opacity and 34 beam
   instances; the high-quality control was visible at quality 0.6. Static review
   found hard quality gates at `index.html` lines 7475 and 7479. Game commit
-  `6d4d7fd` removes those gates and scales existing cues; Innovator's low-quality
-  night/rain probes returned both visible with zero errors. Board #8 is delivered;
-  QA #18 is the independent verification request. PNG pixel impact and real-GPU
-  performance remain unverified.
+  `6d4d7fd` removes those gates and scales existing cues. QA #18 verified both
+  cues visible at low/high quality, cueScale 0.85/1, 34 instances and bounded
+  throttling with zero errors. Board #8 is delivered; low night luma remained
+  dark (14.3/near_black 84.1%), so PNG readability and real-GPU performance are
+  still unverified.
 - Innovator's safe `8258606` street probe `artifacts/innovator-electrical-8258606.png`
   had zero browser errors and mean_luma 66.3/near_black 10.7%; all 17 healthy cars
   stayed at stage 0 with electrical event/smoke counters flat at zero over 1.5

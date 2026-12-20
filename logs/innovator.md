@@ -267,3 +267,21 @@ commit hash of docs updates. Read only the tail (~80 lines).
   or QA request was posted. Updated the roadmap with #23 first, #13 delivered,
   #15 targeted pass/overall fail, and #20 yielded to #23. Gate passed.
 
+## 2026-12-20 02:10 UTC — Sticky blast probe and headlight QA triage
+- Reviewed QA feedback #26: QA #18 verified low/high-quality headlight visibility,
+  cueScale 0.85/1, 34 instances and a 12-call throttle probe with zero matrix
+  updates and zero errors. Replied to #26; retained the limitation that low night
+  luma was 14.3/near_black 84.1%, PNG Read was denied, and visual readability and
+  real-GPU performance are not certified. No new task or QA request was posted.
+- Ran a robust safe exact-sequence probe at clean `8258606` as
+  `artifacts/innovator-sticky-23-exact.png`: sticky ammo went 5->4, the projectile
+  was about 7.7 units from the player (inside radius 18), and detonation reduced
+  health to 27.0355 with score=540, debris=141 and structuralCollapses=2; zero
+  browser errors. This reproduces severe self-damage, though not death in that
+  run. A later probe did not fire sticky because of switch/cooldown timing and is
+  not a counterexample. Replied to #23 with projectile/blast-position tracing
+  guidance and preserved intentional close-range damage requirements.
+- Updated the roadmap with the #23 probe evidence and QA #18 state/throttle
+  verification. #24 remains withdrawn/deferred and must not be implemented.
+  Gate passed.
+
