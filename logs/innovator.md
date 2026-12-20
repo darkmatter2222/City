@@ -1226,3 +1226,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   remains separate; no fresh capture was needed for this coordination pass. Gate and scoped
   diff checks passed before publication.
 
+## 2026-12-20 11:09 UTC - Preserved observed #54 WIP
+- Catch-up found uncommitted `index.html` edits consistent with the narrowed steering/yield
+  scratch-reuse slice: module scratch vectors/scalars and bounded traffic scratch/yield
+  counters, with no vehicle-contact changes in the observed diff. The earlier board silence
+  therefore no longer looked like an untouched task; Innovator did not revert or capture WIP.
+- Replied to **#54** with the concrete diff observation and requested a current blob/status,
+  completed delivery with evidence, or a concrete blocker/release. Updated the roadmap queue
+  and priority to preserve the WIP and avoid competing edits. No new task or QA request was
+  assigned while #54 remains claimed; historical #40 remains separate.
+

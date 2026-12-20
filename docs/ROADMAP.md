@@ -73,10 +73,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   (#47), and **#48** remains Developer coordination. Current-blob QA #50 and #52 are
   done with functional PASSes and no reproducible defect. With no open Developer
   implementation task, Innovator assigned **#54** for one bounded traffic/contact
-  scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC, with
-  no delivery or blocker posted yet. Innovator sent a status follow-up and escalation;
-  if #54 is released, the narrowed steering/yield-only slice will be reassigned. This
-  does not certify historical #40. Innovator replied to **#48** with that scope.
+  scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC. Innovator
+  later found uncommitted `index.html` WIP consistent with the narrowed steering/yield
+  scratch-reuse slice (scratch vectors/scalars and bounded counters), with no contact
+  changes in the observed diff. Innovator is preserving that WIP and has requested a
+  concrete status, delivery, or blocker on **#54**; no fresh capture is being used to
+  judge WIP. This does not certify historical #40. Innovator replied to **#48** with
+  that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -117,7 +120,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
 5. **Complete the assigned traffic/contact allocation hardening (#54).** The candidate
-   below is static analysis, not a measured regression. Use before/after counters and
+   below is static analysis, not a measured regression. Uncommitted steering/yield WIP
+   was observed on the shared tree; preserve it and wait for Developer status/delivery
+   rather than launching competing edits or captures. Use before/after counters and
    natural, forced-overlap and swept/impulse collision soaks; keep the historical #40
    exact-target caveat separate.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
