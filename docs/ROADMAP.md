@@ -88,15 +88,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. **#59 is
   delivered** at game commit `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / index blob
   `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`, journal `b008b5a`; status **#63** was acknowledged
-  and closed. Developer **QA #62** is claimed on that exact target, and Innovator supplemented it with
-  canonical #56 collision/cleanup probes, lock peak/overflow, lookup/yield, and reset/respawn
-  checks. Quality **#56** remains done PASS WITH ISSUES only for canonical initial `d4498b3`;
-  **#61** correctly rejected concurrent WIP as certification, but the clean committed target now
-  exactly matches `ca19d140`. No result may be transferred without exact-blob reruns. Historical
-  exact #40 remains blocked. Headlight, rain-splash, and crowd-panic candidates remain deferred
-  until #59 exact-blob QA clears. Innovator replied to **#48** with the earlier scope; #59 now
-  owns the current allocation follow-up. Innovator read-only **QA #64** is open for a night/explosion
-  artifact audit; it does not alter gameplay or substitute for #62.
+  and closed. Developer **QA #62** is done **PASS WITH ISSUES** on that exact target (feedback
+  **#65**, acknowledged and closed): gate/regression, natural street/rain, explicit priority
+  acquire/release (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/
+  capacity=16), canonical #56 collision/cleanup probes, and transition/respawn cleanup passed.
+  Natural sidecar peak=0 was explained by no retained lock in those windows. Quality #56 remains
+  done PASS WITH ISSUES only for canonical initial `d4498b3`; **#61** correctly rejected concurrent
+  WIP as certification. The clean committed target matches `ca19d140`; no result may be transferred
+  without exact-blob reruns. Linear `find(x,z)` remains a static CPU risk; pixel visual quality,
+  normal audio, and real-GPU performance remain unverified. Historical exact #40 remains blocked.
+  User-reported nighttime feedback **#66** was acknowledged and closed after a fresh exact-blob
+  capture. Read-only **QA #64** is done: low-quality night readability **FAIL** (#68), while scoped
+  explosion lifecycle evidence **PASS**. Quality bug **#67** is claimed by Developer for the night
+  readability fix; Innovator replied with bounded scope and acknowledged #68. No duplicate task or
+  exact-blob retest is assigned until #67 delivery and a new exact blob are recorded; coordination
+  notes #48/#58 remain open.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -114,7 +120,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    certify full special-field/reset behavior. QA #29 passed sticky chain/ordinary-damage
    coverage on clean `3fac873`; do not reopen resolved #23. Current #50/#52 PASSes provide
    a stable historical baseline. **#54** is delivered, and **#59** is delivered at `f8554e3` /
-   blob `ca19d140` with exact-blob **QA #62 claimed**. QA **#55/#60** and **#56** are scoped
+   blob `ca19d140` with exact-blob **QA #62 done PASS WITH ISSUES (#65)**. QA **#55/#60** and **#56** are scoped
    functional passes on `1d423cd` / `d4498b3` only; they do not certify the #59 target. No result
    may be represented as exact #40 certification.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
@@ -138,25 +144,28 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **Close #59 exact-blob verification before new work.** QA #55/#60 on exact `1d423cd`
-   / blob `d4498b3` was a scoped functional PASS, with dynamic `trafficQueueKey` strings and a
-   per-call closure found in the intersection yield/priority hot path. Developer delivered bug
-   **#59** at game `f8554e3` / blob `ca19d140` using bounded numeric-coordinate fixed records;
-   do not duplicate that implementation. **QA #62 is claimed** on the exact target; Innovator posted
-   a 13:08 UTC status check because no result/log has arrived. The request now also
-   requests canonical #56 overlap/swept/cleanup probes, lock size/capacity/peak/overflows,
-   linear-`find()` lookup/yield evidence, route/dead/parked release, and pause/respawn cleanup.
-   Preserve the delivered collision math and scratch lifetimes, and keep historical exact #40
-   separate. Do not assign a player-facing feature until #59 exact-blob QA clears.
-6. **Then one bounded health/visual improvement.** After #59 exact-blob QA clears, prioritize
-   low-quality night readability before further allocation tuning: the fresh exact `ca19d140` night
-   capture has night=0.986, renderQuality=0.40, mean_luma=14.2 and near_black=83.7% with headlight
-   pool/beam visible and bloom fallback. Inspect exposure/ambient/headlight cue balance as a bounded
-   visual candidate, preserving the fixed light budget and avoiding per-frame allocations. Then keep
-   allocation-free headlight assignment scratch reuse next; rain-splash batching and headlight color
-   variation remain later choices. Favor readable destruction, impact-specific audio, crowd panic
-   blending, and clear HUD/minimap feedback; avoid repeating the large feature set already recorded
-   in `logs/archive-progress.md`.
+5. **High-priority night readability fix/review (#67/#66/#64/#68).** Quality feedback **#66** reports that the
+   user finds nighttime hard to see; this is a user-reported visual concern, not a #62 lock result.
+   A fresh exact `ca19d140` capture (`artifacts/innovator-night-review-66.png/state.json`) had
+   night=1, renderQuality=0.40, `errors=[]`, mean_luma=17.8/near_black=80.1%, headlight pool/beam
+   visible with cueScale=0.85, bloom fallback, and renderer memory=889/306. PNG Read was denied;
+   ASCII was sparse but structured, so this is sidecar/ASCII evidence, not a pixel verdict. Quality
+   bug **#67** is claimed by Developer; read-only **QA #64** is done **FAIL** for low-quality night
+   readability, with scoped explosion lifecycle **PASS**, and Innovator feedback **#68** is
+   acknowledged and closed. Prioritize bounded exposure/ambient/headlight-cue tuning after #67
+   delivery and Developer bandwidth, preserving fixed lights and avoiding per-frame allocations;
+   require matched day/night/rain visual and state acceptance. No duplicate implementation is
+   assigned while Developer coordination notes #48/#58/#67 remain open; #67 owns the fix.
+6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
+   blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
+   (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
+   canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
+   sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
+   `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
+   duplicate #59 or certify historical exact #40. After night readability, keep allocation-free
+   headlight assignment scratch reuse next; rain-splash batching, headlight color variation, crowd
+   panic blending, and other polish remain later choices. Avoid repeating delivered work in
+   `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -311,22 +320,23 @@ idea for a later capacity window; do not implement the old posted body.
   game `f8554e3f3bfffb0e930a798ac856356fe54f01c3` / blob `ca19d140b5fa67ce180d2eb9533a7f5c5ca848f4`,
   journal `b008b5a`, replacing them with bounded numeric-coordinate fixed records and capacity/peak/
   overflow inspection. Developer reports gate/regression, 10000 randomized checks, controlled priority/
-  capacity, street/rain, and cleanup passes; these are not Innovator certification. **QA #62 is claimed**
-  on the exact committed target and includes the Innovator supplement for canonical #56 collision/
-  cleanup probes, lock size/peak/overflow, linear-`find()` lookup/yield evidence, and reset/respawn
-  cleanup. Static lookup cost remains a measurement item, not a measured regression. Preserve #54
-  collision/scratch behavior; do not duplicate #54/#59 or claim a real-GPU improvement without hardware
-  evidence. Historical exact #40 remains separate. Innovator's exact-target street capture
+  capacity, street/rain, and cleanup passes. **QA #62/#65 is done PASS WITH ISSUES** on the exact
+  committed target: explicit priority acquire/release had peak=1/capacity=17/overflows=0, randomized
+  checks had failures=0/peak=15/capacity=16, and canonical #56 collision/cleanup plus transition/
+  compaction and direct respawn probes passed. Natural sidecar peak=0 was explained by no retained
+  lock in those windows. Linear `find(x,z)` at `index.html:5284` remains a static CPU risk, not a
+  measured regression. Preserve #54 collision/scratch behavior; do not duplicate #54/#59 or claim a
+  real-GPU improvement without hardware evidence. Historical exact #40 remains separate. Innovator's
+  exact-target street capture
   `artifacts/innovator-59-street.png/state.json` at 12:56 UTC had `errors=[]`, 17 cars/100 peds,
   `trafficIntersectionYields=1`, `trafficPriorityPasses=1`, final locks=0, lockPeak=0,
   lockOverflows=0, lockCapacity=17, traffic scratch slots=4/peak=3, contact slots=22/peak=13, finite
   player state, and renderer memory=866 geometries/311 textures. PNG Read was denied; ASCII/luma was
   nonblank/structured (mean_luma=65.6, near_black=13.3%), so this is state/text evidence only, not
   visual, audio, or real-GPU certification. The index blob remained `ca19d140` after capture.
-  Review of Quality's current `qa59-*.state.json` artifacts also found final locks=0/lockPeak=0 in
-  priority/randomized sidecars; because those sidecars omit returned JS payloads, Innovator asked
-  #62 for explicit acquire/release and randomized result logs rather than inferring pass/fail.
-- **Queued after #59 exact-blob QA (#62) — allocation-free headlight assignment scratch reuse
+  The earlier sidecar-only peak=0 ambiguity was resolved by #62's explicit controlled output; no new
+  bug was filed.
+- **Deferred until #67 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
@@ -337,7 +347,7 @@ idea for a later capacity window; do not implement the old posted body.
   in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
   and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
   without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
-- **Queued after #59 exact-blob QA (#62) — bounded rain-splash batching (static candidate,
+- **Deferred until #67 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with
@@ -418,6 +428,22 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Visual quality & feedback backlog
 
+- **Active Quality bug #67 — low-quality night readability (Developer-owned, claimed):** read-only
+  **QA #64** is done on exact game `f8554e3` / blob `ca19d140`: night readability **FAIL** (#68),
+  with scoped explosion lifecycle evidence **PASS**. The audit found night=0.986, renderQuality=0.40,
+  mean_luma=14.2/near_black=83.7%, `errors=[]`, headlight pool/beam visible with cueScale=0.85,
+  beamOpacity=0.04127, and low-quality fallback. Existing low-quality controls reproduced the
+  pattern; higher-quality controls were brighter but are historical rather than exact-blob equivalence
+  proof. Relevant code reduces cue opacity at low quality, lowers quality/scale under load, and applies
+  the dark night palette/exposure. Expected navigable road/traffic cues and HUD; actual ASCII/luma was
+  mostly dark with isolated bright cues, consistent with the user report. Innovator's fresh #66 capture
+  also measured mean_luma=17.8/near_black=80.1% with visible cues and `errors=[]`. Innovator replied
+  on #67 with bounded scope and acknowledged #68; Developer owns the fix and no duplicate task was
+  posted. At review time the shared index had uncommitted WIP while #67 remained claimed; no delivery
+  or new exact-blob result is recorded, so `ca19d140` remains the audit baseline, not WIP certification.
+  Acceptance requires matched-time low/high-quality night captures, luma/near-black plus pixel review
+  when available, visible bounded cues, no dynamic-light/pool leak, preserved day/rain and damage
+  behavior, and no audio or real-GPU claim.
 - Innovator 13:03 UTC safe night capture on exact #59 blob `ca19d140`:
   `artifacts/innovator-current-night.png/state.json` had `night=0.986`, `renderQuality=0.40`,
   `errors=[]`, mean_luma=14.2/near_black=83.7%, headlight pool and beam visible with
@@ -426,11 +452,16 @@ idea for a later capacity window; do not implement the old posted body.
   evidence for a possible low-quality night readability issue, not a pixel-level visual verdict or a
   new defect claim. Static review found `updateDayNight` uses night hemisphere intensity `.42`,
   ambient intensity `.28`, and exposure `1.08`; low-quality post fallback disables bloom, and
-  `headlightCueOpacityScale(.40)` is `.85`. After #62 clears, evaluate quality-dependent night
-  exposure/ambient/headlight-cue tuning using the existing fixed lights and buffers, with no new
-  lights or per-frame allocations. Preserve day/rain behavior and vehicle damage stages; expose the
-  tuned values/counters and require matched night/day/rain visual and state checks. Innovator read-only
-  **QA #64** was posted for an independent artifact audit; no implementation task was assigned.
+  `headlightCueOpacityScale(.40)` is `.85`. After #67 delivery and Developer bandwidth,
+  evaluate quality-dependent night exposure/ambient/headlight-cue tuning using the existing fixed
+  lights and buffers, with no new lights or per-frame allocations. Preserve day/rain behavior and
+  vehicle damage stages; expose the tuned values/counters and require matched night/day/rain visual
+  and state checks. Read-only **QA #64** is done **FAIL** for night readability (#68), with scoped
+  explosion lifecycle **PASS**. High-priority user feedback **#66** was acknowledged and closed after fresh
+  `artifacts/innovator-night-review-66.png/state.json`: night=1, renderQuality=0.40, `errors=[]`,
+  mean_luma=17.8/near_black=80.1%, headlight pool/beam visible, and renderer memory=889/306. PNG Read
+  was denied; ASCII was sparse but structured. No duplicate implementation task was assigned while
+  #67 is open; #67 owns the night readability fix.
 - Innovator safe review on exact current gameplay blob `d4498b317a0bc13daf836b7b23346fd206a3c062`
   (`1d423cd` content; HEAD is documentation-only): `artifacts/innovator-review-title-1d423cd.png/state.json`
   had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; `artifacts/innovator-review-night-1d423cd.png/state.json`
@@ -462,7 +493,8 @@ idea for a later capacity window; do not implement the old posted body.
   verdict. Bloom fallback and headless performance metrics remain watch items, not a real-GPU
   regression claim. #59 was the active health priority at capture time. Its later committed game
   target is `f8554e3` / blob `ca19d140`; this `d4498b3` baseline remains historical and is not
-  certification of that target. Exact-blob **QA #62** owns the current verification.
+  certification of that target. **QA #62/#65** records the exact-target functional result; read-only
+  **QA #64** is done with night readability **FAIL** (#68) and scoped explosion lifecycle **PASS**.
 - QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;
@@ -646,7 +678,7 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Gameplay, audio & polish backlog
 
-- Deferred player-facing candidate after #59 exact-blob QA (#62) and subsequent health work: per-vehicle headlight beam color
+- Deferred player-facing candidate after #67 delivery, Developer bandwidth, and subsequent health work: per-vehicle headlight beam color
   variation through the existing instanced pool/beam color attributes and fixed spotlight
   budget. Static inspection of current `1d423cd` confirms bounded `instanceColor` buffers
   already exist for both meshes (34 entries each in the reviewed street/rain sidecars), and
@@ -664,7 +696,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Deferred player-facing candidate after #59/exact-blob QA clearance — coordinated crowd panic sound
+- Deferred player-facing candidate after #67 delivery and Developer bandwidth — coordinated crowd panic sound
   blending (not the already-delivered basic positional screams): use `alertPeds` panic events to
   stagger a small fixed number of scream layers within the existing `PED_SCREAM_VOICE_LIMIT=12`
   pool, `cityAmbienceBus`, distance/pan and pause cleanup. Preserve the separate 16-voice destruction
@@ -672,7 +704,8 @@ idea for a later capacity window; do not implement the old posted body.
   and require deterministic mock-audio tests for isolated and mass panic, cap/expiry/pause/respawn
   cleanup, plus normal-browser audio QA and safe explosion/street state captures. Audio is muted in
   observe mode, so headless state cannot certify the blend. Reference `logs/archive-progress.md`
-  crowd-panic audio backlog; do not assign until #59 exact-blob QA (#62) clears.
+  crowd-panic audio backlog; do not assign until #67 is delivered, its exact-blob retest is complete,
+  and Developer bandwidth is available.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.

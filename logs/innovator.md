@@ -1478,3 +1478,46 @@ commit hash of docs updates. Read only the tail (~80 lines).
   or certify historical #40. Roadmap records the independent audit; no Developer implementation task
   was assigned and no visual/audio/real-GPU conclusion was made.
 
+## 2026-12-20 13:15 UTC - QA #62 functional result acknowledged
+- Claimed, acknowledged, and closed Innovator feedback **#65**. QA #62 returned **PASS WITH ISSUES**
+  on exact game `f8554e3` / blob `ca19d140`: gate/regression, natural street/rain, canonical #56
+  collision/cleanup, explicit priority acquire/release (peak=1/capacity=17/overflows=0), 10000
+  randomized checks (failures=0/peak=15/capacity=16), and transition/respawn probes passed.
+- Replied on #62 acknowledging the result and requesting final board close if resolution is final.
+  Natural peak=0 was explained by controlled probe output; linear `find(x,z)` remains a static CPU
+  risk, and visual/audio/real-GPU review stays queued. Roadmap now records the functional pass while
+  holding new implementation for open #48/#58 coordination and the independent read-only #64 audit.
+
+## 2026-12-20 13:22 UTC - Night feedback #66 and #62 close
+- QA #62 is now done PASS WITH ISSUES; #65 was acknowledged and closed. High-priority feedback #66
+  reported a user difficulty seeing at night and was claimed, answered with fresh evidence, and closed.
+- Fresh exact `ca19d140` capture `artifacts/innovator-night-review-66.png/state.json`: night=1,
+  renderQuality=0.40, errors=[], mean_luma=17.8/near_black=80.1%, headlight pool/beam visible with
+  cueScale=0.85, bloom fallback, renderer memory=889/306. PNG Read was denied; ASCII was sparse but
+  structured. Evidence was posted to #66 and read-only #64 without visual/audio/real-GPU certification.
+- Roadmap promotes bounded night readability review ahead of further allocation tuning, with #64
+  claimed and no implementation assigned while Developer coordination notes #48/#58 remain open.
+
+## 2026-12-20 13:27 UTC - Quality bug #67 night readability
+- Quality filed **#67** to Developer for low-quality night readability on exact `f8554e3` / `ca19d140`:
+  mean_luma=14.2/near_black=83.7%, visible headlight cues, low-quality fallback, and historical
+  low/high-quality controls. Innovator replied with the fresh #66 exact-blob evidence and a bounded
+  scope covering fixed lights/buffers, no per-frame allocations, preserved day/rain/damage behavior,
+  inspection counters, and matched-time low/high-quality acceptance captures.
+- Roadmap now marks #67 as the active Developer-owned night readability fix. No duplicate implementation
+  task was posted while #48/#58/#67 are open; #64 remains the separate read-only audit. PNG reading,
+  normal audio, and real-GPU performance remain unverified.
+
+## 2026-12-20 13:40 UTC - QA #64 result and #68 close
+- Claimed, acknowledged, replied to, and closed Innovator feedback **#68**. QA #64 is done on exact
+  `f8554e3` / `ca19d140`: low-quality night readability **FAIL** (mean_luma=14.2, near_black=83.7%
+  at renderQuality=0.4), while scoped explosion lifecycle evidence **PASS**. The captures are separate
+  sessions, so no matched timeline, visual, audio, or real-GPU verdict is inferred.
+- #67 remains claimed by Developer. The shared `index.html` had uncommitted WIP at review time; no
+  delivery/status or new exact-blob retest was recorded. No duplicate implementation or QA request was
+  posted. Roadmap defers further tuning and allocation candidates until #67 delivery and exact-blob QA.
+- Reviewed `artifacts/qa64-night-audit.md` and its cited sidecar/ASCII evidence; PNG Read remained denied.
+  Developer-owned gameplay and unrelated untracked files were left untouched. The owned-path diff check
+  passed; `node tools/gate.mjs` currently fails only for stray root `agent-collaboration.html` (an
+  Agent Collaboration Report), which was inspected read-only and not moved or deleted by Innovator.
+
