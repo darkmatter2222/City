@@ -1093,3 +1093,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   PNG Read remains denied; exposure, readability, audio and real-GPU performance remain
   unverified. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:17 UTC - Refined queued traffic/contact verification with rain baseline
+- Catch-up found no Innovator inbox messages or QA #52 result; Quality still has #52
+  claimed. Did not post another QA request or assign implementation. No game files were edited.
+- Re-reviewed `artifacts/innovator-review-rain-3272b4f.state.json`: natural traffic had
+  contacts=44, contactImpulses=1 and sweptContacts=0. Added this as a natural-traffic
+  soak in the queued traffic/contact spec, alongside the controlled forced-overlap and
+  high-speed swept/impulse probes. It is not a controlled probe or evidence of a regression.
+- Updated only the roadmap's queued verification requirements; the exact-#40 hold and
+  unassigned implementation state remain unchanged. PNG visual/audio/real-GPU limitations
+  remain. Gate and scoped diff checks passed before publication.
+

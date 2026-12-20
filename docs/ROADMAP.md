@@ -296,13 +296,17 @@ idea for a later capacity window; do not implement the old posted body.
   confirmed forced overlap contacts=1/impulses=0 and high-speed swept contacts=1/
   impulses=1, finite transforms and errors=[]. These validate probe coverage, not an
   allocation or performance improvement; an explosion ASCII capture had contacts=0,
-  so scenario alone must not be treated as contact coverage.
+  so scenario alone must not be treated as contact coverage. The fresh rain baseline
+  `artifacts/innovator-review-rain-3272b4f.png/state.json` had natural contacts=44 with
+  one impulse and no swept contacts; include it as a natural-traffic soak, not as a
+  controlled probe or evidence of a regression.
   Preserve the delivered oriented SAT/swept collision math and mass-weighted impulses.
   When exact-#40 capacity becomes available, use module-scoped scratch vectors or
   fixed-capacity records only for temporary calculations; persistent route targets and
   `contactPreviousPos` must remain stable, and nested calls must not clobber scratch data.
   Avoid per-frame allocations, add bounded scratch/contact/static-constraint inspection
-  counters, and require before/after forced-overlap and high-speed swept/impulse soaks
+  counters, and require before/after natural-traffic, forced-overlap and high-speed
+  swept/impulse soaks
   with equivalent outcomes within tolerance, finite transforms, zero browser errors,
   gate/regression and pause/respawn cleanup evidence. Keep this spec queued while the
   exact-#40 blocker remains unresolved; #50's current-blob PASS does not change that hold.
