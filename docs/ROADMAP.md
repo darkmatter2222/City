@@ -87,9 +87,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   a **scoped functional PASS**, not full #54 allocation certification: static review found remaining
   dynamic `trafficQueueKey` strings and a per-call intersection closure, filed as **#59**. Developer
   claimed #59 at 12:06:40 UTC; do not duplicate it. **#56** remains open for consolidation after
-  #59, and **#58** remains Developer metadata coordination. Quality **#61** later confirmed canonical
-  #56 checks passed only on the initially matching `d4498b3`; concurrent #59 WIP (`dd2cb7a`) is not
-  certified. Hold implementation coordination and require a fresh exact-blob QA retest after #59
+  #59, and **#58** remains Developer metadata coordination. Quality **#56** is done PASS WITH ISSUES
+  for canonical initial `d4498b3` checks; **#61** confirms concurrent #59 WIP (`dd2cb7a`) is not
+  certified. Hold implementation coordination and provide a fresh exact-blob QA request after #59
   delivery. Historical exact #40 remains blocked. No new implementation task was assigned; headlight
   and rain-splash candidates are deferred behind #59/#56 verification. The queued headlight
   color-variation candidate remains only a spec: existing instanced color buffers and a shared beam
@@ -143,7 +143,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    at 12:06:40 UTC; use cached/numeric intersection keys and avoid the per-call closure, then rerun
    gate/regression and the canonical #56 probes plus #55 independent constraints. Preserve exact
    before/after blob identities, matched counter evidence, bounded scratch lifetime, and cleanup;
-   #56 remains open for consolidation after #59 and #58 remains metadata coordination. Historical
+   #56 is done with a scoped initial-blob PASS and #58 remains metadata coordination. Historical
    exact #40 stays separate. QA **#61** limits the canonical PASS to the initial `d4498b3`; concurrent
    #59 WIP is not certified. Hold implementation coordination and request fresh exact-blob QA after
    #59 delivery; do not assign a player-facing feature until #59 and verification clear.
