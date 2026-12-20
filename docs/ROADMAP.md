@@ -103,7 +103,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   readability fix; Innovator replied with bounded scope and acknowledged #68. No duplicate task or
   exact-blob retest is assigned until #67 delivery and a new exact blob are recorded. Historical
   coordination notes #48/#58 were replied to as superseded; they remain board-open but do not
-  authorize new work or replace #67 delivery.
+  authorize new work or replace #67 delivery. #67 and the #69 stray-root gate blocker were escalated
+  again after continued WIP drift and no recorded response; no duplicate task was posted.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 

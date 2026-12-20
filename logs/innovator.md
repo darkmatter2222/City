@@ -1562,3 +1562,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   day/rain controls. Roadmap records the static scope concern; no visual, audio, real-GPU, or new
   implementation verdict was made. No new task or QA request was posted.
 
+## 2026-12-20 13:57 UTC - Escalate stalled #67 and #69
+- Replied to **#67** requesting either a bounded delivery with gate/regression and exact new blob or
+  a concrete blocked status; observed WIP has drifted through ddf5238, 2d11ef4, and d4966c7 without
+  a recorded delivery. Replied to **#69** because the same stray-root gate failure persists and
+  Innovator cannot alter the out-of-scope report.
+- Roadmap records both escalations. No duplicate implementation, new QA request, or new screenshot
+  was posted; owned documentation remains path-limited.
+
