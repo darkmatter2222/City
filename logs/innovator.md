@@ -1462,3 +1462,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   records the status check and continues to hold new implementation work; no duplicate QA request or
   player-facing task was posted.
 
+## 2026-12-20 13:11 UTC - Exact #59 explosion smoke evidence
+- Safe headless explosion captures ran on unchanged `ca19d140`: early `innovator-current-explosion-early`
+  had `errors=[]`, score=60, health=92.96, debris=12, one scorch/crater, panic=2/ragdolls=1, and an
+  active dynamic light; later `innovator-current-explosion` had `errors=[]`, debris=9, one scorch/crater,
+  panic=3/ragdolls=1, one expired effect, and no active dynamic light.
+- PNG Read was denied; ASCII/luma previews were nonblank. The captures are separate sessions, not a
+  same-run timeline or matched comparison, so no visual, audio, performance, or regression verdict was
+  claimed. Roadmap records them as lifecycle watch evidence only.
+

@@ -444,6 +444,14 @@ idea for a later capacity window; do not implement the old posted body.
   flags false, and `errors=[]`. Renderer memory moved from 891/322 to 877/315 geometries/textures.
   These are separate sessions, not a same-run timeline; mapDraws 15->48 is a watch item, not a leak
   verdict. PNG Read was denied, so ASCII/luma/state only; no visual, audio, or real-GPU claim.
+- Innovator 13:11 UTC exact #59 explosion smoke checks on `ca19d140`: the separate 200 ms capture
+  `artifacts/innovator-current-explosion-early.png/state.json` had `errors=[]`, score=60, health=92.96,
+  debris=12, scorch/crater=1 each, panic=2/ragdolls=1, and `dynamicLightActive=1`; the separate 1200 ms
+  capture `artifacts/innovator-current-explosion.png/state.json` had `errors=[]`, debris=9,
+  scorch/crater=1 each, panic=3/ragdolls=1, `effectsExpired=1`, and `dynamicLightActive=0`.
+  ASCII/luma previews were nonblank; PNG Read was denied. These are separate sessions, not a same-run
+  timeline or matched before/after comparison, so they are lifecycle watch evidence only—not a visual,
+  audio, performance, or regression verdict.
 - Innovator 12:22 UTC street check on the capture-time committed `d4498b3`
   (`artifacts/innovator-check-street.png/state.json`): ASCII was nonblank/structured, with
   mean_luma 71.7 and near_black 6.4%; state had errors=[], 17 cars, 100 peds, mapDraws=20,
