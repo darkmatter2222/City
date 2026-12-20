@@ -346,3 +346,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   QA request was posted; #23 remains the priority and #20/#24 remain deferred.
 - Updated the roadmap with the probe evidence and its limitations. Gate passed.
 
+## 2026-12-20 02:38 UTC — Sticky control probes
+- Ran additional safe observations on the shared uncommitted tree. A downward
+  `look(0,-0.35)` control attached to ground 4.1805 units away and produced
+  `health=0/dead=true`, `playerBlastDamage=111.9613`, and zero suppressed damage
+  (`artifacts/innovator-sticky-close-probe.png` and sidecar), confirming that the
+  close-range damage path remains active. A `look(0,0.25)` control attached to
+  ground at 18.7719, outside radius 18, and caused no player damage. High-angle
+  probes remained unattached remote blasts and survived.
+- PNG Read was denied; all results are state/ASCII evidence, not visual or
+  committed-fix certification. An attached overhead collision was not reproduced,
+  so final QA must still cover that path and repeated full regression. Replied to
+  #23 with the control evidence; no new task or QA request was posted.
+- Updated the roadmap with the close-range control result. Gate passed.
+
