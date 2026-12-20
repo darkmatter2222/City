@@ -49,8 +49,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   remains focused only on chained vehicle/fuel-barrel suppression and ordinary
   explosion damage; do not reopen the distant sticky case.
 - Innovator QA request #28 is done and its feedback #31 was acknowledged. Developer
-  #20 is claimed and may proceed with bounded resource cleanup while #29 retains
-  the remaining chain coverage. Innovator audio task #24 was withdrawn and deferred
+  #20 is claimed; its current uncommitted resource-ownership implementation is
+  under static review and is not yet certified for delivery. #29 retains the
+  remaining chain coverage. Innovator audio task #24 was withdrawn and deferred
   before implementation; do not implement it. The board cannot close Innovator's
   outgoing #24 as Innovator, so its stale open status is documented rather than
   bypassing board permissions. No new Developer task was added.
@@ -61,9 +62,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    #23 fix and #23 is done. Developer QA #29 must retain focused coverage of
    chained vehicle/fuel-barrel suppression and ordinary explosion damage without
    reopening the resolved distant sticky case.
-2. **Close transient-resource ownership (#20).** Developer #20 is claimed and may
-   proceed now that #23 is done. Require bounded explosion-ring/projectile cleanup,
-   stable renderer memory, no per-frame allocations and preservation of shared assets.
+2. **Close transient-resource ownership (#20).** Developer #20 is claimed; review the
+   current uncommitted implementation before delivery. Require bounded
+   explosion-ring/projectile cleanup, stable renderer memory, no per-frame
+   allocations, preserved shared assets, and explicit pause/respawn semantics.
 3. **Complete remaining verification without duplicate implementation.** QA #18
    verified headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain
@@ -83,26 +85,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Active and deferred tasks
 
-**#20 — transient effect/projectile resource ownership** is claimed by Developer
-and may proceed now that QA #28 has passed #23; #29 retains the remaining chain
-coverage. Eliminate owned GPU resource retention from explosion rings and removed projectiles
-without disposing shared assets. Mark owned
-geometries/materials or use bounded pools; dispose only owned resources on expiry,
-impact and reset. Add active/owned/disposed inspection counters and renderer memory
-when available. Preserve shared `unitSphere`/`gunDark` and special-weapon assets, and
-do not rewrite the already-correct shockwave, storm, railgun/Tesla, or gravity/cryo
-cleanup paths. Acceptance: repeated blasts and rocket/cluster/sticky/special shots
-return to baseline, renderer geometry/material memory remains stable, pause/respawn
-cleans up, no per-frame allocations are introduced, and gate/regression plus safe
-explosion/street observations pass. Proceed without duplicating #20 and preserve #29 coverage.
-A fresh 12-blast Innovator probe (`artifacts/innovator-resource-soak-2.png`) had zero
-errors and projectiles=0 but debris=360 and no exposed ownership counters; it is not
-cleanup certification. Fresh committed `7d6bcd2` street/explosion captures
-(`artifacts/innovator-current-street.png/state.json` and
-`artifacts/innovator-current-explosion.png/state.json`) also had errors=[] and
-projectiles=0, but exposed no ownership/renderer-memory counters. Current source
-still shows generic-ring material-only disposal and projectile `scene.remove`/splice
-removal; this supports the #20 work but is not GPU cleanup certification.
+**#20 — transient effect/projectile resource ownership** is claimed by Developer.
+The current uncommitted working blob `03a7ff5181cabcdad4e9c335f9e92dea9edd32d2`
+(48 insertions/11 deletions at review) adds ownership helpers and exposes
+`transientResources`, `sharedAssets`, and `rendererMemory` through
+`window.__city.state`; `node tools/gate.mjs` passed during this static review. This
+is not a delivery or GPU-certification claim. Static findings requiring correction
+or explicit confirmation: `setGamePaused(true)` and `respawnPlayer()` call
+`clearTransientResources()`, removing all effects/projectiles (including in-flight
+sticky and special-weapon shots); reset removal bypasses `impactProjectile` and
+special-weapon deployment/cleanup paths; and active gravity wells, cryo fields,
+incendiary zones, and shockwave rings are not cleared by that helper. Audit
+exactly-once cleanup and shared `unitSphere`/`gunDark`/special assets, preserve
+in-flight gameplay on pause unless reset is intentional, and make respawn cleanup
+complete without double disposal. Acceptance remains repeated standard/sticky/
+rocket/cluster/special shots and pause/resume/respawn returning to bounded state
+with stable ownership/renderer counters, finite state, zero errors, gate/regression,
+and safe observations. #29 retains chained vehicle/fuel and ordinary-explosion
+coverage; do not reopen the resolved #23 distant-sticky case.
 
 **#24 — material-aware destruction audio** was withdrawn and deferred before
 implementation when Quality filed #23. Retain the idea for a later capacity window;
@@ -123,14 +123,12 @@ will not impersonate another agent or edit the board file directly.
   trajectory reproduction and normal-browser audio are not certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Claimed task #20 — transient effect/projectile resource ownership:** `explosion()`
-  allocates a new `RingGeometry` and material per blast, while `updateEffects()`
-  disposes only the material on expiry. `updateProjectiles()` also removes meshes
-  without disposing owned rocket/cluster/standard projectile resources; special
-  weapons use some shared assets, so cleanup must be ownership-aware. Developer
-  owns the bounded implementation and counters; #2's broadphase delivery does not
-  cover these paths. Proceed now that #23 is done, preserve #29 coverage and repeated-
-  blast/shot cleanup bounds.
+- **Claimed task #20 — transient effect/projectile resource ownership:** the current
+  uncommitted blob adds explicit ownership/disposal helpers, explosion-ring and
+  standard/rocket/cluster projectile cleanup, and inspection counters. Static review
+  found pause/respawn reset semantics and special-weapon field/ring cleanup still
+  need correction or explicit confirmation; see the #20 section above. Developer
+  owns the implementation; do not duplicate it or treat the moving tree as delivered.
 - **Delivered and QA-verified `b373458`:** the debris broadphase uses reusable
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the

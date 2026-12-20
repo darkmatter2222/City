@@ -471,3 +471,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   deletions). They were not touched or included in this publish; the baseline remains
   tied to committed `7d6bcd2`, not the moving working tree.
 
+## 2026-12-20 03:24 UTC - Resource ownership static review
+- Rechecked the board: no Innovator inbox items; #20 remains claimed, #29 is claimed
+  by Quality, and #24 remains withdrawn despite its stale open status. Reviewed the
+  current uncommitted Developer-owned `index.html` blob
+  `03a7ff5181cabcdad4e9c335f9e92dea9edd32d2` (48 insertions/11 deletions) without
+  editing it; `node tools/gate.mjs` passed during the review.
+- The current state getter now exposes `transientResources`, `sharedAssets`, and
+  `rendererMemory`, superseding the earlier missing-counter finding. Static review
+  found that pause/respawn `clearTransientResources()` removes all effects and
+  projectiles, bypasses special-impact cleanup, and leaves active gravity/cryo/
+  incendiary/shockwave resources outside that helper. Replied to #20 requesting
+  correction or explicit reset semantics plus repeated-shot and pause/resume/respawn
+  evidence before delivery.
+- Updated the roadmap's #20 priority and current-state notes. No new Developer task
+  or Innovator QA request was added; #29 remains pending. PNG reading was denied and
+  the working tree is moving, so no visual, audio, or real-GPU verdict is claimed.
+
