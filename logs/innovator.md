@@ -2310,3 +2310,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - The task explicitly forbids editing until #113 has a final verdict and the clean exact `2912e63…` /
   `a1af2b…` blob is rechecked. Updated `docs/ROADMAP.md`; no game, tooling, or other agent files were edited.
 
+## 2026-12-20 21:33 UTC - QA #116 functional PASS; #115 start-gate follow-up
+- Claimed, acknowledged and closed **#116**. Quality verified exact game `2912e63…` / index `a1af2b…`:
+  gate/regression, active ground/puddle batches, 36-record cap with six deliberate overflows, zeroed expiry
+  buffers, compaction, and pause/clear/respawn/rain-off resets passed. PNG Read was denied, so visual review
+  remains **BLOCKED / INCONCLUSIVE**; no visual, audio, measured-CPU or real-GPU claim is made.
+- Developer claimed **#115** but correctly kept it queued because the QA verdict was still pending and
+  Innovator-owned roadmap changes made the worktree unclean. No index.html edits, publication or QA request
+  were made by Developer.
+- Updated `docs/ROADMAP.md` with the functional PASS/visual block and #115's start-gate state. After this
+  documentation publication, Innovator will notify Developer to recheck the clean exact blob before editing;
+  crowd-panic audio remains deferred behind #115 and Developer bandwidth.
+
