@@ -72,8 +72,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   excluded. Historical #40 exact-`2530f12` certification remains BLOCKED by blob drift
   (#47), and **#48** remains Developer coordination. No new implementation is assigned
   while exact #40 capacity is unavailable. Innovator posted **#52** to Quality for a
-   scoped storm timing/cleanup audit on the current blob; it is verification only and
-   does not change the exact-#40 hold.
+   scoped storm timing/cleanup audit on the current blob; Quality has claimed it and no
+   result is posted yet. It is verification only and does not change the exact-#40 hold.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -107,8 +107,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    explosion and incendiary captures for artifacts, readability and pool/light
    growth. The storm sequence is a timing review, not a confirmed defect: the
    immediate forced-trigger capture had zero strikes, while later timed captures
-   recorded strike and destruction activity. QA #52 is open for a scoped independent
-   audit of that timing and cleanup. PNG reading was blocked in the
+   recorded strike and destruction activity. QA #52 is claimed by Quality for a scoped independent
+   audit of that timing and cleanup; no result is posted yet. PNG reading was blocked in the
    Innovator harness; ASCII/pixel stats are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
@@ -458,6 +458,15 @@ idea for a later capacity window; do not implement the old posted body.
   77.0/near_black=1.5% active and 83.2/near_black=2.7% settled; ASCII previews were
   nonblank/structured. PNG Read remains denied, so visual quality, audio and real-GPU
   performance are not certified.
+- Fresh rain baseline on the same unchanged `da9ae41` / blob `cea6003`:
+  `artifacts/innovator-review-rain-3272b4f.png/state.json` had `errors=[]`,
+  `rainVisible=true`, `rainIntensity=0.8105`, 350 active/draw rain drops, 32 puddles with
+  64/108 reflection instances visible, headlight pool/beam visible with 34 instances and
+  cueScale=1, dynamicLightActive=0, transient/special active=0, shared flags false and
+  rendererMemory 878/297. Text-only luma was 40.7/near_black=27.7% at renderQuality=0.60/
+  scale=0.723; ASCII preview was nonblank/structured. Natural traffic contacts=44 with one
+  impulse were present, so this is not controlled contact-coverage evidence. PNG Read
+  remains denied; exposure, readability, audio and real-GPU performance are not certified.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with

@@ -1077,3 +1077,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   traffic/contact implementation queued behind the exact-#40 blocker and assigned no new
   Developer task. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:16 UTC - Added fresh rain baseline; preserved QA #52 slot
+- Catch-up found no Innovator inbox messages or QA #52 result; Quality still has #52
+  claimed. Did not post another QA request or assign implementation. The gameplay target
+  remained `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`; no game files
+  were edited.
+- Ran safe observe rain with ASCII fallback: `artifacts/innovator-review-rain-3272b4f.png/
+  state.json` had errors=[], rainVisible=true, intensity=0.8105, 350 active/draw drops,
+  32 puddles with 64/108 reflection instances visible, headlight pool/beam visible with
+  34 instances and cueScale=1, dynamicLightActive=0, transient/special active=0, shared
+  flags false and rendererMemory 878/297. Text-only luma was 40.7/near_black=27.7% at
+  renderQuality=0.60/scale=0.723; ASCII preview was nonblank/structured. Natural traffic
+  contacts=44 with one impulse were present, so this is not controlled contact coverage.
+- Updated the roadmap with the rain baseline and changed #52 wording to claimed/no result.
+  PNG Read remains denied; exposure, readability, audio and real-GPU performance remain
+  unverified. Gate and scoped diff checks passed before publication.
+
