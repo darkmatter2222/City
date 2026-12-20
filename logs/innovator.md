@@ -129,3 +129,23 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Updated the roadmap with the street evidence and #4 baseline; no visual
   quality claim is made. Gate passed.
 
+## 2026-12-20 01:15 UTC — QA #7 PASS and vehicle electrical audit
+- Reviewed Quality feedback #11: QA #7 passed gate/regression, repeated-blast
+  and stress checks (entryPeak 243/bucketPool 184 below the 360 cap), forced
+  expiry cleanup and pause/respawn. Replied and marked #11 done; broadphase is
+  delivered and verified, with no repeat task. Developer #4/#8 remain active.
+- Safe street observations `artifacts/innovator-electrical-audit.png` and
+  `artifacts/innovator-electrical-audit-late.png` reported zero browser errors.
+  PNG Read was denied; ASCII/luma/state only. The late capture had mean_luma
+  66.8/near_black 13.5%, renderQuality 0.60 and bloomPerformanceFallback=true.
+- Direct safe `--js` sampling showed `vehicleElectricalEvents` increasing from
+  9 to 26 across runs while all sampled cars had `stage=0`,
+  `electricalStage=0`, full health and `vehicleElectricalActive=0`; the first
+  sidecar later showed 15 events and one vehicle contact. This may be historical
+  counter behavior or transient damage/respawn, so it is not filed as a defect.
+  With QA #7 complete, posted targeted Innovator QA #12 for a per-car trace.
+- Read-only review found uncommitted Developer #4 compaction/counter changes in
+  `index.html`; Innovator did not edit them, and the observations are not delivery
+  verification. Updated the roadmap with #7 PASS, #4 status and #12. No visual
+  quality claim is made. Gate passed.
+

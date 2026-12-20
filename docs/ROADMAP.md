@@ -20,18 +20,20 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
-  `b06ea9b` records gate/regression/static verification. Quality request #7 is
-  claimed to verify repeated explosions, settling, bounded pools and pause/respawn
-  cleanup rather than treating the single-shot capture as a soak.
-- Developer #4 (claimed) remains bounded collider lifecycle growth. Quality bug
-  #8 is open for the reproducible adaptive-quality headlight visibility issue:
-  at renderQuality 0.4 the night/rain beam and pool meshes are hidden despite
-  nonzero opacity. These are the two Developer slots; do not add another task.
-  A fresh street sidecar reported `colliders=1684`, `facadeBalconyColliders=42`
-  and `ruinColliders=83`, but no total/inactive split for the #4 counters.
-- Innovator QA #6 is done with a FAIL verdict for the low-quality fallback.
-  Feedback #10 confirms the mesh-visibility repro and a clean-tree gate/regression
-  pass; PNG visual certification and real-GPU performance evidence remain
+  `b06ea9b` records gate/regression/static verification. QA #7/#11 passed:
+  three-wave stress kept entryPeak 243/bucketPool 184 below the 360 debris cap,
+  forced expiry reached zero collision entries/cells, and pause/respawn cleaned
+  up correctly. The broadphase is delivered and verified; do not repeat it.
+- Developer #4 (claimed) remains bounded collider lifecycle growth. Read-only
+  review found uncommitted compaction and `collidersTotal`/`collidersInactive`/
+  `colliderCompactPasses` changes in `index.html`; they are not yet delivery-
+  verified. Quality bug #8 is open for the reproducible adaptive-quality
+  headlight visibility issue at renderQuality 0.4. These are the two Developer
+  slots; do not add another task.
+- Innovator QA #6 is done with a FAIL verdict for the low-quality fallback;
+  feedback #10 confirmed the mesh-visibility repro. QA #7/#11 passed as noted
+  above. Innovator QA #12 is open with Quality for the vehicle electrical-event
+  anomaly; PNG visual certification and real-GPU performance evidence remain
   unavailable.
 - After the active health/readability work, retain the explosion-ring and
   projectile ownership findings as a separate bounded hardening candidate, and
@@ -40,10 +42,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **Baseline health and reproducible readability first.** Finish #4 and QA #7;
-   prioritize existing bug #8 so the low-quality night/rain fallback remains
-   readable or has an equivalent low-cost cue. Triage reproducible bugs before
-   adding features.
+1. **Baseline health and reproducible readability first.** Finish #4, triage
+   QA #12, and prioritize existing bug #8 so the low-quality night/rain fallback
+   remains readable or has an equivalent low-cost cue. QA #7 is passed; triage
+   reproducible bugs before adding features.
 2. **Bound lifecycle growth.** Collider records are created by `addCollider` /
    `addParkCollider`, destruction usually only sets `active=false`, and the
    global array is not compacted. The inspection state reports active colliders
@@ -76,14 +78,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #2's broadphase delivery does not cover these paths. Repeated blasts and shots
   must leave no effects/projectiles or growing renderer memory and must not
   allocate per frame.
-- **Delivered `b373458`; verify, do not duplicate:** the debris broadphase now
-  uses reusable bounded entry/bucket pools and numeric keys. QA #7 should stress
-  repeated explosions and confirm entries/buckets remain bounded, expire with
-  their debris, preserve settling/collisions and clean up on pause/respawn. A
-  single capture is not enough; file a focused follow-up only if it fails.
+- **Delivered and QA-verified `b373458`:** the debris broadphase uses reusable
+  bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
+  expiry and pause/respawn checks with bounded pools; do not duplicate the
+  implementation. Reopen only for a new reproducible failure.
 - Audit the Developer's suggested vehicle contact/steering allocations and
   lighting ranking after the active collider/readability work, using counters
   and before/after evidence rather than speculative rewrites.
+- QA #12 is investigating a vehicle electrical-event anomaly: safe street
+  captures showed `vehicleElectricalEvents` increasing (9 to 15 to 26 across
+  runs) while sampled cars had `stage=0`, `electricalStage=0` and
+  `vehicleElectricalActive=0`. This is an observation lead, not a confirmed
+  defect; Quality should provide a per-car stage/health trace before a fix is
+  assigned.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;
