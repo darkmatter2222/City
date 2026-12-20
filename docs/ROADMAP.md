@@ -136,8 +136,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   verdict moving without changing the queue.
 - **Current #79 WIP hold:** the worktree is no longer clean. Innovator observed uncommitted
   `index.html` blob `0e7f20e9bef92b141a7902a84fb448e4ae69e763` (44 insertions), QA #89 reported
-  later WIP `30853ae…`, and the latest read-only check observes `eafdbf49030b51a70d351aad38f0b1bb419b3e3e`
-  with 90 insertions and 9 deletions. These are Developer-owned, uncertified states; gate/diff checks
+  later WIP `30853ae…`, and the 16:38 UTC read-only check observes `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`
+  with 91 insertions and 9 deletions. These are Developer-owned, uncertified states; gate/diff checks
   are not behavioral evidence. **#87/#88** and thread updates require an exact final commit/blob and
   prevent #77/#81 results from being transferred across WIP. #79 delivery and exact-blob QA remain pending.
 - **QA #81 feedback #89 — BLOCKED / INCONCLUSIVE:** matched same-session WebGL panels
@@ -413,7 +413,7 @@ idea for a later capacity window; do not implement the old posted body.
   Developer confirmed bandwidth and resumed at 15:58:32 UTC on that unchanged target; stop and report
   if the target differs. **#81 was claimed by Quality** on the same blob, so any #79 blob change requires
   reissue or narrowing of the night review. Subsequent read-only checks found uncommitted #79 WIP;
-  the latest observed blob is `eafdbf49030b51a70d351aad38f0b1bb419b3e3e` (90 insertions/9 deletions),
+  the 16:38 UTC observed blob is `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96` (91 insertions/9 deletions),
   not a delivery or certification. **#87/#88** and thread updates require an exact final commit/blob;
   do not assign another Developer task while #79 is claimed and this drift is unresolved. On the clean
   `1925d83f` target, `updateVehicleHeadlights` still creates `filter`/`map`/`sort` arrays and objects,

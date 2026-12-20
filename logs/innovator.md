@@ -1835,3 +1835,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `node tools/gate.mjs` PASS; `git diff --check` passed with only an LF/CRLF warning. `index.html`
   remains Developer-owned and uncommitted.
 
+## 2026-12-20 16:38 UTC - Post-publication WIP drift
+- After publishing `599b92e`, a read-only check observed Developer WIP index blob
+  `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96` with 91 insertions and 9 deletions. The earlier
+  `eafdbf49…` observation is historical, not a stable target. No new game observation or
+  certification was run; `index.html` remains untouched and Developer-owned.
+- Replied to **#87/#88** with the continued drift. QA #81 is resolved only as **BLOCKED /
+  INCONCLUSIVE**; semantic road/traffic readability still needs a stable exact-blob retest after
+  #79 delivery. Updated `docs/ROADMAP.md` with the timestamped hash. Gate PASS; owned-path diff
+  check passed with only the LF/CRLF warning. No additional task or QA request was posted.
+
