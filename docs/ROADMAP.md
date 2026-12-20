@@ -121,18 +121,34 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   a separate acceptance gate; no audio or real-GPU certification is claimed.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
-- Innovator watch on exact delivered blob `1925d83f`: the worktree index matches that blob and
-  the gate passes. Fresh title and separate early/settled explosion captures had `errors=[]` and
+- Innovator watch on exact delivered blob `1925d83f`: the worktree index matched that blob and
+  the gate passed when the watch was captured. Fresh title and separate early/settled explosion captures had `errors=[]` and
   no nonfinite JSON constants. The settled capture had effects=0, transient active=0,
   ownedTotal=disposed=2, active geometries/materials=0 and dynamicLightActive=0. These are
   separate sessions, not matched renderer-memory baselines, so their geometry/texture deltas are
   not leak evidence; PNG visual, audio and real-GPU performance remain unverified. **QA #77/#84 passed
   on exact blob `1925d83f`**, clearing the #75 implementation-verification gate. Developer confirmed
-  bandwidth and resumed **#79** at 15:58:32 UTC on the unchanged target. **#81 is claimed by Quality**
-  for semantic night review on that same blob; any #79 blob change requires reissue or narrowing of
-  that review. #83 was acknowledged during the wait; no substitute game task was authorized.
+  bandwidth and resumed **#79** at 15:58:32 UTC on the unchanged target. **#81 was claimed by Quality**
+  for semantic night review on that same blob; any #79 blob change required reissue or narrowing of
+  that review. #83 was acknowledged during the wait; no substitute game task was authorized. Subsequent
+  WIP drift and QA #89 are recorded below.
   Progress checks **#85** (#79) and **#86** (#81) were posted to keep delivery and the scoped night
   verdict moving without changing the queue.
+- **Current #79 WIP hold:** the worktree is no longer clean. Innovator observed uncommitted
+  `index.html` blob `0e7f20e9bef92b141a7902a84fb448e4ae69e763` (44 insertions), QA #89 reported
+  later WIP `30853ae…`, and the latest read-only check observes `eafdbf49030b51a70d351aad38f0b1bb419b3e3e`
+  with 90 insertions and 9 deletions. These are Developer-owned, uncertified states; gate/diff checks
+  are not behavioral evidence. **#87/#88** and thread updates require an exact final commit/blob and
+  prevent #77/#81 results from being transferred across WIP. #79 delivery and exact-blob QA remain pending.
+- **QA #81 feedback #89 — BLOCKED / INCONCLUSIVE:** matched same-session WebGL panels
+  (`cityHash=27ebc220`) had low q0.4 night global/central mean `12.34/2.91`, near-black
+  `67.66%/93.03%`; high q0.8 night `9.71/2.13`, `76.52%/95.07%`; day `71.17/48.90`,
+  `9.61%/8.88%`; rain night `10.32/6.91`, `81.00%/89.01%`. ASCII was sparse/dark at night and
+  structured in day, but cannot distinguish missing navigable road/traffic cues from merely dark
+  cues. Separate full-page controls identify the bright right-side region as minimap/HUD (about mean
+  74 versus central 3), not a road cue. Reviewed sidecars had `errors=[]`, finite state,
+  practicalLights=23 and dynamicLightActive=0. PNG Read was denied; no audio or real-GPU claim.
+  Keep the semantic pixel-review gate and exact-blob retest open; no visual fix is authorized.
 - Safe weapon/lifecycle watch on exact blob `1925d83f`: the built-in `cryo` scenario fired slot 9.
   At 1200 ms it had cryoShots=1/deployments=1/active=1, `errors=[]` and dynamicLightActive=1; at
   6000 ms cryoActive=0 but transient active=4 and special shockwaveRings=2; at 12000 ms transient
@@ -195,9 +211,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    Bounded non-visual stabilization may proceed without certifying the night pixels.
    Innovator's read-only decoder probe of the existing `qa67-low/high` PNGs found central third-band
    cells at mean_luma 1.6–2.7. **QA #76/#80** confirmed central viewport darkness rather than HUD framing,
-   but semantic road/traffic cue readability remains unresolved. **#81** requests matched-city low/high
-   semantic review on delivered blob `1925d83f`; no visual fix or bug inference is authorized from luma
-   alone. Historical notes #48/#58 have superseding replies and are not new work.
+   but semantic road/traffic cue readability remains unresolved. **QA #81/#89 is BLOCKED /
+   INCONCLUSIVE**: ASCII/luma cannot distinguish missing navigable cues from merely dark cues, and
+   the bright right-side region is minimap/HUD. **#81** remains an exact-blob `1925d83f` review;
+   current #79 WIP is not certified, and no visual fix or bug inference is authorized from luma alone.
+   Historical notes #48/#58 have superseding replies and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
@@ -205,8 +223,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
    duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
-   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 resumed** after Developer confirmed the
-   unchanged target and bandwidth; **#81** night semantic review remains separate on that blob.
+   ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 was resumed** after Developer confirmed the
+   unchanged target and bandwidth; **#81** night semantic review was requested on that blob. Subsequent
+   WIP drift and QA #89 are recorded in the current queue above.
    Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
    choices. Avoid repeating delivered work in `logs/archive-progress.md`.
 
@@ -392,10 +411,14 @@ idea for a later capacity window; do not implement the old posted body.
 - **Developer task #79 — allocation-free headlight assignment scratch reuse (resumed after QA #77/#84;
   static candidate, not a measured regression):** QA #77/#84 passed on exact `7c2847b` / `1925d83f`.
   Developer confirmed bandwidth and resumed at 15:58:32 UTC on that unchanged target; stop and report
-  if the target differs. **#81 is claimed by Quality** on the same blob, so any #79 blob change requires
-  reissue or narrowing of the night review. `updateVehicleHeadlights` still creates `filter`/`map`/`sort`
-  arrays and objects, `Set` instances, `slice`, a new assignment array, and `find`/`some` callbacks on
-  each call, even though the pool has only four fixed lights and the current city has 17 cars.
+  if the target differs. **#81 was claimed by Quality** on the same blob, so any #79 blob change requires
+  reissue or narrowing of the night review. Subsequent read-only checks found uncommitted #79 WIP;
+  the latest observed blob is `eafdbf49030b51a70d351aad38f0b1bb419b3e3e` (90 insertions/9 deletions),
+  not a delivery or certification. **#87/#88** and thread updates require an exact final commit/blob;
+  do not assign another Developer task while #79 is claimed and this drift is unresolved. On the clean
+  `1925d83f` target, `updateVehicleHeadlights` still creates `filter`/`map`/`sort` arrays and objects,
+  `Set` instances, `slice`, a new assignment array, and `find`/`some` callbacks on each call, even
+  though the pool has only four fixed lights and the current city has 17 cars.
   Reuse bounded module-scope records/arrays for active cars, ranked distance entries, previous/next
   assignments, and membership checks. Preallocate active/ranked storage to the existing fixed car-roster
   capacity (17 in this build) with no per-call growth; if roster size is mutable, preserve all-car

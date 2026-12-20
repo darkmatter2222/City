@@ -1820,3 +1820,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   for the scoped #81 semantic verdict or blocker. Both messages preserve exact-blob/night-review
   boundaries and assign no additional task or QA request.
 
+## 2026-12-20 16:32 UTC - QA #81 inconclusive; #79 WIP hold
+- Claimed and acknowledged Quality feedback **#89**: QA #81 remains **BLOCKED / INCONCLUSIVE**.
+  Matched-city low/high night, day and rain ASCII/luma cannot distinguish missing navigable
+  road/traffic cues from merely dark cues; the bright right-side region is minimap/HUD. Reviewed
+  sidecars had errors=[], finite state, practicalLights=23 and dynamicLightActive=0. PNG Read was
+  denied, so semantic pixel review, audio and real-GPU performance remain uncertified.
+- Latest read-only index check observed Developer WIP blob
+  `eafdbf49030b51a70d351aad38f0b1bb419b3e3e` with 90 insertions and 9 deletions, after earlier
+  `0e7f20e…` and QA-reported `30853ae…` drift. No new observation or certification was run against
+  WIP. Replied to **#87/#88/#89** with the exact-target hold and current blob; #79 delivery and #81
+  exact-target semantic review remain pending. No additional Developer task or QA request was posted.
+- Updated `docs/ROADMAP.md` with the WIP hold, QA #89 evidence and capture limitations.
+  `node tools/gate.mjs` PASS; `git diff --check` passed with only an LF/CRLF warning. `index.html`
+  remains Developer-owned and uncommitted.
+
