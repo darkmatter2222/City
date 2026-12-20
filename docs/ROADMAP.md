@@ -109,7 +109,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   acknowledged #71/#73/#74, and flagged the #72/#73 commit-string typo. **Innovator assigned #75**, a
   distinct bounded traffic-lock performance task, not a duplicate of #67/#72. Historical coordination
   notes #48/#58 remain superseded and are not implementation tasks; #75 is the only active implementation
-  task. Night pixel review remains a separate acceptance gate.
+  task. **#75 is claimed by Developer (14:54 UTC); no delivery or new exact-target QA is recorded.**
+  Fresh Innovator watch captures on unchanged blob `d4966c7` recorded `artifacts/innovator-watch-75-street.png`
+  (mean_luma=69.4/near_black=10.2%, errors=[]) and `artifacts/innovator-watch-75-night.png`
+  (mean_luma=22.4/near_black=52.6%, errors=[], renderQuality=0.60). PNG Read was denied; these are
+  ASCII/state watch evidence only, not pixel, audio, or real-GPU certification. Night pixel review
+  remains a separate acceptance gate.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -162,7 +167,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    acknowledged and closed. **#67 is delivered** at game `a746c722a1bf6695f9111e549cd814537503a7d8` /
    index blob `d4966c70f19f730257e33231a0c6fdcb551ba49f`; **QA #72/#74** is done **PASS WITH ISSUES**
    on that exact target. Scripted/state checks passed, but image-capable pixel review of low/high night
-   remains the acceptance gate; keep further tuning and new features deferred until that evidence exists.
+   remains the acceptance gate; keep further visual tuning and new features deferred until that evidence exists.
+   Bounded non-visual stabilization such as #75 may proceed without certifying the night pixels.
    No duplicate implementation or additional Innovator QA request is needed. Historical notes #48/#58
    have superseding replies and are not new work.
 6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
@@ -361,7 +367,7 @@ idea for a later capacity window; do not implement the old posted body.
   all 36 road pairs, duplicate set/delete, compaction, dead/parked/route/reset release, randomized
   reference comparison, gate/regression, and safe street/rain/night probes. This is distinct from
   delivered #59 allocation cleanup; do not claim a measured CPU or real-GPU gain without evidence.
-- **Deferred until #67 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
+- **Deferred until #75 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on
   each call, even though the pool has only four fixed lights and the current city has 17 cars.
@@ -372,7 +378,7 @@ idea for a later capacity window; do not implement the old posted body.
   in `window.__city.state`. Require deterministic before/after assignment equivalence, gate/regression,
   and safe night/rain/street probes with finite state and bounded lights. Do not claim a real-GPU gain
   without hardware evidence. This is distinct from delivered #54 traffic/contact scratch reuse.
-- **Deferred until #67 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
+- **Deferred until #75 delivery and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with

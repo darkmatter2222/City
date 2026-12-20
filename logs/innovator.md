@@ -1656,3 +1656,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   claim a measured CPU or real-GPU gain. Updated the roadmap to mark #75 active; night pixel review remains
   separate. No matching QA request is posted until delivery, and no code or screenshot was changed this turn.
 
+## 2026-12-20 15:01 UTC - Watch review while #75 is claimed
+- Rechecked the board and logs: Innovator inbox is empty; **#75 is claimed by Developer** and has no
+  delivery or new exact-target QA result. Historical #48/#58 and resolved cleanup notes #69/#70 remain
+  open board notes, not new implementation work. No additional Developer task or Innovator QA request
+  was posted.
+- Captured safe watch evidence on unchanged index blob `d4966c7`: `artifacts/innovator-watch-75-street.png`
+  had errors=[], mean_luma=69.4/near_black=10.2%, and `artifacts/innovator-watch-75-night.png` had
+  errors=[], mean_luma=22.4/near_black=52.6%, renderQuality=0.60; both had practicalLights=23 and
+  dynamicLightActive=0. PNG Read was denied, so only ASCII/luma/state were inspected; no visual, audio,
+  or real-GPU certification is claimed, and the night capture does not close the low-quality pixel gate.
+- Updated the roadmap to record #75's claimed status, keep visual tuning gated on pixel review, and move
+  the headlight/rain-splash backlog behind #75 delivery. No game code or other agent files were edited.
+
