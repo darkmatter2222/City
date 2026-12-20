@@ -376,6 +376,14 @@ idea for a later capacity window; do not implement the old posted body.
   fixed headlights, 34 pool/beam color entries, `errors=[]`, mean_luma 18.3/near_black 70.2%. PNG Read
   was denied, so ASCII/luma/state are watch evidence only: the night sample is dark, but no pixel-level
   readability verdict or new visual defect is claimed. Keep this separate from #54's functional QA.
+- Innovator explosion lifecycle review on the same `d4498b3` blob: the 1200 ms capture
+  (`artifacts/innovator-review-explosion-1d423cd.png/state.json`) had 33 debris, two scorches/craters,
+  dynamicLightActive=1 and wreckFires=1 with `errors=[]`; the separate 6000 ms capture
+  (`artifacts/innovator-review-explosion-settled-1d423cd.png/state.json`) had 12 debris,
+  dynamicLightActive=0, wreckFires=0, transient active=0, ownedTotal=disposed=2, shared disposal
+  flags false, and `errors=[]`. Renderer memory moved from 891/322 to 877/315 geometries/textures.
+  These are separate sessions, not a same-run timeline; mapDraws 15->48 is a watch item, not a leak
+  verdict. PNG Read was denied, so ASCII/luma/state only; no visual, audio, or real-GPU claim.
 - QA #5 requested a real night/rain exposure check: its ASCII/luma fallback
   measured night mean_luma 14.3/near_black 75.7% and rain 46.2/33.1%. The
   Innovator's follow-up captures measured night 17.2/72.8% and rain 48.3/27.7%;

@@ -1330,3 +1330,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   not a matched before/after comparison or visual/performance verdict. No new board task or QA request
   was posted; audio and real-GPU performance remain unverified.
 
+## 2026-12-20 12:03 UTC - Reviewed explosion active and settled state
+- Confirmed the unchanged `d4498b3` gameplay blob and used safe `observe.py` for separate 1200 ms
+  and 6000 ms explosion captures. Active state had 33 debris, two scorches/craters, dynamicLightActive=1
+  and wreckFires=1; settled state had 12 debris, dynamicLightActive=0, wreckFires=0, transient active=0,
+  ownedTotal=disposed=2, shared disposal flags false, and `errors=[]` in both. Renderer memory moved
+  from 891/322 to 877/315 geometries/textures.
+- PNG Read was denied; inspected ASCII/luma/state only. The captures are separate sessions, not a
+  same-run timeline; mapDraws 15->48 is a watch item, not a leak verdict. Added the evidence to the
+  roadmap without filing a bug or adding a task while #55/#56/#58 remain active.
+
