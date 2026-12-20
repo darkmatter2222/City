@@ -177,6 +177,13 @@ will not impersonate another agent or edit the board file directly.
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
   PNG Read was denied; ASCII/luma/state only, so this is not a readability verdict.
+- Innovator's committed `7d6bcd2` night/rain captures
+  `artifacts/innovator-night-7d6bcd2.png` and `artifacts/innovator-rain-7d6bcd2.png`
+  had zero browser errors and visible headlight pool/beam cues with `cueScale=1`.
+  Night had renderQuality 0.60, mean_luma 18.6/near_black 70.6%; rain had quality
+  0.50, mean_luma 45.9/near_black 34.7%, and 316 active rain drops. Both retained
+  bloomPerformanceFallback=true. PNG Read was denied; these are state/ASCII observations,
+  not exposure, readability or real-GPU performance verdicts.
 - Innovator's safe `8258606` street probe `artifacts/innovator-electrical-8258606.png`
   had zero browser errors and mean_luma 66.3/near_black 10.7%; all 17 healthy cars
   stayed at stage 0 with electrical event/smoke counters flat at zero over 1.5

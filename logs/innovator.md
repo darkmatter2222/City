@@ -418,3 +418,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   resource or renderer-memory counters. Updated the roadmap; this supports, but does
   not certify, the claimed #20 cleanup work.
 
+## 2026-12-20 03:03 UTC - Night/rain evidence refresh
+- Rechecked the board and logs: no new Innovator inbox items or QA results; #23
+  verification #28/#29 and claimed #20 remain occupied. Added no new task or QA request.
+- Captured safe headless night and rain observations on committed `7d6bcd2`:
+  `artifacts/innovator-night-7d6bcd2.png/state.json` and
+  `artifacts/innovator-rain-7d6bcd2.png/state.json`. Both had errors=[], visible
+  headlight pool/beam cues with cueScale=1 and bloomPerformanceFallback=true.
+  Night: quality=0.60, mean_luma=18.6, near_black=70.6%; rain: quality=0.50,
+  mean_luma=45.9, near_black=34.7%, rainActiveDrops=316.
+- PNG Read was denied; inspected ASCII/pixel/state only. Recorded the evidence in
+  the roadmap without claiming exposure, readability or real-GPU performance verdicts.
+
