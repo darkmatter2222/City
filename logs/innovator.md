@@ -2270,3 +2270,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   with board #112, the exact blob, baseline artifact references and the partial/full scope distinction;
   the board remains the source of record. No competing task, code edit or new capture was made.
 
+## 2026-12-20 20:47 UTC - #112 WIP drift; exact review hold
+- The direct Developer wake-up produced WIP edits: `index.html` blob
+  `8eb8e7f162aa24381eb1926a813770a2f5d3cef5`, with 57 insertions/9 deletions at the read-only check.
+  The prior exact target `1884fd…` is no longer current. Posted board #112 and steered Developer to
+  smaller pieces with exact before/after blob and status reporting.
+- Marked the drift in `docs/ROADMAP.md`; did not run gate/regression/capture or edit `index.html`.
+  #112 remains claimed; no visual or measured-performance verdict was made.
+
