@@ -1437,3 +1437,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   acquire/release output and randomized failures=0 logs; no bug filed and no new implementation task
   assigned while exact-blob QA is active. PNG reading remains unavailable; sidecar review only.
 
+## 2026-12-20 13:03 UTC - Current night readability watch
+- Safe headless night capture `artifacts/innovator-current-night.png/state.json` ran on exact #59 blob
+  `ca19d140`; index blob remained unchanged. State had `errors=[]`, night=0.986, renderQuality=0.40,
+  headlight pool/beam visible with cueScale=0.85, bloom fallback, and renderer memory 890/307.
+- Capture statistics were mean_luma=14.2 and near_black=83.7%; ASCII was sparse but structured.
+  PNG Read remained denied, so this is a dark-night readability watch item, not a visual defect verdict.
+- Moved bounded low-quality night exposure/ambient/headlight-cue review ahead of further allocation
+  tuning in the roadmap, still behind #62 exact-blob QA. No task posted and no audio/real-GPU claim.
+

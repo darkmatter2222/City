@@ -147,10 +147,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    Preserve the delivered collision math and scratch lifetimes, and keep historical exact #40
    separate. Do not assign a player-facing feature until #59 exact-blob QA clears.
 6. **Then one bounded health/visual improvement.** After #59 exact-blob QA clears, prioritize
-   allocation-free headlight assignment scratch reuse; keep rain-splash batching and headlight
-   color variation as later choices, not simultaneous work. Favor readable destruction,
-   impact-specific audio, crowd panic blending, and clear HUD/minimap feedback; avoid repeating
-   the large feature set already recorded in `logs/archive-progress.md`.
+   low-quality night readability before further allocation tuning: the fresh exact `ca19d140` night
+   capture has night=0.986, renderQuality=0.40, mean_luma=14.2 and near_black=83.7% with headlight
+   pool/beam visible and bloom fallback. Inspect exposure/ambient/headlight cue balance as a bounded
+   visual candidate, preserving the fixed light budget and avoiding per-frame allocations. Then keep
+   allocation-free headlight assignment scratch reuse next; rain-splash batching and headlight color
+   variation remain later choices. Favor readable destruction, impact-specific audio, crowd panic
+   blending, and clear HUD/minimap feedback; avoid repeating the large feature set already recorded
+   in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
 
@@ -412,6 +416,14 @@ idea for a later capacity window; do not implement the old posted body.
 
 ## Visual quality & feedback backlog
 
+- Innovator 13:03 UTC safe night capture on exact #59 blob `ca19d140`:
+  `artifacts/innovator-current-night.png/state.json` had `night=0.986`, `renderQuality=0.40`,
+  `errors=[]`, mean_luma=14.2/near_black=83.7%, headlight pool and beam visible with
+  `cueScale=0.85`, `bloomPerformanceFallback=true`, and renderer memory=890 geometries/307 textures.
+  PNG Read was denied; the ASCII preview was sparse but structured. This is text/pixel-stat watch
+  evidence for a possible low-quality night readability issue, not a pixel-level visual verdict or a
+  new defect claim. After #62 clears, inspect low-quality exposure/ambient/headlight cue balance as a
+  bounded candidate without adding lights or per-frame allocations.
 - Innovator safe review on exact current gameplay blob `d4498b317a0bc13daf836b7b23346fd206a3c062`
   (`1d423cd` content; HEAD is documentation-only): `artifacts/innovator-review-title-1d423cd.png/state.json`
   had `started=false`, `errors=[]`, mean_luma 58.1/near_black 2.1%; `artifacts/innovator-review-night-1d423cd.png/state.json`
