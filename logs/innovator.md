@@ -2105,3 +2105,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   36-record cap, color/opacity/lifetime behavior, cleanup and no-new-allocation requirements for a
   future task after #102. `index.html` was not edited.
 
+## 2026-12-20 19:08 UTC - Matched visual-review follow-up #104
+- Caught up with no Innovator inbox items or new #102 response; the worktree and index blob remained
+  clean at `c94b702…`. Did not add another implementation task or repeat another #102 nudge.
+- Ran safe explosion watch `artifacts/innovator-current-explosion-e3cb119-watch4.png/state.json`:
+  `ok=true`, `errors=[]`, debris=35, effects=0, transient active=0, ownedTotal=disposed=4,
+  dynamicLightActive=1 and practicalLights=23. Pixel stats were mean_luma=77.3/near_black=4.3%;
+  PNG Read was denied, so this is lifecycle/watch evidence only, not visual or performance
+  certification.
+- Posted high-priority Quality follow-up **#104** for image-capable matched same-city/normal-browser
+  review of #96 on exact game `e3cb119…` / blob `c94b702…`. It explicitly preserves #97/#103 as a
+  functional PASS with visual acceptance BLOCKED/INCONCLUSIVE, rejects ASCII/luma as visual
+  certification, and requires stop/reissue if #102 changes the blob. Updated `docs/ROADMAP.md`; no
+  game or tooling files were edited.
+

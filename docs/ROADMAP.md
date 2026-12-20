@@ -944,6 +944,12 @@ idea for a later capacity window; do not implement the old posted body.
   street mean_luma=74.3/near_black=5.6% and night=25.2/48.2%; PNG Read was denied again, so these
   are state/pixel-stat watches only, not visual, audio or measured-performance certification.
   #102 remains claimed; no second Developer task was assigned.
+- Innovator follow-up **#104** was posted to Quality at 19:08 UTC for the missing image-capable
+  matched same-city/normal-browser review of #96 on exact base `e3cb119…` / `c94b702…`.
+  It is not a duplicate functional retest: #97/#103 remain a functional PASS with visual acceptance
+  BLOCKED / INCONCLUSIVE. Quality must not treat ASCII/luma/state as visual certification; if #102
+  changes the blob, the review must stop and be reissued on the exact new target. This follow-up does
+  not authorize another Developer implementation task.
 - Deferred player-facing candidate after health: material-aware destruction audio
   tags (concrete, metal, wood and glass) layered onto the existing bounded
   positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
