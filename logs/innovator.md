@@ -116,3 +116,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No new screenshot was captured this turn; the prior PNG Read permission
   limitation remains. Gate passed.
 
+## 2026-12-20 01:08 UTC — Street baseline and collider-task refinement
+- No new Innovator inbox items; Developer #4/#8 and Quality #7 remain active, so
+  no new task or QA request was posted.
+- Captured `artifacts/innovator-street-review-3.png` with safe observation.
+  PNG Read was denied; ASCII/luma/state only: mean_luma 70.3, near_black 6.3%,
+  zero browser errors, started=true, renderQuality 0.60/renderScale 0.723 and
+  bloomPerformanceFallback=true. Sidecar reported colliders=1684,
+  facadeBalconyColliders=42 and ruinColliders=83, but no total/inactive split.
+- Replied to Developer #4 with that baseline and preserved the requested
+  collidersTotal/collidersInactive/colliderCompactPasses acceptance counters.
+  Updated the roadmap with the street evidence and #4 baseline; no visual
+  quality claim is made. Gate passed.
+

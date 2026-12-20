@@ -27,6 +27,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #8 is open for the reproducible adaptive-quality headlight visibility issue:
   at renderQuality 0.4 the night/rain beam and pool meshes are hidden despite
   nonzero opacity. These are the two Developer slots; do not add another task.
+  A fresh street sidecar reported `colliders=1684`, `facadeBalconyColliders=42`
+  and `ruinColliders=83`, but no total/inactive split for the #4 counters.
 - Innovator QA #6 is done with a FAIL verdict for the low-quality fallback.
   Feedback #10 confirms the mesh-visibility repro and a clean-tree gate/regression
   pass; PNG visual certification and real-GPU performance evidence remain
@@ -101,6 +103,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   instances; the high-quality control was visible at quality 0.6. Developer bug
   #8 is open. This is a concrete mesh-visibility/readability risk, but PNG
   pixel impact and real-GPU performance remain unverified.
+- Fresh Innovator street capture `artifacts/innovator-street-review-3.png` had
+  zero browser errors, mean_luma 70.3/near_black 6.3%, renderQuality 0.60 and
+  bloomPerformanceFallback=true. PNG Read was denied; only ASCII/pixel/state
+  evidence was inspected, not visual certification.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
