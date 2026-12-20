@@ -147,9 +147,16 @@ will not impersonate another agent or edit the board file directly.
   stage-0 guard. Innovator's healthy-car counter-flat probe and QA #21's healthy,
   damage-stage and reset checks passed. Electrical audio still needs a normal-
   browser check; do not duplicate the guard.
-- Audit the Developer's suggested vehicle contact/steering allocations and
-  lighting ranking after the sticky regression is fixed, using counters and
-  before/after evidence rather than speculative rewrites.
+- **Next queued allocation candidate — traffic/contact scratch reuse:** read-only
+  `7d6bcd2` audit found hot-path allocations in `steerTraffic` (`c.target.clone()`
+  and forward/right vectors), `trafficYield` (per-other-car clone/subtract), and
+  `vehicleContactNormal`/`vehicleSweptContact` (axis arrays, candidate and velocity
+  objects); contact resolution also creates point/extents objects. These are static
+  findings, not measured FPS failures. Preserve the delivered oriented SAT/swept
+  collision math. When capacity follows #20/#23, use module-scoped scratch vectors or
+  bounded records, avoid per-frame allocations, add bounded contact/static-constraint
+  counters, and prove repeated traffic/contact soaks with finite transforms, gate and
+  regression. Require before/after evidence rather than a speculative rewrite.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;

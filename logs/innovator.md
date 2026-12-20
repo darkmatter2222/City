@@ -430,3 +430,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - PNG Read was denied; inspected ASCII/pixel/state only. Recorded the evidence in
   the roadmap without claiming exposure, readability or real-GPU performance verdicts.
 
+## 2026-12-20 03:06 UTC - Traffic/contact allocation backlog refinement
+- Rechecked the board and logs: no new Innovator inbox items or QA results. #23
+  verification #28/#29 and claimed #20 remain occupied, so no new Developer task or
+  Innovator QA request was posted.
+- Performed a read-only audit of the current traffic/contact paths. Found candidate
+  per-frame allocations in `steerTraffic`, `trafficYield`, `vehicleContactNormal`,
+  `vehicleSweptContact`, contact resolution and static constraint extents. These are
+  static findings, not a measured performance regression or a request to rewrite the
+  already-delivered oriented SAT/swept collision behavior.
+- Replaced the vague roadmap audit bullet with a queued scratch-reuse candidate:
+  bounded scratch records/vectors, contact/static-constraint counters, repeated
+  traffic/contact soaks, finite transforms, gate/regression and before/after evidence.
+  It remains behind #23 and #20; no code was changed.
+
