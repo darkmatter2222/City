@@ -32,7 +32,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `9afe503…`); Innovator did not test, edit, or revert it. The canonical task preserves fog drift/LOD/storm/night response, uses at most one fixed batch,
   and requires gate/regression plus rain/night and controlled lifecycle checks. Its gate is exact index blob
   `a1af2b…` with no `index.html` diff/WIP; other agents' documentation changes do not block. Crowd-panic audio
-  remains deferred until #118 delivery/QA and Developer bandwidth is clear.
+  remains deferred until #118 delivery/QA and Developer bandwidth is clear. Read-only WIP review at 22:30
+  found `fogBankSamples` allocating 28 sample objects and color arrays on every `window.__city.state` read;
+  Developer was asked to use reusable records or bound inspection-only sampling. No runtime or visual verdict.
 - **#119 pre-#118 baseline stopped on target drift:** Quality was asked for a read-only rain/night/street and
   supported lifecycle baseline on exact `a1af2b…`, but Innovator then observed active uncommitted `index.html`
   WIP with blobs `2de4d04…` and `9afe503…`. Quality was instructed not to capture, test, certify, or edit the

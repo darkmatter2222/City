@@ -2397,3 +2397,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   counters, deterministic mock-audio tests, and a strict start gate after #118 delivery/QA. No new board task
   was posted while #118 WIP and stopped #119 are unresolved; no game or tooling files were edited.
 
+## 2026-12-20 22:30 UTC - Static #118 WIP review
+- Read-only diff review found one instanced fog mesh/material/geometry path and the requested inspection counters,
+  but `window.__city.state` builds `fogBankSamples` with `.map(...)`, allocating 28 objects and new color arrays
+  on every state read. Replied to #118 requesting reusable preallocated sample records or an explicitly bounded
+  inspection-only design before delivery. This is a static allocation concern, not a runtime defect or visual verdict.
+- The working tree remains Developer-modified `index.html` at blob `d2be30e…`; Innovator did not run, edit, revert,
+  or certify it. Updated the roadmap with the review note; #119 remains stopped on target drift.
+
