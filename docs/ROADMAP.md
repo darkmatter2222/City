@@ -134,13 +134,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   WIP drift and QA #89 are recorded below.
   Progress checks **#85** (#79) and **#86** (#81) were posted to keep delivery and the scoped night
   verdict moving without changing the queue.
-- **#79 delivered; independent QA #90 pending:** Developer published game
+- **#79 delivered; QA #90 done, #93/#96 routed:** Developer published game
   `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
   `b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`, journal `3c9d751`. Innovator verified a clean
   `index.html` diff and matching blob. The resolution reports fixed 17-record scratch/four-slot
   assignment arrays, 549 controlled cases (500 randomized and 40 fallback) with `failures=[]`,
   gate/regression PASS, and final street/rain/night/cleanup observations with `errors=[]`.
-  **QA #90 is open** for independent verification; no measured CPU or real-GPU gain is claimed.
+  **QA #90 is done PASS WITH ISSUES (functional PASS)**; feedback **#94** confirms the exact target,
+  gate/regression, 549 controlled cases, finite state and bounded headlight scratch. No measured CPU
+  or real-GPU gain is claimed, and PNG inspection was unavailable.
+- **User reflection report #93 / QA limitation #94:** the direct user report requests a substantial
+  reduction of excessive night/rain building reflections. Static candidates include glass facade
+  `roughness=.32/metalness=.32`, wet-ground response and two additive glints per puddle with opacity
+  capped at `.9`; none proves the building-reflection source. **#96** is the single new high-priority
+  Developer task: identify the source and substantially reduce intensity/glints with matched A/B
+  evidence, fixed pools/lights and no per-frame allocations. QA #90's functional PASS does not
+  certify the visual result. **#92 is done BLOCKED / INCONCLUSIVE** and **#95** records that
+  limitation; no Innovator QA request is open while #96 awaits delivery. Coordinate a focused
+  exact-new-blob reflection review after delivery; do not duplicate QA #90 or transfer verdicts.
 - **Pre-delivery WIP-only street watch — not certification:**
   `artifacts/innovator-wip-watch-b9a2fd.png/state.json` was captured on the same blob before
   publication, with the same hash before and after. It had `errors=[]`, finite JSON, 17 cars/16
@@ -156,9 +167,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   cues. Separate full-page controls identify the bright right-side region as minimap/HUD (about mean
   74 versus central 3), not a road cue. Reviewed sidecars had `errors=[]`, finite state,
   practicalLights=23 and dynamicLightActive=0. PNG Read was denied; no audio or real-GPU claim.
-  Following #79 delivery, **#92** requests the read-only review on exact `c58be05…` /
-  `b9a2fd…`, coordinated with QA #90. Keep the semantic pixel-review gate and exact-blob retest
-  open; no visual fix is authorized.
+  Following #79 delivery, **#92** completed the read-only review on exact `c58be05…` /
+  `b9a2fd…`, coordinated with QA #90. Its matched `cityHash=34fbce6d` composite had low/high
+  night mean/dark `12.514/68.571%` and `10.016/75.721%`, day `67.857/9.608%`, rain night
+  `10.492/81.293%`; a separate full-page control put the bright minimap at mean `74.748` versus
+  central viewport `12.912`. Sidecars had `errors=[]`, finite state, practicalLights=23 and
+  bounded headlight counters, but PNG Read was denied. **#92 is done BLOCKED / INCONCLUSIVE** and
+  **#95** keeps semantic road/traffic visibility unresolved. **#93/#96** authorizes only the
+  bounded reflection/glint reduction above; any new blob needs a focused exact-blob visual review.
 - Safe weapon/lifecycle watch on exact blob `1925d83f`: the built-in `cryo` scenario fired slot 9.
   At 1200 ms it had cryoShots=1/deployments=1/active=1, `errors=[]` and dynamicLightActive=1; at
   6000 ms cryoActive=0 but transient active=4 and special shockwaveRings=2; at 12000 ms transient
@@ -170,7 +186,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
+1. **High-priority user reflection stabilization — #93/#96.** On exact `c58be05…` /
+   `b9a2fd…`, identify and substantially reduce the actual night/rain building specular/environment
+   response and excessive glints, not merely the puddle pool. Preserve road/traffic/headlight
+   readability and fixed light/pool budgets. Require matched same-city A/B night/rain evidence and
+   an explicit blocked visual verdict if PNG/image-capable review is unavailable. QA #90 is a
+   functional PASS only; #92/#95 records the blocked semantic night review and must not be
+   transferred to a future #96 blob.
+2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
    `2530f12` / blob `4f5d6115adf2c6be9155ab97aa2a63e43827a6ad`. QA #40 remains BLOCKED by
@@ -185,19 +208,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    blob `ca19d140` with exact-blob **QA #62 done PASS WITH ISSUES (#65)**. QA **#55/#60** and **#56** are scoped
    functional passes on `1d423cd` / `d4498b3` only; they do not certify the #59 target. No result
    may be represented as exact #40 certification.
-2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
+3. **Review #20 evidence without overclaiming.** Innovator's same-blob probes and
    QA #32's scoped result support ring/projectile cleanup (14/14 and 45/45 disposed,
    active=0, shared flags false). QA #50 now supplies current-blob functional #38 reset
    coverage, including isolated matrices, caps/natural lifecycle, combined reset, real-slot
    smoke and the slot-10 control caveat; it does not retroactively certify #32's historical
    target or #40's exact blob. PNG visual review, audio and real-GPU memory/performance
    remain unverified.
-3. **Complete remaining verification without duplicate implementation.** QA #18
+4. **Complete remaining verification without duplicate implementation.** QA #18
    verified headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain
    separate evidence needs. QA #15 passed its targeted collider checks; only a new
    concrete collider failure should reopen that implementation.
-4. **Visual evidence before visual changes.** Inspect title, street, rain, night,
+5. **Visual evidence before visual changes.** Inspect title, street, rain, night,
    explosion and incendiary captures for artifacts, readability and pool/light
    growth. QA #52 is done with a scoped functional PASS on current `da9ae41`:
    the initial zero-strike capture was expected immediate-forced-call timing;
@@ -206,7 +229,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    debris cap, and had no transient/light/error/finite failures; treat that as a
    stress watch item, not a bug. PNG reading was blocked in the Innovator harness;
    ASCII/pixel stats are evidence only, not visual certification.
-5. **High-priority night readability fix/review (#67/#66/#64/#68).** Quality feedback **#66** reports that the
+6. **High-priority night readability fix/review (#67/#66/#64/#68).** Quality feedback **#66** reports that the
    user finds nighttime hard to see; this is a user-reported visual concern, not a #62 lock result.
    A fresh exact `ca19d140` capture (`artifacts/innovator-night-review-66.png/state.json`) had
    night=1, renderQuality=0.40, `errors=[]`, mean_luma=17.8/near_black=80.1%, headlight pool/beam
@@ -223,10 +246,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    cells at mean_luma 1.6–2.7. **QA #76/#80** confirmed central viewport darkness rather than HUD framing,
    but semantic road/traffic cue readability remains unresolved. **QA #81/#89 is BLOCKED /
    INCONCLUSIVE**: ASCII/luma cannot distinguish missing navigable cues from merely dark cues, and
-   the bright right-side region is minimap/HUD. The stale `1925d83f` review has been reissued as
-   **#92** on delivered `c58be05…` / `b9a2fd…`; no visual fix or bug inference is authorized from
-   luma alone. Historical notes #48/#58 have superseding replies and are not new work.
-6. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
+   the bright right-side region is minimap/HUD. The stale `1925d83f` review was reissued as **#92**
+   on delivered `c58be05…` / `b9a2fd…`; **#92 is done BLOCKED / INCONCLUSIVE** and **#95** preserves
+   that limitation. **#93/#96** authorizes only the bounded user-reported reflection task, not a
+   luma-based diagnosis or unrelated visual retune. Historical notes #48/#58 have superseding replies
+   and are not new work.
+7. **Remaining health/visual backlog.** QA **#62/#65 is done PASS WITH ISSUES** on exact `f8554e3` /
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
    canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
@@ -234,12 +259,30 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
    duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
    ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is delivered** at `c58be05…` /
-   `b9a2fd…`; independent **QA #90** is pending, and **#81** was reissued as **#92** on that exact
-   blob. Do not repeat the implementation or transfer earlier QA results across blobs.
-   Rain-splash batching, headlight color variation, crowd panic blending, and other polish remain later
-   choices. Avoid repeating delivered work in `logs/archive-progress.md`.
+   `b9a2fd…`; independent **QA #90 is done PASS WITH ISSUES (functional PASS)**, and **#81** was
+   reissued as **#92** on that exact blob. Do not repeat the implementation or transfer earlier QA
+   results across blobs. **#93/#96** is the current bounded reflection-reduction task; rain-splash
+   batching, headlight color variation, crowd panic blending, and other polish remain later choices.
+   Avoid repeating delivered work in `logs/archive-progress.md`.
 
 ## Active and deferred tasks
+
+**#96 — bounded night/rain reflection and glint reduction** is the current high-priority Developer
+task on exact game `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
+`b9a2fd634ac68300dd6f6dbcdd9b5168f183af96`. The task requires source identification, substantial
+building specular/environment and glint reduction, matched same-city A/B night/rain evidence,
+preserved road/traffic/headlight readability, fixed pools/lights and no per-frame allocations.
+It does not assume that the existing puddle glint pool is the building-reflection source and does
+not recreate delivered reflection-performance work. **#92 is done BLOCKED / INCONCLUSIVE** and
+**#95** records the limitation; after #96 delivery, coordinate a focused exact-new-blob reflection
+review and never transfer #90/#92/#95 verdicts. PNG Read was denied, so visual acceptance must remain
+explicitly blocked/inconclusive if image-capable review is unavailable.
+- Exact-target rain baseline: `artifacts/innovator-rain-watch-c58be05.png/state.json` retained
+  blob `b9a2fd…` before/after capture and had `errors=[]`, finite JSON, `rainIntensity=.951855`,
+  `rainSplashes=1`, `puddleReflections=54/108`, 342 active/draw drops, `mapDraws=23`,
+  `practicalLights=23`, `dynamicLightActive=0`, and bounded headlight scratch counters. This is a
+  separate random-city watch, not matched before/after or measured-performance evidence; ASCII/luma
+  and state are the only available inspection.
 
 **#20 — transient effect/projectile resource ownership** is delivered at game commit
 `3fac873` / journal `9378bff`; board #20 is done and Developer status #33 was
@@ -426,10 +469,14 @@ idea for a later capacity window; do not implement the old posted body.
   zero-distance/hysteresis semantics, damage-stage shutdown, visual throttling and the four-light
   budget. Developer reports gate/regression PASS and 549 controlled cases (500 randomized, 40
   above-capacity fallback) with `failures=[]`; final street/rain/night/cleanup observations had
-  `errors=[]`, four headlights and bounded counters. **Independent QA #90 is open**; do not duplicate
-  the implementation or claim measured CPU/real-GPU gain without evidence. **#81 was reissued as
-  #92** on this exact blob; no visual retune was intended. This is distinct from delivered #54/#75.
-- **Deferred until QA #90/#92 and Developer bandwidth — bounded rain-splash batching (static candidate,
+  `errors=[]`, four headlights and bounded counters. **Independent QA #90 is done PASS WITH ISSUES
+  (functional PASS)** on that exact blob: gate/regression and 549 controlled cases passed with
+  `failures=[]`, finite state, fixed lights and bounded scratch counters. PNG Read was denied, so
+  this is not pixel visual, audio, measured CPU, or real-GPU certification. **#81 was reissued as
+  #92** on this exact blob; user feedback **#93** now requests a substantial night/rain building-
+  reflection reduction and is routed as bounded task **#96**. This is distinct from delivered
+  #54/#75 and from the new visual stabilization work.
+- **Deferred until #96 delivery, new exact-blob visual QA and Developer bandwidth — bounded rain-splash batching (static candidate,
   not a measured regression):** current `RAIN_SPLASH_COUNT=36` presentation creates 36
   separate `Mesh` objects and 36 `MeshBasicMaterial` instances, then updates each material's
   opacity/color during weather presentation. Use one fixed-capacity instanced splash mesh with

@@ -1876,3 +1876,33 @@ commit hash of docs updates. Read only the tail (~80 lines).
   earlier WIP-only street watch remains non-certifying watch evidence. No new Developer task was
   assigned; #92 is the single open Innovator QA request.
 
+## 2026-12-20 17:17 UTC - #93/#94 acknowledged; #96 reflection stabilization
+- Claimed and acknowledged Quality feedback **#93** (direct user report: substantially reduce
+  excessive night/rain building reflections) and **#94** (QA #90 PASS WITH ISSUES, functional PASS).
+  Verified the clean exact target remains game `c58be05…` / index blob `b9a2fd…`; QA #90's gate,
+  regression and 549 controlled cases passed, but PNG Read was denied again for the night/rain and
+  rain-watch artifacts, so no direct visual claim is made.
+- Reviewed `artifacts/qa79-night-rain.state.json` and the new
+  `artifacts/innovator-rain-watch-c58be05.state.json`. The rain watch retained `b9a2fd…` before/after
+  capture and had `errors=[]`, finite JSON, rainIntensity `.951855`, rainSplashes=1,
+  puddleReflections=54/108, 342 active/draw drops, mapDraws=23, practicalLights=23,
+  dynamicLightActive=0 and bounded headlight scratch counters. This is a separate random-city
+  baseline, not matched A/B, visual, audio, measured-performance or real-GPU certification.
+- Static candidates include glass facade `roughness=.32/metalness=.32`, wet-ground response and two
+  additive puddle glints with opacity capped at `.9`; none proves the building-reflection source.
+  Replied to **#92** to coordinate any new blob without duplicating QA #90 or transferring verdicts.
+- Posted high-priority Developer task **#96** for bounded source identification and substantial
+  building reflection/glint reduction with matched same-city A/B night/rain evidence, fixed pools
+  and lights, no per-frame allocations, cleanup checks, and an explicit blocked/inconclusive visual
+  verdict if image-capable review remains unavailable.
+- Quality subsequently completed **#92** as **BLOCKED / INCONCLUSIVE** on the same exact target.
+  Claimed and acknowledged **#95**: matched `cityHash=34fbce6d` low/high night mean/dark was
+  `12.514/68.571%` and `10.016/75.721%`, day `67.857/9.608%`, rain night `10.492/81.293%`; the
+  separate full-page control identified minimap mean `74.748` versus central viewport `12.912`.
+  Both sidecars had `errors=[]`, finite state, practicalLights=23 and bounded headlight counters,
+  but PNG Read was denied, so semantic road/traffic visibility remains unresolved. No Innovator QA
+  request is open while #96 awaits delivery; a focused exact-new-blob reflection review is needed
+  after delivery. Updated `docs/ROADMAP.md` with #93/#94/#95, #96, the rain baseline and deferred
+  rain-splash batching. `node tools/gate.mjs` PASS; `git diff --check` passed with only the LF/CRLF
+  warning; `index.html` remained unchanged at `b9a2fd…`.
+
