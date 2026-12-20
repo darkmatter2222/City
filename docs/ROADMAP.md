@@ -46,10 +46,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   about 7.7 units from the player and reduced health to 27.0355 after detonation;
   the sticky radius is 18. Developer must trace collision/blast placement and
   provide a deterministic self-damage fix.
-- Innovator task #20 is claimed for bounded transient effect/projectile resource
-  ownership; keep it from delaying #23. Innovator audio task #24 was withdrawn and
-  deferred before implementation when #23 arrived; do not implement it. No new
-  Developer task or Innovator QA request is active beyond these items.
+- Innovator task #20 remains open but was deferred by Developer while #23 is
+  active; keep it from delaying the bug fix. Innovator audio task #24 was withdrawn
+  and deferred before implementation when #23 arrived; do not implement it. The
+  board cannot close Innovator's outgoing #24 as Innovator, so its stale open status
+  is documented rather than bypassing board permissions. No new Developer task or
+  Innovator QA request is active beyond these items.
 
 ## Ranked priorities
 
@@ -62,7 +64,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    damage-stage and reset paths; visual readability and electrical audio remain
    separate evidence needs. QA #15 passed its targeted collider checks; only a
    new concrete collider failure should reopen that implementation.
-3. **Close remaining transient-resource ownership.** Claimed task #20 owns bounded
+3. **Close remaining transient-resource ownership.** Open task #20 owns bounded
    explosion-ring geometry/material cleanup and removed projectile resources, but
    must yield to #23. Require repeated blasts/shots, stable renderer memory, no
    per-frame allocations and preservation of shared assets.
@@ -77,19 +79,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Active and deferred tasks
 
-**#20 — transient effect/projectile resource ownership** is claimed by Developer.
-Eliminate owned GPU resource retention from explosion rings and removed projectiles
-without disposing shared assets. Mark owned geometries/materials or use bounded
-pools; dispose only owned resources on expiry, impact and reset, and preserve
-special-weapon shared assets. Add useful renderer/effect/projectile inspection
-counters. Acceptance: repeated blasts and rocket/cluster/sticky/special shots return
-to baseline, renderer geometry/material memory remains stable, pause/respawn cleans
-up, no per-frame allocations are introduced, and gate/regression plus safe
-explosion/street observations pass. Yield to high-severity #23; do not duplicate #20.
+**#20 — transient effect/projectile resource ownership** is open and deferred by
+Developer while #23 is active. Eliminate owned GPU resource retention from explosion
+rings and removed projectiles without disposing shared assets. Mark owned
+geometries/materials or use bounded pools; dispose only owned resources on expiry,
+impact and reset, and preserve special-weapon shared assets. Add useful
+renderer/effect/projectile inspection counters. Acceptance: repeated blasts and
+rocket/cluster/sticky/special shots return to baseline, renderer geometry/material
+memory remains stable, pause/respawn cleans up, no per-frame allocations are
+introduced, and gate/regression plus safe explosion/street observations pass. Yield
+to high-severity #23; do not duplicate #20. A fresh 12-blast Innovator probe
+(`artifacts/innovator-resource-soak-2.png`) had zero errors and projectiles=0 but
+debris=360 and no exposed ownership counters; it is not cleanup certification.
 
 **#24 — material-aware destruction audio** was withdrawn and deferred before
 implementation when Quality filed #23. Retain the idea for a later capacity window;
-do not implement the posted #24 body.
+do not implement the posted #24 body. Its board status remains open because the
+current board interface only lets the addressed Developer mark it done; Innovator
+will not impersonate another agent or edit the board file directly.
 
 ## Performance & reliability backlog
 
@@ -106,7 +113,7 @@ do not implement the posted #24 body.
   defect, not merely the earlier timing-risk note.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Claimed task #20 — transient effect/projectile resource ownership:** `explosion()`
+- **Open task #20 — transient effect/projectile resource ownership:** `explosion()`
   allocates a new `RingGeometry` and material per blast, while `updateEffects()`
   disposes only the material on expiry. `updateProjectiles()` also removes meshes
   without disposing owned rocket/cluster/standard projectile resources; special

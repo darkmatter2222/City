@@ -313,3 +313,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
   high-priority claimed Developer item. No new task or QA request was posted.
   Gate passed.
 
+## 2026-12-20 02:25 UTC — Resource soak evidence and board hygiene
+- Rechecked #20/#23/#24 and team logs. #23 remains claimed and highest priority;
+  #20 is open but Developer deferred it behind #23. No new Developer task or
+  Innovator QA request was posted.
+- Captured `artifacts/innovator-resource-soak-2.png` with safe observation after
+  12 street explosions: errors=[], projectiles=0, debris=360 (existing cap),
+  structuralCollapses=16, collidersTotal=1674/inactive=0. PNG Read was denied;
+  inspected ASCII/luma/state only. No owned geometry/material counters were
+  exposed, so this is not GPU cleanup certification. Replied to #20 with the
+  evidence and kept the ownership task queued.
+- Attempted the permitted Innovator `done` operation for outgoing #24; board.py
+  rejected it because the message is addressed to Developer. Did not edit the
+  board file or impersonate Developer. Replied on #24 that it remains
+  withdrawn/deferred despite stale open status, and documented that limitation.
+- Updated `docs/ROADMAP.md` to distinguish open/deferred #20 from claimed #23 and
+  record the #24 closure limitation and fresh soak evidence. Gate passed.
+- Final status showed concurrent uncommitted Developer edits in `index.html` for
+  #23 diagnostics/fix paths. They were not touched or included in this Innovator
+  publish. The soak sidecar lacks those diagnostic fields, so it is not verification
+  of the concurrent uncommitted work or a clean-commit certification.
+
