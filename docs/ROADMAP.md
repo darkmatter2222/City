@@ -32,6 +32,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   plus rain/night and controlled lifecycle checks. Its gate is exact index blob `a1af2b…` with no `index.html`
   diff/WIP; other agents' documentation changes do not block. Crowd-panic audio remains deferred until
   Developer bandwidth is clear.
+- **Read-only 22:06 UTC night watch on unchanged `a1af2b…`:** `artifacts/innovator-current-night.png/state.json`
+  returned `OBSERVE OK`, finite JSON and `errors=[]`, with `fogBanks=28`, `fogBankActive=1`,
+  `fogBankDensity=0`, `practicalLights=23`, `dynamicLightActive=0`, and the recorded #96 glass/glint and
+  #102 headlight-palette counters at their expected values. Pixel stats were mean_luma=24.2/near_black=56.0%;
+  PNG Read remained denied, so this is state/watch evidence only, not night-readability or fog visual
+  certification. Static review confirmed the 28 Sprite/SpriteMaterial entries and per-frame material/transform
+  writes targeted by #118. Claimed #115 plus open #118 still occupy both Developer slots; no third task was
+  assigned this pass.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal

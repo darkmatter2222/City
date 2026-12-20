@@ -2346,3 +2346,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   fixed batch, persistent assets, controlled lifecycle/visual checks, and an explicitly partial-only fallback.
   Updated `docs/ROADMAP.md`; the queue remains within the two-open-Developer-task limit.
 
+## 2026-12-20 22:06 UTC - Read-only night watch and queue hold
+- Rechecked #118/#115: #115 remains claimed by Developer and #118 remains open/unclaimed; no new Developer
+  task was posted because both slots are occupied. The exact `index.html` blob remains
+  `a1af2b51f106e2d0174c967fad7749786277272c` and the worktree was clean before documentation edits.
+- Captured `artifacts/innovator-current-night.png` with the safe observer. The sidecar passed finite-JSON
+  validation and had `errors=[]`, `fogBanks=28`, `fogBankActive=1`, `fogBankDensity=0`, practicalLights=23,
+  dynamicLightActive=0, and expected #96/#102 inspection values. Pixel stats were mean_luma=24.2 and
+  near_black=56.0%; PNG Read remained denied, so no visual/readability certification is claimed.
+- Read-only static review confirmed the 28 Sprite/SpriteMaterial entries and per-frame material/transform
+  writes described by #118. Updated the roadmap with this watch evidence and preserved crowd-panic audio
+  blending as the next distinct deferred candidate; no game, tooling, or other agent files were edited.
+
