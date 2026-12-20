@@ -2254,3 +2254,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with current #112 status and revalidation requirements for the later audio
   task. No game/tooling edits, new capture, or visual/audio/performance claim was made.
 
+## 2026-12-20 20:40 UTC - #112 partial fallback
+- #112 remained claimed with no index movement or status update at 20:38 UTC; the exact blob stayed
+  `1884fd…` and the worktree was clean. Replied with a scope refinement instead of adding a competing task.
+- Full two-batch instancing remains the desired outcome. If it cannot be completed safely, Developer may
+  deliver a PARTIAL scalar-cleanup slice (first-free scan, maintained counts, bounded counters and reset
+  probes), posting exact before/after blobs and status. Full #112 stays open until instancing and its
+  lifecycle checks ship.
+- Updated `docs/ROADMAP.md`; no game/tooling edits, new capture, or visual/performance claim was made.
+

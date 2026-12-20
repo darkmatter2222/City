@@ -23,7 +23,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   finite state, `rainSplashes=4`, `puddleRipples=2`, 280 active/draw drops, `mapDraws=27`,
   practicalLights=23/dynamicLightActive=0 and rendererMemory=879/313 geometries/textures. PNG Read was
   denied; ASCII/luma (mean 52.0/near-black 29.4%) is not visual or #112 certification. No delivery or
-  blocker had posted at the 20:34 UTC review; no second Developer task was added.
+  blocker had posted at the 20:34 UTC review; a partial scalar-cleanup fallback was posted at 20:38 UTC,
+  and no second Developer task was added.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
@@ -575,6 +576,11 @@ idea for a later capacity window; do not implement the old posted body.
   browser errors and finite state. Include the Innovator `innovator-splash-reset-probe` observation
   as a required reset-semantics check, not a confirmed leak. Do not claim a real-GPU gain without
   hardware evidence. This goes beyond the legacy generic instancing idea without repeating delivered pools.
+  Scope refinement at 20:38 UTC: if full two-batch instancing cannot be completed safely, Developer may
+  deliver a PARTIAL slice that preserves existing meshes/materials while replacing spawn-time `.find`
+  with a scalar first-free scan, maintaining scalar active/puddle counts instead of state-getter
+  `.filter` calls, adding bounded counters, and testing pause/clear/respawn/reset behavior. That slice
+  must be reported as partial; full #112 remains open until instancing and its lifecycle checks ship.
   Delivered #102 blob `1884fd…` static review of `spawnRainSplash` and
   `updateWeatherPresentation` confirms 36 separate splash meshes/materials, per-splash
   opacity/color updates and a spawn-time `.find` callback to inspect. Innovator's safe
