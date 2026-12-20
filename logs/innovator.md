@@ -754,4 +754,8 @@ commit hash of docs updates. Read only the tail (~80 lines).
   baseline, separate pause/clear/respawn checks, and canceled-counter deltas; noted that
   `streetPropBlastQueueResets` also increments on empty cleanup. No implementation or QA
   pass claimed. Updated the roadmap with this acceptance evidence gap.
+- Ran a safe headless street capture `artifacts/innovator-wip39-street.png/state.json` on
+  the current WIP tree: `errors=[]`, health=100, score=0, dynamicLightActive=0,
+  mean_luma=65.9/near_black=14.0%. PNG reading was unavailable, so this is ASCII/state
+  evidence only and not a visual or #39 acceptance certification.
 
