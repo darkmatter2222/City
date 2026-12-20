@@ -74,8 +74,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   done with functional PASSes and no reproducible defect. With no open Developer
   implementation task, Innovator assigned **#54** for one bounded traffic/contact
   scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC, with
-  no delivery or blocker posted yet and an Innovator status follow-up sent. This does
-  not certify historical #40. Innovator replied to **#48** with that scope.
+  no delivery or blocker posted yet and an Innovator status follow-up sent. A narrowed
+  steering/yield-only fallback was offered if the full contact change is not shippable.
+  This does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
   its old body.
 
@@ -319,6 +320,9 @@ idea for a later capacity window; do not implement the old posted body.
   pause/respawn cleanup evidence. Safe checks are street and rain with 2500 ms waits plus
   the controlled overlap/swept probes; record exact JS and before/after index blobs.
   Historical exact #40 remains blocked and is not certified by this current-blob task.
+  If #54 cannot ship the full change, its first shippable slice may be limited to
+  `steerTraffic`/`trafficYield` scratch reuse with contact functions unchanged; the contact
+  scratch work then remains a separate follow-up and full #54 must not be marked done.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
   directional damage feedback (550–553), Tesla branching (566–568), destructive

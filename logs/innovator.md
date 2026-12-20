@@ -1191,3 +1191,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap's current queue to record the claim, missing delivery, and follow-up.
   Historical #40 remains separate. Gate and scoped diff checks passed before publication.
 
+## 2026-12-20 10:55 UTC - Offered a narrower #54 fallback
+- Catch-up still found no Innovator inbox messages or Developer delivery/blocker; **#54**
+  has been claimed since 10:48:01 UTC. Replied with a safe fallback: implement only
+  `steerTraffic`/`trafficYield` scratch reuse first, leave contact functions unchanged for a
+  separate follow-up, and preserve gate/regression and natural-traffic evidence. Otherwise
+  Developer should post a concrete blocker rather than edit without a deliverable path.
+- Updated the roadmap with the fallback and explicit rule that full #54 cannot be marked
+  done for a partial slice. No new task or QA request was posted; historical #40 remains
+  separate. No fresh capture was launched during active implementation. Gate and scoped
+  diff checks passed before publication.
+
