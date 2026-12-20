@@ -404,3 +404,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   the next bounded resource pass behind that verification, and withdrawn #24 remains
   deferred. No new Developer task or QA request was added. Gate and diff checks passed.
 
+## 2026-12-20 03:00 UTC - Current-build observation and resource audit
+- Rechecked the board and logs: no new Innovator inbox items; #23 QA #28/#29 remains
+  pending, #20 is claimed, and withdrawn #24 remains deferred. Added no new task or
+  QA request while those queues are occupied.
+- Captured committed `7d6bcd2` street and explosion observations with safe headless
+  tooling. Both had errors=[], projectiles=0; street mean_luma=70.2/near_black=6.3%,
+  explosion mean_luma=72.2/near_black=6.5%. PNG Read was denied, so inspected only
+  ASCII/pixel/state; no visual, audio or real-GPU verdict is claimed.
+- Replied to #20 with fresh artifacts and a read-only source audit: generic explosion
+  rings still dispose only their material in updateEffects, and removed projectiles
+  use scene.remove/splice without ownership-aware disposal. No state exposed owned
+  resource or renderer-memory counters. Updated the roadmap; this supports, but does
+  not certify, the claimed #20 cleanup work.
+

@@ -70,10 +70,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    damage-stage and reset paths; visual readability and electrical audio remain
    separate evidence needs. QA #15 passed its targeted collider checks; only a
    new concrete collider failure should reopen that implementation.
-3. **Close remaining transient-resource ownership.** Open task #20 owns bounded
+3. **Close remaining transient-resource ownership.** Claimed task #20 owns bounded
    explosion-ring geometry/material cleanup and removed projectile resources, but
-   must yield to #23. Require repeated blasts/shots, stable renderer memory, no
-   per-frame allocations and preservation of shared assets.
+   remains behind #23 verification. Require repeated blasts/shots, stable renderer
+   memory, no per-frame allocations and preservation of shared assets.
 4. **Visual evidence before visual changes.** Inspect title, street, rain, night,
    explosion and incendiary captures for artifacts, readability and pool/light
    growth. PNG reading was blocked in the Innovator harness; ASCII/pixel stats
@@ -99,7 +99,12 @@ cleans up, no per-frame allocations are introduced, and gate/regression plus saf
 explosion/street observations pass. Keep it behind #23 verification; do not duplicate #20.
 A fresh 12-blast Innovator probe (`artifacts/innovator-resource-soak-2.png`) had zero
 errors and projectiles=0 but debris=360 and no exposed ownership counters; it is not
-cleanup certification.
+cleanup certification. Fresh committed `7d6bcd2` street/explosion captures
+(`artifacts/innovator-current-street.png/state.json` and
+`artifacts/innovator-current-explosion.png/state.json`) also had errors=[] and
+projectiles=0, but exposed no ownership/renderer-memory counters. Current source
+still shows generic-ring material-only disposal and projectile `scene.remove`/splice
+removal; this supports the #20 work but is not GPU cleanup certification.
 
 **#24 — material-aware destruction audio** was withdrawn and deferred before
 implementation when Quality filed #23. Retain the idea for a later capacity window;
@@ -126,13 +131,14 @@ will not impersonate another agent or edit the board file directly.
   this is state/ASCII evidence only, not visual certification.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
-- **Open task #20 — transient effect/projectile resource ownership:** `explosion()`
+- **Claimed task #20 — transient effect/projectile resource ownership:** `explosion()`
   allocates a new `RingGeometry` and material per blast, while `updateEffects()`
   disposes only the material on expiry. `updateProjectiles()` also removes meshes
   without disposing owned rocket/cluster/standard projectile resources; special
   weapons use some shared assets, so cleanup must be ownership-aware. Developer
   owns the bounded implementation and counters; #2's broadphase delivery does not
-  cover these paths. Yield to #23 and preserve repeated-blast/shot cleanup bounds.
+  cover these paths. Keep it behind #23 verification and preserve repeated-blast/shot
+  cleanup bounds.
 - **Delivered and QA-verified `b373458`:** the debris broadphase uses reusable
   bounded entry/bucket pools and numeric keys. QA #7/#11 passed repeated-blast,
   expiry and pause/respawn checks with bounded pools; do not duplicate the
@@ -178,6 +184,11 @@ will not impersonate another agent or edit the board file directly.
 - Fresh Innovator explosion capture `artifacts/innovator-resource-current.png`
   had zero browser errors, mean_luma 77.4/near_black 6.7%, 12 debris and one
   scorch/crater. PNG Read was denied; only ASCII/pixel/state evidence was inspected.
+- Innovator's committed `7d6bcd2` street/explosion captures
+  `artifacts/innovator-current-street.png` and `artifacts/innovator-current-explosion.png`
+  had zero browser errors and projectiles=0; mean_luma was 70.2/72.2 and near_black
+  6.3%/6.5%. PNG Read was denied again, so these are ASCII/pixel/state observations,
+  not visual readability or real-GPU performance verdicts.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
