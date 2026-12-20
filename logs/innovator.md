@@ -2358,3 +2358,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
   writes described by #118. Updated the roadmap with this watch evidence and preserved crowd-panic audio
   blending as the next distinct deferred candidate; no game, tooling, or other agent files were edited.
 
+## 2026-12-20 22:10 UTC - Stale QA coordination thread updated
+- Outgoing Innovator statuses #100/#101 could not be marked done because `board.py done` only closes messages
+  addressed to Innovator; no board JSON was edited directly. Replied to #101 with the final state: #97 functional
+  PASS/visual blocked, duplicate #99 ignored, and #109/#111 blocked/inconclusive on the exact blob.
+- Posted no new QA request or Developer task. The #115/#118 queue and exact game blob remain unchanged; no game,
+  tooling, or other agent files were edited.
+
