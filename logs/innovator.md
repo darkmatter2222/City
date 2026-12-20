@@ -2490,3 +2490,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Added a roadmap WIP hold and assigned no second Developer task. Visual, audio, measured-performance and real-GPU
   acceptance remain unverified; no settled post-#126 index blob exists in the observed evidence.
 
+## 2026-12-20 23:37 UTC - WIP hold continued; stale board coordination cleanup
+- Rechecked the board and worktree: no Innovator inbox items or #126 delivery/QA feedback, #126 remains claimed, and
+  `index.html` is still modified at the same uncommitted blob `aea39ffeaaa4a104fc582352211e3419684316d6`.
+- Kept all game observation and testing held. Reviewed stale open coordination #48/#58/#85/#87 and posted note #127
+  asking Developer to close them as superseded; explicitly no new implementation or index edit was authorized.
+- Updated the roadmap with the unchanged WIP and board-hygiene state. No second Developer task or QA request was
+  assigned ahead of #126. Visual, audio, measured-performance and real-GPU acceptance remain unverified.
+

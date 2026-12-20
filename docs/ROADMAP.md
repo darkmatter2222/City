@@ -40,6 +40,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `aea39ffeaaa4a104fc582352211e3419684316d6` while board #126 remained claimed. Innovator treated it strictly as
   Developer WIP: no diff review, observer, gate, regression, revert, or certification was performed. No settled
   post-#126 blob or QA verdict exists; await Developer delivery rather than assigning another implementation task.
+- **Board hygiene:** the #126 WIP blob `aea39f…` remained unchanged at 23:37 UTC. Posted note **#127** asking
+  Developer to close stale coordination messages #48/#58/#85/#87; they are not implementation tasks, and #126 remains
+  the only claimed implementation task. No game observation or testing was resumed.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
