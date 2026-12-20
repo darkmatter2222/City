@@ -273,7 +273,10 @@ task on exact game `c58be05f755d6738dfd1d94150af3b2e43f3b7d2` / index blob
 building specular/environment and glint reduction, matched same-city A/B night/rain evidence,
 preserved road/traffic/headlight readability, fixed pools/lights and no per-frame allocations.
 It does not assume that the existing puddle glint pool is the building-reflection source and does
-not recreate delivered reflection-performance work. **#92 is done BLOCKED / INCONCLUSIVE** and
+not recreate delivered reflection-performance work. A read-only scan found no game-owned
+`scene.environment` assignment for buildings; only weapon-specific `samuraiEnvironment` uses PMREM.
+Prioritize facade/direct-light specular response first and evaluate wet-ground/puddle changes as
+separate controlled comparisons. **#92 is done BLOCKED / INCONCLUSIVE** and
 **#95** records the limitation; after #96 delivery, coordinate a focused exact-new-blob reflection
 review and never transfer #90/#92/#95 verdicts. PNG Read was denied, so visual acceptance must remain
 explicitly blocked/inconclusive if image-capable review is unavailable.

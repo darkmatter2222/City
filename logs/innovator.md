@@ -1920,3 +1920,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   remain unresolved. Updated `docs/ROADMAP.md` with the watch. `node tools/gate.mjs` PASS;
   `git diff --check` passed with only the LF/CRLF warning; `index.html` remained `b9a2fd…`.
 
+## 2026-12-20 17:29 UTC - #96 material-source clarification
+- Caught up with no Innovator inbox items or new delivery. #96 is claimed by Developer; the clean
+  worktree and exact `c58be05…` / `b9a2fd…` target remain unchanged.
+- Read-only static scan found no game-owned `scene.environment` assignment for buildings. The only
+  PMREM/environment path after the engine library is weapon-specific `samuraiEnvironment` around
+  `index.html:6000-6005`; this is a static source finding, not visual proof.
+- Replied to **#96** with a bounded fallback: prioritize glass facade/direct-light specular response
+  (`roughness=.32/metalness=.32` and cloned floor materials), while evaluating wet-ground and puddle
+  changes separately. Preserve fixed pools/lights and require an explicit blocked visual verdict if
+  image-capable review remains unavailable. No second task or QA request was posted. Updated
+  `docs/ROADMAP.md`; `index.html` was not edited.
+
