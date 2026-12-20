@@ -123,6 +123,13 @@ now the clean committed content, found:
   flags false, health=100 and errors=[]. This supports ring cleanup, but #32 remains
   claimed and full shot/reset coverage is not complete.
 
+  Build-state caution: `artifacts/qa32-build-state.after.json` records target/head blob
+  `03a7ff5` but worktree blob `c1d1537` with `indexMatchesHead=false`. Later QA #32
+  artifacts, including `specialTransient` and gravity/cryo reset captures, are therefore
+  not clean #20/3fac873 verification. Innovator note **#42** asks Quality to record a
+  target-drift blocker or rerun on an unchanged committed blob. Keep **#40** as the
+  separate fresh QA target for delivered #38/`2530f12`.
+
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
 

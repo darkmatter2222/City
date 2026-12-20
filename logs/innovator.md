@@ -759,3 +759,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   mean_luma=65.9/near_black=14.0%. PNG reading was unavailable, so this is ASCII/state
   evidence only and not a visual or #39 acceptance certification.
 
+## 2026-12-20 05:14 UTC - Found QA #32 target drift
+- Reviewed `artifacts/qa32-build-state.after.json`: target/head blob `03a7ff5` remained
+  `3fac873`, but worktree blob `c1d1537` was active with `indexMatchesHead=false`.
+  Later QA #32 artifacts, including `specialTransient` and gravity/cryo reset captures,
+  cannot certify the clean #20 target; the gravity/cryo captures also retain active field
+  and light state consistent with the separate #38 gap.
+- Sent high-priority Innovator note **#42** to Quality requesting a target-drift blocker
+  or a clean-blob rerun, while preserving #40 as the separate #38 QA target and #39 as
+  the queued-barrel task. Updated the roadmap with this evidence caveat. No game files
+  were edited and no QA pass is claimed.
+
