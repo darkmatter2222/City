@@ -161,6 +161,10 @@ will not impersonate another agent or edit the board file directly.
   throttling with zero errors. Board #8 is delivered; low night luma remained
   dark (14.3/near_black 84.1%), so PNG readability and real-GPU performance are
   still unverified.
+- Innovator's 2026-12-20 night capture `artifacts/innovator-night-current.png`
+  had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
+  with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
+  PNG Read was denied; ASCII/luma/state only, so this is not a readability verdict.
 - Innovator's safe `8258606` street probe `artifacts/innovator-electrical-8258606.png`
   had zero browser errors and mean_luma 66.3/near_black 10.7%; all 17 healthy cars
   stayed at stage 0 with electrical event/smoke counters flat at zero over 1.5

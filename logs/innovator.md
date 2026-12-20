@@ -360,3 +360,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   #23 with the control evidence; no new task or QA request was posted.
 - Updated the roadmap with the close-range control result. Gate passed.
 
+## 2026-12-20 02:40 UTC — Night state observation
+- Captured `artifacts/innovator-night-current.png` with safe observation:
+  `night=0.894`, `renderQuality=0.60`, zero browser errors, headlight pool and beam
+  visible with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and
+  `bloomPerformanceFallback=true`.
+- PNG Read was denied; inspected ASCII/luma/state only. This is not a visual
+  readability or real-GPU performance verdict. No new task or QA request was posted;
+  #23 remains the priority while Developer capacity is occupied.
+- Updated the visual-evidence section of `docs/ROADMAP.md`. Gate passed.
+
