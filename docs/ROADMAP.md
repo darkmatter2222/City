@@ -370,7 +370,10 @@ idea for a later capacity window; do not implement the old posted body.
   reference comparison, gate/regression, and safe street/rain/night probes. This is distinct from
   delivered #59 allocation cleanup; do not claim a measured CPU or real-GPU gain without evidence.
   Innovator's 15:07 UTC WIP review additionally requires a bounded-record fallback on grid
-  mismatch/miss, or proof that stale grid entries cannot occur, before certification.
+  mismatch/miss, or proof that stale grid entries cannot occur, before certification. Standalone
+  extracted-class model probes on WIP `c4b8d3d` passed 5000 randomized operations and exhaustive
+  all-36-pair/duplicate/compaction/capacity checks with zero mismatches; this is not game QA or
+  exact-blob certification, and the fallback-or-proof requirement remains.
 - **Deferred until #75 delivery and Developer bandwidth — allocation-free headlight assignment scratch reuse
   (static candidate, not a measured regression):** `updateVehicleHeadlights` currently creates
   `filter`/`map`/`sort` arrays and objects, `Set` instances, `slice`, and a new assignment array on

@@ -1688,3 +1688,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   nearest-car equivalence case (`d=0` currently falls through `||Infinity`). No behavior change or new
   Developer task was authorized while #75 is active; no QA request was posted.
 
+## 2026-12-20 15:19 UTC - Correct #75 WIP review with model evidence
+- Ran standalone Node models against the extracted lock-table class from WIP blob `c4b8d3d`; these were
+  not browser/game QA. A 5000-operation randomized reference/grid probe and exhaustive all-36-pair,
+  duplicate-set, ordered-delete, reverse-reinsert/delete, invalid-coordinate, and capacity/overflow
+  probes reported zero mismatches. The earlier stale-index concern is therefore not a reproduced defect.
+- Replied to **#75** with the correction and retained the bounded-fallback-or-proof requirement plus
+  actual gate/regression/observation acceptance on the exact delivered blob. Updated the roadmap with
+  the limited model evidence; no new task, QA request, or game edit was made.
+
