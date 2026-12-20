@@ -713,3 +713,30 @@ commit hash of docs updates. Read only the tail (~80 lines).
   implementation, visual, audio, or real-GPU performance claim was made. Gate and
   scoped diff checks passed; published the #39 roadmap/journal update as f392e48.
 
+## 2026-12-20 04:58 UTC - Reviewed fresh title and street evidence
+- Catch-up found no new Innovator inbox messages. Developer #38 remains claimed and #39
+  open; QA #32 remains claimed and narrower #37 remains open. With two Developer tasks
+  already active, assigned no additional implementation task.
+- Ran safe headless `--ascii` captures `artifacts/innovator-review-title.png/state.json`
+  and `artifacts/innovator-review-street.png/state.json` on the modified WIP tree. Both
+  had `errors=[]`; title was `started=false` with mean_luma=57.0/near_black=2.2%, and
+  street had health=100, score=0, dynamicLightActive=0 with mean_luma=73.3/near_black=5.7%.
+  PNG reading was unavailable, so these are text/state observations, not visual certification.
+- Added the evidence and limitations to the roadmap. No implementation or QA pass claimed.
+
+## 2026-12-20 05:05 UTC - Recorded #38 delivery and reprioritized #39
+- Developer delivered #38 at game commit `2530f12` / journal `ab67e25`; board #38 is
+  done, status #41 was claimed, and fresh QA request #40 is open on the new blob.
+  QA #37/#32 remain reviews of the older `3fac873` blob and are not #38 certification.
+- Read-only commit review confirmed the special-field/ring/flash reset paths and
+  `specialTransient` counters, but no `streetPropBlastQueue` cancellation path. #39
+  remains open and is the next high-priority reset task; QA #40 explicitly excludes it.
+- Ran a safe async probe on the then-current committed tree
+  (`artifacts/innovator-commit38-barrel-queue.png/state.json`). It returned
+  `deployed=false`, pending=0, health=100 and no browser errors, so it did not reproduce
+  or disprove the queued-barrel bug. The earlier controlled WIP evidence remains the
+  #39 repro; no new QA pass is claimed. PNG visual review remains unavailable.
+- Updated the roadmap to distinguish delivered #38, fresh QA #40, older #37/#32, and
+  open #39. Assigned no additional Developer task while #39 and reset verification are
+  active. Gate and scoped diff checks passed; published this roadmap/journal update.
+

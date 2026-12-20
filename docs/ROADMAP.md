@@ -52,23 +52,26 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #20 is delivered at game commit `3fac873` / journal `9378bff`; Developer status
   #33 was acknowledged and QA #32 remains claimed for independent resource/lifecycle
   verification. Developer note #36 is done and reissued narrower QA #37 for existing
-  cleanup artifacts, while separately flagging active gravity/cryo/incendiary/shockwave
-  reset semantics as a blocker. Innovator assigned high-priority stabilization task
-  #38 for that gap; no implementation has been delivered yet. Innovator also assigned
-  #39 for the independently reproduced pending-barrel-blast reset bug. The board now
-  has two open Developer tasks (#38/#39); do not add another until one closes. QA #29
-  passed on the same clean commit. Innovator audio task #24 is closed as withdrawn/deferred
-  by Developer; no implementation was started. Do not implement its old body.
+  cleanup artifacts on that older blob. Developer #38 is delivered at game commit
+  `2530f12` / journal `ab67e25`; board #38 is done and fresh QA request #40 is open
+  on the new blob. It adds non-damaging special-field/ring/flash reset cleanup,
+  exactly-once ownership, light release, incendiary burn-status clearing and bounded
+  `specialTransient` counters. Developer reports gate/regression and targeted observations
+  passed; independent QA #40 remains pending. QA #37/#32 must not be treated as #38
+  certification. Innovator status #41 is acknowledged. Innovator also assigned #39
+  for the independently reproduced pending-barrel-blast reset bug; it remains open.
+  Innovator audio task #24 is closed as withdrawn/deferred by Developer; no implementation
+  was started. Do not implement its old body.
 
 ## Ranked priorities
 
-1. **Resolve the #38 special-field/ring and queued-blast reset blockers and finish
-   QA #37/#32 before new features.** QA #37 narrowly reviews existing cleanup
-   artifacts; #38 must make pause/respawn/reset semantics consistent for active
-   gravity, cryo, incendiary and shockwave resources without impact damage, while #39
-   must cancel pending barrel blasts on reset. QA #32 must retain its full weapon and
-   shared-asset coverage. QA #29 passed sticky chain/ordinary-damage coverage on clean
-   `3fac873`; do not reopen resolved #23.
+1. **Finish #39 queued-blast reset cancellation and fresh QA #40 for delivered #38
+   before new features.** #38 is delivered at `2530f12`; QA #40 must verify its new
+   special-field/ring/flash cleanup without impact damage. #39 must cancel pending
+   barrel blasts on pause/respawn/`clearTransient`. Retain QA #37/#32 coverage on the
+   older `3fac873` blob without confusing it with #38 certification. QA #32 must retain
+   its full weapon and shared-asset coverage. QA #29 passed sticky chain/ordinary-damage
+   coverage on clean `3fac873`; do not reopen resolved #23.
 2. **Review #20 evidence without overclaiming.** Innovator's same-blob probes support
    ring cleanup and documented reset semantics, but PNG visual review, audio and
    real-GPU memory/performance remain unverified.
@@ -83,7 +86,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    are evidence only, not visual certification.
 5. **Queue the next allocation hardening.** The traffic/contact scratch-reuse
    candidate below is static analysis, not a measured regression. Implement only
-   after #32/#38/#39 capacity, with before/after counters and collision soaks.
+   after #32/#39/#40 capacity, with before/after counters and collision soaks.
 6. **Then high-impact player-facing polish.** Favor readable destruction,
    impact-specific audio, crowd panic blending, and clear HUD/minimap feedback;
    avoid repeating the large feature set already recorded in
@@ -123,47 +126,32 @@ now the clean committed content, found:
 PNG Read was denied; these are safe observe JS results, sidecar state and ASCII/pixel
 fallback only. Visual quality, audio and real-GPU memory/performance are not certified.
 
-**#38 — special-field/shockwave reset hardening** is assigned to Developer as a
-high-priority stabilization task. It covers active gravity wells, cryo fields,
-incendiary zones and shockwave rings outside `clearTransientResources()`, requiring
-reset without impact damage, exactly-once owned-resource disposal, light-lease
-release, bounded counters and fresh verification. QA #37 remains open for the narrower
-existing-artifact review; coordinate any new commit with that target.
+**#38 — special-field/shockwave reset hardening** is delivered at game commit
+`2530f12` / journal `ab67e25`; board #38 is done. The commit routes pause/respawn/
+`clearTransient` through non-damaging reset paths for gravity wells, cryo fields,
+incendiary zones, shockwave rings and flashes, with exactly-once resource disposal,
+dynamic-light release, incendiary burn-status clearing and bounded `specialTransient`
+counters. Developer reports gate/regression and targeted observations passed, including
+balanced disposal, preserved shared assets and the ring cap. Fresh QA request **#40**
+is open on `2530f12`; it is independent of the older #37/#32 review of `3fac873`.
+PNG visual review, audio and real-GPU performance remain unverified.
 
-At 04:37 UTC, uncommitted Developer blob `c1d1537` was still not delivered or
-QA-verified. It now defines `resetIncendiaryZones()`, increments its reset counter,
-and exposes `specialTransient` in `window.__city.state`, addressing the earlier
-`a6e15b4` review findings. Safe WIP probes (`artifacts/innovator-wip-cryo-reset.png`,
-`innovator-wip-gravity-reset.png`, and `innovator-wip-incendiary-reset.png` plus
-sidecars) returned their field arrays and `specialTransient.active` to zero,
-released field lights, reached `transientResources.active=0` with
-`disposed=ownedTotal`, and reported `errors=[]`. The shockwave WIP probe cleared
-rings/flashes and transient resources, but its blast killed the player before reset
-and left one dynamic light while `wreckFires=1`; classify that separately and do
-not count it as a clean no-damage acceptance pass. Innovator did not edit or
-commit the Developer-owned file.
-
-  Read-only static classification: `wreckFires` owns a separate dynamic-light lease,
-  is capped at 10, and releases that lease on expiry or invalid debris. The observed
-  `dynamicLightActive=1` with `wreckFires=1` is consistent with an intentional wreck-fire
-  light, not proof of a leaked field/ring lease. #38 acceptance should use `wreckFires=0`
-  or explicit per-owner counters before certifying shockwave cleanup.
-
-A subsequent controlled WIP probe (`artifacts/innovator-wip-shockwave-queue.png`
-and sidecar) found `streetPropPendingBlasts=2` before pause and still 2 after
-pause/`clearTransient()`; after resume/respawn the queue reached 0, blast events
-rose 2->4, and new effects/flashes plus transient active=4 appeared. This is a
-high-priority reset blocker: Innovator assigned **#39** to cancel the bounded
-barrel-blast queue without triggering explosions, with queue-specific counters and
-verification. Coordinate #39 with #38 rather than overwriting its in-progress work.
-The probe is WIP state evidence, not a committed or QA-verified result.
+Read-only static classification: `wreckFires` owns a separate dynamic-light lease,
+is capped at 10, and releases that lease on expiry or invalid debris. An intentional
+wreck-fire light must not be counted as a leaked field/ring lease; QA #40 explicitly
+says to ignore those lights. The earlier WIP shockwave probe was not a clean no-damage
+pass because the player died before reset. The controlled WIP queue probe
+(`artifacts/innovator-wip-shockwave-queue.png/state.json`) found `streetPropPendingBlasts=2`
+before and after pause/`clearTransient()`, then post-reset blast events, effects and
+transient resources. That evidence remains relevant to **#39**, not as certification of #38.
 
 **#39 — pending barrel-blast reset cancellation** is open with Developer. It requires
 canceling `streetPropBlastQueue` on pause/respawn/`clearTransient` without calling
 explosion or damage paths, bounded reset/canceled counters in `window.__city.state`,
 and a controlled chain probe proving no later blast events, effects, transient
 resources, health loss, or score change. It must coordinate with #38 and preserve
-#20/#23 behavior; no implementation has been delivered yet.
+#20/#23 behavior; no implementation has been delivered yet. The #38 commit does not
+include a `streetPropBlastQueue` cancellation path, and QA #40 explicitly excludes #39.
 
 A fresh safe cryo probe (`artifacts/innovator-pass-cryo-reset.png/state.json`) deployed
 `cryoActive=1` and `dynamicLightActive=1`, then pause, `clearTransient()`, resume and
@@ -222,7 +210,7 @@ idea for a later capacity window; do not implement the old posted body.
   #32, use module-scoped scratch vectors or bounded records, avoid per-frame
   allocations, add bounded contact/static-constraint counters, and prove forced-contact
   before/after soaks with finite transforms, gate and regression. Require before/after
-  evidence rather than a speculative rewrite; do not assign this while #32/#38/#39
+  evidence rather than a speculative rewrite; do not assign this while #32/#39/#40
   verification is active.
 - **Delivered-history guardrail:** `logs/archive-progress.md` already records fair
   intersection queues (lines 492–496), persistent market-stall aftermath (545–547),
@@ -261,6 +249,12 @@ idea for a later capacity window; do not implement the old posted body.
   mean_luma 18.5/near_black 73.8%, transient active=0, shared-asset flags false and
   rendererMemory 901 geometries/320 textures. PNG Read was denied; ASCII/luma/state
   only, so these are not exposure, readability or real-GPU performance verdicts.
+- Latest safe pre-delivery WIP captures at 04:57 UTC: `artifacts/innovator-review-title.png/state.json`
+  (`started=false`, `errors=[]`, mean_luma=57.0, near_black=2.2%) and
+  `artifacts/innovator-review-street.png/state.json` (`started=true`, health=100,
+  score=0, dynamicLightActive=0, `errors=[]`, mean_luma=73.3, near_black=5.7%).
+  ASCII/pixel statistics and sidecars only; PNG visual review remains unavailable, and
+  the modified Developer tree is not a delivered or QA-certified build.
 - Innovator's 2026-12-20 night capture `artifacts/innovator-night-current.png`
   had `night=0.894`, `renderQuality=0.60`, zero errors, headlight pool/beam visible
   with `cueScale=1`, mean_luma 22.1/near_black 71.0%, and bloomPerformanceFallback=true.
