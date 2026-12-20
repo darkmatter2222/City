@@ -195,3 +195,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   shot acceptance checks. It is explicitly not posted while both Developer slots
   are occupied. Gate passed.
 
+## 2026-12-20 01:37 UTC — Collider delivery and electrical bug triage
+- Reviewed Developer status #16 and QA request #15: board #4 is complete at game
+  commit `60db596` / journal `39504e2`, with deferred stable compaction and
+  total/inactive/pass counters. Replied to #16 and marked it done; QA #15 remains
+  the independent verification request. Gate and a fresh safe explosion observation
+  (`artifacts/innovator-collider-60db596.png`) passed with zero errors, active/total
+  1722/1722, inactive=0, passes=2 and debris=12; PNG Read was denied, so this is
+  basic evidence rather than full visual or soak certification.
+- Reviewed QA feedback #14/#17: QA #12 confirmed active stage-0 electrical emissions
+  on clean builds while all cars were healthy, and Developer bug #13 was filed and
+  updated. Replied to #14/#17 and marked them done; replied to #13 with an early
+  stage-0 guard and healthy-car counter-flat acceptance check. Developer #8/#13
+  occupy the two actionable slots, so no new task or QA request was posted.
+- Updated the roadmap with #4 delivered, #15 open, #13 confirmed and the resource-
+  ownership spec still unposted. Gate passed.
+

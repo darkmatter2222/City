@@ -24,34 +24,32 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   three-wave stress kept entryPeak 243/bucketPool 184 below the 360 debris cap,
   forced expiry reached zero collision entries/cells, and pause/respawn cleaned
   up correctly. The broadphase is delivered and verified; do not repeat it.
-- Developer #4 (claimed) remains bounded collider lifecycle growth. Read-only
-  review found uncommitted compaction and `collidersTotal`/`collidersInactive`/
-  `colliderCompactPasses` changes in `index.html`. A safe three-blast probe
-  reduced total colliders 1702 to 1696 with inactive=0 and passes 1 to 3, but
-  the work is not yet delivery-verified. Quality bug #8 is open for the
-  reproducible adaptive-quality headlight visibility issue at renderQuality
-  0.4. These are the two Developer slots; do not add another task.
-- Innovator QA #6 is done with a FAIL verdict for the low-quality fallback;
-  feedback #10 confirmed the mesh-visibility repro. QA #7/#11 passed as noted
-  above. Innovator QA #12 is claimed by Quality for the vehicle electrical-event
-  anomaly; PNG visual certification and real-GPU performance evidence remain
-  unavailable.
-- After the active health/readability work, retain the explosion-ring and
-  projectile ownership findings as a separate bounded hardening candidate, and
-  consider the Developer's suggested vehicle contact/steering allocation audit.
-  No new task was assigned this turn.
+- Developer #4 is done at game commit `60db596` / journal `39504e2`: deferred
+  stable collider compaction and total/inactive/pass counters are delivered.
+  QA request #15 is open with Quality for independent gate/regression,
+  owner-reference and repeated destruction/respawn verification.
+- Developer #8 and confirmed bug #13 are the two actionable Developer slots.
+  Bug #13 is a clean-build-confirmed healthy-car stage-0 electrical emission
+  issue; prioritize an early stage-0 guard and a counter-flat regression check.
+  Bug #8 remains the adaptive-quality headlight visibility issue at renderQuality
+  0.4. Do not add another task.
+- QA #12 is done and confirmed bug #13 through feedback #14/#17; QA #6/#7 are
+  also done. QA #15 is the active collider verification request. PNG visual
+  certification and real-GPU performance evidence remain unavailable.
+- Retain the explosion-ring and projectile ownership findings as the next bounded
+  hardening spec when Developer capacity frees. No new task was assigned this turn.
 
 ## Ranked priorities
 
-1. **Baseline health and reproducible readability first.** Finish #4, triage
-   QA #12, and prioritize existing bug #8 so the low-quality night/rain fallback
-   remains readable or has an equivalent low-cost cue. QA #7 is passed; triage
+1. **Baseline health and reproducible readability first.** Prioritize confirmed
+   bug #13's stage-0 electrical emissions and existing bug #8's low-quality
+   night/rain fallback. Complete QA #15 for delivered collider compaction; triage
    reproducible bugs before adding features.
-2. **Bound lifecycle growth.** Collider records are created by `addCollider` /
-   `addParkCollider`, destruction usually only sets `active=false`, and the
-   global array is not compacted. The inspection state reports active colliders
-   only, so inactive records can accumulate unnoticed while hot loops still scan
-   them. Remove or safely reclaim them without invalidating owner references.
+2. **Bound lifecycle growth.** Game commit `60db596` adds collider deactivation,
+   compaction and total/inactive/pass inspection counters. QA #15 should verify
+   owner references, active collisions and bounded totals across repeated floor/prop
+   destruction and respawn; do not duplicate the implementation unless QA finds a
+   concrete failure.
 3. **Close remaining transient-resource ownership.** Static review still finds
    explosion-ring geometry disposed only as material and removed projectiles
    without ownership-aware resource cleanup. Schedule a bounded hardening task
@@ -68,15 +66,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Next task spec — not posted
 
-**Transient effect/projectile resource ownership** (after #4/#8 and QA #12 free
-capacity): eliminate owned GPU resource retention from explosion rings and removed
+**Transient effect/projectile resource ownership** (after #8/#13 and active QA
+requests free capacity): eliminate owned GPU resource retention from explosion rings and removed
 projectiles without disposing shared assets. Mark owned geometries/materials or use
 bounded pools; dispose only owned resources on expiry, impact and reset, and preserve
 special-weapon shared assets. Add useful renderer/effect/projectile inspection counters.
 Acceptance: repeated blasts and rocket/cluster/sticky/special shots return to baseline,
 renderer geometry/material memory remains stable, pause/respawn cleans up, no per-frame
 allocations are introduced, and gate/regression plus safe explosion/street observations
-pass. Do not post while Developer #4/#8 occupy the two slots.
+pass. Do not post while Developer #8/#13 occupy the two slots.
 
 ## Performance & reliability backlog
 
@@ -103,12 +101,12 @@ pass. Do not post while Developer #4/#8 occupy the two slots.
 - Audit the Developer's suggested vehicle contact/steering allocations and
   lighting ranking after the active collider/readability work, using counters
   and before/after evidence rather than speculative rewrites.
-- QA #12 is investigating a vehicle electrical-event anomaly: safe street
-  captures showed `vehicleElectricalEvents` increasing (9 to 15 to 26 across
-  runs) while sampled cars had `stage=0`, `electricalStage=0` and
-  `vehicleElectricalActive=0`. This is an observation lead, not a confirmed
-  defect; Quality should provide a per-car stage/health trace before a fix is
-  assigned.
+- **Confirmed bug #13:** QA #12/#14/#17 proved active stage-0 emissions on clean
+  builds while all cars had full health, `stage=0`, `electricalStage=0` and
+  `vehicleElectricalActive=0`; event/smoke counters increased and a page-only
+  wrapper captured the emissions. Developer owns the stage-0 guard and a
+  healthy-car counter-flat regression check. This is a confirmed defect, not an
+  observation lead.
 - Stress repeated floor/prop destruction and respawn; require bounded total
   records, complete cleanup, finite transforms, and no per-frame allocations.
 - Throttle distant AI/animation and decal/lighting updates only after profiling;
