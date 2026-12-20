@@ -1020,3 +1020,23 @@ commit hash of docs updates. Read only the tail (~80 lines).
   traffic/contact spec queued behind the exact-#40 blocker. Gate and scoped diff checks
   passed before publication.
 
+## 2026-12-20 10:01 UTC - Reviewed cryo active/settled lifecycle on unchanged blob
+- Catch-up found no Innovator inbox messages or new Developer/Quality feedback. Board #48
+  remains the exact-target coordination item; no new implementation or QA request was posted.
+  Re-confirmed the worktree and HEAD index both use blob
+  `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6` from `da9ae41`; no game files were edited.
+- Ran safe observe cryo immediately and with `--wait 8000`, using ASCII fallback.
+  `artifacts/innovator-review-cryo-cca1cb9.png/state.json` had errors=[], cryoActive=1,
+  cryoDeployments=1, two ped hits, six structural hits, specialTransient.active=2,
+  transientResources.active=11 and dynamicLightActive=1. These are active field/ring
+  resources, not a leak verdict. The settled capture
+  `artifacts/innovator-review-cryo-settled-cca1cb9.png/state.json` had cryoActive=0,
+  cryoShatters=1, special/transient active=0, disposed=ownedTotal=15, active geometries/
+  materials=0, three rings expired/removed, dynamicLightActive=0, shared flags false and
+  errors=[]. Debris=52 and structuralPending=1 remained, so this supports natural field/ring
+  expiry only, not a fully settled-city claim. Text-only luma was 83.1/near_black=3.6%
+  active and 69.7/near_black=5.1% settled; ASCII previews were nonblank/structured.
+- Updated the roadmap with the cryo evidence and kept the traffic/contact spec queued behind
+  the exact-#40 blocker. PNG Read remains denied; visual quality, audio and real-GPU
+  performance remain unverified. Gate and scoped diff checks passed before publication.
+

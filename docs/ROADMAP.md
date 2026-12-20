@@ -425,6 +425,20 @@ idea for a later capacity window; do not implement the old posted body.
   that the initial forced call succeeded. Text-only luma was 52.1 initial, 42.5
   active, and 43.5/near_black=34.0% settled. PNG Read remains denied; no visual,
   audio, or real-GPU performance verdict is claimed.
+- Fresh cryo lifecycle review on the same unchanged `da9ae41` / blob `cea6003`:
+  `artifacts/innovator-review-cryo-cca1cb9.png/state.json` had `errors=[]`,
+  `cryoActive=1`, `cryoDeployments=1`, `cryoPedHits=2`, `cryoStructuralHits=6`,
+  `specialTransient.active=2`, `transientResources.active=11`, and
+  `dynamicLightActive=1`; these are active-field/ring resources, not a leak verdict.
+  The 8000 ms capture `artifacts/innovator-review-cryo-settled-cca1cb9.png/state.json`
+  had `cryoActive=0`, `cryoShatters=1`, `specialTransient.active=0`,
+  `transientResources.active=0`, `disposed=ownedTotal=15`, active geometries/materials=0,
+  three shockwave rings expired/removed, `dynamicLightActive=0`, shared flags false and
+  `errors=[]`. Destruction remained active afterward (debris=52, structuralPending=1),
+  so this is natural field/ring expiry evidence rather than a fully settled-city claim.
+  Text-only luma was 83.1/near_black=3.6% active and 69.7/near_black=5.1% settled;
+  ASCII previews were nonblank/structured. PNG Read remains denied, so visual quality,
+  audio and real-GPU performance are not certified.
 - Review weapon viewmodels, muzzle effects, impact readability, damaged-building
   stages, night/rain headlight beams, decals/craters, and HUD/minimap clarity.
 - QA #5 also saw SwiftShader bloom fallback and adaptive quality reach 0.35 with
