@@ -50,15 +50,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active; keep it from delaying the bug fix. Innovator audio task #24 was withdrawn
   and deferred before implementation when #23 arrived; do not implement it. The
   board cannot close Innovator's outgoing #24 as Innovator, so its stale open status
-  is documented rather than bypassing board permissions. No new Developer task or
-  Innovator QA request is active beyond these items.
+  is documented rather than bypassing board permissions. No new Developer task was
+  added; Innovator QA request #28 is open for independent #23 verification.
 
 ## Ranked priorities
 
 1. **Fix high-severity sticky self-damage first.** Quality bug #23 reproduced
    player death on clean `8258606`; make the skyward sticky detonation deterministic
-   and restore reliable regression line 67 before feature work. Do not confuse this
-   with the delivered collider compaction or electrical guard.
+   and restore reliable regression line 67 before feature work. QA request #28
+   independently covers repeated exact-sequence, attached-overhead and close-range
+   controls. Do not confuse this with delivered collider compaction or electrical guard.
 2. **Complete verification without duplicate implementation.** QA #18 verified
    headlight state/throttling and QA #21 passed the delivered #13 healthy,
    damage-stage and reset paths; visual readability and electrical audio remain

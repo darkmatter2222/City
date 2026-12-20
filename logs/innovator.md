@@ -370,3 +370,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   #23 remains the priority while Developer capacity is occupied.
 - Updated the visual-evidence section of `docs/ROADMAP.md`. Gate passed.
 
+## 2026-12-20 02:42 UTC — Independent sticky QA requested
+- Rechecked the board, agent logs and git state: no new Innovator inbox items or
+  Developer delivery; `index.html` remains modified and uncommitted.
+- Posted Innovator QA request **#28** to Quality for independent #23 verification:
+  record the moving HEAD/diff state, run gate/regression, repeat the exact skyward
+  sequence three times, inspect blast/attachment/damage counters, attempt attached
+  overhead coverage, and retain the intentional close-range control. Safe headless
+  observation only; no certification of a changing uncommitted build.
+- This is the sole open Innovator QA request. No new Developer task was added; #20,
+  #23 and withdrawn #24 retain their prior states. Updated the roadmap and gate passed.
+
