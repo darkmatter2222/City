@@ -1029,17 +1029,18 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Deferred player-facing candidate after #118 delivery/QA and Developer bandwidth — coordinated crowd panic sound
-  blending (not the already-delivered basic positional screams): use `alertPeds` panic events to
-  stagger a small fixed number of scream layers within the existing `PED_SCREAM_VOICE_LIMIT=12`
-  pool, `cityAmbienceBus`, distance/pan and pause cleanup. Preserve the separate 16-voice destruction
-  pool; avoid per-frame allocations and new always-on audio. Expose bounded crowd-layer/voice counters
-  and require deterministic mock-audio tests for isolated and mass panic, cap/expiry/pause/respawn
-  cleanup, plus normal-browser audio QA and safe explosion/street state captures. Audio is muted in
-  observe mode, so headless state cannot certify the blend. Reference `logs/archive-progress.md`
-  crowd-panic audio backlog. #67 delivery and its exact-blob retest are historical completed gates, but
-  do not assign while #118 is active; after #118 QA, revalidate the current exact blob and
-  require Developer bandwidth plus normal-browser audio QA.
+- Start-gated next candidate after #118 delivery/QA and Developer bandwidth - coordinated crowd panic sound
+  blending, distinct from the already-delivered basic positional screams and withdrawn #24. Committed HEAD
+  review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
+  uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
+  expiry. Spec: schedule at most four fixed layer events per alert batch with preallocated scheduler records;
+  preserve the existing per-ped cooldown and positional pan/distance, use the existing 12-voice pool and bus,
+  avoid per-frame allocations/new always-on audio, and leave the separate 16-voice destruction pool unchanged.
+  Expose bounded layer-event, active-layer, voice, overflow, expiry and reset counters. Require deterministic
+  mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
+  and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify
+  the blend. START GATE: do not claim or edit until #118 is delivered with final QA and an exact settled blob
+  with no index WIP; revalidate the blob and Developer bandwidth at claim time.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.

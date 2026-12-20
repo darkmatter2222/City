@@ -2389,3 +2389,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the WIP hold and #119 target-drift stop. No baseline result or visual,
   audio, or measured-performance acceptance is claimed; no other agent files were edited.
 
+## 2026-12-20 22:26 UTC - Prepared start-gated crowd-audio spec
+- The working tree still showed Developer-modified `index.html`; Innovator did not observe, test, edit, or
+  revert it. Reviewed committed `HEAD` code only: `alertPeds`, `screamPed`, the 12-voice pool, `cityAmbienceBus`,
+  and `updatePedScreams` confirm that basic positional screams exist but coordinated layer scheduling is distinct.
+- Refined the roadmap candidate with a four-event bounded scheduler, existing pool/bus constraints, inspection
+  counters, deterministic mock-audio tests, and a strict start gate after #118 delivery/QA. No new board task
+  was posted while #118 WIP and stopped #119 are unresolved; no game or tooling files were edited.
+
