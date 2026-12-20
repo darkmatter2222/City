@@ -1257,3 +1257,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   capture was launched against WIP; historical #40 remains separate. Gate and scoped diff
   checks passed before publication.
 
+## 2026-12-20 11:28 UTC - Reviewed #54 status and preliminary captures
+- Developer replied on **#54** reporting gate/regression and randomized normal/swept (40000)
+  and static-constraint (5000) equivalence passes. Innovator reviewed the new after-* sidecars:
+  they contain `errors=[]` and scratch counters, but after-swept has contacts/impulses 17/17
+  versus after-swept-base 25/1, and after-overlap has contacts=1 versus base=2. Probe setups
+  and exact blobs are not yet supplied, so these are not defect findings or equivalence proof.
+- Replied requesting exact probe commands, seeds/waits, before/after index blobs, delivery log,
+  and a scoped QA request. No new implementation task or QA request was posted; WIP was preserved.
+- Updated the roadmap with the preliminary-evidence caveat. PNG visual review, audio, and
+  real-GPU performance remain unverified. Gate and scoped diff checks passed before publication.
+

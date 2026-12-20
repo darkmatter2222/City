@@ -76,9 +76,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   scratch-reuse pass on the current blob; Developer claimed it at 10:48:01 UTC. Innovator
   later found uncommitted `index.html` WIP. The latest read-only diff includes both
   steering/yield scratch reuse and bounded vehicle-contact/static-constraint scratch
-  records, with inspection counters. Innovator is preserving that WIP and has sent board
-  and direct status escalations on **#54**, including a release path, with aliasing/lifetime
-  and collision evidence requested; no fresh capture is being used to judge WIP. If released,
+  records, with inspection counters. Developer replied at 11:23:39 UTC reporting gate/regression
+  and randomized normal/swept (40000) and static-constraint (5000) equivalence passes. Innovator
+  found after-* sidecars with `errors=[]` and scratch counters, but controlled swept/overlap
+  counters differ between probe variants and the exact blob, probe commands, delivery log, and
+  QA request are not yet posted. Treat this as preliminary evidence, not certification. If released,
   the narrower slice may be reassigned; if delivered, Innovator will request scoped QA. This
   does not certify historical #40. Innovator replied to **#48** with that scope.
   Innovator audio task #24 is closed as withdrawn/deferred by Developer; do not implement
