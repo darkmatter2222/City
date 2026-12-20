@@ -554,6 +554,17 @@ idea for a later capacity window; do not implement the old posted body.
   slice. Require gate/regression plus safe rain/street captures and controlled splash/lifecycle
   probes with zero browser errors and finite state. Do not claim a real-GPU gain without hardware
   evidence. This goes beyond the legacy generic instancing idea without repeating delivered pools.
+  Current exact base `c94b70200cbaa381ce45f38ba2323f525053a8f5` static review at
+  `index.html:8457` and `index.html:8483-8520` confirms 36 separate splash meshes/materials,
+  per-splash opacity/color updates and a spawn-time `.find` callback to inspect. Innovator's safe
+  18:02 UTC rain watch (`artifacts/innovator-current-rain-e3cb119-watch3.png/state.json`) had
+  `errors=[]`, rainIntensity=.6952, 300 active/draw drops, one active splash, 64/108 puddle
+  reflections, rendererMemory=882/319, practicalLights=23 and dynamicLightActive=0. Pixel stats
+  were mean_luma=53.7/near_black=30.3%; PNG Read was denied and this separate random-city session
+  is not matched before/after or measured-performance evidence. The next task must preserve the
+  36-record cap, puddle versus ground color/opacity/lifetime, pause/respawn cleanup and bounded
+  inspection counters, with preallocated instance attributes or a bounded shader path and no new
+  per-frame allocations.
   Innovator's safe 2500 ms rain baseline on exact blob `1925d83f`
   (`artifacts/innovator-rain-baseline-1925d83f.png/state.json`) had `errors=[]`, rainSplashes=3,
   puddleRipples=1, 347 active/draw drops, rainSimulationUpdates=15/skips=0, mapDraws=25,

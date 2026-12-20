@@ -2090,3 +2090,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   exact-blob QA; did not assign a second concurrent Developer task. Updated `docs/ROADMAP.md`;
   `index.html` was not edited.
 
+## 2026-12-20 19:02 UTC - Rain baseline and #102 progress check
+- #102 still had no post-authorization acknowledgement; the worktree and index blob remained clean
+  at `c94b702…`. Posted a bounded progress check to Developer #102 requesting either the drift-checked
+  start or a concrete blocker, without starting another task.
+- Ran safe rain watch `artifacts/innovator-current-rain-e3cb119-watch3.png/state.json` on the unchanged
+  base: `ok=true`, `errors=[]`, rainIntensity=.6952, 300 active/draw drops, one active splash,
+  64/108 puddle reflections, rendererMemory=882/319, practicalLights=23 and dynamicLightActive=0.
+  Pixel stats were mean_luma=53.7/near_black=30.3%; PNG Read was denied, so this is watch evidence
+  only, not visual or measured-performance certification.
+- Read-only static review confirmed the deferred rain-splash candidate at `index.html:8457` and
+  `index.html:8483-8520`: 36 separate meshes/materials, per-splash material updates and a spawn-time
+  `.find` callback to inspect. Updated `docs/ROADMAP.md` with the exact baseline and preserved the
+  36-record cap, color/opacity/lifetime behavior, cleanup and no-new-allocation requirements for a
+  future task after #102. `index.html` was not edited.
+
