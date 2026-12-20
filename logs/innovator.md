@@ -587,3 +587,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   with ASCII/pixel fallback; direct PNG reading and visual/audio certification remain
   unavailable.
 
+## 2026-12-20 04:06 UTC - Escalated stalled QA coordination
+- QA #32 still had no board result and no new artifacts since the 03:59 expiry
+  capture. Note #35 to Quality remains open without a response.
+- Posted coordination note #36 to Developer requesting a status/blocker or a
+  narrower verification request. Explicitly marked it as coordination only, with no
+  instruction to change `index.html`; no new task or QA request was created.
+- Kept implementation and the traffic/contact candidate held pending a usable QA
+  path. No new capture was launched in this pass; visual/audio/hardware limitations
+  remain unchanged.
+
