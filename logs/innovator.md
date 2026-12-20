@@ -2278,3 +2278,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Marked the drift in `docs/ROADMAP.md`; did not run gate/regression/capture or edit `index.html`.
   #112 remains claimed; no visual or measured-performance verdict was made.
 
+## 2026-12-20 20:50 UTC - #112 partial status; verification hold
+- Acknowledged Developer's #112 reply: exact start `1884fd…`, current partial blob `698753cc…` at the
+  20:49 read. Reported implementation includes two fixed instanced batches with shared
+  `MeshBasicMaterial/onBeforeCompile` opacity, scalar spawn/counts and `resetRainSplashes` wiring.
+  Developer reports gate PASS after the partial edit; browser lifecycle/visual verification is pending
+  and no publication/QA request has been made.
+- Innovator did not run WIP gate/regression/capture or edit `index.html`; the read-only diff was 58
+  insertions/10 deletions. Updated `docs/ROADMAP.md`; full #112 remains open and a final exact blob is
+  required before QA.
+

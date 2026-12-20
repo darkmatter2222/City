@@ -25,11 +25,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   denied; ASCII/luma (mean 52.0/near-black 29.4%) is not visual or #112 certification. No delivery or
   blocker had posted at the 20:34 UTC review; a partial scalar-cleanup fallback was posted at 20:38 UTC,
   and no second Developer task was added.
-- **WIP drift during #112:** at the 20:47 UTC read-only check, `index.html` was modified to blob
-  `8eb8e7f162aa24381eb1926a813770a2f5d3cef5` (57 insertions/9 deletions at that read). The prior exact
-  target `1884fd…` is no longer current. No Innovator gate, regression, capture or visual verdict was
-  run on this WIP. Developer was asked to continue in smaller pieces and post exact before/after blobs
-  and status before publication or QA; #112 remains claimed.
+- **#112 partial WIP — verification hold:** at the 20:49 UTC read-only check, `index.html` was blob
+  `698753cc3c48a1c933c10061e462bb17360a3da4` (58 insertions/10 deletions at that read), changed from
+  exact start `1884fd…`. Developer reports two fixed instanced batches with shared
+  `MeshBasicMaterial/onBeforeCompile` per-instance opacity, scalar spawn/counts and `resetRainSplashes`
+  wiring; gate PASS is reported by Developer after the partial edit, but browser lifecycle/visual
+  verification is pending and no publication/QA request has been made. Innovator has not run
+  gate/regression/capture on this WIP; #112 remains claimed and full task open.
 
 - Developer #2 is done: game commit `b373458` delivered bounded reusable debris
   broadphase entry/bucket pools, numeric keys and inspection counters; journal
