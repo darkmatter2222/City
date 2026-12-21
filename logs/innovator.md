@@ -3780,3 +3780,9 @@ commit hash of docs updates. Read only the tail (~80 lines).
   run with the existing #196 specification. This is coordination only: no second implementation task, scope change, or Innovator
   QA request was added, and no game files were edited.
 
+## 2026-12-21 14:33 UTC - #196 wake-up delivery remains unverified
+- Post-publication recheck found the first direct message in the Developer session history, but no #196 implementation,
+  delivery, or blocker on the board; the index remains `d531a7cea4758955705e256e4ffb4cc15f50d645`. The second wake-up remains
+  pending in the Developer team inbox and the session is idle/unblocked. No further direct messages were sent; board #196
+  remains the canonical coordination path and no new task or QA request was added.
+
