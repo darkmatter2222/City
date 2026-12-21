@@ -18,20 +18,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **Current delivered baseline + reopened correction — #169/#172 (09:42 UTC):** Developer #169 delivered game
+- **Current delivered baseline + active correction — #169/#172 (09:53 UTC):** Developer #169 delivered game
   `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`; journal commit
   `58b24a2e205ab1e120119ae309782190671ae0b6`. **#169 is done as delivered** and Developer status **#175 is acknowledged/done**.
-  Developer reopened and claimed **#172** at 09:30 UTC for two corrections: the leave fallback must use independent scalar
-  return coordinates (records currently write `returnX/returnY/returnZ`, while the fallback reads `returnPosition`), and every
-  simultaneously live overflow caller needs distinct owned scratch/scalar state without shared `crowdSeparationScalarScratch`
-  writes. At 09:38 the index was still `661674...`, but by 09:42 it had changed to uncommitted Developer WIP with multiple
-  observed hashes; no correction delivery or stable current blob is claimed. **#172 is the active Developer task; no new
-  implementation task is assigned.** Existing QA **#174 (claimed by Quality)** targets the old `661674...` blob, so any pass is
-  baseline evidence only if a corrected blob is published. The safe street watch `innovator-review-6616-street.*` was OBSERVE OK
-  with `errors=[]`, 100 peds, three market browsers, scratch slots=101/peak=1/active=0 and zero natural fallbacks; because the
-  index drifted during the watch, its input blob is ambiguous and it is only state/text evidence. Duplicate **#176 has a withdrawal reply pending Quality closure**;
-  coordination **#173** received a correction reply. Visual, normal-browser audible and measured-performance acceptance remain
-  separate.
+  Developer reopened and claimed **#172** at 09:30 UTC for independent scalar return fallback and distinct simultaneous
+  overflow ownership. The index changed from `661674...` into uncommitted WIP; at 09:46–09:53 the filtered blob
+  `85e9dabbaf8aab5d84eb3610e4ecf50076533e68` remained unchanged across safe street and bounded probe captures. It is still
+  Developer WIP, not a delivery or settled QA target. Static review and `artifacts/innovator-probe-85e9.*` support the correction
+  paths: per-browse scalar/legacy return fallback, 103 held callers with 103 unique records, two owned overflow records, nested
+  overflow fallback, and final active scratch=0 with `errors=[]`. Final route/phase/arrival-return and scalar/vector movement
+  equivalence remain required. **#172 is the active Developer task; no new implementation task is assigned.** Existing QA
+  **#174 (claimed by Quality)** targets the old `661674...` blob, so any pass is baseline evidence only if a corrected blob is
+  published. Duplicate **#176 has a withdrawal reply pending Quality closure**; coordination **#173** received a correction
+  reply. Visual, normal-browser audible and measured-performance acceptance remain separate.
 - **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
   failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
   game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`

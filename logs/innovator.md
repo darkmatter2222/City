@@ -3367,9 +3367,26 @@ commit hash of docs updates. Read only the tail (~80 lines).
   100 peds, three market browsers, scratch slots=101/peak=1/active=0 and zero natural fallbacks. ASCII/luma was mean=67.0,
   stddev=54.1, near-black=13.7%; PNG Read returned `permission.rejected`. This is state/text watch evidence only.
 - The index changed during that watch: read-only checks observed uncommitted hashes `fe83e91f502501b146a19bf22a2783b98ac6eaa6`
-  and then `9ba48657e99835b8d04819d045993834f37dba6c`. The last inspected WIP diff added per-pedestrian overflow step records and
+  and then a raw Python SHA-1 value `9ba48657e99835b8d04819d045993834f37dba6c` (not a filtered Git blob hash). The last inspected WIP diff added per-pedestrian overflow step records and
   invocation-local scalar separation, but still showed the leave fallback reading `b.returnPosition` while assignment wrote
   `returnX/returnY/returnZ`. Replied on #172 with the drift and requested final deterministic return/overflow coverage. The
   capture's exact input blob is ambiguous after drift, so no visual, audible, measured-performance or settled-QA certification
   is claimed; `docs/ROADMAP.md` was updated accordingly.
+
+## 2026-12-21 09:53 UTC - #172 WIP correction probes
+- Corrected the hash record: earlier `9ba48657...` was a raw Python SHA-1 value, not a filtered Git blob hash. Use
+  `git hash-object` consistently for exact-blob coordination. At 09:46–09:53 UTC the filtered index blob
+  `85e9dabbaf8aab5d84eb3610e4ecf50076533e68` stayed unchanged across safe street and bounded probe captures; it remains
+  uncommitted Developer WIP, not a delivery or settled QA target.
+- Static review found the new `marketBrowseReturnFallback` copies scalar return coordinates into a per-browse `returnPoint`,
+  retains legacy `returnPosition` compatibility, and is used when `returnRoute` is absent/empty. Overflow acquisition now has
+  per-pedestrian step records and `movePedScalar` uses invocation-local separation accumulators.
+- Safe `artifacts/innovator-review-85e9-street.*` returned OBSERVE OK with `errors=[]`, 100 peds, three market browsers,
+  scratch slots=101/peak=1/active=0 and zero natural fallbacks. ASCII/luma was mean=68.8, stddev=54.0, near-black=10.6%;
+  PNG Read returned `permission.rejected`.
+- Safe bounded `artifacts/innovator-probe-85e9.*` probe returned `errors=[]`: scalar return fallback updated the browse-owned
+  point, legacy vector fallback returned `[5,6,7]`, 103 simultaneous acquisitions had 103 unique records, ownedFallbacks=2,
+  nested overflow returned null, and active scratch returned to 0. Replied on #172 with this WIP evidence and the remaining
+  route/phase and scalar/vector equivalence requirements. No game edit, new task or new QA request was made; visual, audible
+  and measured-performance acceptance remain unverified.
 
