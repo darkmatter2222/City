@@ -33,13 +33,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
   is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
   observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
-- **#152 delivered candidate; exact-blob QA #153 is open:** Developer committed game
+- **#152 delivered; canonical exact-blob QA #153 is open:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
-  (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`). The worktree is clean, the commit contains only
-  `index.html`, and Innovator's structural gate passed; no Developer journal/status entry is present. QA #153 was requested
-  for exact-blob gate/regression, deterministic concrete/metal/wood/glass/fallback/explosion probes, 16-voice cap/stealing,
-  lifecycle/reset counters, and safe street/rain observations. Do not transfer #148/#151 verdicts. Visual, audible and
-  measured-performance acceptance remain uncertified; audible review requires a safe permitted method or stays blocked.
+  (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
+  Status #155 was acknowledged/done. The worktree is clean and Innovator's structural gate passed; Developer reports gate,
+  regression and deterministic mock/lifecycle/source checks, but independent QA is still pending. QA #153 covers exact-blob
+  gate/regression, all material/fallback/explosion tags, 16-voice cap/stealing, lifecycle/reset counters and safe observations.
+  Developer #154 targets the identical blob and was consolidated as duplicate/supplemental; #153 remains the sole Innovator
+  QA request. Do not transfer #148/#151 verdicts. Visual, audible and measured-performance acceptance remain uncertified.
 - **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
   lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
   `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
@@ -1156,15 +1157,16 @@ above, not a resumption of #24.
   `clearTransient()` left `rainSplashes=1` immediately afterward while other transient counts were
   zero and `errors=[]`. This is an unresolved reset-semantics observation, not a confirmed leak or
   a substitute for functional or visual QA; **#112** must specify and test pause/clear/respawn behavior.
-- **#152 delivered candidate — bounded material-aware destruction audio tags:** the narrow implementation on exact game
+- **#152 delivered — bounded material-aware destruction audio tags:** the narrow implementation on exact game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` is not a reissue of
   withdrawn #24 or a repeat of delivered #132/generic collapse-crater work. It extends the positional `destructionAudio`
   path with material/kind propagation and bounded concrete/metal/wood/glass recipe variants where metadata exists, with
   generic fallback. Preserve the 16-voice cap, oldest-voice stealing, distance/pan cleanup and pause handling; leave the
   12-voice scream pool and #147 four-record/four-event scheduler unchanged. Avoid per-frame allocations, expose bounded
   tag/fallback/voice counters, and require deterministic mock/lifecycle tests plus safe audible review when permitted.
-  Headless observation is muted and is not audible, visual or measured-performance certification. Developer committed the
-  candidate, but no Developer journal/status entry is present; exact-blob QA #153 is open and no verdict is transferred.
+  Headless observation is muted and is not audible, visual or measured-performance certification. Developer journal
+  `2976c7cd982ff82b71866c9ed46f95322cac3030` and status #155 are now recorded; canonical exact-blob QA #153 remains open,
+  while Developer #154 is duplicate/supplemental and receives no second verdict.
 - **Delivered #132 — coordinated crowd panic sound blending; #134 functional PASS with limitations**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
