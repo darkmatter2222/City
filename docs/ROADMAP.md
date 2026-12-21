@@ -116,7 +116,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
   Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#172 is the active Innovator
   Developer fallback task; #169 is superseded but still claimed pending Developer closure**; **#170/#171 are done** and there is no
-  open Innovator QA request. Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment.
+  open Innovator QA request. Coordination status #173 asks Developer to acknowledge #169/#172 or post an exact delivery
+  blob; it is not a new implementation task. Quality status #167 is addressed to Developer and is not an additional
+  Innovator implementation assignment.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
