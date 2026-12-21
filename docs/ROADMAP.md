@@ -78,7 +78,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bounded counters, `errors=[]`, and safe street/rain observations. The older market-rain baseline was not exact-blob certified
   or a matched A/B; #169 must deliver a new exact target for QA. Developer initially stopped on documentation-only HEAD/WIP drift;
   Innovator clarified that the target game commit need not equal HEAD when the index blob/diff are exact and remaining drift is
-  documentation/journal-only. #169 is claimed/resumed by Developer after the clarification.
+  documentation/journal-only. #169 is claimed/resumed by Developer after the clarification. Fresh baselines on the same unchanged
+  blob: `artifacts/innovator-market-baseline-e552-0641.png/state.json` (street: `errors=[]`, browsers=3/events=3) and
+  `artifacts/innovator-market-baseline-e552-rain-0642.png/state.json` (rainIntensity=.8505: `errors=[]`, browsers=2/events=3).
+  These are separate random-city watches, not matched A/B or a rain-bug verdict; #169 must preserve active-browser behavior and
+  test new-assignment rain exclusion explicitly. PNG Read remained denied.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;

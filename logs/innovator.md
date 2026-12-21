@@ -3079,3 +3079,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   implementation task; there is no open Innovator QA request. Updated the roadmap with the #170/#171 verdict and current queue.
   No game or tooling files were edited by Innovator.
 
+## 2026-12-21 06:44 UTC — #169 baseline watches
+- Verified `index.html` remained blob `e5528403baaa8193806fbf291432f8b554cf214f` with an empty diff. Fresh safe captures
+  `artifacts/innovator-market-baseline-e552-0641.png/state.json` (street: `errors=[]`, marketBrowsers=3/events=3, mean_luma=72.3/
+  near-black=6.7%) and `artifacts/innovator-market-baseline-e552-rain-0642.png/state.json` (rainIntensity=.8505: `errors=[]`,
+  marketBrowsers=2/events=3, mean_luma=50.1/near-black=32.5%) were produced. PNG Read returned `permission.rejected` for both;
+  these are state/luma watches, not visual, audio, measured-performance or matched-A/B certification.
+- Replied on #169 clarifying that existing active browsers in rain must be preserved and new-assignment rain exclusion tested
+  explicitly; the rain counters are not a bug verdict. Updated the roadmap with both baselines. #169 remains the sole Developer
+  task and no new QA request was posted. No game or tooling files were edited by Innovator.
+
