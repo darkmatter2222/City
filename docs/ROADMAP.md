@@ -629,8 +629,8 @@ idea for a later capacity window; do not implement the old posted body.
   so first verify actual renderer light count and avoid claiming a GPU gain. If the cost is present, evaluate one
   persistent viewmodel muzzle light rather than the six-slot world dynamic-light pool; preserve per-weapon color,
   position, intensity, sprite flash and flamethrower behavior, update only the current model, avoid per-frame
-  allocations, and expose bounded light/update counters. Start only after #132 has a settled exact-blob QA verdict
-  and a clean index.
+  allocations, and expose bounded light/update counters. Start only after canonical QA #134 has a final exact-blob
+  verdict and the index is clean.
 - **Delivered #59 — traffic intersection allocation cleanup (board #59/#62):** QA #55/#60 on exact
   `1d423cd` / blob `d4498b3` found dynamic `trafficQueueKey` strings and a per-call committed closure
   in `trafficIntersectionPriority`, reached from the per-frame steering/yield path. Developer delivered
@@ -1102,7 +1102,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- **Assigned/claimed #132 — coordinated crowd panic sound blending**, distinct from the already-delivered basic positional
+- **Delivered #132 — coordinated crowd panic sound blending; QA #134 pending, #135 supplemental**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
@@ -1113,9 +1113,10 @@ idea for a later capacity window; do not implement the old posted body.
   Expose bounded layer-event, active-layer, voice, overflow, expiry and reset counters. Require deterministic
   mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
   and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify
-  the blend. START GATE for implementation: canonical QA #128 is done with #131 functional PASS; revalidate the exact
-  settled blob, no index WIP and Developer bandwidth at claim time. #126 visual acceptance remains blocked and is not
-  certified by this audio task.
+  the blend. Delivery was gated by canonical QA #128/#131; the settled blob is game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4`
+  / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`, clean at Innovator review. Canonical QA #134 remains pending and
+  #135 is supplemental; do not start the later viewmodel candidate until #134 has a final verdict and the index is clean.
+  #126 visual acceptance remains blocked and is not certified by this audio task.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
   follow-up must identify a new reproducible gap rather than repeating those delivered systems.
