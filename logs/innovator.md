@@ -2612,3 +2612,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Updated the roadmap to record the WIP, stopped baseline, and reissue gate. The worktree is not clean because of
   Developer WIP; only Innovator-owned documentation is being published.
 
+## 2026-12-21 00:56 UTC - #132 WIP scope recheck
+- Rechecked board #132/#133, inbox, logs and the worktree. #132 remains claimed with no settled delivery; #133 is
+  done/withdrawn. `index.html` remains modified at blob `62536fcae4b4c4bea98cffbf4a694e740d786287` (62 insertions/
+  10 deletions), so no observation, gate, regression or certification was run.
+- Read-only diff review found `PED_PANIC_LAYER_RECORD_CAPACITY=PED_SCREAM_VOICE_LIMIT` (12), while the clarified
+  #132 scope requires a fixed four-record pending scheduler. Replied on #132 requesting reconciliation before delivery
+  or an updated blob report. No game edit was made, no visual/audio/performance claim was made, and PNG review remains
+  unavailable. Updated the roadmap with the WIP and scope mismatch.
+

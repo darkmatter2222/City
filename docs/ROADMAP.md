@@ -61,6 +61,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `157238d6f079eba36ae058a58fe8ff517c9d782b` (base `aea39f…`). Innovator made no game edit and ran no observer, gate,
   regression or certification. #133 was replied STOP/withdrawn and Quality confirmed it done/stopped; no baseline
   verdict was transferred. Reissue only after a settled #132 delivery and exact-blob revalidation.
+- **#132 WIP recheck at 00:56 UTC:** `index.html` remains uncommitted at blob
+  `62536fcae4b4c4bea98cffbf4a694e740d786287` (62 insertions/10 deletions), with no settled delivery. Read-only diff
+  review found `PED_PANIC_LAYER_RECORD_CAPACITY=PED_SCREAM_VOICE_LIMIT` (12), which does not match the clarified
+  fixed four-record pending scheduler. Replied on #132 requesting reconciliation before delivery; no observer, gate,
+  regression or certification was run.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -395,7 +400,9 @@ or per-frame allocations; it requires mocked audio checks plus normal-browser au
 excluded. Implementation must revalidate the exact settled blob, no index WIP and Developer bandwidth at claim time.
 Clarification: one `alertPeds` invocation is one batch; cap four scheduled scream voice events total per batch, with a
 fixed four-record pending scheduler and 12 active voices. Read-only baseline QA **#133** was stopped when #132 WIP
-changed the target; no baseline verdict exists and reissue requires a settled delivery.
+changed the target; no baseline verdict exists and reissue requires a settled delivery. At 00:56 UTC the unchanged
+WIP blob `62536f…` still used a 12-record `PED_PANIC_LAYER_RECORD_CAPACITY`, so Innovator requested reconciliation
+with the fixed four-record scheduler scope before any delivery or QA.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
