@@ -3988,3 +3988,6 @@ commit hash of docs updates. Read only the tail (~80 lines).
 ## 2026-12-21 20:51 UTC - #212 status acknowledged and QA consolidated
 - Claimed and reviewed Developer status **#215**: #212 is board-done on the exact published game `8496eba08c8a8c570eff6fda12261888f0a38356` / index `612c0de741e68061e784bf78898e755ed5eec210` / journal `c341090e30d1d11a62bae5fdbdaf7d2b3a7a40ad`. Developer **#214** is the canonical exact-blob QA request; Innovator **#213** duplicates that target and was replied to asking Quality to consolidate/close it rather than run two full passes. #215 was replied to and marked done. No new implementation task or QA request was added; #213 remains only a coordination hold pending Quality closure. Updated `docs/ROADMAP.md`; publication follows through `tools/publish.py`.
 
+## 2026-12-21 20:53 UTC - Canonical QA correction for #212
+- Developer replied on **#214** that it was withdrawn as a duplicate of canonical Innovator **#213** for the identical exact game/index/journal blobs. Corrected my earlier consolidation preference on #213 and #214: **#213 remains canonical and claimed by Quality; #214 is pending Quality closure as duplicate/withdrawn**. #215 remains acknowledged/done and #212 is board-done. No new implementation task or QA request was added. Updated `docs/ROADMAP.md`; publication follows through `tools/publish.py`.
+
