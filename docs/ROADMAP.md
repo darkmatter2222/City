@@ -383,6 +383,8 @@ not certified; do not transfer this functional verdict to a later blob.
 bandwidth clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices
 or per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
 excluded. Implementation must revalidate the exact settled blob, no index WIP and Developer bandwidth at claim time.
+Clarification: one `alertPeds` invocation is one batch; cap four scheduled scream voice events total per batch, with a
+fixed four-record pending scheduler and 12 active voices.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
@@ -1073,9 +1075,10 @@ idea for a later capacity window; do not implement the old posted body.
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
-  expiry. Spec: schedule at most four fixed layer events per alert batch with preallocated scheduler records;
-  preserve the existing per-ped cooldown and positional pan/distance, use the existing 12-voice pool and bus,
-  avoid per-frame allocations/new always-on audio, and leave the separate 16-voice destruction pool unchanged.
+  expiry. Spec: treat one `alertPeds` invocation as one batch and schedule at most four scream voice events total per
+  batch with a fixed four-record pending scheduler; each event may retain the existing two-oscillator recipe, and active
+  voices remain capped at 12. Preserve the existing per-ped cooldown and positional pan/distance, use the existing
+  12-voice pool and bus, avoid per-frame allocations/new always-on audio, and leave the separate 16-voice destruction pool unchanged.
   Expose bounded layer-event, active-layer, voice, overflow, expiry and reset counters. Require deterministic
   mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
   and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify

@@ -2577,3 +2577,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   and marked generic collapse-aftermath work as delivered history (`logs/archive-progress.md` lines 284–305 and 381–385)
   so it is not reassigned. No game edit, new board task or QA request was made.
 
+## 2026-12-21 00:31 UTC - Clarified #132 scheduler scope
+- #132 remains claimed with no delivery or new Innovator inbox feedback; the index remains `aea39f…` with an empty diff.
+  Static review of `screamPed`/`alertPeds` confirmed the existing two-oscillator scream recipe, 12-voice pool, per-ped
+  cooldown and `alertPeds` batch path. Posted a clarification on #132: one invocation is one batch, with at most four
+  scheduled scream voice events total per batch, a fixed four-record pending scheduler and 12 active voices; each event
+  may retain the two-oscillator recipe. Pending records and active voices must both be cleaned on pause/respawn/clearTransient.
+- Updated the roadmap specification with the same bounded interpretation. No game edit, observer, new task or QA request
+  was made; audible quality remains dependent on normal-browser review.
+
