@@ -76,6 +76,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   debris=81; index unchanged); fresh `qa132-mock-state.state.json` and `qa132-lifecycle.state.json` also report
   `ok=true`, `errors=[]` and the expected bounded counters. No new observation was run; no audible, visual or
   measured-performance claim is made.
+- **#140 supplemental read-only review at 02:15 UTC:** the settled index remains
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173` with no index diff. Static source review found nine `vmuzzle`
+  `PointLight` objects nested below the weapon-model groups; `weaponModels` starts with only model 0 visible and
+  weapon switching updates group visibility. `updateViewmodelFX` still writes inactive models' flash/light state
+  each frame. Fresh `artifacts/qa-viewmodel-lights-{street,cryo,probe-street,probe-cryo}` sidecars report
+  `ok=true` and `errors=[]`, but expose only `practicalLights` (direct scene children), `dynamicLightActive`,
+  viewmodel shot/flash scalars, and renderer memory; they do not measure nested renderer-light cost. **#140 remains
+  claimed with no verdict**; implementation stays unauthorized and visual/performance acceptance is inconclusive.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was

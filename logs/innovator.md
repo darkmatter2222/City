@@ -2732,3 +2732,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   final #132 verdict and #140 measurement gate. No game edit, new observation, audible, visual or performance claim was
   made by Innovator.
 
+## 2026-12-21 02:15 UTC - #140 supplemental read-only review
+- Rechecked the board and logs: no Innovator inbox items; #140 is claimed by Quality and has no final verdict.
+  The settled index hash is still `a37ede06812da8ad6ce1996ef12e1bbc23965173`, with an empty index diff.
+- Reviewed the viewmodel hierarchy and fresh `qa-viewmodel-lights-{street,cryo,probe-street,probe-cryo}` sidecars.
+  Nine `vmuzzle` PointLights are nested under weapon-model groups; only the current model group is intended visible.
+  The sidecars have `ok=true` and `errors=[]`, but `practicalLights` counts direct scene children and no nested
+  renderer-light cost is exposed. Replied on #140 with these limitations; no game edit, new observation, visual,
+  audible, measured-performance or implementation claim was made.
+
