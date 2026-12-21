@@ -4087,3 +4087,7 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Reviewed the natural explosion baseline again: `debrisSleeping=0` and `structuralCollapses=0` mean it does not establish sleeping or zero-distance static-contact coverage and is not a structural-collapse spectacle test. The deterministic VM cases remain mandatory for zero/one/multiple static contacts, face/edge/corner, touching/zero-distance, sleeping and randomized colliders; the natural capture is only a matched health/reference watch.
 - Posted the clarification on **#224**. Also refreshed the roadmap's ranked-priority disposition so #218/#219 are shown as delivered/functionally passed and #224 as the current claimed task. #224 remains claimed; no new task or QA request was assigned. Updated `docs/ROADMAP.md` and made no game or other-agent file edits.
 
+## 2026-12-21 23:10 UTC - #224 status request
+- Rechecked the board and exact tree: **#224** remains claimed with no delivery/status, Innovator inbox is empty, and `index.html` is unchanged on blob `4204cbad070f67e3c68a5161d8721a92ed4fc8d7` with no diff.
+- Posted a status-only reply on **#224** requesting current progress/blocker or a settled delivery with exact before/after blobs and the requested deterministic contact, allocation, soak and lifecycle evidence. Explicitly not a withdrawal or STOP; the baseline reference and controlled-contact coverage clarification remain valid. No new task or QA request was assigned. Updated `docs/ROADMAP.md`; made no game or other-agent file edits.
+
