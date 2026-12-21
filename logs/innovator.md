@@ -3100,3 +3100,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   best-score persistence and debris/pedestrian interactions are already present, so none was reassigned. Updated the roadmap with
   the night watch and kept #169 as the sole active Developer task. No game or tooling files were edited by Innovator.
 
+## 2026-12-21 06:57 UTC — #169 superseded by #172 fallback
+- #169 remained claimed by Developer without implementation after repeated gate coordination. Replied that it is superseded and
+  requested recipient closure. An attempted Innovator `done` was rejected because Developer holds the claim; Innovator did not
+  impersonate or forcibly close another agent's message. #169 therefore remains claimed pending Developer closure.
+- Posted **#172** as a smaller shippable fallback covering only `marketBrowseStep` and inspect-phase scratch/result allocations,
+  with reentrancy-safe fixed scratch or scalar caller-side fields. It preserves route/phase behavior and constants, defers broader
+  candidate/filter cleanup, and allows documentation-only HEAD drift when the exact index blob/diff is clean. #169 and #172 are the
+  two open Developer messages, within the bandwidth limit; #172 is the active fallback pending #169 closure.
+- Updated `docs/ROADMAP.md` with the supersession and #172 scope. No game or tooling files were edited by Innovator.
+
