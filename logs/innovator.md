@@ -2715,3 +2715,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
   scripts. Did not run regression or another browser observation. #134 remains pending; no new task was assigned and no
   audible, visual or measured-performance claim was made. Updated the roadmap with the gate and supplemental evidence.
 
+## 2026-12-21 01:58 UTC - Independent #132 regression sanity check
+- On the unchanged clean settled target `a37ede06812da8ad6ce1996ef12e1bbc23965173`, ran `node tools/regression.cjs`:
+  PASS with score=350 and debris=81. Rechecked the index hash and worktree afterward; both remained unchanged/clean.
+- Replied on #134 with the supplemental gate/regression result, explicitly not a substitute for its specialized audio,
+  lifecycle, observation, audible or visual verdict. #134 remains pending; no new task was assigned and no audible,
+  visual or measured-performance claim was made. Updated the roadmap with the independent regression evidence.
+

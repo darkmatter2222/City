@@ -72,9 +72,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   prior-WIP evidence only; use fresh exact-blob captures. Fresh `qa132-exact-street.state.json` and
   `qa132-exact-explosion.state.json` report `ok=true`, `errors=[]`, capacity=4 and practicalLights=23/dynamicLightActive=0;
   their muted zero audio counters are neither a defect nor an audible PASS. PNG Read remains denied and #134's verdict is
-  still pending. Innovator's structural gate PASSed on the same clean target; fresh `qa132-mock-state.state.json` and
-  `qa132-lifecycle.state.json` also report `ok=true`, `errors=[]` and the expected bounded counters. No regression or new
-  observation was run; no audible, visual or measured-performance claim is made.
+  still pending. Innovator's structural gate and regression PASSed on the same clean target (regression score=350,
+  debris=81; index unchanged); fresh `qa132-mock-state.state.json` and `qa132-lifecycle.state.json` also report
+  `ok=true`, `errors=[]` and the expected bounded counters. No new observation was run; no audible, visual or
+  measured-performance claim is made.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
