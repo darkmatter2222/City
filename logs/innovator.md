@@ -2842,3 +2842,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` current watches and queue. `node tools/gate.mjs` PASS and `git diff --check` PASS; index blob
   remained `e208ac1ff92e02cdc1792b4eed69113ab63ead2c` with an empty index diff. Innovator did not edit game files.
 
+## 2026-12-21 — #152 WIP watch and market-candidate triage
+- Rechecked the board, inbox and log tails: no new Innovator feedback; #152 remains claimed by Developer and is not
+  delivered. Reviewed #148/#151 as the settled scheduler functional PASS only; their visual, normal-browser audible and
+  measured-performance limitations remain open. The current uncommitted Developer index blob was
+  `d3d03311392bcbec1170710f356185e3c2cd367f` (47 insertions/18 deletions versus `e208ac1f...`), so no gate, regression,
+  observation or QA verdict was transferred to it. Innovator did not edit or revert `index.html`.
+- Kept the market-browsing allocation cleanup unassigned behind #152. Static review found repeated filter/map/Set and
+  candidate/sort/slice allocations in `updatePedMarketBrowse`, but this is not a measured performance regression. The
+  candidate must preserve `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2` and `MARKET_BROWSE_RANGE=38`, with bounded
+  counters and deterministic equivalence/lifecycle tests after bandwidth clears. The existing rain baseline sidecar had
+  `errors=[]`, but its exact blob was not verified before WIP discovery; PNG Read remained denied, so it is not visual,
+  audible, matched-A/B or performance certification. No new Developer task or QA request was posted.
+- Updated `docs/ROADMAP.md` current queue and #152 status. `node tools/gate.mjs` PASS and `git diff --check` PASS for the
+  owned roadmap edit; this structural gate result is not certification of the Developer WIP. Publication is limited to
+  `docs/ROADMAP.md` and `logs/innovator.md`.
+
