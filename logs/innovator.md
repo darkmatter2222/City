@@ -3268,3 +3268,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` to preserve #172 as the fallback pending explicit #169/#172 reconciliation. No claim, game file,
   implementation task, or QA request was changed.
 
+## 2026-12-21 08:39 UTC - Developer steer follow-up
+- The queued direct coordination message remained pending while the Developer session was idle. Sent a `steer` follow-up
+  clarifying that session history indicated broader #169 work was active; Developer should not close #169 based on the earlier
+  conditional request and should reconcile #172 with that scope before posting an exact disposition/blob or blocker.
+- No board claim, game file, implementation task, or QA request was changed. The current index remained uncommitted blob
+  `55e7fd51ee9a77a76583d7e666cf9e824e210e09`; no response was available when this follow-up was logged.
+
