@@ -5801,6 +5801,7 @@ function queueFloorCollapse(f,impact,delay=.82,quiet=false){
   return true;
 }
 function updateStructuralBuildings(dt){
+  if(typeof paused!=='undefined'&&paused)return;
   for(const b of buildings){
     if(!b.pending?.length)continue;
     for(let i=b.pending.length-1;i>=0;i--){
@@ -8063,6 +8064,7 @@ function updateDebris(dt){
   resolveDebrisCollisions();
 }
 function updateBuildings(dt){
+  if(typeof paused!=='undefined'&&paused)return;
   if(typeof updateStructuralBuildings==='function'){updateStructuralBuildings(dt);return}
   for(const b of buildings){
     for(let i=b.pending.length-1;i>=0;i--){
