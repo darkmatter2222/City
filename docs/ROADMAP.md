@@ -58,6 +58,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   visual, audible or measured-performance certification; semantic night road/traffic readability remains unresolved. Earlier `e2d3f3b`,
   `0152913`, `77bd4bf` and other WIP watches are historical and do not certify the delivered bytes. #189/#190 are done; no implementation
   task remains from them.
+- **14:25 UTC current-blob health watch on `d531a7…`:** fresh safe street, night and rain observations
+  (`artifacts/innovator-review-{street,night,rain}.png/state.json`) returned `OBSERVE OK` with `errors=[]`,
+  `practicalLights=23`, `lobbyLightPool=4` and `dynamicLightActive=0`. ASCII/luma was street mean=70.2/near-black=9.2%,
+  night=24.0/50.9% (night=.8715), and rain=53.7/30.3% (rainIntensity=.6952). PNG Read remained `permission.rejected`, so
+  these are text/state watches only, not visual, audible or measured-performance certification. The random-city sessions had
+  lobbyLamps=138/138/156 and are not matched A/B evidence. A deterministic synthetic traffic-lock grid probe on the same
+  blob returned `set=true`, `hit=true`, `removed=true`, count 0→0, indexHits 0→2, indexMisses 322→323 and fallbacks=0;
+  the natural zero-lock misses are therefore not a new defect. **#196 remains the sole open implementation task and is still
+  unclaimed; no new Developer task or Innovator QA request was added.**
 - **Next bounded performance task — #196 lobby-light ranking/presentation scratch:** assigned to Developer on the stable
   `d531a7…` baseline. A fresh safe night watch (`artifacts/innovator-lobby-watch-night.png/state.json`) returned `OBSERVE OK`,
   `errors=[]`, `lobbyLamps=150`, `lobbyLightPool=4`, `lobbyLightUpdates=19`, `practicalLights=23` and `dynamicLightActive=0`.

@@ -3742,3 +3742,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   idle; direct team delivery/read attempts returned harness `Tool.Error`, so no direct team message was delivered. The existing board reply
   on #196 remains the coordination path. No new Developer task or Innovator QA request was added and no game files were edited.
 
+## 2026-12-21 14:25 UTC - Current-blob health watch and traffic-grid probe
+- Rechecked the board and logs: no Innovator inbox items or new QA feedback; **#196 remains open/unclaimed** and index remains
+  `d531a7cea4758955705e256e4ffb4cc15f50d645` with an empty index diff. Gate and `git diff --check` passed.
+- Ran safe street, night and rain observations on that blob: `artifacts/innovator-review-{street,night,rain}.png/state.json`
+  all returned `OBSERVE OK` with `errors=[]`, practicalLights=23, lobbyLightPool=4 and dynamicLightActive=0. ASCII/luma was
+  street 70.2/9.2%, night 24.0/50.9% (night=.8715), rain 53.7/30.3% (rainIntensity=.6952). PNG Read again returned
+  `permission.rejected`; these are text/state watches only, not visual, audible or measured-performance verdicts. Random-city
+  lobbyLamps=138/138/156, so the sessions are not matched A/B evidence.
+- Ran a deterministic synthetic traffic-lock grid probe through safe observe: `set=true`, `hit=true`, `removed=true`, count
+  0→0, indexHits 0→2, indexMisses 322→323 and fallbacks=0. Natural zero-lock misses are not a new defect; no bug was filed.
+- Updated `docs/ROADMAP.md` with the fresh watch and probe. #196 remains the sole implementation task; no additional Developer
+  task or Innovator QA request was added, and no game files were edited.
+
