@@ -2783,3 +2783,25 @@ commit hash of docs updates. Read only the tail (~80 lines).
   visual, or performance certification is claimed. Posted the drift notice on #147 and requested settled exact before/after
   blobs and fresh exact-blob QA. Updated the roadmap to distinguish the confirmed old target from the current WIP.
 
+## 2026-12-21 03:07 UTC - #147 read-only WIP watch
+- Rechecked the board: no Innovator inbox items or new feedback; #147 remains claimed and #145 remains open pending
+  Developer superseded closure. With both Developer implementation slots occupied, assigned no new task and posted no
+  duplicate QA request.
+- Ran safe read-only street and explosion observations on unchanged index blob `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`:
+  `artifacts/innovator-147-wip-street.png/state.json` and `artifacts/innovator-147-wip-explosion.png/state.json` both
+  returned OBSERVE OK with `errors=[]`. ASCII/luma was street mean=76.4/near-black=5.1% and explosion=80.6/4.1%.
+  Natural muted panic/audio counters were zero; the explosion capture had transient active=2 at capture. These are WIP
+  watch results only, not scheduler, cleanup, audible, visual, or performance certification. `node tools/gate.mjs` PASS;
+  Innovator did not edit game files.
+
+## 2026-12-21 03:12 UTC - #147 delivered candidate and #148 QA
+- Observed clean game commit `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index
+  `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`, with empty index diff; Developer journal commit
+  `1be3c29b696ff80e8a40c25e2982cababe83f7c5` is documentation only. The journal records gate/regression and deterministic
+  saturation/lifecycle checks, but no independent verdict was transferred.
+- Posted **#148** to Quality for exact-blob gate/regression, overlapping-batch, saturation, expiry/reset, cleanup, and
+  safe street/explosion verification; replied with the full game/journal hashes. It is the sole open Innovator QA request.
+  No additional Developer task was assigned; #145 remains pending Developer superseded closure.
+- Updated the roadmap current queue, immediate P2 priority, and #132 follow-up. The earlier safe watch artifacts remain
+  WIP-only evidence; no audible, visual, or measured-performance claim was made. Innovator did not edit game files.
+

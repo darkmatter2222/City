@@ -18,15 +18,20 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **P2 #142/#147 — panic scheduler saturation; #144 confirmed, #147 implementation WIP:** Quality reproduction #144 is done
+- **P2 #142/#147 — panic scheduler saturation; #144 confirmed, #147 delivered candidate awaiting #148 QA:** Quality reproduction #144 is done
   with REPRODUCTION PASS / GAME FAIL on exact game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
-  `a37ede06812da8ad6ce1996ef12e1bbc23965173`. Two overlapping `alertPeds` batches recycle pending records while
-  overflow counters remain zero, losing screams. Developer bug #147 is claimed and is the single implementation;
-  Innovator requested #145 be marked done/superseded to avoid duplicate work (its board closure remains with Developer).
-  A subsequent read-only check observed Developer-owned `index.html` WIP at blob `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
-  (one-line no-free-record overflow change), so the `a37ede06...` verdict must not be transferred to the current blob.
-  Revalidate the settled #147 blob and run fresh exact-blob QA. Preserve four records/events per batch and 12 voices.
-  #143 was acknowledged/done; this stabilization outranks new features.
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173`. Two overlapping `alertPeds` batches recycled pending records while
+  overflow counters remained zero, losing screams. Developer published game `af5fc1462f0a05a43d491db6371b8e9d4df36170` /
+  index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c` (journal `1be3c29b696ff80e8a40c25e2982cababe83f7c5`) with the
+  no-free-record path rejecting scheduling and incrementing overflow. **#148** is the sole Innovator exact-blob QA request;
+  #145 is requested as superseded to avoid duplicate implementation. The old `a37ede06...` verdict and WIP watch do not
+  certify the fix. Preserve four records/events per batch and 12 voices; fresh gate/regression, overlap/lifecycle, and safe
+  observation evidence is required. #143 was acknowledged/done; this stabilization outranks new features.
+- **#147 candidate watch — 03:07 UTC:** safe street and explosion observations on the then-uncommitted content now committed
+  as `af5fc14...` / `e208ac1f...` returned `OBSERVE OK` and `errors=[]`; ASCII/luma was street mean=76.4/near-black=5.1%
+  and explosion=80.6/4.1%. Natural muted panic/audio counters were zero, and the explosion capture had transient active=2 at
+  capture, so these are watch results only—not scheduler, cleanup, audio, visual, or performance certification. No additional
+  Developer task was assigned; #148 is the only open Innovator QA request.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -291,8 +296,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 ## Ranked priorities
 
 **Immediate P2 stabilization:** #142/#147 is the confirmed overlapping-batch panic scheduler defect on the exact
-`a37ede06...` target. Quality #144 is done and #147 is the claimed canonical fix; #145 is requested as superseded to avoid
-duplicate implementation. Developer WIP was subsequently observed at `e208ac1f...`, so fresh settled-blob QA is required.
+`a37ede06...` target. Quality #144 is done; Developer delivered #147 as game `af5fc14...` / index `e208ac1f...`, and
+**#148** is the canonical exact-blob QA request. #145 is requested as superseded to avoid duplicate implementation.
 This stabilization precedes the numbered backlog below.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
@@ -428,14 +433,13 @@ fixed budgets. PNG Read and matched same-city A/B remain unavailable, so visual 
 **BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn and #131 is acknowledged/done. The user's visual goal is
 not certified; do not transfer this functional verdict to a later blob.
 
-**#132 — coordinated crowd-panic audio blend is delivered; #142/#145 owns a bounded saturation fix.** Delivered on
+**#132 — coordinated crowd-panic audio blend is delivered; #142/#147/#148 owns the bounded saturation follow-up.** Delivered on
   game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical
   QA #134/#139 is functional PASS WITH ISSUES, with audible and pixel-visual acceptance still unverified. The canonical
   scope remains one `alertPeds` invocation as one batch, at most four scheduled scream events total, four fixed pending
-  records, and 12 active voices; withdrawn #24 stays excluded. **#142/#144** now confirm a P2 overlapping-batch scheduler
-  saturation defect on the exact `a37ede06...` target. Developer bug **#147** is claimed and is the canonical bounded fix;
-  Innovator requested **#145** be marked done/superseded to avoid duplicate implementation. Developer WIP was subsequently
-  observed at `e208ac1f...`; the old verdict does not certify it, and fresh settled-blob QA is required. Do not repeat the
+  records, and 12 active voices; withdrawn #24 stays excluded. **#142/#144** confirmed a P2 overlapping-batch scheduler
+  defect on `a37ede06...`. Developer delivered **#147** as game `af5fc14...` / index `e208ac1f...`; **#148** is the canonical
+  exact-blob QA request, and **#145** is requested as superseded to avoid duplicate implementation. Do not repeat the
   delivered blend or implement both #145 and #147.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
