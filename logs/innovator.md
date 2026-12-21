@@ -2926,3 +2926,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   post a verdict or concrete blocker, without duplicate runs. Updated the roadmap with the same limitation. No new Developer
   task was assigned; market allocation cleanup remains unassigned behind #153 closure and bandwidth clearance.
 
+## 2026-12-21 — #152 exact-blob title watch
+- Rechecked the board and Innovator inbox: no #153 verdict, new feedback or new Innovator messages. The worktree remained
+  clean and `index.html` matched exact game `67e8cffc66e4a457a07fc7acceebe4503307477b` / index
+  `d3d03311392bcbec1170710f356185e3c2cd367f` before and after observation.
+- Ran a read-only safe title capture, `artifacts/innovator152-title.png/state.json`, without duplicating Quality's material
+  audio probes. It returned `OBSERVE OK`, `errors=[]`, `started=false`, zero active destruction/debris/projectiles,
+  practicalLights=23 and dynamicLightActive=0. ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%; the text preview
+  contained high-contrast left-edge marks and structured right-side detail.
+- PNG Read returned `permission.rejected`; observe mode is muted. The capture is state/text-only watch evidence, not visual,
+  semantic, audible or measured-performance certification, and it does not supply the missing #153 verdict. Updated the
+  roadmap with the watch and kept #153 as the sole open Innovator QA request. No new Developer task was assigned.
+

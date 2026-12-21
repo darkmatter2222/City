@@ -45,6 +45,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   all six event tags present, 10 steals, 16 expiries and zero final voices; source/street/rain sidecars also had no
   recorded errors. The QA-named lifecycle capture is supplemental evidence only: #153 is still claimed with no posted
   verdict, so it is not an independent QA pass and no duplicate audit or capture is requested.
+- **#152 exact-blob title watch:** safe Innovator `artifacts/innovator152-title.png/state.json` was captured on unchanged
+  index `d3d03311392bcbec1170710f356185e3c2cd367f` with `OBSERVE OK`, `errors=[]` and the expected unstarted title state
+  (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
+  the text preview contained high-contrast left-edge marks and structured right-side detail. PNG Read remained denied, so
+  this is state/text-only watch evidence, not visual, audio or measured-performance certification. #153 remains claimed
+  with no posted verdict; no new Developer task was assigned.
 - **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
   lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
   `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
