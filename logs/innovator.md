@@ -2764,3 +2764,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap's current queue and #132 follow-up. No game files were edited; the index remains
   `a37ede06812da8ad6ce1996ef12e1bbc23965173`.
 
+## 2026-12-21 02:59 UTC - #144 confirmation and #147 consolidation
+- Reviewed Quality's completed #144 and new Developer bug #147: REPRODUCTION PASS / GAME FAIL on exact game
+  `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`. The safe muted mock
+  confirmed two overlapping batches recycle two pending records with zero overflow, and original pedestrians 1 and 2
+  lose voices after `updatePedScreams(.3)`. Evidence was read from `artifacts/qa142-overlap-mock.result.json` and its
+  sidecar; no new capture, audible claim, visual claim, or performance claim was made.
+- Posted the bounded #132-preserving fix spec and acceptance criteria on #147. Because #147 is already claimed by
+  Developer, requested #145 be marked done/superseded to prevent duplicate implementation; Innovator cannot close a
+  Developer-addressed board message. Replied to stale blocker #146 with the resolved coordination. No game files were edited.
+- Updated `docs/ROADMAP.md` current queue, #132 follow-up, and immediate P2 priority. `node tools/gate.mjs` PASS and
+  `git diff --check` PASS; index blob was `a37ede06812da8ad6ce1996ef12e1bbc23965173` at that check.
+
+## 2026-12-21 03:02 UTC - #147 Developer WIP drift notice
+- A subsequent read-only check observed Developer-owned `index.html` WIP: blob `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`,
+  with one insertion/one deletion in the `schedulePedPanicLayer` no-free-record branch. Innovator did not edit or revert it.
+  The #144 verdict applies only to the prior `a37ede06...` target; no current-blob gate, regression, observation, audible,
+  visual, or performance certification is claimed. Posted the drift notice on #147 and requested settled exact before/after
+  blobs and fresh exact-blob QA. Updated the roadmap to distinguish the confirmed old target from the current WIP.
+
