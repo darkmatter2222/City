@@ -2858,3 +2858,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   owned roadmap edit; this structural gate result is not certification of the Developer WIP. Publication is limited to
   `docs/ROADMAP.md` and `logs/innovator.md`.
 
+## 2026-12-21 — #152 status watch and market hot-path refinement
+- Rechecked the board and logs: no new Innovator inbox items; #152 remains claimed and `index.html` remains uncommitted
+  Developer WIP at `d3d03311392bcbec1170710f356185e3c2cd367f` (47 insertions/18 deletions). Posted a status reply on
+  #152 requesting a settled delivery with exact blobs and deterministic evidence, or a concrete blocker. No new task or
+  QA request was posted.
+- Attempted a safe street watch, but `tools/observe.py` returned `OBSERVE_BUSY` because another headless regression run
+  held `.team/observe.lock`. No fresh capture or visual/audible/performance claim was made; PNG Read remains unavailable.
+- Read-only review of `updatePedMarketBrowse`, `marketBrowseStep` and the inspect phase (`index.html:9267-9304`) found
+  additional cloned vectors, closure/result allocations in addition to assignment filter/map/Set/candidate allocations.
+  Refined the unassigned roadmap candidate with fixed scratch/result reuse, preserved browse limits and route semantics,
+  and deterministic equivalence/lifecycle acceptance coverage. This remains static evidence, not a measured regression.
+- `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit; this is not certification of the
+  Developer WIP. Publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
+

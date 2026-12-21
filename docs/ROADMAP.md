@@ -39,13 +39,17 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   delivery entry or exact-blob QA. Do not transfer #148/#151's functional verdict to this WIP. Preserve the existing
   16-voice path, #132/#147 semantics, bounded counters and deterministic mock/lifecycle checks; wait for a settled
   delivery before requesting targeted QA or normal-browser audible review.
-- **Next health candidate — market-browsing allocation cleanup (unassigned):** static review of `updatePedMarketBrowse`
-  found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations while walking pedestrians
-  are evaluated. This is static evidence only, not a measured regression. After #152 settles and Developer bandwidth
-  clears, scope a bounded cleanup preserving `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2` and
-  `MARKET_BROWSE_RANGE=38`, with deterministic equivalence/lifecycle checks and no per-frame candidate allocations.
-  No task was posted in this pass. The existing `artifacts/innovator-market-rain-baseline.state.json` watch had
-  `errors=[]`, but its exact target blob was not verified before WIP discovery; it is not certification or matched A/B.
+- **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** static review of
+  `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
+  `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object, while
+  the inspect phase allocates a look vector. This is static evidence only, not a measured regression. After #152 settles
+  and Developer bandwidth clears, scope a bounded cleanup preserving `MARKET_BROWSE_MAX=14`,
+  `MARKET_BROWSE_CAPACITY=2`, `MARKET_BROWSE_RANGE=38` and existing route/phase/stuck-release semantics. Use fixed scratch
+  vectors/result records and scalar occupancy/candidate selection; avoid per-frame filter/map/Set/candidate/sort/slice or
+  vector/result allocations in assignment, step and inspect paths, with bounded counters and deterministic equivalence,
+  capacity/range, arrival/return, rain-exclusion and pause/respawn/clear tests. No task was posted in this pass. The
+  existing `artifacts/innovator-market-rain-baseline.state.json` watch had `errors=[]`, but its exact target blob was not
+  verified before WIP discovery; it is not certification or matched A/B.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   Replies on #127 and #146 request recipient closure; Innovator cannot close outgoing messages and will not impersonate
   another agent. No additional Developer task or QA request is assigned in this pass.
