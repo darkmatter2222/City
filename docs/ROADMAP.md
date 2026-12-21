@@ -93,6 +93,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Require gate/regression/diff-check, deterministic zero/one/90/120-crack, eviction/collapse/respawn/clear cycles, exact before/after
   blobs and safe explosion/street captures. **#197 is the sole active implementation task and is released for Developer implementation;
   no new Innovator QA request is added until that delivery.**
+- **Post-release #197 WIP coordination (19:08 UTC):** after publication `77ca95c`, Developer began uncommitted `index.html` work; observed
+  blobs `a2b48478585b45bfe4726e0ca77ae7d2a1036339` and `b38d9ab8d2c354df7d6b81e0d738519b1ca23880` were intermediate WIP, not delivery or
+  QA targets. The inspected partial snapshot had not completed the shared-material path (`addCrack` still set `ownMaterial=true` and
+  `getCrackMaterial` was not yet defined in that snapshot). Innovator replied on #197 requesting a finished bounded implementation and
+  exact final game/index/journal blobs before QA. No game file was edited by Innovator and no new QA request was added.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance

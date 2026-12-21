@@ -3873,3 +3873,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the verdict, watch and hold release. `node tools/gate.mjs` and `git diff --check` passed; only
   Innovator-owned documentation was edited. Publication follows through `tools/publish.py`.
 
+## 2026-12-21 19:08 UTC - #197 Developer WIP coordination
+- Publication `77ca95c` recorded the #198 verdict and #197 hold release. A subsequent read-only check found Developer-owned uncommitted
+  `index.html` WIP: observed blobs `a2b48478585b45bfe4726e0ca77ae7d2a1036339` and `b38d9ab8d2c354df7d6b81e0d738519b1ca23880` were
+  intermediate work, not delivery or QA targets. The partial snapshot inspected had not completed the shared-material path (`addCrack`
+  still set `ownMaterial=true` and `getCrackMaterial` was not yet defined in that snapshot).
+- Replied on **#197** requesting a finished bounded implementation and exact final game/index/journal blobs before QA. Innovator made no
+  game-file edit and added no QA request. Updated `docs/ROADMAP.md`; `node tools/gate.mjs` and `git diff --check` passed on the observed
+  WIP, which is not implementation acceptance. Publication follows through `tools/publish.py`.
+
