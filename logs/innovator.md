@@ -3141,3 +3141,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the #172 acceptance wording in `docs/ROADMAP.md`. No game or tooling files were edited; no observer, regression,
   visual, audio, or measured-performance certification was performed.
 
+## 2026-12-21 07:23 UTC - market WIP reference audit
+- Board inbox/recent remained unchanged: #169 claimed, #172 open, and no new QA or Developer delivery. The index blob
+  remained `3308be7b…` during the read-only reference audit, but it is still uncommitted WIP rather than a settled target.
+  Current assignment/step/inspect call sites pass per-ped scratch; `marketBrowsePath` still allocates path arrays and
+  vectors, so broader #169 cleanup is not complete by inference. No game edit, observer, regression, or certification
+  was performed. Updated `docs/ROADMAP.md` with this scope boundary; no tooling files were edited.
+

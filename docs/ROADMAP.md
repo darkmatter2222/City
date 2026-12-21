@@ -85,6 +85,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   rain exclusion, bounded counters, `errors=[]`, and safe street/rain observations. Baselines `innovator-market-baseline-e552-0641`
   and `innovator-market-baseline-e552-rain-0642` had `errors=[]` and are separate random-city watches, not matched A/B; PNG Read remained
   denied.
+- **Market WIP scope audit (07:23 UTC):** static reference review found the current assignment/step/inspect call sites
+  passing per-ped scratch, but `marketBrowsePath` still allocates path arrays and vectors. That remains outside the
+  narrow #172 slice and must not be represented as completed broader #169 cleanup. Fallback ownership for peds without
+  an owned scratch record still requires the explicit acceptance coverage recorded above. This is a static scope note,
+  not a runtime, visual, audio, or measured-performance verdict.
 - **Active market WIP (07:14 UTC review):** `index.html` remains uncommitted and its blob changed repeatedly during
   read-only inspection; the earlier `b9e7f5fc…` snapshot is historical only. The board still showed #169 claimed and
   #172 open, with no delivery or new QA feedback. Innovator replied on #172 to reconcile ownership and require a final
