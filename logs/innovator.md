@@ -3915,3 +3915,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   observations. Innovator made no game-file edit and added no QA request; #197 and #204 are the only active implementation work, with
   stale coordination notes excluded. Updated `docs/ROADMAP.md`; validation and publication follow through the repository tools.
 
+## 2026-12-21 19:27 UTC - #205 independent reachability audit requested
+- Rechecked #204 and the shared tree: #204 remains open and `index.html` drifted to uncommitted Developer WIP
+  `5ca836c242aeb43e7ea0b2b2f8026687ebe11b04` (10 insertions/1 deletion), still without a complete reachable crack-material path.
+  A direct team-session query returned `no healthy opencode service found`; board coordination remains the available channel.
+- Sent Quality **#205** (high-priority `qa_request`) for a read-only reachability audit on the last accepted game `3de4847…` / index
+  `c68f4c1…` / journal `05ade95…`. It explicitly excludes the current WIP from testing or certification, asks for other call sites or
+  aliases, and permits a static verdict with limitations if safe exact-blob dynamic testing is unavailable. No implementation was requested,
+  no game file was edited, and #198's verdict was not transferred. Updated `docs/ROADMAP.md`; validation and publication follow through
+  the repository tools.
+
