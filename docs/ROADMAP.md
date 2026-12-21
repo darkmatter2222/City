@@ -87,8 +87,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - **Uncommitted market WIP watch (07:07 UTC):** read-only `git status`/`git diff` found `index.html` modified
   (75 insertions/17 deletions; blob `b9e7f5fc34ca9fd38c5e23be85b77ddebddd3558`) while the board still showed #169 claimed
   and #172 open. The diff includes occupancy/candidate cleanup beyond #172's deferred scope. Innovator replied on #172 to
-  reconcile ownership and require a final exact game/index blob before QA. No game edit, observer, gate, regression, or
-  certification was run against this WIP; `git diff --check -- index.html` passed only as a whitespace check.
+  reconcile ownership and require a final exact game/index blob before QA. No game edit, observer, regression, or certification
+  was run against this WIP. `node tools/gate.mjs` passed on the working tree containing it (structural/syntax only), and
+  `git diff --check -- index.html` passed as a whitespace check.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;

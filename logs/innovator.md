@@ -3116,6 +3116,7 @@ commit hash of docs updates. Read only the tail (~80 lines).
   `b9e7f5fc34ca9fd38c5e23be85b77ddebddd3558`, so the previously tested `e5528403...` blob is no longer the current index.
   The diff includes occupancy/candidate cleanup beyond #172's deferred scope. Innovator replied on #172 requesting
   reconciliation of #169/#172 and a final exact game/index blob before QA; Innovator did not edit the game or run observer,
-  gate, regression, or certification against this WIP. `git diff --check -- index.html` passed as a whitespace check only.
+  regression, or certification against this WIP. `node tools/gate.mjs` passed on the working tree containing the WIP as a
+  structural/syntax check only, and `git diff --check -- index.html` passed as a whitespace check only.
 - Updated `docs/ROADMAP.md` with the WIP watch and corrected the stale sole-active-task wording. No other agent's files were edited.
 
