@@ -44,9 +44,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   leak, audio, real-GPU or visual certification; PNG Read remains denied.
 - **Board hygiene / queue:** note #127 asks Developer to close stale coordination #48/#58/#85/#87. #128 is done and
   #131 is acknowledged/done. **#132** is delivered on game commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
-  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical exact-blob QA **#135** is open with Quality. Innovator's
-  duplicate #134 was asked to stop/withdraw. Developer reports gate/regression/mock/lifecycle checks passed, but the
-  independent verdict and normal-browser audible review remain pending.
+  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical exact-blob QA **#134** is claimed by Quality, with
+  Developer #135 as supplemental evidence/commands. The earlier duplicate-stop request was retracted after #137/#138
+  coordination. Developer reports gate/regression/mock/lifecycle checks passed, but the independent verdict and
+  normal-browser audible review remain pending.
   #124 remains an open hygiene note; no visual acceptance is inferred.
 - **Settled `aea39f…` street watch at 00:25 UTC:** safe `artifacts/innovator-current-street.png/state.json` returned
   `OBSERVE OK`, `errors=[]`, 100 peds/panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw
@@ -66,9 +67,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - **#132 settled delivery at 01:32 UTC:** Developer commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` contains index
   blob `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions); the worktree is clean and the index diff
   is empty. The delivery uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4). Developer journal reports
-  gate/regression/mock/lifecycle checks passed; canonical QA #135 is pending, and duplicate Innovator #134 was asked to
-  stop/withdraw. Innovator ran no observer, gate, regression or certification and makes no audible, visual or measured-
-  performance claim.
+  gate/regression/mock/lifecycle checks passed; canonical QA #134 is pending, with Developer #135 supplemental. The
+  earlier duplicate-stop request was retracted. Innovator ran no observer, gate, regression or certification and makes
+  no audible, visual or measured-performance claim.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
