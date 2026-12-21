@@ -38,8 +38,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `d3d03311392bcbec1170710f356185e3c2cd367f` (47 insertions/18 deletions versus settled `e208ac1f...`), with no #152
   delivery entry or exact-blob QA. Do not transfer #148/#151's functional verdict to this WIP. Preserve the existing
   16-voice path, #132/#147 semantics, bounded counters and deterministic mock/lifecycle checks; wait for a settled
-  delivery before requesting targeted QA or normal-browser audible review.
-- **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** static review of
+  delivery before requesting targeted QA or normal-browser audible review. A read-only call-site audit found the expected
+  building/structural, street-prop, amenity, explosion and storm paths; no independent static defect was confirmed. QA must
+  explicitly exercise every supported tag, especially glass, rather than infer coverage from natural muted captures.
+- **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
+  lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
   `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
   `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object, while
   the inspect phase allocates a look vector. This is static evidence only, not a measured regression. After #152 settles

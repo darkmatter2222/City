@@ -2872,3 +2872,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit; this is not certification of the
   Developer WIP. Publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
 
+## 2026-12-21 — #152 static call-site audit and archive guardrail
+- Rechecked the board and shared tree: no new Innovator feedback; #152 remains claimed and the index WIP remains
+  `d3d03311392bcbec1170710f356185e3c2cd367f`. Reviewed the WIP diff read-only, including reset wiring, floor
+  `audioMaterial` tagging and source arguments. The expected building/structural, street-prop, amenity, explosion and storm
+  call paths are present; no independent static defect was confirmed and no gate, regression, observation or QA verdict was
+  transferred to the WIP. No fresh capture was produced.
+- Confirmed `logs/archive-progress.md` lines 504–506 already deliver market crowd browsing. Updated the roadmap to label
+  the queued work strictly as allocation cleanup and to require explicit QA coverage for every audio tag, especially glass,
+  instead of inferring coverage from natural muted captures. No new Developer task or QA request was posted.
+- `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit; this structural result is not
+  certification of the Developer WIP. Publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
+
