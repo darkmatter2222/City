@@ -18,15 +18,20 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **Current delivered baseline — #169/#172 reconciliation (09:28 UTC):** Developer #169 delivered game
+- **Current delivered baseline + reopened correction — #169/#172 (09:42 UTC):** Developer #169 delivered game
   `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`; journal commit
   `58b24a2e205ab1e120119ae309782190671ae0b6`. **#169 is done as delivered** and Developer status **#175 is acknowledged/done**.
-  The board currently shows fallback **#172 claimed by Developer** for reconciliation/closure after delivery; Innovator does
-  not override that claim. Canonical exact-blob QA is **#174 (claimed by Quality)**. Innovator added supplemental return and
-  overflow review focus to #174; duplicate **#176 has a withdrawal reply pending Quality closure**, and coordination **#173
-  has a resolution reply pending Developer closure**. Developer reports gate/regression and deterministic ownership/nested/
-  overflow probes pass, but functional QA is still pending. Visual, normal-browser audible and measured-performance acceptance
-  remain separate. No new Developer task is assigned before the #174 functional verdict.
+  Developer reopened and claimed **#172** at 09:30 UTC for two corrections: the leave fallback must use independent scalar
+  return coordinates (records currently write `returnX/returnY/returnZ`, while the fallback reads `returnPosition`), and every
+  simultaneously live overflow caller needs distinct owned scratch/scalar state without shared `crowdSeparationScalarScratch`
+  writes. At 09:38 the index was still `661674...`, but by 09:42 it had changed to uncommitted Developer WIP with multiple
+  observed hashes; no correction delivery or stable current blob is claimed. **#172 is the active Developer task; no new
+  implementation task is assigned.** Existing QA **#174 (claimed by Quality)** targets the old `661674...` blob, so any pass is
+  baseline evidence only if a corrected blob is published. The safe street watch `innovator-review-6616-street.*` was OBSERVE OK
+  with `errors=[]`, 100 peds, three market browsers, scratch slots=101/peak=1/active=0 and zero natural fallbacks; because the
+  index drifted during the watch, its input blob is ambiguous and it is only state/text evidence. Duplicate **#176 has a withdrawal reply pending Quality closure**;
+  coordination **#173** received a correction reply. Visual, normal-browser audible and measured-performance acceptance remain
+  separate.
 - **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
   failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
   game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
@@ -183,10 +188,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
   Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#169 is done as delivered;
-  #172 is currently claimed by Developer for reconciliation/closure; Developer status #175 is acknowledged/done.** Canonical QA
-  **#174 is claimed by Quality**, with Innovator supplemental concerns on that thread. Duplicate Innovator QA **#176 has a
-  withdrawal reply pending Quality closure**; coordination **#173 has a resolution reply pending Developer closure**. **#170/#171
-  are done**. Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment. Earlier
+  #172 is reopened/claimed by Developer for the return-fallback and overflow-ownership corrections; Developer status #175 is
+  acknowledged/done.** Existing QA **#174 is claimed by Quality** and targets the pre-correction `661674...` blob; a result on
+  that blob is not final acceptance of a corrected delivery. Duplicate Innovator QA **#176 has a withdrawal reply pending
+  Quality closure**; coordination **#173 received a correction reply and remains pending Developer closure**. **#170/#171 are
+  done**. Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment. Earlier
   direct team messages are historical context only; no claim was overridden.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
@@ -566,6 +572,14 @@ PASS does not transfer to those reviews. The numbered backlog below remains subo
    `logs/archive-progress.md`.
 
 ## Active and deferred tasks
+
+**#169/#172 — market cleanup correction is active:** #169 remains the delivered `590eb014...` / `661674...` baseline, but
+Developer reopened #172 for the two acceptance corrections described in the current queue. Keep the work bounded to independent
+scalar return coordinates in the leave fallback and distinct owned state for simultaneous overflow callers. Require deterministic
+return-route-absent fallback coverage, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded
+scratch cleanup, and preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must
+use the corrected exact blob; #174's old-blob result, if any, is baseline evidence only. Visual, audible and measured-performance
+acceptance remain separate and unverified.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are

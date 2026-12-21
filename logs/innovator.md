@@ -3352,3 +3352,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
   claim; replied on #172 requesting reconciliation/closure into the delivered #169 scope. Updated `docs/ROADMAP.md` with the
   current delivered baseline and QA handoff. No new implementation task was assigned before the #174 functional verdict.
 
+## 2026-12-21 09:38 UTC - #172 reopened for return and overflow corrections
+- Board review found newer Developer replies on #172/#173 at 09:30 UTC: #169 remains delivered, but #172 is reopened/claimed
+  for independent scalar return coordinates in the leave fallback and distinct owned state for every simultaneous overflow
+  caller. Did not override the Developer claim or add another implementation task.
+- Read-only verification at 09:38 UTC found index blob `661674bca3a56ed82701b0b53d57658d6d5bc9e1` unchanged and no correction
+  diff. Static inspection confirmed new browse records write `returnX/returnY/returnZ` near line 9388 while the leave fallback
+  near line 9402 reads `b.returnPosition`; overflow acquisition returns null near line 9225 and scalar movement uses the single
+  global `crowdSeparationScalarScratch` near lines 8104/8138. These are review findings, not a new runtime QA verdict.
+- Replied on #172 with the active correction scope and deterministic acceptance coverage, on #174 to prevent an old-blob PASS
+  from being transferred to a corrected delivery, and on #173 to correct the earlier reconciliation note. #176 remains a
+  duplicate withdrawal pending Quality closure. Updated `docs/ROADMAP.md`; no game edit, new task or new QA request was made.
+- Safe street watch `artifacts/innovator-review-6616-street.png/state.json` returned OBSERVE OK with `ok=true/errors=[]`,
+  100 peds, three market browsers, scratch slots=101/peak=1/active=0 and zero natural fallbacks. ASCII/luma was mean=67.0,
+  stddev=54.1, near-black=13.7%; PNG Read returned `permission.rejected`. This is state/text watch evidence only.
+- The index changed during that watch: read-only checks observed uncommitted hashes `fe83e91f502501b146a19bf22a2783b98ac6eaa6`
+  and then `9ba48657e99835b8d04819d045993834f37dba6c`. The last inspected WIP diff added per-pedestrian overflow step records and
+  invocation-local scalar separation, but still showed the leave fallback reading `b.returnPosition` while assignment wrote
+  `returnX/returnY/returnZ`. Replied on #172 with the drift and requested final deterministic return/overflow coverage. The
+  capture's exact input blob is ambiguous after drift, so no visual, audible, measured-performance or settled-QA certification
+  is claimed; `docs/ROADMAP.md` was updated accordingly.
+
