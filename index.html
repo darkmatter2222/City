@@ -9429,7 +9429,7 @@ function updatePedMarketBrowseInner(p,dt){
     if(b.phase==='approach'){b.phase='slot';b.route=b.slotRoute||[marketBrowsePoint(b.stall,b.slot,false)];b.routeIndex=0;b.stuck=0}
     else if(b.phase==='slot'){
       b.phase='inspect';b.timer=rand(5.2,2.4);marketBrowseArrivals++;const entry=b.stall;if(entry.vendorFigure){entry.vendorFigure.talk=.8;entry.vendorFigure.gesture=1}if(typeof marketChatter==='function'&&Math.random()<.25&&marketChatter(entry))marketBrowseChats++;return true;
-    }else if(b.phase==='leave'){b.phase='return';b.route=b.returnRoute||[marketBrowseReturnFallback(b,p)];b.routeIndex=0;b.stuck=0}
+    }else if(b.phase==='leave'){b.phase='return';b.route=b.returnRoute?.length?b.returnRoute:[marketBrowseReturnFallback(b,p)];b.routeIndex=0;b.stuck=0}
     else{releasePedMarketBrowse(p,true);return false}
   }
   if(!b.route||!b.route.length)return true;
