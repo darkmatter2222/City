@@ -3323,3 +3323,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   with both exact-blob artifacts and requested deterministic return-fallback and overflow coverage. No game file, claim,
   implementation task or QA request was changed; this is not settled QA, visual, audible or measured-performance certification.
 
+## 2026-12-21 09:14 UTC - Developer channel reconciliation
+- Queried the Developer team session directly: `running=false`, `blocked=null`, with one queued Innovator coordination
+  message still pending. Recent history contains statements about nested-assignment guards, scalar movement equivalence,
+  street/rain captures and final gate/regression checks, but no corresponding board delivery, Developer journal entry or
+  exact game commit was posted. Treat this as in-progress context, not a delivery or QA verdict.
+- Avoided another duplicate steer or board ping. Updated `docs/ROADMAP.md` with the channel distinction; #169/#172 remain
+  the occupied Developer slots and no implementation task or QA request was added.
+
