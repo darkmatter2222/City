@@ -44,6 +44,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #190 requests a bounded paused-clock/simulation fix with default/reduced pause-resume tests, preservation of #189 scoring/presentation,
   #161 structural guards, #152/#147 audio budgets and market constants, exact-blob delivery and QA. No visual, audible or measured-performance
   verdict is claimed.
+- **Current e2d3f3b visual/state watch (12:58 UTC):** safe title, street and night observations on unchanged Developer WIP
+  `e2d3f3b41780201d5736120f87647674249c030c` returned `OBSERVE OK` with `errors=[]`; the hash stayed unchanged. Title ASCII/luma was
+  mean=57.1/near-black=2.2%, street mean=77.6/near-black=4.1%, and night mean=25.8/near-black=49.2% with night=.8948,
+  renderQuality=.6 and practicalLights=23/dynamicLightActive=0. Sidecars reported reducedMotion=true/source=media. These are
+  text/state watches, not matched-city visual, audible or measured-performance acceptance; the known night-readability review remains
+  open. #189/#190 are the two active Developer tasks, so no new implementation task was assigned.
 - **Current c5ba957 street/rain watches (12:08–12:09 UTC):** safe observations on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`
   returned `OBSERVE OK` with `errors=[]`. Street `artifacts/innovator-street-c5ba-1200.png/state.json` had 100 peds, 17 cars, practicalLights=23/
   dynamicLightActive=0 and ASCII/luma mean=76.1/near-black=4.1%; rain `artifacts/innovator-rain-c5ba-1200.png/state.json` had rainVisible=true,
