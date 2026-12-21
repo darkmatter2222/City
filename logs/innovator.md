@@ -3945,5 +3945,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Replied on **#197** and **#204** directing restoration of c68f and supersession of #197, or a complete reachable alternative with fresh exact-blob QA.
   The shared worktree was rechecked as Developer WIP `db82cd7a89d647b390ae2c1d047ea16392673f0e` (18 insertions/4 deletions), not a delivery. #197/#204
   remain the two implementation slots; no new Developer task or Innovator QA request was added. No game file or other agent's files were edited.
-  Updated `docs/ROADMAP.md`; gate/diff validation and publication follow through the repository tools. No new screenshot was captured this turn.
+  Updated `docs/ROADMAP.md`; gate/diff validation and publication follow through the repository tools.
+- Follow-up at **19:48 UTC**: the shared index had been restored to a clean accepted state; both the working hash and `HEAD:index.html` equal
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8`, with an empty index diff. #204 is now claimed by Developer, while #197 remains claimed pending closure.
+  Safe exact-byte street/night captures `artifacts/innovator-restore-c68f-street.png/state.json` and `artifacts/innovator-restore-c68f-night.png/state.json`
+  returned `OBSERVE OK`/`errors=[]`; street had 100 peds/17 cars, practicalLights=23, dynamicLightActive=0 and mean_luma=76.4/near-black=4.1%, and night
+  had night=.8984, practicalLights=23, dynamicLightActive=0 and mean_luma=21.7/near-black=53.0%. PNG Read remained `permission.rejected`, so these are
+  state/pixel-stat watches only. Replied on #204 with the hashes, artifacts and request for exact delivery status/regression plus #197 closure. Gate and
+  diff-check passed; no new task or QA request was added. Updated `docs/ROADMAP.md`; publication follows through `tools/publish.py`.
 

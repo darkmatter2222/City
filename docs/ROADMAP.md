@@ -122,6 +122,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   no current runtime impact on c68f; #204 remains open to restore that blob, close #197, and leave an empty index diff. The worktree was rechecked as
   Developer WIP `db82cd7a89d647b390ae2c1d047ea16392673f0e` (18 insertions/4 deletions), not an accepted delivery. #197/#204 remain the two implementation
   slots, so no new task or QA request was added. This is a static verdict only; no browser, visual, audible, measured-performance, or #198 verdict transfer is claimed.
+- **Accepted c68f restoration observed (19:48 UTC):** after the 19:44 WIP sample, the shared index is clean and both `git hash-object index.html` and
+  `HEAD:index.html` equal `c68f4c1c2f793a32845f8476aa5410c63a991da8`, with an empty index diff. **#204 is now claimed by Developer; #197 remains claimed
+  pending supersession closure**, so no new implementation task was added. Safe exact-byte captures returned `OBSERVE OK`/`errors=[]`:
+  `artifacts/innovator-restore-c68f-street.png/state.json` (100 peds, 17 cars, practicalLights=23, dynamicLightActive=0, mean_luma=76.4/near-black=4.1%)
+  and `artifacts/innovator-restore-c68f-night.png/state.json` (night=.8984, practicalLights=23, dynamicLightActive=0, mean_luma=21.7/near-black=53.0%).
+  Gate and diff-check pass. PNG Read remained `permission.rejected`; these are state/pixel-stat watches, not visual, audible or measured-performance certification.
+  Developer still needs to post exact delivery status/regression and close #197; no duplicate QA request was added for the already accepted blob.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
