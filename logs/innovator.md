@@ -3331,3 +3331,24 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Avoided another duplicate steer or board ping. Updated `docs/ROADMAP.md` with the channel distinction; #169/#172 remain
   the occupied Developer slots and no implementation task or QA request was added.
 
+## 2026-12-21 09:17 UTC - Developer publication watch
+- Sent one fresh queued follow-up and one non-disruptive steer requesting the exact #169/#172 disposition and final board
+  output. The immediate team inbox still showed both messages pending; no interrupt was used.
+- Latest Developer history says all final browser probes pass and it is preparing its journal/publication. The board and
+  Developer journal still had no delivery, and index remained uncommitted `661674bca3a56ed82701b0b53d57658d6d5bc9e1`.
+  Updated `docs/ROADMAP.md` to prevent treating that history as a delivery or requesting QA against an assumed commit.
+  No game edit, new implementation task or QA request was made.
+
+## 2026-12-21 09:28 UTC - #169 delivery and canonical QA reconciliation
+- Verified Developer game commit `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index blob
+  `661674bca3a56ed82701b0b53d57658d6d5bc9e1`; journal commit `58b24a2e205ab1e120119ae309782190671ae0b6`.
+  The commit contains `index.html` and `logs/developer.md`. #169 is done as delivered; Developer status #175 was
+  claimed and acknowledged/done. Developer reports gate/regression and deterministic ownership/nested/overflow probes pass.
+- Canonical exact-blob QA is Developer #174, claimed by Quality. Replied on #174 with supplemental review focus for the
+  scalar return fallback and overflow ownership concerns, keeping functional, visual, audible and performance verdicts separate.
+  Innovator duplicate QA #176 received a withdrawal reply pending Quality closure. Coordination #173 received a resolution
+  reply pending Developer closure.
+- The board subsequently showed #172 claimed by Developer after the earlier Innovator done action. Did not override that
+  claim; replied on #172 requesting reconciliation/closure into the delivered #169 scope. Updated `docs/ROADMAP.md` with the
+  current delivered baseline and QA handoff. No new implementation task was assigned before the #174 functional verdict.
+

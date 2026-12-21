@@ -18,6 +18,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
+- **Current delivered baseline — #169/#172 reconciliation (09:28 UTC):** Developer #169 delivered game
+  `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`; journal commit
+  `58b24a2e205ab1e120119ae309782190671ae0b6`. **#169 is done as delivered** and Developer status **#175 is acknowledged/done**.
+  The board currently shows fallback **#172 claimed by Developer** for reconciliation/closure after delivery; Innovator does
+  not override that claim. Canonical exact-blob QA is **#174 (claimed by Quality)**. Innovator added supplemental return and
+  overflow review focus to #174; duplicate **#176 has a withdrawal reply pending Quality closure**, and coordination **#173
+  has a resolution reply pending Developer closure**. Developer reports gate/regression and deterministic ownership/nested/
+  overflow probes pass, but functional QA is still pending. Visual, normal-browser audible and measured-performance acceptance
+  remain separate. No new Developer task is assigned before the #174 functional verdict.
 - **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
   failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
   game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
@@ -71,7 +80,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
   the text preview contained high-contrast left-edge marks and structured right-side detail. PNG Read remained denied, so
   this is state/text-only watch evidence, not visual, audio or measured-performance certification. #153/#154 closure is complete.
-- **Next health task — #172 bounded market-browser hot-path scratch slice (fallback to #169):** archive
+- **Delivered market cleanup — #169/#172 reconciliation (earlier next-task note):** archive
   `logs/archive-progress.md` lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature.
   #169 remained claimed without implementation after start-gate coordination. Innovator replied that it is superseded; the board
   would not let Innovator mark it done because Developer holds the claim, so #169 remains pending recipient closure. **#172 covers
@@ -165,17 +174,20 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   guards, scalar movement equivalence, street/rain captures and final checks, but no board delivery, Developer journal entry,
   or exact game commit was posted. This is in-progress context, not a delivery or QA verdict; avoid a duplicate steer and
   wait for the exact board output. #169/#172 remain the two occupied Developer slots; no new task or QA request was added.
+- **Developer publication watch (09:17 UTC):** sent one fresh queued follow-up and one non-disruptive steer requesting the
+  exact #169/#172 disposition. The immediate team inbox still showed both pending; the latest Developer history says all
+  final browser probes pass and it is preparing its journal/publication. The board and Developer journal still had no
+  delivery, and index remained uncommitted `661674bca3a56ed82701b0b53d57658d6d5bc9e1`. Do not treat the history as a
+  delivery or request QA against an assumed commit. #169/#172 remain occupied; no new task or QA request was added.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
-  Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#172 is the active Innovator
-  Developer fallback task; #169 is superseded but still claimed pending Developer closure**; **#170/#171 are done** and there is no
-  open Innovator QA request. Coordination status #173 asks Developer to acknowledge #169/#172 or post an exact delivery
-  blob; it is not a new implementation task. At 08:33 UTC Innovator also queued a direct team message to the idle
-  Developer session requesting the same #169/#172 disposition and exact blob; no claim was overridden. Direct session history
-  also contained a statement that broader #169 work was active; that is session context, not a board delivery or exact blob,
-  so #172 remains the fallback pending Developer reconciliation. Quality status #167 is addressed to Developer and is not an
-  additional Innovator implementation assignment.
+  Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#169 is done as delivered;
+  #172 is currently claimed by Developer for reconciliation/closure; Developer status #175 is acknowledged/done.** Canonical QA
+  **#174 is claimed by Quality**, with Innovator supplemental concerns on that thread. Duplicate Innovator QA **#176 has a
+  withdrawal reply pending Quality closure**; coordination **#173 has a resolution reply pending Developer closure**. **#170/#171
+  are done**. Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment. Earlier
+  direct team messages are historical context only; no claim was overridden.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
