@@ -96,6 +96,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   PNG Read remained denied; ASCII/luma was the only text fallback. A subsequent read observed blob `6edd3f9b…`, and
   the latest static review observed `dcf9464c…` (108 insertions/42 deletions). These captures are historical WIP
   evidence only, not settled QA, visual, audible or measured-performance certification for the current bytes.
+- **Current WIP watch (07:46 UTC):** safe street ASCII observation `artifacts/innovator-wip-market-dcf946.png/state.json`
+  was captured on uncommitted blob `dcf9464ca78aaacf59ef5c24978b536ae89023e5`, which remained unchanged before/after
+  the capture. The sidecar had `errors=[]`, marketBrowsers=2, scratch peak/active=1/0, fallbacks=0, browse events=2,
+  and arrivals/returns=0; ASCII/luma was mean=76.7/near-black=4.1%. PNG Read remained denied. This is WIP runtime/
+  text evidence only: it does not exercise deterministic new-spawn or nested-call ownership and is not settled QA,
+  visual, audible or measured-performance acceptance.
 - **Active market WIP (static review at observed `dcf9464c…`):** the diff also includes animation/crowd changes and
   occupancy/candidate cleanup beyond the narrow #172 slice. `p.marketBrowse.returnPosition` retains
   `scratch.returnPosition`, and peds without owned scratch can use the shared `marketBrowseFallbackScratch`; new-spawn

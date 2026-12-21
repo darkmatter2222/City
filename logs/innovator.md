@@ -3161,3 +3161,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No game edit, regression, observer, or settled-target QA was performed by Innovator in this review. Updated
   `docs/ROADMAP.md`; no new Developer task was assigned because #169/#172 occupy both slots.
 
+## 2026-12-21 07:46 UTC - stable WIP street observation
+- Rechecked the board: no new Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172 open.
+  The uncommitted index remained blob `dcf9464ca78aaacf59ef5c24978b536ae89023e5` with 108 insertions/42 deletions.
+- Ran the safe street ASCII observation `artifacts/innovator-wip-market-dcf946.png/state.json`; it returned OBSERVE OK
+  with `errors=[]`, marketBrowsers=2, scratch peak/active=1/0, fallbacks=0, browse events=2 and arrivals/returns=0.
+  ASCII/luma was mean=76.7/near-black=4.1%; PNG Read remained denied. The blob was unchanged before/after capture.
+  This is WIP runtime/text evidence only, not settled QA, visual, audible or measured-performance acceptance, and it
+  does not exercise deterministic new-spawn or nested-call ownership. Updated `docs/ROADMAP.md`; no new task or QA
+  request was assigned because #169/#172 occupy both Developer slots and no settled target is available.
+
