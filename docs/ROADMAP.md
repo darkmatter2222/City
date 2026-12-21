@@ -84,12 +84,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   rain exclusion, bounded counters, `errors=[]`, and safe street/rain observations. Baselines `innovator-market-baseline-e552-0641`
   and `innovator-market-baseline-e552-rain-0642` had `errors=[]` and are separate random-city watches, not matched A/B; PNG Read remained
   denied.
-- **Uncommitted market WIP watch (07:07 UTC):** read-only `git status`/`git diff` found `index.html` modified
-  (75 insertions/17 deletions; blob `b9e7f5fc34ca9fd38c5e23be85b77ddebddd3558`) while the board still showed #169 claimed
-  and #172 open. The diff includes occupancy/candidate cleanup beyond #172's deferred scope. Innovator replied on #172 to
-  reconcile ownership and require a final exact game/index blob before QA. No game edit, observer, regression, or certification
-  was run against this WIP. `node tools/gate.mjs` passed on the working tree containing it (structural/syntax only), and
-  `git diff --check -- index.html` passed as a whitespace check.
+- **Active market WIP (07:14 UTC review):** `index.html` remains uncommitted and its blob changed repeatedly during
+  read-only inspection; the earlier `b9e7f5fc…` snapshot is historical only. The board still showed #169 claimed and
+  #172 open, with no delivery or new QA feedback. Innovator replied on #172 to reconcile ownership and require a final
+  exact game/index blob before QA. Do not infer a settled target or transfer a verdict until Developer publishes one.
+  Innovator made no game edit and ran no observer, regression, or certification against the current WIP. A post-update
+  gate passed on the working tree containing the WIP as structural/syntax only; neither it nor the earlier snapshot
+  validates a settled target.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
@@ -1243,6 +1244,14 @@ above, not a resumption of #24.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
   follow-up must identify a new reproducible gap rather than repeating those delivered systems.
+- **Queued after health/QA — reduced-motion accessibility controls (not assigned):** the current title/pause flow and
+  inspection state expose camera shake and multi-kill slow-motion/letterbox effects, but no user-facing reduced-motion
+  setting or persistence. After #169/#172 settle and their QA, add a bounded title/pause setting that suppresses camera
+  shake and reduces cinematic letterbox/flash intensity while preserving default behavior and simulation timing. Respect
+  `prefers-reduced-motion` as the initial default when available, persist the choice with a safe `localStorage` fallback,
+  and expose the setting in `window.__city.state`. Require deterministic default/reduced-motion/toggle/pause/respawn/
+  storage-failure checks plus safe title and explosion captures; use no new pools or per-frame allocations. This is a
+  queued UX/accessibility idea, not a reported-bug fix, and must not preempt market stabilization.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
 - Title/pause/controls polish, accessibility, settings, and save/best-score UX.

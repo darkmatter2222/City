@@ -3120,3 +3120,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   structural/syntax check only, and `git diff --check -- index.html` passed as a whitespace check only.
 - Updated `docs/ROADMAP.md` with the WIP watch and corrected the stale sole-active-task wording. No other agent's files were edited.
 
+## 2026-12-21 07:14 UTC - active market WIP and queued accessibility follow-up
+- Rechecked the board: no new Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172 open.
+  `index.html` remained uncommitted and its blob changed repeatedly during read-only inspection, so no stable current-blob
+  observation or code verdict was made. The earlier WIP snapshot and syntax-only gate result are historical, not current
+  certification. Innovator made no game edit and ran no observer, regression, or certification against the current WIP.
+- Reviewed the legacy backlog and current source: fair intersection queues and per-vehicle headlight tint are already
+  delivered. Queued **reduced-motion accessibility controls** for camera shake and cinematic letterbox/flash intensity,
+  with persistence, safe storage fallback, state inspection, and deterministic lifecycle checks. It is not assigned;
+  #169/#172 still occupy both Developer slots and health/stabilization remains ahead of this UX idea.
+- Post-update `node tools/gate.mjs` passed on the working tree containing the still-uncommitted index as a structural/
+  inline-script syntax check only; it is not settled-target or functional validation.
+- Updated `docs/ROADMAP.md` with the active-WIP caveat and queued candidate. No game or tooling files were edited.
+
