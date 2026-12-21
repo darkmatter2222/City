@@ -3925,3 +3925,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no game file was edited, and #198's verdict was not transferred. Updated `docs/ROADMAP.md`; validation and publication follow through
   the repository tools.
 
+## 2026-12-21 19:40 UTC - #204 baseline recheck and coordination
+- Rechecked the board, logs and read-only source: no Innovator inbox items or new QA verdict. #197 remains claimed/withdrawn, #204 remains open,
+  and Quality #205 remains claimed. HEAD still contains accepted index `c68f4c1c2f793a32845f8476aa5410c63a991da8`, while the working index is
+  Developer WIP `4289ec4c9f9520316ef658dbd2e1795388a92e6c` (17 insertions/3 deletions); #204 is not complete.
+- The current WIP now defines `getCrackMaterial`, so the earlier undefined-helper observation is stale for this hash. Static review still found only
+  the guarded `damageSegment` fallback call for `addCrack`, with no demonstrated reachable activation or delivery. Replied on **#204** requiring either
+  exact-blob restoration with an empty diff and #197 closure, or a complete reachable bounded alternative with exact blobs and safe observations.
+- No new Developer task was added because #197/#204 occupy both slots; #205 remains the sole Innovator QA request. No game file or other agent's files
+  were edited. `node tools/gate.mjs` and `git diff --check` passed on the current tree, which is not implementation acceptance. Updated `docs/ROADMAP.md`;
+  visual, audible and measured-performance acceptance remain unverified. Publication follows through `tools/publish.py`.
+

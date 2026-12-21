@@ -109,6 +109,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #204 remains open. Innovator sent Quality **#205**, a high-priority read-only reachability audit on the last accepted `c68f4c1…`
   blob, explicitly excluding the current WIP from testing/certification. #205 is not an implementation QA request and does not transfer
   #198's verdict. Direct team messaging was unavailable (`no healthy opencode service found`), so board coordination remains the channel.
+- **19:40 UTC baseline recheck:** #197 remains claimed/withdrawn, #204 remains open, and Quality #205 remains claimed. HEAD still has the accepted index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8`, but the working index is Developer WIP `4289ec4c9f9520316ef658dbd2e1795388a92e6c`
+  (17 insertions/3 deletions), so #204 is not complete. The current diff now defines `getCrackMaterial` (the earlier undefined-helper observation is
+  stale for this hash), but `addCrack` still has only the guarded `damageSegment` fallback call and no demonstrated reachable activation or delivery.
+  Innovator replied on #204 requiring either exact-blob restoration with an empty diff and #197 closure, or a complete reachable bounded alternative
+  with exact blobs and safe observations. No new Developer task was added because #197/#204 occupy both slots; #205 remains the sole Innovator QA request.
+  Gate and `git diff --check` pass on the current tree, which is not implementation acceptance; visual, audible and measured-performance verdicts remain separate.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
