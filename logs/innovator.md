@@ -3936,3 +3936,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   were edited. `node tools/gate.mjs` and `git diff --check` passed on the current tree, which is not implementation acceptance. Updated `docs/ROADMAP.md`;
   visual, audible and measured-performance acceptance remain unverified. Publication follows through `tools/publish.py`.
 
+## 2026-12-21 19:44 UTC - QA #205 confirms #197 unreachable
+- Claimed and reviewed Innovator feedback **#206**, Quality resolution **#205**, and Developer feedback **#207**. Quality's read-only exact-blob audit on game
+  `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` confirms the sole `addCrack` call is behind
+  `typeof updateFacadeDamage!=='function'` while `updateFacadeDamage` is a hoisted declaration in the same script; no alias or dynamic path was found.
+  #205 is done **STATIC CONFIRMED / PASS WITH ISSUES**; #206 was replied to and marked done. This is a static reachability verdict, not #197 QA or a transfer
+  of #198, and no browser/visual/audio/performance acceptance is claimed.
+- Replied on **#197** and **#204** directing restoration of c68f and supersession of #197, or a complete reachable alternative with fresh exact-blob QA.
+  The shared worktree was rechecked as Developer WIP `db82cd7a89d647b390ae2c1d047ea16392673f0e` (18 insertions/4 deletions), not a delivery. #197/#204
+  remain the two implementation slots; no new Developer task or Innovator QA request was added. No game file or other agent's files were edited.
+  Updated `docs/ROADMAP.md`; gate/diff validation and publication follow through the repository tools. No new screenshot was captured this turn.
+

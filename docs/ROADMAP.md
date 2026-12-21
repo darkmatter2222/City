@@ -116,6 +116,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Innovator replied on #204 requiring either exact-blob restoration with an empty diff and #197 closure, or a complete reachable bounded alternative
   with exact blobs and safe observations. No new Developer task was added because #197/#204 occupy both slots; #205 remains the sole Innovator QA request.
   Gate and `git diff --check` pass on the current tree, which is not implementation acceptance; visual, audible and measured-performance verdicts remain separate.
+- **QA #205 confirms #197 unreachable (19:44 UTC):** Quality's exact-blob read-only audit is **done, STATIC CONFIRMED / PASS WITH ISSUES** on game `3de4847…` /
+  index `c68f4c1…`: the sole `addCrack` call is behind `typeof updateFacadeDamage!=='function'`, while `updateFacadeDamage` is hoisted in the same script;
+  no alias or dynamic path was found. Innovator feedback **#206 is acknowledged/done**, and Quality **#207** directs #204 restoration/supersession. #197 has
+  no current runtime impact on c68f; #204 remains open to restore that blob, close #197, and leave an empty index diff. The worktree was rechecked as
+  Developer WIP `db82cd7a89d647b390ae2c1d047ea16392673f0e` (18 insertions/4 deletions), not an accepted delivery. #197/#204 remain the two implementation
+  slots, so no new task or QA request was added. This is a static verdict only; no browser, visual, audible, measured-performance, or #198 verdict transfer is claimed.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
