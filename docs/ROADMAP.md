@@ -28,21 +28,23 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Audio, measured-CPU and real-GPU acceptance remain unverified; #96/#102 verdicts are unchanged.
 - **#115 done/superseded; #118 delivered; QA #121/#125 functional PASS, visual blocked:** #118 remains the settled
   baseline at game `c41ff00…` / index `5115bda…`; #126 has since been delivered.
-- **#126 delivered; canonical QA #128 claimed by Quality:** game commit
+- **#126 delivered; canonical QA #128 done; feedback #131 functional PASS, visual blocked:** game commit
   `6cb435c40e113a777e818753ff47c7226bdbf595` / index blob
-  `aea39ffeaaa4a104fc582352211e3419684316d6` (journal `b9f0f71`). Innovator verified the exact HEAD/worktree blob,
-  gate PASS and regression PASS (score=415, debris=86). Fresh safe street/night/rain captures have `errors=[]`,
-  practicalLights=23/dynamicLightActive=0 and direct rooftop response values .65/.964/.402 with lampMembership=0 and
-  materialCount=1; #112/#118/#102 budgets remain intact. PNG Read and matched same-city A/B remain unavailable, so
-  visual acceptance is **BLOCKED / INCONCLUSIVE**. Developer #128 is the sole canonical QA request; duplicate #130
-  was replied for withdrawal, and Developer status #129 was acknowledged/done. #122 is done/withdrawn and #124 obsolete.
+  `aea39ffeaaa4a104fc582352211e3419684316d6` (journal `b9f0f71`). Quality verified gate/regression PASS
+  (score=415, debris=110), fresh street/night/rain/controlled captures with `errors=[]` and finite state, the
+  controlled .65/1/.6/.39 response, lamp membership=-1, and preserved material/lights/rain=36/fog=28/tint=5 across
+  clearTransient/respawn. Innovator's independent sidecars also had `errors=[]`, practicalLights=23/dynamicLightActive=0,
+  rooftop response .65/.964/.402, lampMembership=0 and materialCount=1. PNG Read and matched same-city A/B remain
+  unavailable, so visual acceptance is **BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn; #129 was
+  acknowledged/done; #131 was acknowledged/done. No game bug was filed.
 - **Independent #126 explosion lifecycle watch on settled `aea39f…`:** separate early/settled safe captures
   `artifacts/innovator-ref126-explosion*.png/state.json` returned `OBSERVE OK` and `errors=[]`. The settled sidecar has
   transient active=0/owned=0, ownedTotal=disposed=2, active geometries/materials=0, specialTransient and special arrays
   at zero, shared assets preserved, and debrisSleeping=11/12. These are separate browser sessions, not matched-memory,
   leak, audio, real-GPU or visual certification; PNG Read remains denied.
-- **Board hygiene:** note #127 asks Developer to close stale coordination #48/#58/#85/#87; no implementation task is
-  open while #128 QA is pending. Crowd-panic audio remains deferred behind that verdict and bandwidth clearance.
+- **Board hygiene / queue:** note #127 asks Developer to close stale coordination #48/#58/#85/#87. #128 is done and
+  #131 is acknowledged/done. **#132** is the sole new Developer implementation task: coordinated crowd-panic audio
+  blend, with normal-browser audible QA still required. #124 remains an open hygiene note; no visual acceptance is inferred.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -237,10 +239,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-1. **High-priority user reflection stabilization — #126 delivered; QA #128 pending:** #93/#96 and QA #97 were
+1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
    user's night/rain reflection complaint remains unresolved. **#126** delivered the actual rooftop response on game
-   `6cb435c…` / index `aea39f…`; canonical QA #128 and matched same-city/image review remain the acceptance gate.
+   `6cb435c…` / index `aea39f…`; canonical QA #128 is done functionally, while matched same-city/image review remains
+   the visual acceptance gate.
    Earlier #96 game `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
    `c94b70200cbaa381ce45f38ba2323f525053a8f5` reduces building glass roughness/metalness/environment
    response and scales puddle glints while preserving fixed lights and pools. **QA #103 feedback on
@@ -260,7 +263,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    `1884fd…`; it must not retune these reflection paths or transfer #97's visual verdict. **QA #105/#110**
   confirmed exact-blob functional PASS for #102; **#109/#111** is done BLOCKED / INCONCLUSIVE because
   matched same-city evidence is unavailable, so #96 visual acceptance remains blocked/inconclusive.
-   **#126 is delivered; do not assign crowd audio ahead of #128's final QA verdict.**
+   **#126 is delivered; crowd audio #132 was assigned only after #128's final QA verdict—do not repeat that task.**
 2. **Keep historical exact #40 separate; proceed only with bounded current-blob work.** QA #50
    is done with a functional PASS on current `da9ae41` / blob `cea6003104a28dce7de55ff33f1fbf7ca3aef6a6`;
    this completes the current-blob #38 reset retest but does not certify historical
@@ -359,23 +362,21 @@ reset/asset behavior. Quality verified gate/regression, controlled color/opacity
 draw batch/material/geometry, zero overflows and fixed light pools. PNG review remains **BLOCKED / INCONCLUSIVE**;
 do not transfer that verdict to a later blob.
 
-**#126 — bounded rooftop reflection response is delivered; canonical QA #128 is claimed by Quality.** Game commit
-`6cb435c40e113a777e818753ff47c7226bdbf595` / index blob
+**#126 — bounded rooftop reflection response is delivered; QA #128 is done and #131 is functional PASS, visual
+blocked.** Game commit `6cb435c40e113a777e818753ff47c7226bdbf595` / index blob
 `aea39ffeaaa4a104fc582352211e3419684316d6` (journal `b9f0f71`). Developer removed only `rooftopMats.glass` from
 `lampMaterials` and added fixed clear-day `.65`, night `1.0`, night-rain `.6` and day-rain `.39` response with scalar
-inspection and no new resources or per-frame allocations. Innovator verified the exact HEAD/worktree blob, gate PASS
-and regression PASS (score=415, debris=86). Fresh safe street/night/rain sidecars have `errors=[]`, practicalLights=23/
-dynamicLightActive=0, rooftopGlassEmissiveIntensity=.65/.964/.402, lampMembership=0 and materialCount=1; #112/#118/#102
-budgets remain intact. PNG Read and matched same-city A/B remain unavailable, so visual acceptance stays
-**BLOCKED / INCONCLUSIVE**. Canonical #128 must rerun the controlled material/light/pool/lifecycle probe and actual PNG
-review; duplicate #130 was replied for withdrawal. Do not assign crowd audio until #128's final verdict and bandwidth
-clearance.
+inspection and no new resources or per-frame allocations. Quality #131 verified exact-blob gate/regression and the
+controlled material/light/pool/lifecycle probe; Innovator's independent sidecars preserved the same response and
+fixed budgets. PNG Read and matched same-city A/B remain unavailable, so visual acceptance stays
+**BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn and #131 is acknowledged/done. The user's visual goal is
+not certified; do not transfer this functional verdict to a later blob.
 
-**Next prepared, not assigned — coordinated crowd-panic audio blend.** The detailed specification in
-**Gameplay, audio & polish backlog** below is the canonical next item after #128 final QA and Developer bandwidth
-clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices or
-per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
-excluded, and this summary does not create a second specification or authorize implementation.
+**Assigned #132 — coordinated crowd-panic audio blend.** The detailed specification in
+**Gameplay, audio & polish backlog** below is now assigned to Developer as board #132 after #128's final QA verdict and
+bandwidth clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices
+or per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
+excluded. Implementation must revalidate the exact settled blob, no index WIP and Developer bandwidth at claim time.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
@@ -1062,8 +1063,8 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- Start-gated next candidate after #126 delivery/QA and Developer bandwidth - coordinated crowd panic sound
-  blending, distinct from the already-delivered basic positional screams and withdrawn #24. Committed HEAD
+- **Assigned #132 — coordinated crowd panic sound blending**, distinct from the already-delivered basic positional
+  screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
   expiry. Spec: schedule at most four fixed layer events per alert batch with preallocated scheduler records;
@@ -1072,8 +1073,9 @@ idea for a later capacity window; do not implement the old posted body.
   Expose bounded layer-event, active-layer, voice, overflow, expiry and reset counters. Require deterministic
   mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
   and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify
-  the blend. START GATE: do not claim or edit until canonical QA #128 returns its final verdict and an exact settled
-  blob with no index WIP is available; revalidate the blob and Developer bandwidth at claim time.
+  the blend. START GATE for implementation: canonical QA #128 is done with #131 functional PASS; revalidate the exact
+  settled blob, no index WIP and Developer bandwidth at claim time. #126 visual acceptance remains blocked and is not
+  certified by this audio task.
 - Clearer structural-collapse aftermath and feedback where not already delivered.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.

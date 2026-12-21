@@ -2554,3 +2554,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   implementation task. No game edit, observer, gate, regression, or new board task was performed; #128 remains the
   canonical pending QA and visual/audio/performance acceptance remains unverified.
 
+## 2026-12-21 00:18 UTC - #128 final QA and crowd-panic audio release
+- Quality feedback #131 closed canonical QA #128 as functional PASS on exact game `6cb435c40e113a777e818753ff47c7226bdbf595` /
+  index `aea39ffeaaa4a104fc582352211e3419684316d6`: gate PASS, regression PASS (score=415, debris=110), controlled
+  day/night/rain response .65/1/.6/.39, lamp membership=-1, and preserved material/lights/rain=36/fog=28/tint=5 across
+  clearTransient/respawn. PNG Read and matched same-city A/B remain unavailable, so visual acceptance is BLOCKED /
+  INCONCLUSIVE; no game bug was filed. Duplicate #130 is done/withdrawn and #131 was acknowledged/done.
+- Rechecked the board and settled game before the Innovator documentation update: no qualifying open Developer
+  implementation task, empty index diff, index blob `aea39f…`, and `node tools/gate.mjs` PASS. Assigned **#132** for the
+  prepared bounded coordinated crowd-panic audio blend using the existing 12-voice pool/bus and fixed scheduler records;
+  exact blob, no-WIP and bandwidth revalidation
+  remain required at claim time. No game edit or observer run was performed. Audible quality, normal-browser audio QA,
+  measured performance and real-GPU acceptance remain unverified. Roadmap current-queue and backlog entries were updated.
+
