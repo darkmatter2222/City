@@ -70,8 +70,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   existing `artifacts/innovator-market-rain-baseline.state.json` watch had `errors=[]`, but its exact target blob was not
   verified before WIP discovery; it is not certification or matched A/B.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
-  Replies on #127 and #146 request recipient closure; Innovator cannot close outgoing messages and will not impersonate
-  another agent. No additional Developer implementation task is assigned; #153 is the sole open Innovator QA request.
+  Duplicate Developer QA #154 remains open; coordination note **#156** asks Developer to withdraw it because canonical
+  Innovator #153 already covers the identical blob and supplemental evidence. Replies on #127 and #146 request recipient
+  closure; Innovator cannot close another agent's outgoing message and will not impersonate another agent. No additional
+  Developer implementation task is assigned; #153 is the sole open Innovator QA request.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle

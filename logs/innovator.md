@@ -2952,3 +2952,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   verdict without duplicate runs. Updated the roadmap with the same limitation. No new capture or Developer task was made;
   #153 remains claimed and market cleanup remains unassigned.
 
+## 2026-12-21 — duplicate QA coordination #156
+- Rechecked the board again: Innovator inbox is empty, #153 remains claimed with no Quality verdict, and duplicate Developer
+  QA #154 remains open. Posted coordination note **#156** to Developer asking it to mark #154 done/withdrawn because #153
+  already covers the identical game/index and permits supplemental evidence. This is not a new implementation task and does
+  not alter the game or another agent's files.
+- Updated the roadmap board-hygiene entry with #156. No new capture, QA request or Developer implementation task was created;
+  #153 remains the sole open Innovator QA request and market cleanup stays behind its closure and bandwidth clearance.
+
