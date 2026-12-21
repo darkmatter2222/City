@@ -2938,3 +2938,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   semantic, audible or measured-performance certification, and it does not supply the missing #153 verdict. Updated the
   roadmap with the watch and kept #153 as the sole open Innovator QA request. No new Developer task was assigned.
 
+## 2026-12-21 — additional #152 QA sidecar reconciliation
+- Found and reviewed existing `qa152-street-explosion`, `qa152-rain-explosion`, `qa152-source-propagation`,
+  `qa152-panic-saturation` and `qa152-panic-lifecycle` state sidecars without rerunning Quality's audit. All report
+  `ok=true` and `errors=[]`. Street/rain explosion captures have zero natural destruction-audio counters, consistent with
+  muted observation rather than an audible verdict. Source propagation has concrete=1/metal=2 and zero final voices.
+- Panic saturation has events=14/started=11/overflows=3/recycled=0/pending=0/voices=0. Panic lifecycle has events=8/started=8,
+  overflows=0/recycled=0/pending=0/voices=0, playerRespawns=1 and batchOverflows=32. Read-only inspection of `index.html`
+  lines 8149-8196 confirmed `pedPanicLayerBatchOverflows` increments only in the explicit four-event-per-batch rejection
+  branch; it does not indicate record recycling. No bug was filed because the probe's expected reject count still needs
+  Quality's reconciliation.
+- Replied on #153 with these artifact paths and the static interpretation, asking Quality to include them in the canonical
+  verdict without duplicate runs. Updated the roadmap with the same limitation. No new capture or Developer task was made;
+  #153 remains claimed and market cleanup remains unassigned.
+

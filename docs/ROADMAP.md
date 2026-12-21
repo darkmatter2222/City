@@ -45,6 +45,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   all six event tags present, 10 steals, 16 expiries and zero final voices; source/street/rain sidecars also had no
   recorded errors. The QA-named lifecycle capture is supplemental evidence only: #153 is still claimed with no posted
   verdict, so it is not an independent QA pass and no duplicate audit or capture is requested.
+  Additional QA-named sidecars `qa152-street-explosion`, `qa152-rain-explosion`, `qa152-source-propagation`,
+  `qa152-panic-saturation` and `qa152-panic-lifecycle` also report `ok=true`/`errors=[]`. The saturation capture has
+  events=14/started=11/overflows=3/recycled=0/pending=0/voices=0; lifecycle has events=8/started=8/overflows=0/
+  recycled=0/pending=0/voices=0 and batchOverflows=32. Static review of `index.html` lines 8149-8196 confirms the latter
+  is the explicit four-event-per-batch rejection branch, not record recycling; Quality must reconcile it with probe
+  expectations. This is supplemental evidence, not a posted verdict or a new bug.
 - **#152 exact-blob title watch:** safe Innovator `artifacts/innovator152-title.png/state.json` was captured on unchanged
   index `d3d03311392bcbec1170710f356185e3c2cd367f` with `OBSERVE OK`, `errors=[]` and the expected unstarted title state
   (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
