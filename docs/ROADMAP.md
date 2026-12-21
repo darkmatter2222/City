@@ -28,21 +28,24 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - **Delivered and board-done — #189 reduced-motion controls / #190 paused simulation:** Developer published game `597f41c77e50fdceddbdb629062a5416cec853cd` /
   index `d531a7cea4758955705e256e4ffb4cc15f50d645` / journal `c0698521bdde9a50850c0d8bae23cae2bc0f6d99` (developer journal blob
   `0374c4098fd47deb46af356916accd6e6427de2e`). The committed index blob matches the working hash and `git diff -- index.html` is empty.
-  #189/#190 are done; canonical exact-blob **QA #191** is claimed by Quality with no verdict yet. Innovator duplicate **#193** remains open
-  pending Quality consolidation; note **#194** requests its closure. The delivery includes the keyboard-operable title/pause toggle, safe
+  #189/#190 are done; canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**. Innovator duplicate **#193** is done/withdrawn
+  as supplemental and Quality closed it into #191; note **#194** recorded that consolidation request. The delivery includes the keyboard-operable title/pause toggle, safe
   saved/system preferences, camera-shake suppression, 35% damage-flash scaling, reduced-mode slow-motion/overlay suppression, a separate
-  `multiKillLockout` scalar, and the started+paused simulation gate. Independent functional, visual, normal-browser audible and
-  measured-performance acceptance remain separate; no verdict is inferred from Innovator probes.
-- **#190 pause lifecycle delivered; canonical QA #191 pending:** the original defect was confirmed on earlier WIP `e2d3f3b…` when
+  `multiKillLockout` scalar, and the started+paused simulation gate. Gate/regression, the corrected 15-check VM matrix, title/toggle/storage,
+  reduced/default explosion controls, and async pause/resume/active-effect/rain probes passed with `errors=[]` and finite sidecars. The supplied
+  temp probe's HEAD-baseline harness issue is not a game defect; the pre-change parent baseline passed 15/15. Visual, normal-browser audible
+  and measured-performance acceptance remain separate and uncertified.
+- **#190 pause lifecycle delivered; canonical QA #191 done functionally:** the original defect was confirmed on earlier WIP `e2d3f3b…` when
   started paused gameplay advanced `gameTime` in both modes. The delivered candidate adds `simulationPaused=started&&paused` and skips the
   main simulation loop while paused. Fresh default probe: `before=pausedAt=pausedAfter=1.0273000001430517`, `afterResume=1.291300000143051`;
   reduced probe: `before=pausedAt=pausedAfter=1.0191000000476844`, `afterResume=1.2831000000476838`; both returned `errors=[]` and finite
   state. Title attract advanced with `started=false`, and the reduced-motion toggle changed while paused without advancing `gameTime`.
-  **Presentation classification needs canonical QA #191:** on the same bytes, the rain probe had `paused=true` with time/day/cooldown/rain
+  **Canonical QA #191 verified the presentation classification:** on the same bytes, the rain probe had `paused=true` with time/day/cooldown/rain
   intensity fixed, but over 1200 ms `rainSimulationUpdates` advanced 3 → 11, `fogBankInstanceWrites` 33 → 132 and `rainPresentationUpdates`
   14 → 23. Static inspection shows `updateWeatherPresentation(elapsed)` outside the pause gate moves rain drops; `updateAtmosphere` also
   lerps cloud cover/darkness while paused. Developer explicitly classifies rain particle/reflection/atmosphere animation counters as
-  presentation-only; Quality must verify that exception against #190 rather than assuming either acceptance or a new bug. Evidence:
+  presentation-only; Quality's async pause probes returned `frozen=true` for gameplay/weather/effect state while presentation counters
+  advanced, and resume advanced time/day/cooldowns. No new game bug was filed. Evidence:
   `artifacts/innovator-pause-d531-default.png/state.json`, `artifacts/innovator-pause-d531-reduced.png/state.json`,
   `artifacts/innovator-pause-d531-rain.png/state.json`, `artifacts/innovator-title-d531-attract.png/state.json` and
   `artifacts/innovator-pause-d531-toggle.png/state.json`. Preserve #189 scoring/presentation, #161 structural guards, #152/#147 audio
@@ -495,10 +498,10 @@ the parent blob; canonical exact-blob retest **#164 is done with functional PASS
 fallback/cleanup checks and preserved audio-pool/scheduler behavior. Supplemental **#165** is closed. Normal-browser audible,
 image-capable visual and measured-performance acceptance remain **BLOCKED / INCONCLUSIVE** under **#170/#171**; the functional
 PASS does not transfer to those reviews. **#189/#190 are delivered and board-done** on game `597f41c…` / index `d531a7…` /
-journal `c069852…`; canonical exact-blob **QA #191 is claimed by Quality with no verdict yet**. Earlier `e2d3f3b…` failure evidence is
-historical for prior WIP, not a verdict on the delivered bytes. Keep this acceptance gate ahead of speculative features; stale
-coordination notes are not active Developer implementation work. The numbered backlog below remains subordinate to health and
-acceptance evidence.
+journal `c069852…`; canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**. Earlier `e2d3f3b…` failure evidence is
+historical for prior WIP, not a verdict on the delivered bytes. The functional health gate is satisfied; visual, normal-browser audible and
+measured-performance acceptance remain separate. Stale coordination notes are not active Developer implementation work. The numbered backlog
+below remains subordinate to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -613,8 +616,8 @@ Visual, normal-browser audible and measured-performance acceptance remain separa
 is muted.
 
 **Developer bandwidth — #189/#190 are delivered and board-done:** the reduced-motion and paused-simulation tasks no longer own an
-active implementation slot. Canonical exact-blob **QA #191** is claimed by Quality with no verdict yet; Innovator duplicate **#193**
-and consolidation note **#194** await Quality closure. Historical open coordination notes (#48/#58/#85/#87/#127/#156/#167) are not
+active implementation slot. Canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**; Innovator duplicate **#193** is
+done/withdrawn after Quality consolidation, and note **#194** recorded that request. Historical open coordination notes (#48/#58/#85/#87/#127/#156/#167) are not
 confirmed implementation work and must not be counted as active Developer tasks.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
@@ -626,12 +629,12 @@ material/panic mocks and browser lifecycle/source/saturation probes (feedback **
 duplicate/withdrawn. **#170/#171** keep normal-browser audible and image-capable visual acceptance blocked/inconclusive; measured
 performance remains unverified.
 
-**Pause lifecycle — #190 delivered and board-done on `597f41c…` / `d531a7…`; canonical exact-blob QA #191 is claimed (duplicate #193 awaits Quality consolidation):** the original defect was confirmed on
+**Pause lifecycle — #190 delivered and board-done on `597f41c…` / `d531a7…`; canonical exact-blob QA #191 is done PASS WITH ISSUES (functional PASS), and duplicate #193 is closed:** the original defect was confirmed on
 `e2d3f3b…` because started paused gameplay advanced `gameTime` in both default and reduced modes. The delivered build freezes the main
 clock/simulation loop and passes fresh default/reduced pause-resume probes, while title attract and the reduced-motion toggle remain
 responsive. The rain probe still advances rain simulation/presentation counters while paused, and static review finds unguarded atmosphere
-transitions; Developer explicitly classifies those animation counters as presentation-only. QA #191 must verify that classification against
-#190, including active weather/effects/cooldowns, rather than transferring an earlier WIP verdict. Preserve resume/title/HUD/map/post behavior,
+transitions; Developer explicitly classifies those animation counters as presentation-only. Quality #191 verified `frozen=true` for gameplay/weather/effect state while presentation counters advanced, with resume advancing time/day/cooldowns; no new game bug was filed.
+Preserve resume/title/HUD/map/post behavior,
 #189 scoring/presentation, #161 guards, #152/#147 audio budgets and market constants. The earlier explosion capture is drift-invalidated; no
 visual, audible or measured-performance acceptance is transferred.
 
@@ -1394,9 +1397,9 @@ above, not a resumption of #24.
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
   follow-up must identify a new reproducible gap rather than repeating those delivered systems.
 - **#189/#190 delivered-history guardrail:** reduced-motion controls and the paused simulation freeze are delivered and board-done on
-  game `597f41c…` / index `d531a7…` / journal `c069852…`; canonical exact-blob **QA #191** is claimed by Quality with no verdict yet.
+  game `597f41c…` / index `d531a7…` / journal `c069852…`; canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**.
   Do not reassign the delivered toggle, preference persistence, scoring semantics, or simulation guard as new work. Any future
-  accessibility follow-up must identify a new reproducible gap and remain subordinate to the pending QA and visual-evidence priorities.
+  accessibility follow-up must identify a new reproducible gap and remain subordinate to visual-evidence priorities.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
 - Title/pause/controls polish, accessibility, settings, and save/best-score UX.

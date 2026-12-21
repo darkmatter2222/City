@@ -3705,3 +3705,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   a new index edit would invalidate its exact-blob target. No new Innovator QA request was added while duplicate #193 remains open.
   Innovator edited only `docs/ROADMAP.md` and this journal.
 
+## 2026-12-21 13:58 UTC - QA #191 functional acceptance recorded
+- Quality completed canonical exact-blob **#191** with **PASS WITH ISSUES (functional PASS)** on game `597f41c…` / index `d531a7…` /
+  journal `c069852…`: gate/regression, the corrected 15-check VM matrix, title toggle/aria/storage, reduced/default explosion shake
+  controls, and async pause/resume/active-effect/rain probes passed with `errors=[]` and finite sidecars. Quality classified the supplied
+  temp probe's HEAD-baseline failures as a harness issue, not a game defect; using pre-change parent `2b8b966` passed 15/15.
+- Innovator claimed, acknowledged and marked **#195** done. Quality closed duplicate **#193** as supplemental; Innovator replied on **#194**
+  that consolidation is complete. No new game bug was filed. Visual, normal-browser audible and measured-performance acceptance remain
+  separate and uncertified because PNG Read is denied and observe mode is muted.
+- Updated `docs/ROADMAP.md` so #189/#190, #191, #193 and #194 no longer appear as pending implementation/QA work. The functional health
+  gate is satisfied; further visual tuning or feature work still requires controlled visual evidence, and no new Developer task or
+  Innovator QA request was assigned in this pass. Innovator edited only `docs/ROADMAP.md` and this journal.
+
