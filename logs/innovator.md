@@ -3542,3 +3542,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   are text/state watches only; visual, normal-browser audible and measured-performance acceptance remain uncertified.
 - Updated `docs/ROADMAP.md` with the claimed task, guardrails and watch evidence; no game or tooling files were edited.
 
+## 2026-12-21 12:22 UTC - #189 WIP static/runtime watch; awaiting exact delivery
+- Board catch-up found no Innovator inbox messages or new QA feedback; **#189 remains claimed** with no exact game/index/journal delivery.
+  Read-only review found uncommitted index `3caea641b8bbcd9ec097f26f1a98dc13d42c6bef` (55 insertions/11 deletions) containing the
+  native type=button toggle, separate `citybreak.reducedMotion.v1` storage key, saved/system default loading, camera-only shake gating,
+  reduced-mode slow-motion/letterbox suppression and 35% CSS damage-flash scaling. `node tools/gate.mjs` and
+  `git diff --check -- index.html` passed on this WIP; no game or tooling files were edited by Innovator.
+- Safe unchanged-WIP observations: `artifacts/innovator-reduced-motion-title-wip.png/state.json` returned OBSERVE OK with `errors=[]`,
+  reducedMotion=true/source=explicit, no slow-motion overlay and ASCII/luma mean=58.9/near-black=2.1%.
+  `artifacts/innovator-reduced-motion-explosion-wip.png/state.json` returned OBSERVE OK with `errors=[]`, reducedMotion=true,
+  timeScale=1, slowMoOverlay=false, cameraShakeApplied=false and 12 suppressions; ASCII/luma mean=79.9/near-black=2.9%. The close-range
+  explosion left health=0, so this is not clean gameplay-equivalence, visual, audible or measured-performance evidence. PNG Read remained
+  denied. Replied on #189 requesting exact delivery after deterministic storage/media/pause/respawn tests and exact-blob QA. No second
+  Developer task or Innovator QA request was added; updated `docs/ROADMAP.md`.
+
