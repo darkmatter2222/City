@@ -2586,3 +2586,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap specification with the same bounded interpretation. No game edit, observer, new task or QA request
   was made; audible quality remains dependent on normal-browser review.
 
+## 2026-12-21 00:34 UTC - Night/rain watch and #132 status check
+- #132 remains claimed with no delivery; index.html is still `aea39ffeaaa4a104fc582352211e3419684316d6` with an empty diff.
+  Posted a status/blocker request on #132 and kept the queue at that single task.
+- Ran safe night and rain observations on the same blob: `artifacts/innovator-current-night-2026-12-21.png/state.json`
+  and `artifacts/innovator-current-rain-2026-12-21.png/state.json` both returned `OBSERVE OK` and `errors=[]`. Night had
+  practicalLights=23/dynamicLightActive=0, fog active=1/one draw batch/zero overflows, rooftop=.953 and ASCII
+  mean_luma=25.8/near-black=49.5%. Rain had fog active=14/one draw batch/zero overflows, two ground splash instances,
+  rooftop=.406 and ASCII mean_luma=48.2/near-black=32.7%. PNG Read was denied for both; separate random-city sessions are
+  not matched A/B, and no visual, audio, measured-performance or real-GPU claim was made. Roadmap watch entries were updated.
+

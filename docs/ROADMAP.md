@@ -51,6 +51,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   batch/zero overflows, rain capacity=36, and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3 and
   near-black=4.6%; PNG Read remained denied, so this is state/text watch evidence only, not visual, audio or measured-
   performance certification. #132 remains claimed; no additional implementation task was assigned.
+- **Night/rain watch on the same settled `aea39f…` blob at 00:33 UTC:** safe night and rain captures returned
+  `OBSERVE OK` and `errors=[]`. Night had `night=.866`, practicalLights=23/dynamicLightActive=0, fog active=1/one draw
+  batch/zero overflows, rooftop response=.953 and ASCII mean_luma=25.8/near-black=49.5%. Rain had `rainIntensity=.939`,
+  fog active=14/one draw batch/zero overflows, two ground splash instances, rooftop response=.406 and ASCII
+  mean_luma=48.2/near-black=32.7%. PNG Read remained denied for both; these are separate random-city watches, not matched
+  A/B, visual, audio or measured-performance certification. A status ping was posted on claimed #132; no new task was assigned.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
