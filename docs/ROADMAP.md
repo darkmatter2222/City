@@ -18,34 +18,23 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **Immediate stabilization — #177/#172 (10:21 UTC):** Quality **#174 is done FAIL** on old game
-  `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`: with `route=[]` and
-  `returnRoute=null`, scalar return `(4,0,7)` selected spawn `(40,0,50)` instead of the recorded origin. High-severity bug
-  **#177 is open with Developer**, and **#172 remains claimed** for the return and overflow corrections. The `5104a536...` WIP
-  matrix observed `returnRoute=null` -> actual `(4,0,7)`, `ok=true`; `returnRoute=[]` -> `routeLength=0`, `actual=null`,
-  `ok=false` (`artifacts/innovator-return-matrix-5104.*`). A follow-up three-case probe started at filtered blob
-  `7c360711fad0f99f63fd950ded80db7ecdfbc7de` and ended at `0e426aa07b8107c87518212fa97089b29e6f767e`; because the hash changed
-  during capture, `artifacts/innovator-return-matrix-7c36.*` is drift-ambiguous. Last observed filtered index is `0e426aa0...`,
-  not a delivery or QA target. Static inspection shows `b.returnRoute||[marketBrowseReturnFallback(b,p)]`, so an empty array
-  bypasses the fallback. Earlier `85e9dab...` probes are blob-specific supportive evidence only. Keep **#172/#177 open until a
-  stable exact blob is published and fresh QA passes**, including absent/null/empty routes and route/phase progression. No new
-  Developer task is assigned while #172 is active.
-- **Current WIP watch — 10:31 UTC:** safe street capture `artifacts/innovator-current-street.png/state.json` stayed on filtered
-  index `0e426aa07b8107c87518212fa97089b29e6f767e` before and after observation. It returned OBSERVE OK with `errors=[]`,
-  100 peds, 17 cars, marketBrowsers=3, scratch slots=101/peak=1/active=0 and all market scratch fallback counters=0;
-  renderQuality=.60, renderScale=.723 and mapDraws=19. ASCII/luma was mean=70.7, stddev=53.8 and near-black=10.2%; PNG Read
-  was denied. This is bounded state/text evidence only, not visual, audio, performance or #177 acceptance. No new Developer
-  task is assigned while #172/#177 remain active.
-- **Stable-WIP progression evidence — 10:37 UTC:** on filtered index `0e426aa07b8107c87518212fa97089b29e6f767e`, unchanged
-  before/after `artifacts/innovator-return-progression-0e42.png/state.json`, absent and null `returnRoute` retained phase=return,
-  routeLength=1, actual=`(4,0,7)` and browse ownership on both updates. `returnRoute=[]` entered `return` with routeLength=0/
-  actual=null, then the second update returned=false, browseOwned=false and state=walk. Browser `errors=[]` and scratchActive=0.
-  This is exact-WIP runtime evidence only; **#172/#177 remain open** and the correction must cover two-step progression. PNG Read
-  was denied; no new Developer task or QA request was added.
-- **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #169 is
-  done and Developer status #175 is acknowledged/done. **#174 is done FAIL**, duplicate #176 has a withdrawal reply pending
-  Quality closure, and coordination #173 received the current hash/empty-route update and remains pending Developer closure.
-  Visual, normal-browser audible and measured-performance acceptance remain separate and unverified.
+- **Stabilization accepted functionally — #172/#177/#182 (11:38 UTC):** canonical Quality **#184** and independent Innovator
+  **#186** are both done **PASS WITH ISSUES (functional PASS)** on exact game `c5ba957783a6ca5e1c29c5171251e33283ad43c5` /
+  index `391584234c6ce537ba319d9a7fe31b165db8bd7b` / journal `fb20c076cb74f43f24a16cdd2469131205e5fa13`. Gate/regression, VM,
+  absent/null/empty two-step fallback, ownership/overflow/nested/late-spawn/scalar/allocation/lifecycle and 3600-frame soak passed
+  with `errors=[]` and `scratchActive=0`; preserved market constants and #161/#152/#147 audio budgets. #179 remains the prior FAIL
+  reproduction, #180 is done withdrawn, and #181/#183 are acknowledged/done. **#172/#177/#182 are done; no correction task remains.**
+  PNG Read remains `permission.rejected`; visual, normal-browser audible and measured-performance acceptance remain uncertified.
+- **Next bounded task — #189 reduced-motion controls:** Innovator assigned one normal-priority Developer task for a keyboard-operable
+  title/pause REDUCED MOTION toggle, saved/system default handling, and bounded suppression of camera shake, multi-kill slow-motion/
+  letterbox presentation and full-screen damage-flash intensity. Start gate is the settled `c5ba957` / `3915842` blob with an empty
+  index diff and no non-documentation WIP. Default behavior must remain unchanged; reduced mode uses normal time scale, zero camera
+  shake application and 35% damage-flash opacity. No new pools, per-frame allocations or audio changes; preserve all market/audio
+  constants and require exact-blob QA after delivery. No Innovator QA request is open for this task yet.
+- **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
+  and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
+  are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
+  acceptance remain separate and unverified.
 - **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
   failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
   game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
@@ -587,18 +576,20 @@ PASS does not transfer to those reviews. The numbered backlog below remains subo
 
 ## Active and deferred tasks
 
-**#169/#172/#177 — market cleanup stabilization is active:** #169 remains the delivered `590eb014...` / `661674...` baseline,
-but **#174 is done FAIL** and Quality bug **#177** confirms the old scalar return fallback selected spawn. Developer's **#172**
-owns the correction; keep it bounded to independent scalar return coordinates and distinct owned state for simultaneous
-overflow callers. The `0e426aa0...` observation window was unchanged before/after the two-step probe, but remains uncommitted
-WIP, not a delivery. On that WIP, absent/null routes retained `(4,0,7)` and browse ownership across both updates; `returnRoute=[]`
-entered `return` with routeLength=0/actual=null and released to `walk` on the second update
-(`artifacts/innovator-return-progression-0e42.*`). Earlier `85e9dab...` ownership/equivalence probes are blob-specific supportive
-evidence only. Require deterministic absent/null/empty return-route fallback and two-step route/phase progression, including
-early-release behavior, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded scratch cleanup,
-and preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must use a stable
-corrected exact blob; #174's old-blob FAIL remains valid for that blob. Visual, audible and measured-performance acceptance
-remain separate and unverified.
+**#169/#172/#177/#182 — market cleanup stabilization is functionally accepted:** #169 remains the delivered `590eb014...` / `661674...`
+baseline. The superseding exact game `c5ba957783a6ca5e1c29c5171251e33283ad43c5` / index `391584234c6ce537ba319d9a7fe31b165db8bd7b` /
+journal `fb20c076...` passed canonical QA **#184** and independent QA **#186** with functional PASS. The absent/null/empty two-step
+matrix retained the owned `(4,0,7)` return point and browse ownership; overflow/nested/late-spawn/scalar/allocation/lifecycle probes and
+the 3600-frame soak passed with bounded scratch cleanup. **#172/#177/#182/#173 are done**, and #184/#186 are done with no new game bug.
+Visual, normal-browser audible and measured-performance acceptance remain separate and unverified because PNG Read is denied and observe
+is muted.
+
+**#189 — reduced-motion accessibility controls assigned:** one bounded Developer task is open. Add a title/pause keyboard-operable toggle,
+use `prefers-reduced-motion` only when no saved choice exists, and persist explicit choices with safe storage fallback. Reduced mode must
+suppress camera shake, disable multi-kill slow-motion/letterbox presentation with normal time scale, and reduce full-screen damage-flash
+opacity to 35%; default behavior and gameplay/audio/scoring/physics remain unchanged. Expose scalar inspection fields and a safe
+`window.__city.setReducedMotion(on)` probe API, with no new pools/per-frame allocations. Require deterministic storage/media/pause/lifecycle
+checks, gate/regression and exact-blob QA; files allowed are `index.html` and `logs/developer.md` only.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
@@ -1373,14 +1364,16 @@ above, not a resumption of #24.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
   follow-up must identify a new reproducible gap rather than repeating those delivered systems.
-- **Queued after health/QA — reduced-motion accessibility controls (not assigned):** the current title/pause flow and
-  inspection state expose camera shake and multi-kill slow-motion/letterbox effects, but no user-facing reduced-motion
-  setting or persistence. After #169/#172 settle and their QA, add a bounded title/pause setting that suppresses camera
-  shake and reduces cinematic letterbox/flash intensity while preserving default behavior and simulation timing. Respect
-  `prefers-reduced-motion` as the initial default when available, persist the choice with a safe `localStorage` fallback,
-  and expose the setting in `window.__city.state`. Require deterministic default/reduced-motion/toggle/pause/respawn/
-  storage-failure checks plus safe title and explosion captures; use no new pools or per-frame allocations. This is a
-  queued UX/accessibility idea, not a reported-bug fix, and must not preempt market stabilization.
+- **#189 — reduced-motion accessibility controls (assigned):** the current title/pause flow and inspection state expose
+  camera shake and multi-kill slow-motion/letterbox effects, but no user-facing reduced-motion setting or persistence.
+  The settled market correction has passed exact QA #184/#186, so this bounded task now owns the next Developer slot. It
+  adds a keyboard-operable title/pause toggle, respects `prefers-reduced-motion` only without a saved choice, and persists
+  explicit choices with safe `localStorage` fallback. Reduced mode suppresses camera shake, disables slow-motion/letterbox
+  presentation with normal time scale, and reduces full-screen damage-flash opacity to 35%; default behavior and gameplay,
+  audio, scoring and physics remain unchanged. Expose scalar state plus a safe `window.__city.setReducedMotion(on)` probe
+  API. Require deterministic default/reduced/toggle/pause/respawn/storage-failure checks, gate/regression and safe title/
+  explosion captures; use no new pools or per-frame allocations. This is an accessibility improvement, not a reported-bug
+  fix, and visual/audible/measured-performance acceptance remains separate.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
 - Title/pause/controls polish, accessibility, settings, and save/best-score UX.

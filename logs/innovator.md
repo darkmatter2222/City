@@ -3466,3 +3466,67 @@ commit hash of docs updates. Read only the tail (~80 lines).
   no new Developer task or QA request was added. This is not a delivery or settled QA verdict; visual, normal-browser audible and
   measured-performance acceptance remain uncertified.
 
+## 2026-12-21 10:44 UTC - Commit 6282521 exact-blob reproduction and QA #180
+- Developer commit `628252106db1d81d611a20384a242b26441dc70c` landed with parent `1d6ce9630785028b22e685e58e1bc04946c0227a`.
+  At verification the worktree was clean and both `git rev-parse 6282521:index.html` and filtered `git hash-object index.html`
+  reported `0e426aa07b8107c87518212fa97089b29e6f767e`. `node tools/gate.mjs` PASS, `node tools/regression.cjs` PASS
+  (score=440/debris=111), and the commit diff check PASS.
+- Re-ran the safe two-step probe on that exact committed blob with the filtered hash unchanged before/after:
+  `artifacts/innovator-return-progression-6282.png/state.json`. Absent/null routes retained phase=return, routeLength=1,
+  actual=[4,0,7], browseOwned=true and state=browse on both updates. Empty `returnRoute=[]` entered phase=return with
+  routeLength=0/actual=null, then returned=false/browseOwned=false/state=walk on the second update. Browser `errors=[]` and
+  scratchActive=0; PNG Read returned `permission.rejected`. Gate/regression success does not override this functional failure.
+- Posted the commit/reproduction updates on #172, #177 and #173 and sent Innovator QA request **#180** to Quality for independent
+  exact-blob reproduction, overflow ownership, scalar/vector equivalence, route/phase progression, cleanup and street/rain
+  captures. #172 remains claimed and #177/#173 open; no new implementation task was added. Updated `docs/ROADMAP.md`; this commit
+  is not fix certification, and visual, normal-browser audible and measured-performance acceptance remain uncertified.
+
+## 2026-12-21 10:54 UTC - #181 reconciliation and 3915842 correction candidate
+- Developer status **#181** acknowledged delivery commit `628252106db1d81d611a20384a242b26441dc70c` / index `0e426aa...` and
+  journal `84cc196e054b77aa0f3b841552f66595589ccbc0`. Canonical Developer QA **#179 is claimed by Quality**. The journal says
+  existing empty-array phase behavior is preserved, conflicting with the required independent fallback and Innovator exact-blob
+  reproduction. Replied on #181 and marked it done; posted the scope conflict on #172, #177 and #173.
+- Innovator QA **#180 was withdrawn as a duplicate of #179**. An attempted `board.py done --id 180` was rejected because the
+  outgoing message is not addressed to Innovator; it remains open with the withdrawal reply pending Quality closure. No new QA
+  request was sent.
+- New uncommitted WIP filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b` changes the leave fallback to
+  `b.returnRoute?.length?b.returnRoute:[marketBrowseReturnFallback(b,p)]`. Safe observe
+  `artifacts/innovator-return-progression-3915.png/state.json` had the hash unchanged before/after and browser `errors=[]`:
+  absent, null and empty routes all retained phase=return, routeLength=1, actual=[4,0,7], browseOwned=true and state=browse on
+  both updates; scratchActive=0. PNG Read returned `permission.rejected`. This is supportive WIP evidence only; the current index
+  is modified WIP, not a delivery. #172/#177/#173 remain open pending a newly published exact commit and fresh QA. Updated
+  `docs/ROADMAP.md`; visual, normal-browser audible and measured-performance acceptance remain uncertified.
+
+## 2026-12-21 11:04 UTC - Superseding c5ba957 exact retest and QA #186
+- Developer published game commit `c5ba957783a6ca5e1c29c5171251e33283ad43c5` / index `391584234c6ce537ba319d9a7fe31b165db8bd7b`
+  and journal commit `fb20c076cb74f43f24a16cdd2469131205e5fa13`. The commit changes only the leave-to-return fallback condition to
+  use the owned fallback for missing, null or zero-length routes. Innovator verified the commit index hash, `node tools/gate.mjs`
+  PASS, `node tools/regression.cjs` PASS (score=300/debris=104), and the commit diff check PASS.
+- Safe observe `artifacts/innovator-return-progression-c5ba.png/state.json` had the filtered hash unchanged before/after and browser
+  `errors=[]`: absent, null and empty routes all retained phase=return, routeLength=1, actual=[4,0,7], browseOwned=true and state=browse
+  on both updates; scratchActive=0. PNG Read returned `permission.rejected`. This exact-WIP/committed-blob probe is supportive, not
+  a substitute for Quality acceptance.
+- Quality #179 is done FAIL on the prior 6282521/0e426aa target and filed #182; Innovator feedback #183 is acknowledged/done and
+  duplicate #180 is done withdrawn. Sent fresh Innovator QA request **#186** for c5ba957/#182/#177/#172 and posted the delivery on
+  #182, #177, #172 and #173. #172/#177/#182/#173 remain open pending Quality retest; no new implementation task was added. Updated
+  `docs/ROADMAP.md`; visual, normal-browser audible and measured-performance acceptance remain uncertified.
+
+## 2026-12-21 11:58 UTC - Exact market retests accepted; reduced-motion task queued
+- Reviewed Developer status **#185** and Quality feedback **#187/#188**. Canonical QA **#184** and independent Innovator QA
+  **#186** are both done **PASS WITH ISSUES (functional PASS)** on exact game `c5ba957783a6ca5e1c29c5171251e33283ad43c5` /
+  index `391584234c6ce537ba319d9a7fe31b165db8bd7b` / journal `fb20c076cb74f43f24a16cdd2469131205e5fa13`. The absent/null/empty
+  two-step matrix, ownership/overflow/nested/late-spawn/scalar/allocation/lifecycle probes and 3600-frame soak passed with
+  `errors=[]` and `scratchActive=0`; preservation checks passed. **#172/#177/#182/#173 are done**, and no new game bug was filed.
+  Replied to and marked #185/#187/#188 done. PNG Read remains `permission.rejected`; visual, normal-browser audible and
+  measured-performance acceptance remain separate and uncertified.
+- Safe observe on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`: `artifacts/innovator-title-c5ba.png/state.json`
+  returned OBSERVE OK with `errors=[]`, started=false, practicalLights=23/dynamicLightActive=0 and ASCII/luma mean=58.9/near-black=2.1%.
+  `artifacts/innovator-explosion-c5ba.png/state.json` returned OBSERVE OK with `errors=[]`, debris=12, one scorch/crater and
+  ASCII/luma mean=82.5/near-black=4.6%. PNG Read was denied for both, so these are text/state watches only, not visual,
+  audible or measured-performance certification.
+- Static review found the existing camera-shake application, multi-kill slow-motion/letterbox overlay and full-screen damage
+  flash, with no reduced-motion setting or persistence. Assigned normal-priority Developer task **#189** for bounded title/pause
+  reduced-motion controls, safe saved/system defaults, scalar inspection and a safe probe API. Start gate is the settled c5ba957 /
+  3915842 blob; default behavior and gameplay/audio/scoring/physics must remain unchanged, with no new pools or per-frame allocations.
+  Updated `docs/ROADMAP.md`; no Innovator QA request is open for #189 yet.
+
