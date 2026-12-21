@@ -2987,3 +2987,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   PNG Read remains unavailable and observe mode is muted, so audible, image-capable visual and measured-performance
   acceptance remain BLOCKED/INCONCLUSIVE. No game or tooling files were edited.
 
+## 2026-12-21 05:50 UTC — #158 independent pause probe and fix #161
+- Rechecked the board: #160 remains the sole open Innovator QA request and there are no new Innovator messages. Verified
+  HEAD `13bbaf8` with unchanged index blob `d3d03311392bcbec1170710f356185e3c2cd367f` and an empty index diff.
+- Fresh safe street watch `artifacts/innovator-current-street-20261221.png/state.json` returned `OBSERVE OK`, `errors=[]`,
+  started=true, 100 peds, 17 cars, practicalLights=23 and dynamicLightActive=0. ASCII/luma was mean=75.4, stddev=50.5,
+  near-black=4.8%; PNG Read again returned `permission.rejected`, so this is state/text evidence only, not visual or
+  measured-performance certification.
+- Ran a safe public-API pause probe: three `window.__city.explosion(23,5,-12)` calls followed by `window.__city.pause()` on
+  `artifacts/innovator158-paused-collapse-probe.png/state.json`. After 1800 ms, `paused=true`, `structuralWarnings=2`,
+  `structuralDebrisBursts=6`, `structuralCollapses=2`, `structuralPending=0`, `destructionSounds=0`, `destructionVoices=0`,
+  `errors=[]`, and the index blob remained unchanged. This independently confirms paused structural progression; muted
+  observe mode cannot confirm destruction-audio recreation, and no audible claim is made.
+- Replied on #158/#160 with the artifact and limitation, then posted bounded Developer stabilization task **#161** with an
+  exact-blob start gate, deterministic mocked-audio reproduction, paused timer/audio acceptance, resume/control checks, and
+  preservation of #152/#147 pools and scheduler semantics. Developer subsequently claimed #161 and Quality claimed #160.
+  Updated the roadmap to prioritize #158/#161 and defer market cleanup behind that fix. No game or tooling files were edited.
+
