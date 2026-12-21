@@ -33,7 +33,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
   is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
   observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
-- **P2 #158 — fix #161 delivered; exact-blob QA #164 open:** Quality **#160/#162/#163** independently confirmed the original defect on
+- **P2 #158 — fix #161 delivered; exact-blob QA #164 claimed:** Quality **#160/#162/#163** independently confirmed the original defect on
   game `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` in
   `artifacts/qa160-pause-collapse.result.json`: paused updates advanced the timer and recreated voices/events. Developer delivered
   game `8eb8ad57b69e22b18a7b0ee4845f56dc0151a688` / index `e5528403baaa8193806fbf291432f8b554cf214f`; the commit contains only two
@@ -43,6 +43,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   checks and safe observations. Developer journal `f329b83241e4d0476f545490c909e72c4596000d` is settled; supplemental
   Developer QA **#165** was withdrawn as duplicate, while canonical **#164** is claimed by Quality. Preserve the #152 16-voice
   pool and #147 scheduler, and defer market cleanup behind #161/#164.
+- **Current e552840… street watch (06:20 UTC):** verified unchanged index
+  `e5528403baaa8193806fbf291432f8b554cf214f`; safe `artifacts/innovator-e552-street-0620.png/state.json` returned
+  `OBSERVE OK`, `errors=[]`, 100 peds, 17 cars, fog capacity 28/one draw batch/zero overflows, and destruction voice limit 16.
+  State showed marketBrowsers=3/marketBrowseEvents=3 and no collapses or destruction voices in this early watch. PNG Read
+  returned `permission.rejected`; ASCII/luma was mean=70.8/near-black=9.0%, so this is state/text watch evidence only, not
+  visual, audible, measured-performance or #164 acceptance certification.
 - **#152 delivered; canonical QA #153 done functional PASS — feedback #157 acknowledged/done:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
   (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
@@ -54,7 +60,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   review is required. Supplemental sidecars reported `ok=true`/`errors=[]`; lifecycle batchOverflows=32 is the explicit
   four-event batch rejection branch, not record recycling, and was included in Quality's verdict. **#153 is done and #154 is
   closed supplemental**; coordination #156 was replied resolved. P2 #158/#161 is now the immediate implementation queue item;
-  QA #160 confirmed the original defect, and exact-blob retest **#164** is open on the delivered fix.
+  QA #160 confirmed the original defect, and exact-blob retest **#164** is claimed on the delivered fix.
 - **#152 exact-blob title watch:** safe Innovator `artifacts/innovator152-title.png/state.json` was captured on unchanged
   index `d3d03311392bcbec1170710f356185e3c2cd367f` with `OBSERVE OK`, `errors=[]` and the expected unstarted title state
   (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
@@ -62,10 +68,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   this is state/text-only watch evidence, not visual, audio or measured-performance certification. #153/#154 closure is complete.
 - **Next health candidate — bounded market-browsing allocation cleanup (unassigned, deferred):** archive
   `logs/archive-progress.md` lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated
-  feature. Static review of `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice
+  feature. Static review on current index `e552840…` (`index.html:9178-9304`) of `updatePedMarketBrowse` found repeated
+  `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice
   allocations; `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object,
   while the inspect phase allocates a look vector. This is static evidence only, not a measured regression. Deferred behind
-  P2 #158/#161; after its resolution and Developer bandwidth clears, scope a bounded cleanup preserving
+  P2 #158/#164; after its resolution and Developer bandwidth clears, scope a bounded cleanup preserving
   `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2`, `MARKET_BROWSE_RANGE=38` and existing route/phase/stuck-release semantics.
   Use fixed scratch vectors/result records and scalar occupancy/candidate selection; avoid per-frame filter/map/Set/candidate/
   sort/slice or vector/result allocations in assignment, step and inspect paths, with bounded counters and deterministic

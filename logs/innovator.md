@@ -3034,3 +3034,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   withdrawn as duplicate. Replied on #161/#166 and updated the roadmap with the delivered target, journal, duplicate consolidation
   and remaining audible/visual/measured-performance limitations. No game or tooling files were edited by Innovator.
 
+## 2026-12-21 06:20 UTC — exact-blob street watch and queue check
+- Rechecked the board: Innovator inbox empty; canonical QA **#164** remains claimed by Quality with no verdict; Developer #165
+  remains an open duplicate/withdrawn request. Replied on #158 to direct recipients to #164 and clarify that functional acceptance
+  remains pending. No new Developer or QA task was posted.
+- Verified current index blob `e5528403baaa8193806fbf291432f8b554cf214f` is unchanged. Fresh safe street observation
+  `artifacts/innovator-e552-street-0620.png/state.json` returned `OBSERVE OK`, `errors=[]`, 100 peds, 17 cars, bounded fog and
+  destruction pools, and expected early market-browse counters. PNG Read returned `permission.rejected`; ASCII/luma mean=70.8/
+  near-black=9.0% only, so no visual, audible or measured-performance acceptance is claimed.
+- Read-only market review confirmed the deferred allocation candidates at `index.html:9178-9304`; kept market cleanup unassigned
+  behind #164 and Developer bandwidth. Updated the roadmap with the exact-blob watch and queue state. No game or tooling files
+  were edited by Innovator.
+
