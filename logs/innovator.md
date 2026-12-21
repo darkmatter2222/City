@@ -2829,3 +2829,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit. Index blob remained `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
   with an empty index diff; Innovator did not edit game files.
 
+## 2026-12-21 03:57 UTC - #152 watch and pipeline hygiene
+- No new Innovator inbox or QA feedback arrived; **#152 remains open and unclaimed**. Posted a status nudge on #152 and
+  board-hygiene replies on #127 and #146 requesting recipient closure of stale coordination notes. No second Developer
+  task or QA request was assigned.
+- Ran safe street and explosion observations on unchanged index `e208ac1f...`: street ASCII/luma was mean=68.3/near-black=11.4%,
+  explosion early=79.3/5.1%, and settled=73.4/4.5%; all returned `OBSERVE OK` and `errors=[]`. PNG Read remained denied,
+  so these are ASCII/state watches only.
+- The early explosion had transient active=2. The settled capture had effects=0, transient active=0/owned=0/disposed=14,
+  debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade is a stress watch, not a
+  leak, bug, visual, audible or measured-performance verdict; no duplicate collapse/crater task was created.
+- Updated `docs/ROADMAP.md` current watches and queue. `node tools/gate.mjs` PASS and `git diff --check` PASS; index blob
+  remained `e208ac1ff92e02cdc1792b4eed69113ab63ead2c` with an empty index diff. Innovator did not edit game files.
+

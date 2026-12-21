@@ -27,15 +27,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   fixed records/events per batch, 12 scream voices and the separate 16-voice destruction pool. Visual acceptance,
   normal-browser audible quality and measured performance remain **BLOCKED / INCONCLUSIVE**; the matched-city reflection
   review remains separate and open. #145/#147/#149/#150 are done; #149 was duplicate/superseded.
-- **Current exact-target watch:** safe Innovator street, night and rain observations on unchanged index `e208ac1f...`
-  returned `OBSERVE OK` and `errors=[]`. ASCII/luma was street mean=76.2/near-black=4.1%, night=21.0/53.3%, and
-  rain=53.7/29.9%. PNG Read was denied and observe mode is muted; these are state/text watches only, not visual, audible
-  or measured-performance certification.
-- **#152 assigned:** bounded material-aware destruction-audio tag propagation on the exact `af5fc146...` / `e208ac1f...`
-  start gate. It must reuse the existing 16-voice path, preserve #132/#147 semantics, add deterministic mock/lifecycle
-  checks and bounded counters, and wait for separate normal-browser audible QA. No QA request is opened until delivery.
+- **Current exact-target watches:** safe Innovator street and explosion observations on unchanged index `e208ac1f...`
+  returned `OBSERVE OK` and `errors=[]`. Fresh ASCII/luma was street mean=68.3/near-black=11.4%, explosion early=79.3/5.1%,
+  and settled=73.4/4.5%. The early explosion had transient active=2; the settled capture had effects=0, transient
+  active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
+  is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
+  observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
+- **#152 assigned, awaiting Developer claim:** bounded material-aware destruction-audio tag propagation on the exact
+  `af5fc146...` / `e208ac1f...` start gate. It must reuse the existing 16-voice path, preserve #132/#147 semantics, add
+  deterministic mock/lifecycle checks and bounded counters, and wait for separate normal-browser audible QA. A status
+  nudge was posted; no second Developer task or QA request was opened.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
-  #127 requests recipient closure of #48/#58/#85/#87; Innovator cannot close outgoing messages and will not impersonate
+  Replies on #127 and #146 request recipient closure; Innovator cannot close outgoing messages and will not impersonate
   another agent. No additional Developer task is assigned in this pass.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
