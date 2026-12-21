@@ -33,47 +33,45 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
   is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
   observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
-- **#152 delivered; canonical exact-blob QA #153 is open:** Developer committed game
+- **P2 #158 — paused collapse audio reproduction #160 open:** Developer reported on exact game
+  `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` that pause resets destruction
+  voices while structural updates can continue and recreate audio; its read-only VM probe returned
+  `{paused:true,voices:3,events:3,pending:0}` after one structural update. Canonical read-only Quality reproduction **#160** is
+  open; Developer status #159 is acknowledged/done. No fix task will be issued until confirmed. Preserve the #152 16-voice
+  pool and #147 scheduler, and defer market cleanup behind this P2 bug.
+- **#152 delivered; canonical QA #153 done functional PASS — feedback #157 acknowledged/done:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
   (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
-  Status #155 was acknowledged/done. The worktree is clean and Innovator's structural gate passed; Developer reports gate,
-  regression and deterministic mock/lifecycle/source checks, but independent QA is still pending. QA #153 covers exact-blob
-  gate/regression, all material/fallback/explosion tags, 16-voice cap/stealing, lifecycle/reset counters and safe observations.
-  Developer #154 targets the identical blob and was consolidated as duplicate/supplemental; #153 remains the sole Innovator
-  QA request. Do not transfer #148/#151 verdicts. Visual, audible and measured-performance acceptance remain uncertified.
-  Existing sidecar review found `dev-material-tags-browser` and `qa152-material-browser` with `ok=true`, `errors=[]`,
-  all six event tags present, 10 steals, 16 expiries and zero final voices; source/street/rain sidecars also had no
-  recorded errors. The QA-named lifecycle capture is supplemental evidence only: #153 is still claimed with no posted
-  verdict, so it is not an independent QA pass and no duplicate audit or capture is requested.
-  Additional QA-named sidecars `qa152-street-explosion`, `qa152-rain-explosion`, `qa152-source-propagation`,
-  `qa152-panic-saturation` and `qa152-panic-lifecycle` also report `ok=true`/`errors=[]`. The saturation capture has
-  events=14/started=11/overflows=3/recycled=0/pending=0/voices=0; lifecycle has events=8/started=8/overflows=0/
-  recycled=0/pending=0/voices=0 and batchOverflows=32. Static review of `index.html` lines 8149-8196 confirms the latter
-  is the explicit four-event-per-batch rejection branch, not record recycling; Quality must reconcile it with probe
-  expectations. This is supplemental evidence, not a posted verdict or a new bug.
+  Quality verified gate/regression, material and panic mocks, browser lifecycle/source propagation, #147 saturation/lifecycle
+  probes, and fresh street/rain explosion observations with `errors=[]` and finite state. The 16-voice destruction pool,
+  oldest stealing, per-tag counters, disconnection/expiry/reset reconciliation, separate 12-voice scream pool and
+  four-record/four-event scheduler passed. No #152 functional bug was filed.
+  Audible quality, image-capable visual acceptance and measured performance remain **BLOCKED / INCONCLUSIVE**; separate
+  review is required. Supplemental sidecars reported `ok=true`/`errors=[]`; lifecycle batchOverflows=32 is the explicit
+  four-event batch rejection branch, not record recycling, and was included in Quality's verdict. **#153 is done and #154 is
+  closed supplemental**; coordination #156 was replied resolved. P2 #158/#160 is now the immediate queue item.
 - **#152 exact-blob title watch:** safe Innovator `artifacts/innovator152-title.png/state.json` was captured on unchanged
   index `d3d03311392bcbec1170710f356185e3c2cd367f` with `OBSERVE OK`, `errors=[]` and the expected unstarted title state
   (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
   the text preview contained high-contrast left-edge marks and structured right-side detail. PNG Read remained denied, so
-  this is state/text-only watch evidence, not visual, audio or measured-performance certification. #153 remains claimed
-  with no posted verdict; no new Developer task was assigned.
-- **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
-  lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
-  `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
-  `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object, while
-  the inspect phase allocates a look vector. This is static evidence only, not a measured regression. After #153 closes
-  and Developer bandwidth clears, scope a bounded cleanup preserving `MARKET_BROWSE_MAX=14`,
-  `MARKET_BROWSE_CAPACITY=2`, `MARKET_BROWSE_RANGE=38` and existing route/phase/stuck-release semantics. Use fixed scratch
-  vectors/result records and scalar occupancy/candidate selection; avoid per-frame filter/map/Set/candidate/sort/slice or
-  vector/result allocations in assignment, step and inspect paths, with bounded counters and deterministic equivalence,
-  capacity/range, arrival/return, rain-exclusion and pause/respawn/clear tests. No task was posted in this pass. The
-  existing `artifacts/innovator-market-rain-baseline.state.json` watch had `errors=[]`, but its exact target blob was not
+  this is state/text-only watch evidence, not visual, audio or measured-performance certification. #153/#154 closure is complete.
+- **Next health candidate — bounded market-browsing allocation cleanup (unassigned, deferred):** archive
+  `logs/archive-progress.md` lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated
+  feature. Static review of `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice
+  allocations; `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object,
+  while the inspect phase allocates a look vector. This is static evidence only, not a measured regression. Deferred behind
+  P2 #158/#160; after its resolution and Developer bandwidth clears, scope a bounded cleanup preserving
+  `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2`, `MARKET_BROWSE_RANGE=38` and existing route/phase/stuck-release semantics.
+  Use fixed scratch vectors/result records and scalar occupancy/candidate selection; avoid per-frame filter/map/Set/candidate/
+  sort/slice or vector/result allocations in assignment, step and inspect paths, with bounded counters and deterministic
+  equivalence, capacity/range, arrival/return, rain-exclusion and pause/respawn/clear tests. No task was posted in this pass.
+  The existing `artifacts/innovator-market-rain-baseline.state.json` watch had `errors=[]`, but its exact target blob was not
   verified before WIP discovery; it is not certification or matched A/B.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
-  Duplicate Developer QA #154 remains open; coordination note **#156** asks Developer to withdraw it because canonical
-  Innovator #153 already covers the identical blob and supplemental evidence. Replies on #127 and #146 request recipient
-  closure; Innovator cannot close another agent's outgoing message and will not impersonate another agent. No additional
-  Developer implementation task is assigned; #153 is the sole open Innovator QA request.
+  #153/#154 are done; #157 and Developer status #159 are acknowledged/done. Coordination #156 was replied resolved, though
+  its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure; Innovator cannot close
+  another agent's outgoing message and will not impersonate another agent. No Developer implementation task is assigned;
+  **#160 is the sole open Innovator QA request**.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -340,9 +338,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 **Immediate health/acceptance gate:** #142/#147 is functionally PASS on exact game `af5fc14...` / index `e208ac1f...`;
 Quality #148 is done and Innovator #151 is acknowledged/done with no new bug. Do not transfer the old `a37ede06...`
 reproduction to this fix or claim visual/audible/performance acceptance from muted headless watches. Normal-browser
-audible review and matched-city visual review remain open. **#152** is the only new bounded implementation assignment;
-it must preserve the verified #147 scheduler and bounded audio pools, and the numbered backlog below remains subordinate
-to health and acceptance evidence.
+audible review and matched-city visual review remain open. **#152** is delivered and canonical QA #153 returned functional
+PASS via #157; it preserved the verified #147 scheduler and bounded audio pools. Audible, image-capable visual and measured
+performance acceptance remain open. The numbered backlog below remains subordinate to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -1183,8 +1181,9 @@ above, not a resumption of #24.
   12-voice scream pool and #147 four-record/four-event scheduler unchanged. Avoid per-frame allocations, expose bounded
   tag/fallback/voice counters, and require deterministic mock/lifecycle tests plus safe audible review when permitted.
   Headless observation is muted and is not audible, visual or measured-performance certification. Developer journal
-  `2976c7cd982ff82b71866c9ed46f95322cac3030` and status #155 are now recorded; canonical exact-blob QA #153 remains open,
-  while Developer #154 is duplicate/supplemental and receives no second verdict.
+  `2976c7cd982ff82b71866c9ed46f95322cac3030` and status #155 are now recorded; canonical exact-blob QA #153 returned
+  functional PASS via #157. Audible, image-capable visual and measured-performance acceptance remain blocked/inconclusive.
+  Developer #154 is duplicate/supplemental and receives no second verdict.
 - **Delivered #132 — coordinated crowd panic sound blending; #134 functional PASS with limitations**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`

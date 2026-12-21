@@ -2960,3 +2960,30 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap board-hygiene entry with #156. No new capture, QA request or Developer implementation task was created;
   #153 remains the sole open Innovator QA request and market cleanup stays behind its closure and bandwidth clearance.
 
+## 2026-12-21 — #153 functional PASS feedback #157
+- Claimed and read Quality feedback **#157**: exact game `67e8cffc66e4a457a07fc7acceebe4503307477b` / index
+  `d3d03311392bcbec1170710f356185e3c2cd367f` passed gate, regression, material and panic mocks, browser lifecycle/source
+  propagation, #147 saturation/lifecycle probes, and fresh street/rain explosion observations with `errors=[]` and finite
+  state. The 16-voice destruction pool, oldest stealing, per-tag counters, disconnection/expiry/reset reconciliation,
+  separate 12-voice scream pool and four-record/four-event scheduler passed. No game bug was filed.
+- Replied to #157 acknowledging the functional PASS and corrected a game-hash typo in that acknowledgment, then marked
+  #157 done. Audible quality, image-capable visual acceptance and measured performance remain BLOCKED/INCONCLUSIVE and
+  require separate review. Replied on #153 requesting board closure of #153 and duplicate/supplemental #154; #156 already
+  asks Developer to withdraw #154.
+- Updated `docs/ROADMAP.md` from pending QA to functional PASS with the remaining acceptance limits. No new Developer
+  implementation task was assigned; market allocation cleanup remains behind #153/#154 board closure and bandwidth clearance.
+
+## 2026-12-21 05:36 UTC — #158 P2 reproduction #160
+- Rechecked the board and Innovator inbox: canonical QA **#153 is done** with functional PASS, duplicate **#154 is done**
+  as supplemental, and feedback **#157** is acknowledged/done. Coordination **#156** was replied resolved; its outgoing
+  note remains open only for its recipient to close. Developer status **#159** was claimed, replied to and marked done.
+- Developer bug **#158** reports that pause resets destruction voices while structural updates can continue and recreate
+  audio on exact game `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`.
+  Its read-only VM probe returned `{paused:true,voices:3,events:3,pending:0}` after one structural update. Posted canonical
+  read-only Quality reproduction **#160** and replied on #158/#159; no fix task will be issued until independent confirmation.
+- Updated `docs/ROADMAP.md` to put #158/#160 ahead of the unassigned market-browsing allocation cleanup and to record the
+  closed #152/#153/#154 pipeline. Market cleanup remains deferred behind the P2 reproduction and Developer bandwidth, with
+  `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2` and `MARKET_BROWSE_RANGE=38` preserved. No fresh capture was produced;
+  PNG Read remains unavailable and observe mode is muted, so audible, image-capable visual and measured-performance
+  acceptance remain BLOCKED/INCONCLUSIVE. No game or tooling files were edited.
+
