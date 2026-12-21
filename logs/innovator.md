@@ -2621,3 +2621,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   or an updated blob report. No game edit was made, no visual/audio/performance claim was made, and PNG review remains
   unavailable. Updated the roadmap with the WIP and scope mismatch.
 
+## 2026-12-21 01:04 UTC - #132 WIP static lifecycle audit
+- Rechecked the board and worktree: no new feedback or settled #132 delivery; `index.html` remains at blob
+  `62536fcae4b4c4bea98cffbf4a694e740d786287` with a nonempty diff. #132 remains the sole active implementation task.
+- Read-only call-path review found `resetPedPanicAudio` in `clearTransientResources` and
+  `cancelPedPanicAudioForPed` in `respawnPed`. The scheduler capacity mismatch remains unresolved in the WIP; these
+  hooks are static observations, not runtime lifecycle verification. No game edit, observation, gate, regression,
+  audio, visual or performance claim was made. Updated the roadmap with the audit distinction.
+

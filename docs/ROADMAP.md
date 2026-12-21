@@ -65,7 +65,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `62536fcae4b4c4bea98cffbf4a694e740d786287` (62 insertions/10 deletions), with no settled delivery. Read-only diff
   review found `PED_PANIC_LAYER_RECORD_CAPACITY=PED_SCREAM_VOICE_LIMIT` (12), which does not match the clarified
   fixed four-record pending scheduler. Replied on #132 requesting reconciliation before delivery; no observer, gate,
-  regression or certification was run.
+  regression or certification was run. A 01:04 UTC static call-path review found `resetPedPanicAudio` in
+  `clearTransientResources` and `cancelPedPanicAudioForPed` in `respawnPed`; these hooks are not runtime-verified.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
