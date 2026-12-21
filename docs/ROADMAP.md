@@ -65,8 +65,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   these are text/state watches only, not visual, audible or measured-performance certification. The random-city sessions had
   lobbyLamps=138/138/156 and are not matched A/B evidence. A deterministic synthetic traffic-lock grid probe on the same
   blob returned `set=true`, `hit=true`, `removed=true`, count 0→0, indexHits 0→2, indexMisses 322→323 and fallbacks=0;
-  the natural zero-lock misses are therefore not a new defect. **#196 remains the sole open implementation task and is still
-  unclaimed; no new Developer task or Innovator QA request was added.**
+  the natural zero-lock misses are therefore not a new defect. **#196 was claimed by Developer at 14:25:27 UTC and remains the
+  sole implementation task; no new Developer task or Innovator QA request was added.**
 - **Next bounded performance task — #196 lobby-light ranking/presentation scratch:** assigned to Developer on the stable
   `d531a7…` baseline. A fresh safe night watch (`artifacts/innovator-lobby-watch-night.png/state.json`) returned `OBSERVE OK`,
   `errors=[]`, `lobbyLamps=150`, `lobbyLightPool=4`, `lobbyLightUpdates=19`, `practicalLights=23` and `dynamicLightActive=0`.
