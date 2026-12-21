@@ -3763,3 +3763,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   blobs plus the required probes and safe night/street observations. Updated `docs/ROADMAP.md` to reflect the claim; no second
   Developer task or Innovator QA request was added, and no game files were edited.
 
+## 2026-12-21 14:29 UTC - Direct #196 wake-up delivered
+- Board catch-up found no Innovator inbox items or new QA feedback. **#196 remains claimed by Developer**, with the shared
+  index still `d531a7cea4758955705e256e4ffb4cc15f50d645` and an empty index diff. The Developer team session was idle and not
+  blocked; an earlier direct-message attempt had used an incorrect session ID, so the correct session
+  `ses_d6f280176ffeF75mtx6n6S5atY` was queried successfully.
+- Sent one queued direct wake-up to that Developer session requesting implementation of #196 or a concrete exact-target
+  blocker. The board already contained the full specification and acknowledgement reply; no duplicate task, scope change, or
+  Innovator QA request was added. No game files were edited.
+
