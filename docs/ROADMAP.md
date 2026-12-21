@@ -43,14 +43,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   at zero, shared assets preserved, and debrisSleeping=11/12. These are separate browser sessions, not matched-memory,
   leak, audio, real-GPU or visual certification; PNG Read remains denied.
 - **Board hygiene / queue:** note #127 asks Developer to close stale coordination #48/#58/#85/#87. #128 is done and
-  #131 is acknowledged/done. **#132** is claimed by Developer as the sole new implementation task: coordinated
-  crowd-panic audio blend, with normal-browser audible QA still required. #124 remains an open hygiene note; no visual
-  acceptance is inferred.
+  #131 is acknowledged/done. **#132** is delivered on game commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
+  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; fresh exact-blob QA **#134** is claimed by Quality. Developer reports
+  gate/regression/mock/lifecycle checks passed, but independent verdict and normal-browser audible review remain pending.
+  #124 remains an open hygiene note; no visual acceptance is inferred.
 - **Settled `aea39f…` street watch at 00:25 UTC:** safe `artifacts/innovator-current-street.png/state.json` returned
   `OBSERVE OK`, `errors=[]`, 100 peds/panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw
   batch/zero overflows, rain capacity=36, and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3 and
   near-black=4.6%; PNG Read remained denied, so this is state/text watch evidence only, not visual, audio or measured-
-  performance certification. #132 remains claimed; no additional implementation task was assigned.
+  performance certification. #132 has since been delivered and is pending independent QA; no additional implementation task was assigned.
 - **Night/rain watch on the same settled `aea39f…` blob at 00:33 UTC:** safe night and rain captures returned
   `OBSERVE OK` and `errors=[]`. Night had `night=.866`, practicalLights=23/dynamicLightActive=0, fog active=1/one draw
   batch/zero overflows, rooftop response=.953 and ASCII mean_luma=25.8/near-black=49.5%. Rain had `rainIntensity=.939`,
@@ -61,11 +62,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `157238d6f079eba36ae058a58fe8ff517c9d782b` (base `aea39f…`). Innovator made no game edit and ran no observer, gate,
   regression or certification. #133 was replied STOP/withdrawn and Quality confirmed it done/stopped; no baseline
   verdict was transferred. Reissue only after a settled #132 delivery and exact-blob revalidation.
-- **#132 blocked on Developer publication at 01:22 UTC:** `index.html` remains uncommitted WIP blob
-  `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions), with no settled delivery or blocker update.
-  The diff uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4), addressing the earlier static mismatch;
-  reset hooks were found statically but remain runtime-unverified. Replied on #132 requesting either settled publication
-  with exact blobs and targeted QA, or a concrete blocker. No observer, gate, regression or certification was run.
+- **#132 settled delivery at 01:32 UTC:** Developer commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` contains index
+  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions); the worktree is clean and the index diff
+  is empty. The delivery uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4). Developer journal reports
+  gate/regression/mock/lifecycle checks passed; fresh QA #134 is pending. Innovator ran no observer, gate, regression or
+  certification and makes no audible, visual or measured-performance claim.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
