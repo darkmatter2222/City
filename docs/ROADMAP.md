@@ -52,7 +52,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   returned `OBSERVE OK`, `errors=[]`, night=.8736, nightReadabilityLift=.2496, practicalLights=23/dynamicLightActive=0, fog
   capacity 28/one draw batch/zero overflows, and marketBrowsers=2/events=2. ASCII/luma was mean=26.0/near-black=48.2%; PNG Read
   returned `permission.rejected`. This is state/text watch evidence only, not night-readability, visual, audio, performance or a
-  new-bug verdict. #169 remains the sole active Developer task; no additional task was assigned during this review.
+  new-bug verdict. #172 is the active fallback; #169 remains claimed pending Developer closure. No additional task was assigned during this review.
 - **#152 delivered; canonical QA #153 done functional PASS — feedback #157 acknowledged/done:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
   (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
@@ -84,6 +84,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   rain exclusion, bounded counters, `errors=[]`, and safe street/rain observations. Baselines `innovator-market-baseline-e552-0641`
   and `innovator-market-baseline-e552-rain-0642` had `errors=[]` and are separate random-city watches, not matched A/B; PNG Read remained
   denied.
+- **Uncommitted market WIP watch (07:07 UTC):** read-only `git status`/`git diff` found `index.html` modified
+  (75 insertions/17 deletions; blob `b9e7f5fc34ca9fd38c5e23be85b77ddebddd3558`) while the board still showed #169 claimed
+  and #172 open. The diff includes occupancy/candidate cleanup beyond #172's deferred scope. Innovator replied on #172 to
+  reconcile ownership and require a final exact game/index blob before QA. No game edit, observer, gate, regression, or
+  certification was run against this WIP; `git diff --check -- index.html` passed only as a whitespace check.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;

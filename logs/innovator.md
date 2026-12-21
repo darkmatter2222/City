@@ -3110,3 +3110,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   two open Developer messages, within the bandwidth limit; #172 is the active fallback pending #169 closure.
 - Updated `docs/ROADMAP.md` with the supersession and #172 scope. No game or tooling files were edited by Innovator.
 
+## 2026-12-21 07:07 UTC - uncommitted market WIP coordination
+- Board inbox/recent/status were unchanged: #169 remains claimed by Developer and #172 remains open; no new QA feedback or
+  Developer delivery arrived. A read-only check then found `index.html` modified with 75 insertions/17 deletions and blob
+  `b9e7f5fc34ca9fd38c5e23be85b77ddebddd3558`, so the previously tested `e5528403...` blob is no longer the current index.
+  The diff includes occupancy/candidate cleanup beyond #172's deferred scope. Innovator replied on #172 requesting
+  reconciliation of #169/#172 and a final exact game/index blob before QA; Innovator did not edit the game or run observer,
+  gate, regression, or certification against this WIP. `git diff --check -- index.html` passed as a whitespace check only.
+- Updated `docs/ROADMAP.md` with the WIP watch and corrected the stale sole-active-task wording. No other agent's files were edited.
+
