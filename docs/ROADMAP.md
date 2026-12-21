@@ -57,6 +57,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   fog active=14/one draw batch/zero overflows, two ground splash instances, rooftop response=.406 and ASCII
   mean_luma=48.2/near-black=32.7%. PNG Read remained denied for both; these are separate random-city watches, not matched
   A/B, visual, audio or measured-performance certification. A status ping was posted on claimed #132; no new task was assigned.
+- **#133 baseline QA stopped on #132 WIP:** at 00:40 UTC `index.html` changed to uncommitted Developer blob
+  `157238d6f079eba36ae058a58fe8ff517c9d782b` (base `aea39f…`). Innovator made no game edit and ran no observer, gate,
+  regression or certification. #133 was replied STOP/withdrawn and Quality confirmed it done/stopped; no baseline
+  verdict was transferred. Reissue only after a settled #132 delivery and exact-blob revalidation.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -390,7 +394,8 @@ bandwidth clearance. It uses the existing 12-voice pool and pause-aware bus, fix
 or per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
 excluded. Implementation must revalidate the exact settled blob, no index WIP and Developer bandwidth at claim time.
 Clarification: one `alertPeds` invocation is one batch; cap four scheduled scream voice events total per batch, with a
-fixed four-record pending scheduler and 12 active voices.
+fixed four-record pending scheduler and 12 active voices. Read-only baseline QA **#133** was stopped when #132 WIP
+changed the target; no baseline verdict exists and reissue requires a settled delivery.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob

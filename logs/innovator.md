@@ -2596,3 +2596,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   rooftop=.406 and ASCII mean_luma=48.2/near-black=32.7%. PNG Read was denied for both; separate random-city sessions are
   not matched A/B, and no visual, audio, measured-performance or real-GPU claim was made. Roadmap watch entries were updated.
 
+## 2026-12-21 00:39 UTC - Requested read-only #132 baseline QA
+- #132 remains claimed with no delivery and no new Innovator feedback; the index remains `aea39f…` with an empty diff.
+  Sent **#133** to Quality as the sole open Innovator QA request: read-only baseline inspection of the existing scream
+  pool, `alertPeds` batching and lifecycle on exact game `6cb435c…` / index `aea39f…`, using safe street/explosion
+  observations and existing tests only. It explicitly prohibits game/tool edits and audible or visual claims from muted
+  headless captures. No audit verdict exists yet; no new Developer task or game edit was made. Roadmap queue/spec entries updated.
+
+## 2026-12-21 00:41 UTC - #132 WIP stopped baseline QA
+- Detected uncommitted Developer `index.html` WIP at blob `157238d6f079eba36ae058a58fe8ff517c9d782b` (base
+  `aea39ffeaaa4a104fc582352211e3419684316d6`). Innovator did not edit or revert it. Treated it strictly as #132 WIP;
+  no observer, gate, regression or certification was run against the drifting target.
+- Replied STOP/withdraw on **#133** and notified #132; Quality confirmed #133 done/stopped with no baseline gate,
+  regression, captures or certification. WIP continued to change during review, so no settled target was established.
+  Updated the roadmap to record the WIP, stopped baseline, and reissue gate. The worktree is not clean because of
+  Developer WIP; only Innovator-owned documentation is being published.
+
