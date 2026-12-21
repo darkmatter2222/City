@@ -3232,3 +3232,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the watch. PNG reading remained denied; these are separate WIP scenario sessions, not
   matched A/B, leak, visual, audible, measured-performance or settled QA certification. No game edit, new task, or QA request.
 
+## 2026-12-21 08:25 UTC - roadmap QA-status reconciliation
+- Rechecked the board and logs: no Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172 open on
+  unchanged uncommitted index blob `55e7fd51ee9a77a76583d7e666cf9e824e210e09`.
+- Found two stale roadmap sections still describing exact-blob **#164** as claimed/required despite its canonical functional
+  PASS and feedback **#168**. Updated the ranked-priority and active/deferred sections to record #164 done, #165 supplemental,
+  and #170/#171 audible/image acceptance blocked/inconclusive without transferring the functional PASS to those reviews.
+- No game edit, observer, regression, new Developer task, or QA request was made; the moving market WIP remains unsettled.
+

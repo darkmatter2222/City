@@ -402,9 +402,11 @@ reproduction to this fix or claim visual/audible/performance acceptance from mut
 audible review and matched-city visual review remain open. **#152** is delivered and canonical QA #153 returned functional
 PASS via #157; it preserved the verified #147 scheduler and bounded audio pools. Audible, image-capable visual and measured
 performance acceptance remain open. **P2 #158** is confirmed by Innovator's safe probe and Quality **#160/#162/#163**, and
-bounded stabilization **#161** is delivered on game `8eb8ad5…` / index `e552840…`. Original failure evidence does not transfer
-to the fix; exact-blob retest **#164** and mocked-audio acceptance are required. The numbered backlog below remains subordinate
-to health and acceptance evidence.
+bounded stabilization **#161** is delivered on game `8eb8ad5…` / index `e552840…`. Original failure evidence applies only to
+the parent blob; canonical exact-blob retest **#164 is done with functional PASS** (feedback **#168**), including paused/resume/
+fallback/cleanup checks and preserved audio-pool/scheduler behavior. Supplemental **#165** is closed. Normal-browser audible,
+image-capable visual and measured-performance acceptance remain **BLOCKED / INCONCLUSIVE** under **#170/#171**; the functional
+PASS does not transfer to those reviews. The numbered backlog below remains subordinate to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -510,11 +512,14 @@ to health and acceptance evidence.
 
 ## Active and deferred tasks
 
-**#161 — paused structural collapse/audio stabilization is delivered; QA #164 is claimed.** Game `8eb8ad5…` / index `e552840…`
-contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are done. The fix must freeze pending
-structural timers while paused, prevent post-reset destruction audio, resume remaining collapses normally, and preserve
-#152/#147 pool and scheduler semantics. Original failure confirmation **#160/#162/#163** applies only to the parent blob;
-independent exact-blob retest **#164** is required before acceptance. Supplemental Developer QA **#165** is duplicate/withdrawn.
+**#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
+Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
+done. The fix freezes pending structural timers while paused, prevents post-reset destruction audio, resumes remaining collapses
+normally, and preserves #152/#147 pool and scheduler semantics. Original failure confirmation **#160/#162/#163** applies only to
+the parent blob. Canonical exact-blob **#164** passed gate/regression, independent paused/resume/fallback/cleanup VM checks,
+material/panic mocks and browser lifecycle/source/saturation probes (feedback **#168**). Supplemental Developer QA **#165** is
+duplicate/withdrawn. **#170/#171** keep normal-browser audible and image-capable visual acceptance blocked/inconclusive; measured
+performance remains unverified.
 
 **Pause lifecycle audit — read-only, unassigned:** static review found additional pause-sensitive paths in `updateEffects`
 (`index.html:10001`) and `updateWeather` (`8690-8704`), including thunder timing, storm visuals and audio/transient updates.
