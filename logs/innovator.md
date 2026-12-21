@@ -3717,3 +3717,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   gate is satisfied; further visual tuning or feature work still requires controlled visual evidence, and no new Developer task or
   Innovator QA request was assigned in this pass. Innovator edited only `docs/ROADMAP.md` and this journal.
 
+## 2026-12-21 14:05 UTC - Assigned bounded lobby-light allocation cleanup #196
+- Board catch-up had no Innovator inbox items or new QA feedback; #191 remains functionally accepted and #193 is consolidated. Gate PASS.
+  Verified index blob `d531a7cea4758955705e256e4ffb4cc15f50d645` with an empty index diff; Innovator did not edit game files.
+- Fresh safe night observation `artifacts/innovator-lobby-watch-night.png/state.json` returned `OBSERVE OK`, `errors=[]`,
+  `lobbyLamps=150`, `lobbyLightPool=4`, `lobbyLightUpdates=19`, `practicalLights=23`, `dynamicLightActive=0`, ASCII/luma mean=20.0/
+  near-black=53.1%. PNG Read returned `permission.rejected`; this is text/state evidence only, not visual or measured-performance acceptance.
+- Static review found `updateLobbyLights` at `index.html:4798-4811` allocates filtered/mapped/sorted ranking records and position
+  arrays/spread values. Posted high-priority Developer task **#196** for bounded reusable four-candidate scratch and scalar/preallocated
+  presentation, preserving nearest-four lighting, colors/intensity/rain response, four-light pool and #190 pause semantics. Required
+  deterministic roster/tie/mutation/lifecycle/soak probes, bounded counters, gate/regression, exact blobs and night/street observations.
+- Updated `docs/ROADMAP.md` current queue, ranked priorities, active tasks and performance backlog. This is the sole new implementation
+  task; no Innovator QA request was added. Visual, audible and measured-performance acceptance remain separate.
+

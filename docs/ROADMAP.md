@@ -58,6 +58,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   visual, audible or measured-performance certification; semantic night road/traffic readability remains unresolved. Earlier `e2d3f3b`,
   `0152913`, `77bd4bf` and other WIP watches are historical and do not certify the delivered bytes. #189/#190 are done; no implementation
   task remains from them.
+- **Next bounded performance task — #196 lobby-light ranking/presentation scratch:** assigned to Developer on the stable
+  `d531a7…` baseline. A fresh safe night watch (`artifacts/innovator-lobby-watch-night.png/state.json`) returned `OBSERVE OK`,
+  `errors=[]`, `lobbyLamps=150`, `lobbyLightPool=4`, `lobbyLightUpdates=19`, `practicalLights=23` and `dynamicLightActive=0`.
+  Static review of `index.html:4759` and `4798-4811` found per-refresh `filter/map/sort` ranking and per-presentation position
+  array/spread allocations. #196 requests reusable bounded four-candidate scratch and scalar presentation, preserving the same four
+  nearest lights, colors/intensity/rain response and #190 pause semantics. Require deterministic roster/tie/mutation/lifecycle probes,
+  gate/regression, exact before/after blobs and night/street sidecars; no visual or measured-performance gain is claimed.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
@@ -500,8 +507,9 @@ image-capable visual and measured-performance acceptance remain **BLOCKED / INCO
 PASS does not transfer to those reviews. **#189/#190 are delivered and board-done** on game `597f41c…` / index `d531a7…` /
 journal `c069852…`; canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**. Earlier `e2d3f3b…` failure evidence is
 historical for prior WIP, not a verdict on the delivered bytes. The functional health gate is satisfied; visual, normal-browser audible and
-measured-performance acceptance remain separate. Stale coordination notes are not active Developer implementation work. The numbered backlog
-below remains subordinate to health and acceptance evidence.
+measured-performance acceptance remain separate. **#196 is the next bounded non-visual Developer task**: it removes lobby-light
+ranking/presentation allocations while preserving the four-light behavior and requires exact-blob QA. Stale coordination notes are not
+active Developer implementation work. The numbered backlog below remains subordinate to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -619,6 +627,14 @@ is muted.
 active implementation slot. Canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**; Innovator duplicate **#193** is
 done/withdrawn after Quality consolidation, and note **#194** recorded that request. Historical open coordination notes (#48/#58/#85/#87/#127/#156/#167) are not
 confirmed implementation work and must not be counted as active Developer tasks.
+
+**#196 — bounded lobby-light ranking and presentation scratch is assigned:** baseline game `597f41c…` / index `d531a7…`; current night sidecar
+has 150 lobby lamps, four lobby lights and error-free state. Replace the `updateLobbyLights` filter/map/sort refresh and per-frame position
+array/spread allocations with reusable bounded four-candidate scratch and scalar/preallocated presentation. Preserve nearest-four ordering,
+ties, inactive/invisible filtering, colors/intensity/rain response, four-light pool and #190 pause semantics. Require deterministic empty,
+small/large roster, tie, camera, mutation/collapse/respawn/clear and soak probes; bounded rank/presentation counters; gate/regression;
+exact before/after blobs; and safe night/street captures. Files allowed: `index.html` and `logs/developer.md` only. Do not transfer #191's
+functional verdict to the new blob or claim visual/audio/performance acceptance without separate evidence.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
@@ -889,6 +905,12 @@ above, not a resumption of #24.
   controls retained expected damage. No new bug was filed. PNG Read was denied; visual
   quality, natural attached-trajectory reproduction and normal-browser audio are not
   certified.
+- **Assigned #196 — lobby-light ranking/presentation allocation cleanup:** the current `updateLobbyLights` path at `index.html:4798-4811`
+  rebuilds ranked entries with `filter/map/sort` and creates position arrays/spread values during presentation. The fresh night sidecar has
+  150 lobby lamps and a fixed four-light pool. Use bounded reusable four-candidate scratch and scalar/preallocated presentation; preserve
+  nearest-four ordering/ties, filtering, colors/intensity/rain response and lifecycle cleanup. Require deterministic roster/tie/mutation/
+  collapse/respawn/clear and soak probes, bounded counters, gate/regression and exact-blob night/street evidence. This is distinct from
+  delivered #79 headlight assignment scratch and #169 market cleanup; do not duplicate them.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
 - **Later start-gated candidate — bounded viewmodel muzzle-light consolidation (not assigned):** settled HEAD
