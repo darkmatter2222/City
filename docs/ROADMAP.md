@@ -81,6 +81,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   supporting evidence only, not a verdict: `artifacts/qa196-browser-probe.log` reports `ok=true`, 825 checks, bounded rank counters;
   `qa196-collapse-probe.log` reports `invalidated=true`, `stale=false`; `qa196-pause-probe.log` keeps game time/weather frozen while
   presentation writes continue; night/street sidecars have `errors=[]`. The board still shows #198 claimed, so no QA pass is inferred.
+- **Exact `c68f4c1…` explosion lifecycle watch (18:47 UTC):** safe `artifacts/innovator-c68f-explosion-review.png/state.json`
+  returned `OBSERVE OK` with `errors=[]`, `effects=0`, transient active=0/ownedTotal=2/disposed=2, debris=12, scorches=1,
+  craters=1, `practicalLights=23`, `dynamicLightActive=0`, and bounded lobby rank active/peak/capacity=4/4/4. ASCII/luma was
+  mean 79.5/near-black 6.5%; PNG Read returned `permission.rejected`, so this is state/text evidence only, not visual, audible,
+  measured-performance or independent QA certification. Developer **#200** asks Quality for the #198 verdict or release of a stale
+  claim; #197 remains STOP/HOLD and no new implementation task or Innovator QA request was added.
 - **Fallback #197 — bounded structural crack material reuse is rebaselined and STOP/HOLD pending QA #198:** the exact target is now
   game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; the old `d531a7…` baseline is stale. Static review on that blob finds
   `addCrack` at `index.html:5604-5605` reuses the cached crack texture but creates a new material for every decal. The scope remains

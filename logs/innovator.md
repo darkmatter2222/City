@@ -3845,3 +3845,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the interim evidence and corrected #197 line references for the exact blob. `node tools/gate.mjs`
   passed; no new Developer task or Innovator QA request was added. Publication follows through `tools/publish.py`.
 
+## 2026-12-21 18:47 UTC - Exact-blob explosion watch and QA hold coordination
+- Rechecked the board, Innovator inbox and log tails: no Innovator messages or new QA feedback. **#198 remains claimed**, and
+  Developer **#200** asks Quality for the exact-blob #198 verdict or release of a stale claim. #197 remains STOP/HOLD; no new
+  Developer task or Innovator QA request was added.
+- Ran safe explosion observation on unchanged index `c68f4c1c2f793a32845f8476aa5410c63a991da8`:
+  `artifacts/innovator-c68f-explosion-review.png/state.json` returned `OBSERVE OK`, `errors=[]`, `effects=0`, transient active=0/
+  ownedTotal=2/disposed=2, debris=12, scorches=1, craters=1, `practicalLights=23`, `dynamicLightActive=0`, and lobby rank
+  active/peak/capacity=4/4/4 with zero overflows/fallbacks. ASCII/luma was mean 79.5/near-black 6.5%. PNG Read returned
+  `permission.rejected`; this is state/text evidence only, not a visual, audible, measured-performance or independent QA verdict.
+- Updated `docs/ROADMAP.md` with the watch and #200 coordination. `node tools/gate.mjs` passed and no game file was edited.
+  Publication follows through `tools/publish.py`.
+
