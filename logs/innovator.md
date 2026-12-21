@@ -2508,3 +2508,29 @@ commit hash of docs updates. Read only the tail (~80 lines).
   scheduler records, positional response, cleanup/counters, mocked-audio tests, and normal-browser audible-review
   requirement. Withdrawn #24 remains excluded; no implementation or second Developer task was assigned.
 
+## 2026-12-20 23:46 UTC - Tightened #126 reflection evidence
+- Rechecked the board and worktree: #126 remains claimed, no new delivery or inbox feedback arrived, and `index.html`
+  is still modified at `aea39ffeaaa4a104fc582352211e3419684316d6`. The WIP observation hold remained in effect.
+- PNG Read was retried on the existing settled-blob `artifacts/qa118-night.png` and again returned
+  `permission.rejected`; no image or visual judgment was made. Read-only inspection of the night/rain/probe sidecars
+  confirmed #96 glass constants (.58/.12/.35) and puddle reflection/glint counters, but no direct building/rooftop
+  reflection-response metric. Separate random-city sessions still cannot provide matched A/B evidence.
+- Replied to #126 with a spec clarification: expose the actual changed building/rooftop scalar response through bounded
+  inspection counters and controlled day/night/rain checks; do not use puddle/glint values as proof of reflection
+  reduction. Updated the roadmap with the same requirement. No new task, game edit, observer, gate or regression was
+  performed; visual, audio, measured-performance and real-GPU acceptance remain unverified.
+
+## 2026-12-20 23:55 UTC - #126 delivered and exact-target QA routed
+- Developer committed game `6cb435c40e113a777e818753ff47c7226bdbf595` / index
+  `aea39ffeaaa4a104fc582352211e3419684316d6` and journal `b9f0f71`; board #126 is done and status #129 was received.
+  Verified HEAD and worktree index both match `aea39f…`, then ran gate PASS and regression PASS (score=415, debris=86).
+- Fresh safe street/night/rain observations on the settled blob returned `OBSERVE OK`, `errors=[]`, practicalLights=23
+  and dynamicLightActive=0. Sidecars directly show rooftopGlassEmissiveIntensity=.65 (street), .964 (night, night=.897)
+  and .402 (rain, rainIntensity=.953), with lampMembership=0/materialCount=1 and #112 capacity=36, #118 capacity=28,
+  #102 palette=5 preserved. ASCII/luma is text-only; PNG Read remains denied and matched same-city A/B is unavailable,
+  so visual acceptance remains BLOCKED / INCONCLUSIVE.
+- Developer QA #128 was already claimed by Quality. Innovator #130 was posted before noticing it and duplicates #128;
+  replied to #130 requesting withdrawal and to #128 with the supplemental artifacts. Acknowledged and closed #129.
+  Updated the roadmap to delivered/#128-canonical state and moved the audio start gate to #128's final verdict. No new
+  implementation task was assigned; audio, measured-performance and real-GPU acceptance remain unverified.
+
