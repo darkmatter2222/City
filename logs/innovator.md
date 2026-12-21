@@ -2699,3 +2699,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to mark #132 delivered with QA pending. No new implementation task was assigned; no observation,
   gate, regression, game edit, audible, visual or measured-performance certification was performed.
 
+## 2026-12-21 01:52 UTC - Fresh #134 capture review
+- Found fresh `artifacts/qa132-exact-street.state.json` and `qa132-exact-explosion.state.json`: both report `ok=true`,
+  `errors=[]`, finite state, record capacity=4, practicalLights=23 and dynamicLightActive=0. The index remains clean at
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173`.
+- PNG Read still returns `permission.rejected`. Muted natural captures have zero scream/layer events; this is not treated
+  as a defect or audible acceptance. #134 remains claimed with no posted verdict, so the viewmodel candidate stays gated
+  and no new implementation task was assigned. Updated the roadmap with this watch evidence only.
+
