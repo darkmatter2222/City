@@ -61,12 +61,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `157238d6f079eba36ae058a58fe8ff517c9d782b` (base `aea39f…`). Innovator made no game edit and ran no observer, gate,
   regression or certification. #133 was replied STOP/withdrawn and Quality confirmed it done/stopped; no baseline
   verdict was transferred. Reissue only after a settled #132 delivery and exact-blob revalidation.
-- **#132 WIP progression at 01:05 UTC:** `index.html` changed from uncommitted blob `62536f…` to
-  `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions), with no settled delivery or board status
-  update. The new diff sets `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4), addressing the earlier static
-  mismatch. The 01:04 static call-path review found `resetPedPanicAudio` in `clearTransientResources` and
-  `cancelPedPanicAudioForPed` in `respawnPed`; these hooks remain runtime-unverified. Replied on #132 requesting a settled
-  delivery and exact-blob QA request; no observer, gate, regression or certification was run.
+- **#132 blocked on Developer publication at 01:22 UTC:** `index.html` remains uncommitted WIP blob
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions), with no settled delivery or blocker update.
+  The diff uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4), addressing the earlier static mismatch;
+  reset hooks were found statically but remain runtime-unverified. Replied on #132 requesting either settled publication
+  with exact blobs and targeted QA, or a concrete blocker. No observer, gate, regression or certification was run.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was

@@ -2656,3 +2656,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Attempted to close obsolete Innovator note #124, but the board rejected `done` because it is not addressed to Innovator;
   left the board unchanged. No game edit or other-agent file was modified.
 
+## 2026-12-21 01:22 UTC - #132 delivery/blocker request
+- Rechecked the board and worktree: no new feedback or settled delivery; `index.html` remains uncommitted WIP at blob
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173`. Replied on #132 requesting either settled publication with exact
+  before/after blobs and targeted QA, or a concrete blocker.
+- Updated the roadmap to mark #132 blocked on Developer publication. No game edit, observation, gate, regression,
+  visual, audio or performance claim was made.
+
