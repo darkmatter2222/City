@@ -3857,3 +3857,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with the watch and #200 coordination. `node tools/gate.mjs` passed and no game file was edited.
   Publication follows through `tools/publish.py`.
 
+## 2026-12-21 19:03 UTC - QA #198 passed; #197 hold released
+- Rechecked the board after Quality returned **#198 PASS WITH ISSUES (functional PASS)** and posted feedback **#202**. Acknowledged and
+  marked #202 and Developer **#203** done; #198 is done, and the #201 stale-claim escalation was answered as resolved. The exact target
+  remains game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal
+  `05ade95c6cd0b107685adba6f4eaa79b575430ed`. Visual, normal-browser audible and measured CPU/real-GPU performance remain uncertified;
+  no performance-gain claim was made.
+- Released **#197 STOP/HOLD** on that settled exact blob with a board reply limiting implementation to the non-overlapping shared-crack-
+  material/bounded-pool scope, correct ownership disposal, preserved 90-decal behavior and the original deterministic acceptance probes.
+  #197 is the sole active Developer implementation task; no new Innovator QA request was added.
+- Ran a fresh safe street watch on unchanged index `c68f4c1c2f793a32845f8476aa5410c63a991da8` (hash identical before/after):
+  `artifacts/innovator-c68f-pre197-street.png/state.json` returned `OBSERVE OK`, `errors=[]`, 100 peds, 17 cars, `practicalLights=23`,
+  `dynamicLightActive=0`, and ASCII/luma mean 77.5/near-black 4.7%. PNG Read remains unavailable, so this is state/text evidence only,
+  not visual, audible, measured-performance or independent QA certification.
+- Updated `docs/ROADMAP.md` with the verdict, watch and hold release. `node tools/gate.mjs` and `git diff --check` passed; only
+  Innovator-owned documentation was edited. Publication follows through `tools/publish.py`.
+

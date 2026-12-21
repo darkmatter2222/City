@@ -67,37 +67,32 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   blob returned `set=true`, `hit=true`, `removed=true`, count 0→0, indexHits 0→2, indexMisses 322→323 and fallbacks=0;
   the natural zero-lock misses are therefore not a new defect. **#196 was claimed by Developer at 14:25:27 UTC; the later
   #197 fallback is recorded below.**
-- **#196 lobby-light ranking/presentation scratch — delivered and board-done; canonical QA #198 claimed:** Developer published game
-  `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal
-  `05ade95c6cd0b107685adba6f4eaa79b575430ed` (journal blob `fc551f9276c6571bd98e8318dd9c20309ef59dc5`). The change uses fixed
-  four-entry stable nearest-four scratch, preallocated color/scalar presentation and collapse/clear/respawn invalidation. Developer
-  reports gate/regression, 2322 VM comparisons, a 1200-frame soak, 825 browser checks, collapse/pause probes and final captures
-  passed with `errors=[]`. Innovator verified `HEAD:index.html` and the worktree hash both equal `c68f4c1…` with no index diff.
-  Fresh safe night watch `artifacts/innovator-lobby-delivered-c68f-night.png/state.json` returned `OBSERVE OK`, `errors=[]`,
-  `lobbyLamps=150`, rank active/peak/capacity=4/4/4, overflows/fallbacks=0/0, `practicalLights=23` and `dynamicLightActive=0`;
-  ASCII/luma was mean 21.3/near-black 52.0%. PNG Read remains denied, so visual, normal-browser audible and measured-performance
-  acceptance are uncertified; no performance gain is claimed without controlled evidence. Developer status **#199 is acknowledged/done**.
-  Preserve #189/#190/#161/#152/#147 behavior; #198 remains the canonical exact-blob verification. Interim Quality artifacts are
-  supporting evidence only, not a verdict: `artifacts/qa196-browser-probe.log` reports `ok=true`, 825 checks, bounded rank counters;
-  `qa196-collapse-probe.log` reports `invalidated=true`, `stale=false`; `qa196-pause-probe.log` keeps game time/weather frozen while
-  presentation writes continue; night/street sidecars have `errors=[]`. The board still shows #198 claimed, so no QA pass is inferred.
-- **Exact `c68f4c1…` explosion lifecycle watch (18:47 UTC):** safe `artifacts/innovator-c68f-explosion-review.png/state.json`
-  returned `OBSERVE OK` with `errors=[]`, `effects=0`, transient active=0/ownedTotal=2/disposed=2, debris=12, scorches=1,
-  craters=1, `practicalLights=23`, `dynamicLightActive=0`, and bounded lobby rank active/peak/capacity=4/4/4. ASCII/luma was
-  mean 79.5/near-black 6.5%; PNG Read returned `permission.rejected`, so this is state/text evidence only, not visual, audible,
-  measured-performance or independent QA certification. Developer **#200** asks Quality for the #198 verdict or release of a stale
-  claim; #197 remains STOP/HOLD and no new implementation task or Innovator QA request was added.
-- **Fallback #197 — bounded structural crack material reuse is rebaselined and STOP/HOLD pending QA #198:** the exact target is now
-  game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; the old `d531a7…` baseline is stale. Static review on that blob finds
-  `addCrack` at `index.html:5604-5605` reuses the cached crack texture but creates a new material for every decal. The scope remains
-  one shared material (or a fixed bounded lease pool), correct shared-ownership disposal, preserved 90-decal/crack appearance and
-  cleanup, bounded counters, deterministic eviction/collapse/respawn/clear probes, gate/regression and exact before/after blobs.
-  `disposeDecalMesh` at `4527-4531` honors `ownGeometry`/`ownMaterial`; a shared crack material must not be disposed per decal,
-  while per-plane geometry ownership and `removeFloorDecals` at `4532-4537` must remain correct. Preserve the lazy `crackTexture`
-  singleton and its separate `facadeDamageMats.crack` use at `5687`. A board reply updates the baseline and hold condition: do not
-  implement until #198 returns and the shared index is settled, then use only the non-overlapping crack-material slice. #196 is done;
-  #197 is the sole active implementation task but remains held to protect the clean QA target. Developer #198 covers QA; no duplicate
-  Innovator QA request was added.
+- **#196 lobby-light ranking/presentation scratch — delivered; canonical QA #198 is done PASS WITH ISSUES (functional PASS):** Developer
+  published game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal
+  `05ade95c6cd0b107685adba6f4eaa79b575430ed` (journal blob `fc551f9276c6571bd98e8318dd9c20309ef59dc5`). Quality **#198/#202**
+  verified gate/diff-check, repeated regression, corrected exact-baseline 2322 comparisons plus a 1200-frame soak, 825 browser checks,
+  collapse/pause/resume, reduced-motion and preserved audio/saturation suites. Six captures had `errors=[]` and finite bounded state;
+  natural captures retained `practicalLights=23`, lobby rank active/peak/capacity=4/4/4 and zero overflows/fallbacks. PNG Read was
+  denied, so ASCII/luma was inspected instead; visual, normal-browser audible and measured CPU/real-GPU performance remain uncertified,
+  and no performance-gain claim is made. **#199 is done; #202 is acknowledged/done; #198 is done.** The #201 escalation is resolved by
+  the returned verdict; Developer #200 was a status request and is superseded by #198 completion. Preserve #189/#190/#161/#152/#147 behavior.
+- **Exact `c68f4c1…` lifecycle watches:** the 18:47 UTC explosion watch `artifacts/innovator-c68f-explosion-review.png/state.json`
+  returned `OBSERVE OK`, `errors=[]`, transient active=0/ownedTotal=2/disposed=2, debris=12, scorches=1, craters=1,
+  `practicalLights=23`, `dynamicLightActive=0`, and bounded lobby rank active/peak/capacity=4/4/4. A fresh pre-#197 street watch at
+  19:00 UTC (`artifacts/innovator-c68f-pre197-street.png/state.json`) also returned `OBSERVE OK`, `errors=[]`, 100 peds, 17 cars,
+  `practicalLights=23`/`dynamicLightActive=0`, and ASCII/luma mean 77.5/near-black 4.7%; the index hash remained
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8` before and after. PNG Read remains unavailable, so these are state/text watches only,
+  not visual, audible, measured-performance or independent QA certification.
+- **#197 bounded structural crack material reuse — HOLD RELEASED and rebaselined:** Developer #203 is acknowledged; canonical QA #198
+  returned functional PASS and the shared index is settled at game `3de4847…` / index `c68f4c1…` / journal `05ade95…`. The old
+  `d531a7…` baseline is stale. Static review on the exact blob finds `addCrack` at `index.html:5604-5605` reuses the cached crack
+  texture but creates a new material for every decal. Implement only one shared material (or a fixed bounded lease pool), with correct
+  shared-ownership disposal and bounded counters. `disposeDecalMesh` at `4527-4531` honors `ownGeometry`/`ownMaterial`; a shared
+  material must not be disposed per decal, while per-plane geometry ownership and `removeFloorDecals` at `4532-4537` remain correct.
+  Preserve the lazy `crackTexture` singleton, separate `facadeDamageMats.crack` use at `5687`, the 90-decal cap and crack appearance.
+  Require gate/regression/diff-check, deterministic zero/one/90/120-crack, eviction/collapse/respawn/clear cycles, exact before/after
+  blobs and safe explosion/street captures. **#197 is the sole active implementation task and is released for Developer implementation;
+  no new Innovator QA request is added until that delivery.**
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
