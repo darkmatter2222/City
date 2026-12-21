@@ -109,6 +109,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   record. Final sidecar scratch active=0/peak=103/fallbacks=2. This confirms shared overflow/fallback storage in the
   probe, not a natural gameplay or settled QA verdict. Replied on #172 requesting reentrancy-safe overflow acquisition
   plus independent returnPosition/fallback coverage.
+- **Current WIP explosion watch (08:22 UTC):** safe early/settled captures `artifacts/innovator-wip-explosion-55e7*`
+  were taken on unchanged uncommitted `55e7fd5…`. Both returned `OBSERVE OK`, `errors=[]`. Early: health=92.96,
+  debris=9, panic=2/ragdolls=1, transient active=2; settled: effects=0, transient active=0/owned=0/ownedTotal=2/disposed=2,
+  active geometries/materials=0, dynamicLightActive=0, debris=12, panic=1/ragdolls=2. Market scratch peak/active=1/0,
+  fallbacks=0. ASCII/luma was early mean=78.3/near-black=5.2%, settled mean=73.3/near-black=9.6%. PNG Read remained
+  denied. These are separate WIP scenario sessions, not matched A/B, leak, visual, audio, measured-performance or settled
+  QA evidence; no new bug was filed.
 - **Active market WIP (review at observed `55e7fd5…`):** the new bounded step/inspect scratch pool with active
   flags is present, but the diff also includes animation/crowd and occupancy/candidate cleanup beyond the narrow #172
   slice. `p.marketBrowse.returnPosition` still retains `scratch.returnPosition`, and peds without owned scratch can use

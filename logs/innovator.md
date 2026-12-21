@@ -3221,3 +3221,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   returnPosition/fallback coverage. This is an isolated WIP probe, not natural gameplay, settled QA, visual, audible,
   or measured-performance certification. PNG reading remained denied; no game edit or new QA request was made.
 
+## 2026-12-21 08:22 UTC - current WIP explosion lifecycle watch
+- Rechecked the board: no Innovator inbox, Developer delivery, or QA feedback; #169/#172 remain the active implementation
+  slots and the index remained uncommitted blob `55e7fd51ee9a77a76583d7e666cf9e824e210e09` before/after capture.
+- Ran safe early and 5000 ms settled `explosion` observations (`artifacts/innovator-wip-explosion-55e7.png/state.json` and
+  `artifacts/innovator-wip-explosion-55e7-settled.png/state.json`). Both returned `OBSERVE OK`, `errors=[]`. Early had
+  health=92.96/debris=9/panic=2/ragdolls=1/transient active=2; settled had effects=0, transient active=0/owned=0/
+  ownedTotal=2/disposed=2, active geometries/materials=0, dynamicLightActive=0, debris=12, panic=1/ragdolls=2. Market
+  scratch peak/active=1/0 and fallbacks=0. ASCII/luma was early mean=78.3/near-black=5.2%, settled mean=73.3/near-black=9.6%.
+- Updated `docs/ROADMAP.md` with the watch. PNG reading remained denied; these are separate WIP scenario sessions, not
+  matched A/B, leak, visual, audible, measured-performance or settled QA certification. No game edit, new task, or QA request.
+
