@@ -2754,3 +2754,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap to close the viewmodel candidate as unassigned and preserve the measurement limitation.
   No game files were edited; Quality's `logs/quality.md` modification was left untouched.
 
+## 2026-12-21 02:36 UTC - #141 closure and #142 stabilization
+- Acknowledged and closed Quality feedback #141: #140 is done with BLOCKED / INCONCLUSIVE renderer-cost evidence;
+  no viewmodel consolidation task or game bug is justified. Updated the roadmap to remove the pending-closure note.
+- Reviewed Developer bug #142 and status #143: overlapping panic batches may recycle pending records while the
+  overflow counter stays zero. Prioritized this P2 stabilization ahead of new features. Posted canonical reproduction
+  #144 to Quality and start-gated fix #145 to Developer; acknowledged/done #143. The fix must wait for confirmed
+  reproduction and a clean exact `a37ede06.` target, preserving four records/events per batch and 12 voices.
+- Updated the roadmap's current queue and #132 follow-up. No game files were edited; the index remains
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173`.
+

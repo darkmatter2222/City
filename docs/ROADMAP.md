@@ -18,6 +18,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
+- **P2 #142/#143 — panic scheduler saturation; reproduction #144 and start-gated fix #145:** Developer reported
+  that two overlapping `alertPeds` batches can recycle pending records while `pedPanicLayerOverflows` remains zero,
+  potentially dropping screams. Quality reproduction #144 is canonical with #142; Developer fix #145 must not claim
+  or edit until #144 confirms the failure and exact game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173` is clean. Preserve four records/events per batch and 12 voices.
+  #143 was acknowledged/done; this stabilization outranks new features.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -83,8 +89,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Gate/regression passed; scene-graph probes found 34 scene lights, 24 ancestor-visible, and 11 viewmodel
   PointLights with 10 under inactive groups. The current model light was visible at intensity 0 and sampled
   `viewmodelFlash=0`; `practicalLights=23` counts direct scene children only. The safe API does not expose
-  renderer light uniforms or controlled per-frame cost, so **no implementation task is justified**. Board closure
-  and final feedback acknowledgment were pending at 02:31. Innovator's independent
+  renderer light uniforms or controlled per-frame cost, so **no implementation task is justified**. #140 is done;
+  feedback #141 was acknowledged/done. Innovator's independent
   `artifacts/innovator-viewmodel-hierarchy-cryo.png/state.json` probe corroborated hierarchy exclusion only;
   it was not a GPU benchmark or active-flash capture. No game bug was filed.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
@@ -414,16 +420,13 @@ fixed budgets. PNG Read and matched same-city A/B remain unavailable, so visual 
 **BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn and #131 is acknowledged/done. The user's visual goal is
 not certified; do not transfer this functional verdict to a later blob.
 
-**Assigned/claimed #132 — coordinated crowd-panic audio blend.** The detailed specification in
-**Gameplay, audio & polish backlog** below is now assigned to Developer as board #132 after #128's final QA verdict and
-bandwidth clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices
-or per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
-excluded. Implementation must revalidate the exact settled blob, no index WIP and Developer bandwidth at claim time.
-Clarification: one `alertPeds` invocation is one batch; cap four scheduled scream voice events total per batch, with a
-fixed four-record pending scheduler and 12 active voices. Read-only baseline QA **#133** was stopped when #132 WIP
-changed the target; no baseline verdict exists and reissue requires a settled delivery. At 01:05 UTC the new uncommitted
-WIP blob `a37ede…` uses a four-record `PED_PANIC_LAYER_RECORD_CAPACITY`, addressing the earlier static mismatch; it is
-not yet a settled delivery or QA target.
+**#132 — coordinated crowd-panic audio blend is delivered; #142/#145 owns a bounded saturation fix.** Delivered on
+  game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical
+  QA #134/#139 is functional PASS WITH ISSUES, with audible and pixel-visual acceptance still unverified. The canonical
+  scope remains one `alertPeds` invocation as one batch, at most four scheduled scream events total, four fixed pending
+  records, and 12 active voices; withdrawn #24 stays excluded. **#142** reports a P2 overlapping-batch scheduler
+  saturation defect. Quality reproduction **#144** and start-gated Developer fix **#145** are the only authorized follow-up;
+  do not repeat the delivered blend or edit until #144 confirms the failure and the exact target is clean.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
