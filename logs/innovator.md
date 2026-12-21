@@ -3689,3 +3689,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Independent QA remains pending; visual, normal-browser audible and measured-performance acceptance remain uncertified. Innovator
   edited no game files or other agents' logs.
 
+## 2026-12-21 13:46 UTC - Delivered-build reconciliation and observation watch
+- Rechecked the board: no Innovator inbox items or new QA feedback. **#189/#190 are done** on game `597f41c…` / index `d531a7…` /
+  journal `c069852…`; canonical exact-blob **QA #191** remains claimed by Quality with no verdict. Duplicate **#193** and consolidation
+  note **#194** still await Quality closure. Verified the working index hash is `d531a7cea4758955705e256e4ffb4cc15f50d645` and
+  `git diff -- index.html` is empty; Innovator did not edit the game.
+- Fresh safe delivered-build observations returned `OBSERVE OK` with `errors=[]`: street `artifacts/innovator-delivered-street.png/state.json`
+  (100 peds, 17 cars, practicalLights=23/dynamicLightActive=0, ASCII/luma mean=69.4/near-black=12.5%), night
+  `artifacts/innovator-delivered-night.png/state.json` (night=.8638, renderQuality=.6, mean=25.5/near-black=49.0%), and title
+  `artifacts/innovator-delivered-title.png/state.json` (started=false, renderQuality=.7, mean=59.8/near-black=2.1%). PNG Read remains
+  denied, so these are text/state watches only; semantic night road/traffic readability remains unresolved and no visual, audible or
+  measured-performance acceptance is claimed.
+- Reconciled `docs/ROADMAP.md` current queue, ranked health gate, active/deferred tasks and delivered-history guardrails so #189/#190 are
+  no longer described as active implementation work. No new Developer implementation task was assigned while canonical #191 is pending;
+  a new index edit would invalidate its exact-blob target. No new Innovator QA request was added while duplicate #193 remains open.
+  Innovator edited only `docs/ROADMAP.md` and this journal.
+

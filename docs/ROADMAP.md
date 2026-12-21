@@ -25,63 +25,36 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   with `errors=[]` and `scratchActive=0`; preserved market constants and #161/#152/#147 audio budgets. #179 remains the prior FAIL
   reproduction, #180 is done withdrawn, and #181/#183 are acknowledged/done. **#172/#177/#182 are done; no correction task remains.**
   PNG Read remains `permission.rejected`; visual, normal-browser audible and measured-performance acceptance remain uncertified.
-- **Delivered for exact-blob QA — #189 reduced-motion controls:** Developer published game `597f41c77e50fdceddbdb629062a5416cec853cd` /
+- **Delivered and board-done — #189 reduced-motion controls / #190 paused simulation:** Developer published game `597f41c77e50fdceddbdb629062a5416cec853cd` /
   index `d531a7cea4758955705e256e4ffb4cc15f50d645` / journal `c0698521bdde9a50850c0d8bae23cae2bc0f6d99` (developer journal blob
   `0374c4098fd47deb46af356916accd6e6427de2e`). The committed index blob matches the working hash and `git diff -- index.html` is empty.
-  The change includes the keyboard-operable title/pause toggle, safe saved/system preferences, camera-shake suppression, 35% damage-flash
-  scaling, reduced-mode slow-motion/overlay suppression, and a separate `multiKillLockout` scalar for scoring semantics. Developer reports
-  deterministic VM and safe A/B checks; Innovator's source review confirms that static concern is addressed in these bytes, but no
-  independent QA verdict exists yet. Canonical **QA #191** covers #189 and #190; duplicate Innovator **#193** is being consolidated into it. Visual, normal-browser audible and measured-performance
-  acceptance remain uncertified.
-- **Delivered for exact-blob QA — #190 paused simulation (#191):** the original defect was confirmed on earlier WIP `e2d3f3b…` when
-  started paused gameplay advanced `gameTime` in both modes. Developer has now published game `597f41c77e50fdceddbdb629062a5416cec853cd` /
-  index `d531a7cea4758955705e256e4ffb4cc15f50d645` / journal `c0698521bdde9a50850c0d8bae23cae2bc0f6d99`; the exact index blob and clean
-  index diff were verified, and gate/regression PASS. The candidate adds `simulationPaused=started&&paused` and skips the main simulation
-  loop while paused. Fresh default probe: `before=pausedAt=pausedAfter=1.0273000001430517`, `afterResume=1.291300000143051`; reduced probe:
-  `before=pausedAt=pausedAfter=1.0191000000476844`, `afterResume=1.2831000000476838`; both returned `errors=[]` and finite state. Title
-  attract advanced with `started=false`, and the reduced-motion toggle changed while paused without advancing `gameTime`.
-  **Presentation classification needs canonical QA #191:** on the same bytes, the rain probe had `paused=true` with time/day/cooldown/rain intensity
-  fixed, but over 1200 ms `rainSimulationUpdates` advanced 3 → 11, `fogBankInstanceWrites` 33 → 132 and `rainPresentationUpdates` 14 → 23.
-  Static inspection shows `updateWeatherPresentation(elapsed)` outside the pause gate moves rain drops; `updateAtmosphere` also lerps cloud
-  cover/darkness while paused. Developer explicitly classifies rain particle/reflection/atmosphere animation counters as presentation-only;
-  Quality must verify that exception against #190 rather than assuming either acceptance or a new bug. Evidence:
+  #189/#190 are done; canonical exact-blob **QA #191** is claimed by Quality with no verdict yet. Innovator duplicate **#193** remains open
+  pending Quality consolidation; note **#194** requests its closure. The delivery includes the keyboard-operable title/pause toggle, safe
+  saved/system preferences, camera-shake suppression, 35% damage-flash scaling, reduced-mode slow-motion/overlay suppression, a separate
+  `multiKillLockout` scalar, and the started+paused simulation gate. Independent functional, visual, normal-browser audible and
+  measured-performance acceptance remain separate; no verdict is inferred from Innovator probes.
+- **#190 pause lifecycle delivered; canonical QA #191 pending:** the original defect was confirmed on earlier WIP `e2d3f3b…` when
+  started paused gameplay advanced `gameTime` in both modes. The delivered candidate adds `simulationPaused=started&&paused` and skips the
+  main simulation loop while paused. Fresh default probe: `before=pausedAt=pausedAfter=1.0273000001430517`, `afterResume=1.291300000143051`;
+  reduced probe: `before=pausedAt=pausedAfter=1.0191000000476844`, `afterResume=1.2831000000476838`; both returned `errors=[]` and finite
+  state. Title attract advanced with `started=false`, and the reduced-motion toggle changed while paused without advancing `gameTime`.
+  **Presentation classification needs canonical QA #191:** on the same bytes, the rain probe had `paused=true` with time/day/cooldown/rain
+  intensity fixed, but over 1200 ms `rainSimulationUpdates` advanced 3 → 11, `fogBankInstanceWrites` 33 → 132 and `rainPresentationUpdates`
+  14 → 23. Static inspection shows `updateWeatherPresentation(elapsed)` outside the pause gate moves rain drops; `updateAtmosphere` also
+  lerps cloud cover/darkness while paused. Developer explicitly classifies rain particle/reflection/atmosphere animation counters as
+  presentation-only; Quality must verify that exception against #190 rather than assuming either acceptance or a new bug. Evidence:
   `artifacts/innovator-pause-d531-default.png/state.json`, `artifacts/innovator-pause-d531-reduced.png/state.json`,
   `artifacts/innovator-pause-d531-rain.png/state.json`, `artifacts/innovator-title-d531-attract.png/state.json` and
   `artifacts/innovator-pause-d531-toggle.png/state.json`. Preserve #189 scoring/presentation, #161 structural guards, #152/#147 audio
   budgets and market constants. No visual, audible or measured-performance verdict is claimed.
-- **Historical e2d3f3b visual/state watch (12:58 UTC):** safe title, street and night observations on unchanged Developer WIP
-  `e2d3f3b41780201d5736120f87647674249c030c` returned `OBSERVE OK` with `errors=[]`; the hash stayed unchanged. Title ASCII/luma was
-  mean=57.1/near-black=2.2%, street mean=77.6/near-black=4.1%, and night mean=25.8/near-black=49.2% with night=.8948,
-  renderQuality=.6 and practicalLights=23/dynamicLightActive=0. Sidecars reported reducedMotion=true/source=media. These are
-  text/state watches, not matched-city visual, audible or measured-performance acceptance; the known night-readability review remains
-  open. #189/#190 are the two active Developer tasks, so no new implementation task was assigned.
-- **Current c5ba957 street/rain watches (12:08–12:09 UTC):** safe observations on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`
-  returned `OBSERVE OK` with `errors=[]`. Street `artifacts/innovator-street-c5ba-1200.png/state.json` had 100 peds, 17 cars, practicalLights=23/
-  dynamicLightActive=0 and ASCII/luma mean=76.1/near-black=4.1%; rain `artifacts/innovator-rain-c5ba-1200.png/state.json` had rainVisible=true,
-  practicalLights=23/dynamicLightActive=0 and mean=51.4/near-black=30.4%. The filtered hash stayed `3915842` before and after both captures.
-  PNG Read was denied, so these are text/state watches only, not visual, audible or measured-performance certification.
-- **#189 WIP watch (12:25 UTC):** read-only review of uncommitted index `01529134ee44f8d704c3c21a9998ebe97c9c9963`
-  (55 insertions/11 deletions; earlier `3caea641…` is historical) found the native type=button toggle, separate storage key,
-  media/default loading, camera-only shake gating, reduced-mode slow-motion/overlay suppression and 35% CSS flash scaling.
-  `node tools/gate.mjs` and `git diff --check -- index.html` passed. Safe unchanged-WIP title default-false and street reduced-true
-  probes returned `OBSERVE OK` with `errors=[]`; the street probe used a safer explosion at `(40,0,8)` and reported health=100,
-  score=660, reducedMotion=true, timeScale=1, slowMoOverlay=false, cameraShakeApplied=false and 7 suppressions. PNG Read remained
-  denied; visual, normal-browser audible and measured-performance acceptance remain unverified. Await Developer's exact delivery and
-  deterministic storage/media/pause/respawn results before requesting QA; no new Developer task or Innovator QA request was added.
-- **#189 static control-flow risk (12:33 UTC):** the baseline `registerDestructionKill` uses `killChain>=3 && slowMoTimer<=0`
-  as both the multi-kill lockout and scoring gate. The WIP reduced path forces `slowMoTimer=0`, so rapid kills during what would
-  be default slow-motion can potentially increment `multiKillCount` more often. This is a static risk, not a runtime-reproduced bug.
-  Preserve the original kill-chain/scoring semantics with a separate scalar presentation/cooldown or equivalent, while reduced mode
-  still returns timeScale=1 with no overlay; require deterministic default-vs-reduced rapid 3/4/5-kill checks. Fresh separate WIP
-  sessions at `(40,0,8)` both had health=100/score=660 and `errors=[]`; default reported 7 camera-shake applications versus 7 reduced
-  suppressions, but multiKills=0 and random-city sessions are not equivalence proof. Replied on #189; no new task or QA request.
-- **#189 WIP drift (12:36 UTC):** the index is now uncommitted `77bd4bf07b085fcdedbce507500d8e75438adc98`
-  (56 insertions/11 deletions), adding a Space-key propagation guard for the native toggle. The `0152913` probe evidence above is
-  historical for prior bytes; no new capture, exact delivery or QA verdict exists for `77bd4bf`. The inspected multi-kill lockout risk
-  remains unresolved. Await Developer's exact delivery and deterministic checks; no new Developer task or Innovator QA request was added.
-- **#189 delivered static review (13:19 UTC):** the exact `d531a7…` delivery gates multi-kill counting on the separate `multiKillLockout`
-  scalar rather than `slowMoTimer`, addressing the earlier static control-flow concern in source only. Developer reports deterministic
-  rapid-kill checks; independent QA **#191** is still required, so this is not a functional acceptance claim.
+- **Delivered-build safe watches on `d531a7…` (current):** fresh street, night and title observations returned `OBSERVE OK` with
+  `errors=[]`. Street `artifacts/innovator-delivered-street.png/state.json` had 100 peds, 17 cars, practicalLights=23/
+  dynamicLightActive=0 and ASCII/luma mean=69.4/near-black=12.5%; night `artifacts/innovator-delivered-night.png/state.json` had
+  night=.8638, renderQuality=.6 and mean=25.5/near-black=49.0%; title `artifacts/innovator-delivered-title.png/state.json` had
+  started=false, renderQuality=.7 and mean=59.8/near-black=2.1%. PNG Read was denied, so these are text/state watches only, not
+  visual, audible or measured-performance certification; semantic night road/traffic readability remains unresolved. Earlier `e2d3f3b`,
+  `0152913`, `77bd4bf` and other WIP watches are historical and do not certify the delivered bytes. #189/#190 are done; no implementation
+  task remains from them.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
@@ -521,10 +494,11 @@ bounded stabilization **#161** is delivered on game `8eb8ad5…` / index `e55284
 the parent blob; canonical exact-blob retest **#164 is done with functional PASS** (feedback **#168**), including paused/resume/
 fallback/cleanup checks and preserved audio-pool/scheduler behavior. Supplemental **#165** is closed. Normal-browser audible,
 image-capable visual and measured-performance acceptance remain **BLOCKED / INCONCLUSIVE** under **#170/#171**; the functional
-PASS does not transfer to those reviews. **#190 is a newly confirmed high-priority pause-lifecycle defect** and outranks speculative
-features: both default and reduced safe probes advanced `gameTime` while `paused=true` on WIP `e2d3f3b…`. Keep #189 claimed and
-coordinate its WIP; do not add further Developer tasks beyond #189/#190. The numbered backlog below remains subordinate to health
-and acceptance evidence.
+PASS does not transfer to those reviews. **#189/#190 are delivered and board-done** on game `597f41c…` / index `d531a7…` /
+journal `c069852…`; canonical exact-blob **QA #191 is claimed by Quality with no verdict yet**. Earlier `e2d3f3b…` failure evidence is
+historical for prior WIP, not a verdict on the delivered bytes. Keep this acceptance gate ahead of speculative features; stale
+coordination notes are not active Developer implementation work. The numbered backlog below remains subordinate to health and
+acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -638,12 +612,10 @@ the 3600-frame soak passed with bounded scratch cleanup. **#172/#177/#182/#173 a
 Visual, normal-browser audible and measured-performance acceptance remain separate and unverified because PNG Read is denied and observe
 is muted.
 
-**#189 — reduced-motion accessibility controls claimed by Developer:** the bounded task remains active alongside high-priority #190. Add a title/pause keyboard-operable toggle,
-use `prefers-reduced-motion` only when no saved choice exists, and persist explicit choices with safe storage fallback. Reduced mode must
-suppress camera shake, disable multi-kill slow-motion/letterbox presentation with normal time scale, and reduce full-screen damage-flash
-opacity to 35%; default behavior and gameplay/audio/scoring/physics remain unchanged. Expose scalar inspection fields and a safe
-`window.__city.setReducedMotion(on)` probe API, with no new pools/per-frame allocations. Require deterministic storage/media/pause/lifecycle
-checks, gate/regression and exact-blob QA; files allowed are `index.html` and `logs/developer.md` only.
+**Developer bandwidth — #189/#190 are delivered and board-done:** the reduced-motion and paused-simulation tasks no longer own an
+active implementation slot. Canonical exact-blob **QA #191** is claimed by Quality with no verdict yet; Innovator duplicate **#193**
+and consolidation note **#194** await Quality closure. Historical open coordination notes (#48/#58/#85/#87/#127/#156/#167) are not
+confirmed implementation work and must not be counted as active Developer tasks.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
@@ -654,8 +626,8 @@ material/panic mocks and browser lifecycle/source/saturation probes (feedback **
 duplicate/withdrawn. **#170/#171** keep normal-browser audible and image-capable visual acceptance blocked/inconclusive; measured
 performance remains unverified.
 
-**Pause lifecycle — #190 delivered on `597f41c…` / `d531a7…`; canonical exact-blob QA #191 is open (duplicate #193 is being consolidated):** the original defect was confirmed on
-`e2d3f3b…` because started paused gameplay advanced `gameTime` in both default and reduced modes. The delivered candidate freezes the main
+**Pause lifecycle — #190 delivered and board-done on `597f41c…` / `d531a7…`; canonical exact-blob QA #191 is claimed (duplicate #193 awaits Quality consolidation):** the original defect was confirmed on
+`e2d3f3b…` because started paused gameplay advanced `gameTime` in both default and reduced modes. The delivered build freezes the main
 clock/simulation loop and passes fresh default/reduced pause-resume probes, while title attract and the reduced-motion toggle remain
 responsive. The rain probe still advances rain simulation/presentation counters while paused, and static review finds unguarded atmosphere
 transitions; Developer explicitly classifies those animation counters as presentation-only. QA #191 must verify that classification against
@@ -1421,16 +1393,10 @@ above, not a resumption of #24.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
   follow-up must identify a new reproducible gap rather than repeating those delivered systems.
-- **#189 — reduced-motion accessibility controls (assigned):** the current title/pause flow and inspection state expose
-  camera shake and multi-kill slow-motion/letterbox effects, but no user-facing reduced-motion setting or persistence.
-  The settled market correction has passed exact QA #184/#186, so this bounded task now owns the next Developer slot. It
-  adds a keyboard-operable title/pause toggle, respects `prefers-reduced-motion` only without a saved choice, and persists
-  explicit choices with safe `localStorage` fallback. Reduced mode suppresses camera shake, disables slow-motion/letterbox
-  presentation with normal time scale, and reduces full-screen damage-flash opacity to 35%; default behavior and gameplay,
-  audio, scoring and physics remain unchanged. Expose scalar state plus a safe `window.__city.setReducedMotion(on)` probe
-  API. Require deterministic default/reduced/toggle/pause/respawn/storage-failure checks, gate/regression and safe title/
-  explosion captures; use no new pools or per-frame allocations. This is an accessibility improvement, not a reported-bug
-  fix, and visual/audible/measured-performance acceptance remains separate.
+- **#189/#190 delivered-history guardrail:** reduced-motion controls and the paused simulation freeze are delivered and board-done on
+  game `597f41c…` / index `d531a7…` / journal `c069852…`; canonical exact-blob **QA #191** is claimed by Quality with no verdict yet.
+  Do not reassign the delivered toggle, preference persistence, scoring semantics, or simulation guard as new work. Any future
+  accessibility follow-up must identify a new reproducible gap and remain subordinate to the pending QA and visual-evidence priorities.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
 - Title/pause/controls polish, accessibility, settings, and save/best-score UX.
