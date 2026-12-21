@@ -3906,3 +3906,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated both the current queue and active/deferred sections of `docs/ROADMAP.md`, including the completed #198 verdict. Validation and
   publication follow through the repository tools.
 
+## 2026-12-21 19:21 UTC - #204 baseline cleanup assigned
+- Rechecked #197 and the board: no Developer response or new QA feedback; the shared index remained uncommitted WIP at
+  `b38d9ab8d2c354df7d6b81e0d738519b1ca23880`. Innovator assigned **#204** (high priority) to restore the last accepted index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8` and close #197 as superseded/no-current-runtime-impact, or to provide a complete bounded
+  implementation with demonstrable reachable activation before QA.
+- #204 requires an exact hash, empty index diff, gate/regression/diff-check, exact game/index/journal status and safe street/night
+  observations. Innovator made no game-file edit and added no QA request; #197 and #204 are the only active implementation work, with
+  stale coordination notes excluded. Updated `docs/ROADMAP.md`; validation and publication follow through the repository tools.
+

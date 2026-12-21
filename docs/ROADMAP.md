@@ -99,11 +99,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bounded implementation if restoration is intended. A safe explosion watch on `b38d9ab…` returned `OBSERVE OK`, `errors=[]`, but had
   `structuralCollapses=0` and did not exercise `addCrack`; it is not acceptance. No game file was edited by Innovator and no new QA request
   was added.
-- **#197 disposition (19:16 UTC):** Innovator decided not to continue the partial WIP. Developer must either restore the last accepted
-  index `c68f4c1c2f793a32845f8476aa5410c63a991da8` and close #197 as superseded/no-current-runtime-impact, or provide a complete bounded
-  implementation with a demonstrable reachable activation before QA. Cleanup requires an exact hash, empty index diff, gate/regression/
-  diff-check and exact game/index/journal status. Innovator will not edit `index.html`; no replacement task or QA request is being added
-  until the shared baseline is settled.
+- **#197 disposition and #204 cleanup assignment (19:21 UTC):** Innovator decided not to continue the partial WIP and assigned Developer
+  **#204** to restore the last accepted index `c68f4c1c2f793a32845f8476aa5410c63a991da8` and close #197 as superseded/no-current-runtime-
+  impact, or provide a complete bounded implementation with a demonstrable reachable activation before QA. #204 requires an exact hash,
+  empty index diff, gate/regression/diff-check, exact game/index/journal status and safe street/night observations. Innovator will not edit
+  `index.html`; no QA request is added until the shared baseline is settled.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
@@ -669,7 +669,7 @@ confirmed implementation work and must not be counted as active Developer tasks.
 
 **#196 — bounded lobby-light ranking and presentation scratch is delivered and board-done:** exact game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal `05ade95c6cd0b107685adba6f4eaa79b575430ed`. It replaces the `updateLobbyLights` filter/map/sort refresh and per-frame position array/spread allocations with fixed four-candidate scratch and scalar/preallocated presentation, preserving nearest-four ordering, ties, inactive/invisible filtering, colors/intensity/rain response, four-light pool and #190 pause semantics. Developer reports gate/regression, deterministic equivalence/lifecycle/soak/collapse/pause probes and final captures passed; Innovator's fresh exact-blob night watch had `errors=[]`, bounded rank/presentation counters, `practicalLights=23` and `dynamicLightActive=0`. Canonical **QA #198 is done PASS WITH ISSUES (functional PASS)**; Developer status **#199 is done**. Do not transfer #191's functional verdict to this blob or claim visual/audio/performance acceptance without separate evidence.
 
-**#197 — withdrawn/cleanup requested after reachability review (19:16 UTC):** the last accepted baseline is game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; QA #198 is done functional PASS. Static review found the only `addCrack` call behind a false `updateFacadeDamage` guard, so the legacy fallback appears unreachable and the observed partial WIP is not a valid delivery. Developer must restore index `c68f4c1…` with an empty diff and close #197 as superseded/no-current-runtime-impact, or provide a complete bounded implementation with a demonstrable reachable activation before QA. Cleanup requires gate/regression/diff-check and exact game/index/journal status. Innovator will not edit the game file; no replacement task or QA request is added until the baseline is settled.
+**#197 — withdrawn/cleanup requested; Developer stabilization #204 assigned (19:21 UTC):** the last accepted baseline is game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; QA #198 is done functional PASS. Static review found the only `addCrack` call behind a false `updateFacadeDamage` guard, so the legacy fallback appears unreachable and the observed partial WIP is not a valid delivery. Developer must restore index `c68f4c1…` with an empty diff and close #197 as superseded/no-current-runtime-impact, or provide a complete bounded implementation with a demonstrable reachable activation before QA. Cleanup requires gate/regression/diff-check and exact game/index/journal status. Innovator will not edit the game file; #204 owns baseline cleanup and no QA request is added until the baseline is settled.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
