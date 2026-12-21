@@ -47,7 +47,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical exact-blob QA **#134 is done** with feedback **#139:
   functional PASS WITH ISSUES**. Developer #135 was supplemental and is folded into #134. Deterministic audio/lifecycle
   and safe captures passed, but normal-browser audible and image-capable visual acceptance remain unverified. **#140**
-  is a read-only viewmodel light-cost audit; no implementation task is assigned. #124 remains an open hygiene note.
+  is a read-only audit whose Quality journal verdict is **BLOCKED / INCONCLUSIVE for renderer light-cost/performance**;
+  no implementation task is justified. #124 remains an open hygiene note.
 - **Settled `aea39f…` street watch at 00:25 UTC:** safe `artifacts/innovator-current-street.png/state.json` returned
   `OBSERVE OK`, `errors=[]`, 100 peds/panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw
   batch/zero overflows, rain capacity=36, and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3 and
@@ -76,14 +77,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   debris=81; index unchanged); fresh `qa132-mock-state.state.json` and `qa132-lifecycle.state.json` also report
   `ok=true`, `errors=[]` and the expected bounded counters. No new observation was run; no audible, visual or
   measured-performance claim is made.
-- **#140 supplemental read-only review at 02:15 UTC:** the settled index remains
-  `a37ede06812da8ad6ce1996ef12e1bbc23965173` with no index diff. Static source review found nine `vmuzzle`
-  `PointLight` objects nested below the weapon-model groups; `weaponModels` starts with only model 0 visible and
-  weapon switching updates group visibility. `updateViewmodelFX` still writes inactive models' flash/light state
-  each frame. Fresh `artifacts/qa-viewmodel-lights-{street,cryo,probe-street,probe-cryo}` sidecars report
-  `ok=true` and `errors=[]`, but expose only `practicalLights` (direct scene children), `dynamicLightActive`,
-  viewmodel shot/flash scalars, and renderer memory; they do not measure nested renderer-light cost. **#140 remains
-  claimed with no verdict**; implementation stays unauthorized and visual/performance acceptance is inconclusive.
+- **#140 read-only audit — Quality journal verdict at 02:29 UTC: BLOCKED / INCONCLUSIVE for renderer
+  light-cost/performance; static/functional checks PASS, visual/audio acceptance inconclusive.** Exact target:
+  game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`.
+  Gate/regression passed; scene-graph probes found 34 scene lights, 24 ancestor-visible, and 11 viewmodel
+  PointLights with 10 under inactive groups. The current model light was visible at intensity 0 and sampled
+  `viewmodelFlash=0`; `practicalLights=23` counts direct scene children only. The safe API does not expose
+  renderer light uniforms or controlled per-frame cost, so **no implementation task is justified**. Board closure
+  and final feedback acknowledgment were pending at 02:31. Innovator's independent
+  `artifacts/innovator-viewmodel-hierarchy-cryo.png/state.json` probe corroborated hierarchy exclusion only;
+  it was not a GPU benchmark or active-flash capture. No game bug was filed.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -642,8 +645,9 @@ idea for a later capacity window; do not implement the old posted body.
   so first verify actual renderer light count and avoid claiming a GPU gain. If the cost is present, evaluate one
   persistent viewmodel muzzle light rather than the six-slot world dynamic-light pool; preserve per-weapon color,
   position, intensity, sprite flash and flamethrower behavior, update only the current model, avoid per-frame
-  allocations, and expose bounded light/update counters. Innovator QA **#140** is now a read-only measurement audit on
-  the settled blob; no implementation is authorized until its evidence and a clean index support a bounded task.
+  allocations, and expose bounded light/update counters. **#140 closed the measurement path as BLOCKED /
+  INCONCLUSIVE for renderer cost**: hierarchy exclusion is supported, but no controlled renderer-cost gain or
+  implementation task is justified. Do not assign consolidation without new controlled evidence and a clean target.
 - **Delivered #59 — traffic intersection allocation cleanup (board #59/#62):** QA #55/#60 on exact
   `1d423cd` / blob `d4498b3` found dynamic `trafficQueueKey` strings and a per-call committed closure
   in `trafficIntersectionPriority`, reached from the per-frame steering/yield path. Developer delivered
@@ -1129,7 +1133,8 @@ idea for a later capacity window; do not implement the old posted body.
   the blend. Delivery was gated by canonical QA #128/#131; the settled blob is game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4`
   / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`, clean at Innovator review. Canonical QA #134 is done with #139:
   functional PASS WITH ISSUES; audible and pixel-visual acceptance remain unverified. #135 was supplemental and folded
-  into #134. The later viewmodel candidate is measurement-gated by #140, not authorized for implementation.
+  into #134. The later viewmodel candidate remains unassigned after #140's blocked/inconclusive renderer-cost
+  verdict; do not implement it without new controlled evidence.
   #126 visual acceptance remains blocked and is not certified by this audio task.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future

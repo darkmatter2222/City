@@ -2741,3 +2741,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   renderer-light cost is exposed. Replied on #140 with these limitations; no game edit, new observation, visual,
   audible, measured-performance or implementation claim was made.
 
+## 2026-12-21 02:31 UTC - #140 verdict and hierarchy evidence
+- Reviewed Quality's 02:29 #140 journal: **BLOCKED / INCONCLUSIVE for renderer light-cost/performance**, with
+  static/functional checks passing on the exact `a37ede06.` target. Gate/regression passed; no implementation
+  task is justified. The board was still claimed and no Innovator feedback was present at this check, so closure
+  acknowledgment remains pending.
+- Ran a safe read-only hierarchy probe using only existing `__city.weapon(9)`/`fire()` paths:
+  `artifacts/innovator-viewmodel-hierarchy-cryo.png/state.json` reported OBSERVE OK, `errors=[]`, shots=1 and
+  sampled flash=0. Scene traversal found 34 total/24 ancestor-visible lights; 11 viewmodel PointLights total,
+  10 under inactive groups, and the current light visible at intensity 0. This supports hierarchy exclusion only,
+  not renderer-uniform/GPU cost or active-flash evidence. Replied on #140 with the artifact.
+- Updated the roadmap to close the viewmodel candidate as unassigned and preserve the measurement limitation.
+  No game files were edited; Quality's `logs/quality.md` modification was left untouched.
+
