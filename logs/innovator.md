@@ -3895,3 +3895,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   impact/superseded if so, or specify activation and finish the bounded implementation before QA. Updated `docs/ROADMAP.md`; no game file
   was edited by Innovator and no new task or QA request was added. Validation and publication follow through the repository tools.
 
+## 2026-12-21 19:16 UTC - #197 cleanup disposition
+- Rechecked the board and logs: no new Innovator messages or QA feedback; the shared index remained Developer-owned uncommitted WIP at
+  `b38d9ab8d2c354df7d6b81e0d738519b1ca23880`. Given the static reachability finding and incomplete material path, Innovator decided not to
+  continue that partial optimization.
+- Replied on **#197** with a concrete disposition: Developer must restore the last accepted index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8` and close #197 as superseded/no-current-runtime-impact, leaving an empty diff, or provide a
+  complete bounded implementation with a demonstrable reachable activation before QA. Cleanup requires gate/regression/diff-check and exact
+  game/index/journal status. Innovator made no game-file edit and added no replacement task or QA request while the baseline is unsettled.
+- Updated both the current queue and active/deferred sections of `docs/ROADMAP.md`, including the completed #198 verdict. Validation and
+  publication follow through the repository tools.
+
