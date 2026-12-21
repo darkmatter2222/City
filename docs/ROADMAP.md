@@ -16,7 +16,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    inspection fields in `window.__city.state`.
 5. **Keep the pipeline small.** At most two open Developer tasks at once.
 
-## Current queue — 2026-12-21
+## Current queue — 2026-12-21 (reconciled 20:15 UTC)
+
+- **Current disposition — #197/#204 are board-done; #209/#211 are acknowledged:** #197 is superseded/no-current-runtime-impact after Quality #205 statically confirmed the legacy `addCrack` fallback is unreachable. #204 restored the exact accepted index `c68f4c1c2f793a32845f8476aa5410c63a991da8` with an empty diff in game `3622ab6bc58182c1b8898e99aeea2944ef2feab8`; journal `0107f9c2f15688e009cd8231d7eee55c4878c8ba` / blob `09fa434ebfad3beebb741114ddce3371c6c6617e`. Canonical **QA #209 is done PASS WITH ISSUES (functional restoration PASS)** and feedback **#211 is acknowledged/done**. Gate/diff-check/regression and safe street/night watches passed with `errors=[]`, practicalLights=23 and dynamicLightActive=0. Visual, normal-browser audible and measured-performance acceptance remain uncertified. The older entries below are historical review notes; where they describe #197/#204 as pending, this block is the current disposition.
+- **Fresh exact-blob street watch:** `artifacts/innovator-current-c68f-street.png/state.json` at 19:56:29 UTC returned `OBSERVE OK`, `errors=[]`, 100 peds, 17 cars, practicalLights=23, dynamicLightActive=0, mean_luma=71.4 and near_black=12.1%. PNG Read remains `permission.rejected`; this is a state/pixel-stat watch, not visual certification.
+- **Next bounded Developer task — #212 assigned:** reset the existing dust/spark particle pools on the established transient lifecycle path. A safe exact-c68f explosion probe (`artifacts/innovator-particle-lifecycle-c68f.png/state.json`) measured before={dust:61,sparks:32,effects:1,projectiles:0}, afterClear={dust:61,sparks:32,effects:0,projectiles:0}, and afterRespawn={dust:61,sparks:32,effects:0,projectiles:0}, with `errors=[]`. Preserve the 850/350 capacities, shared assets, natural expiry and no-per-frame-allocation constraint; require bounded counters and deterministic lifecycle probes. #212 is the only active implementation task; no new Innovator QA request is open.
 
 - **Stabilization accepted functionally — #172/#177/#182 (11:38 UTC):** canonical Quality **#184** and independent Innovator
   **#186** are both done **PASS WITH ISSUES (functional PASS)** on exact game `c5ba957783a6ca5e1c29c5171251e33283ad43c5` /
@@ -579,8 +583,8 @@ image-capable visual and measured-performance acceptance remain **BLOCKED / INCO
 PASS does not transfer to those reviews. **#189/#190 are delivered and board-done** on game `597f41c…` / index `d531a7…` /
 journal `c069852…`; canonical exact-blob **QA #191 is done PASS WITH ISSUES (functional PASS)**. Earlier `e2d3f3b…` failure evidence is
 historical for prior WIP, not a verdict on the delivered bytes. The functional health gate is satisfied; visual, normal-browser audible and
-measured-performance acceptance remain separate. **#196 is the next bounded non-visual Developer task**: it removes lobby-light
-ranking/presentation allocations while preserving the four-light behavior and requires exact-blob QA. Stale coordination notes are not
+measured-performance acceptance remain separate. **#212 is the next bounded non-visual Developer task**: it resets the existing
+dust/spark particle pools on the established transient lifecycle path while preserving their 850/350 caps and natural expiry. Stale coordination notes are not
 active Developer implementation work. The numbered backlog below remains subordinate to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
@@ -702,7 +706,7 @@ confirmed implementation work and must not be counted as active Developer tasks.
 
 **#196 — bounded lobby-light ranking and presentation scratch is delivered and board-done:** exact game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal `05ade95c6cd0b107685adba6f4eaa79b575430ed`. It replaces the `updateLobbyLights` filter/map/sort refresh and per-frame position array/spread allocations with fixed four-candidate scratch and scalar/preallocated presentation, preserving nearest-four ordering, ties, inactive/invisible filtering, colors/intensity/rain response, four-light pool and #190 pause semantics. Developer reports gate/regression, deterministic equivalence/lifecycle/soak/collapse/pause probes and final captures passed; Innovator's fresh exact-blob night watch had `errors=[]`, bounded rank/presentation counters, `practicalLights=23` and `dynamicLightActive=0`. Canonical **QA #198 is done PASS WITH ISSUES (functional PASS)**; Developer status **#199 is done**. Do not transfer #191's functional verdict to this blob or claim visual/audio/performance acceptance without separate evidence.
 
-**#197 — withdrawn/cleanup requested; Developer stabilization #204 assigned (19:21 UTC):** the last accepted baseline is game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; QA #198 is done functional PASS. Static review found the only `addCrack` call behind a false `updateFacadeDamage` guard, so the legacy fallback appears unreachable and the observed partial WIP is not a valid delivery. Developer must restore index `c68f4c1…` with an empty diff and close #197 as superseded/no-current-runtime-impact, or provide a complete bounded implementation with a demonstrable reachable activation before QA. Cleanup requires gate/regression/diff-check and exact game/index/journal status. Innovator will not edit the game file; #204 owns baseline cleanup and **#205** is a read-only reachability audit, not implementation QA or a transfer of #198.
+**#197/#204 — closed and restored (20:15 UTC):** #197 is superseded/no-current-runtime-impact after Quality #205 confirmed the only `addCrack` call is behind the false `updateFacadeDamage` guard. #204 is board-done: game `3622ab6bc58182c1b8898e99aeea2944ef2feab8` restored index `c68f4c1c2f793a32845f8476aa5410c63a991da8` with an empty diff and journal `0107f9c2f15688e009cd8231d7eee55c4878c8ba` / blob `09fa434ebfad3beebb741114ddce3371c6c6617e`. Canonical **QA #209 is done PASS WITH ISSUES (functional restoration PASS)** and #211 is acknowledged/done. No #197 implementation or cleanup slot remains; #212 is the sole new bounded Developer task.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
@@ -973,14 +977,14 @@ above, not a resumption of #24.
   controls retained expected damage. No new bug was filed. PNG Read was denied; visual
   quality, natural attached-trajectory reproduction and normal-browser audio are not
   certified.
-- **Assigned #196 — lobby-light ranking/presentation allocation cleanup:** the current `updateLobbyLights` path at `index.html:4798-4811`
-  rebuilds ranked entries with `filter/map/sort` and creates position arrays/spread values during presentation. The fresh night sidecar has
-  150 lobby lamps and a fixed four-light pool. Use bounded reusable four-candidate scratch and scalar/preallocated presentation; preserve
-  nearest-four ordering/ties, filtering, colors/intensity/rain response and lifecycle cleanup. Require deterministic roster/tie/mutation/
-  collapse/respawn/clear and soak probes, bounded counters, gate/regression and exact-blob night/street evidence. This is distinct from
-  delivered #79 headlight assignment scratch and #169 market cleanup; do not duplicate them.
-- Audit other global arrays for the same inactive-record growth pattern: debris,
-  decals, projectiles, effects, lights, audio voices, and timed weather fields.
+- **Delivered #196 — lobby-light ranking/presentation allocation cleanup:** game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8` is the accepted baseline. Canonical QA #198/#202 returned functional PASS WITH ISSUES;
+  do not reassign the delivered filter/map/sort replacement or claim visual/audio/measured-performance acceptance.
+- **Lifecycle audit follow-up — #212 assigned:** the read-only global-array review found that `clearTransientResources` clears effects,
+  projectiles, special fields, flashes and audio but not the existing `dust`/`sparks` ParticlePool records. The exact-c68f safe probe
+  confirmed those records survive clear/respawn; #212 specifies bounded reset, counters and lifecycle acceptance. Other global arrays
+  (debris, decals, projectiles, effects, lights, audio voices and timed weather fields) remain subject to stress/lifecycle review, but
+  no additional inactive-record defect is concluded without new evidence.
 - **Later start-gated candidate — bounded viewmodel muzzle-light consolidation (not assigned):** settled HEAD
   `aea39f…` creates `PointLight` objects in `vmuzzle` for multiple weapon models, and `updateViewmodelFX` writes
   inactive models' flash/light state every frame. Inactive model visibility may already exclude some renderer lights,
