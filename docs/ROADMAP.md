@@ -36,6 +36,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   renderQuality=.60, renderScale=.723 and mapDraws=19. ASCII/luma was mean=70.7, stddev=53.8 and near-black=10.2%; PNG Read
   was denied. This is bounded state/text evidence only, not visual, audio, performance or #177 acceptance. No new Developer
   task is assigned while #172/#177 remain active.
+- **Stable-WIP progression evidence — 10:37 UTC:** on filtered index `0e426aa07b8107c87518212fa97089b29e6f767e`, unchanged
+  before/after `artifacts/innovator-return-progression-0e42.png/state.json`, absent and null `returnRoute` retained phase=return,
+  routeLength=1, actual=`(4,0,7)` and browse ownership on both updates. `returnRoute=[]` entered `return` with routeLength=0/
+  actual=null, then the second update returned=false, browseOwned=false and state=walk. Browser `errors=[]` and scratchActive=0.
+  This is exact-WIP runtime evidence only; **#172/#177 remain open** and the correction must cover two-step progression. PNG Read
+  was denied; no new Developer task or QA request was added.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #169 is
   done and Developer status #175 is acknowledged/done. **#174 is done FAIL**, duplicate #176 has a withdrawal reply pending
   Quality closure, and coordination #173 received the current hash/empty-route update and remains pending Developer closure.
@@ -584,12 +590,13 @@ PASS does not transfer to those reviews. The numbered backlog below remains subo
 **#169/#172/#177 — market cleanup stabilization is active:** #169 remains the delivered `590eb014...` / `661674...` baseline,
 but **#174 is done FAIL** and Quality bug **#177** confirms the old scalar return fallback selected spawn. Developer's **#172**
 owns the correction; keep it bounded to independent scalar return coordinates and distinct owned state for simultaneous
-overflow callers. The last observed `0e426aa0...` WIP is not stable. The `5104a536...` matrix and the drift-ambiguous
-`7c360711...` -> `0e426aa0...` three-case probe recorded empty-array routeLength=0/actual=null; the follow-up also observed
-absent/null routes returning `(4,0,7)`, but neither probe is exact-blob certification. Earlier `85e9dab...` ownership/equivalence
-probes are blob-specific supportive evidence only. Require deterministic absent/null/empty return-route fallback and route/phase
-progression, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded scratch cleanup, and
-preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must use a stable
+overflow callers. The `0e426aa0...` observation window was unchanged before/after the two-step probe, but remains uncommitted
+WIP, not a delivery. On that WIP, absent/null routes retained `(4,0,7)` and browse ownership across both updates; `returnRoute=[]`
+entered `return` with routeLength=0/actual=null and released to `walk` on the second update
+(`artifacts/innovator-return-progression-0e42.*`). Earlier `85e9dab...` ownership/equivalence probes are blob-specific supportive
+evidence only. Require deterministic absent/null/empty return-route fallback and two-step route/phase progression, including
+early-release behavior, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded scratch cleanup,
+and preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must use a stable
 corrected exact blob; #174's old-blob FAIL remains valid for that blob. Visual, audible and measured-performance acceptance
 remain separate and unverified.
 

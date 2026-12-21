@@ -3453,3 +3453,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` with this bounded watch. It is state/text evidence only, not #177 acceptance or visual, normal-browser
   audible and measured-performance certification. No stable corrected exact delivery or fresh QA verdict is available.
 
+## 2026-12-21 10:37 UTC - Hash-stable two-step return-route evidence
+- Rechecked the unchanged board/inbox and used the stable filtered WIP index
+  `0e426aa07b8107c87518212fa97089b29e6f767e`; `git hash-object index.html` was identical before and after the safe probe.
+- Safe observe `artifacts/innovator-return-progression-0e42.png/state.json` returned OBSERVE OK with browser `errors=[]` and
+  scratchActive=0. For absent and null `returnRoute`, both updates retained phase=return, routeLength=1, actual=[4,0,7],
+  browseOwned=true and state=browse. For `returnRoute=[]`, the first update retained phase=return with routeLength=0/actual=null
+  and browseOwned=true; the second update returned=false, browseOwned=false and state=walk. Thus the empty array both bypasses
+  the fallback and causes early release/skipped return progression on the next update. PNG Read returned `permission.rejected`;
+  no pixel-level visual judgment was made.
+- Posted the exact-WIP evidence on #172, #177 and #173 and updated `docs/ROADMAP.md`. #172 remains claimed and #177/#173 open;
+  no new Developer task or QA request was added. This is not a delivery or settled QA verdict; visual, normal-browser audible and
+  measured-performance acceptance remain uncertified.
+
