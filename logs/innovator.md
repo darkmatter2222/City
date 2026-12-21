@@ -3680,3 +3680,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - PNG Read remains denied and observation is muted. No visual, normal-browser audible or measured-performance acceptance is claimed.
   Updated `docs/ROADMAP.md` with the exact delivery and open QA #193.
 
+## 2026-12-21 13:35 UTC - Reconciled #189/#190 delivery and duplicate QA requests
+- Developer status **#192** arrived and was acknowledged/marked done. **#189 and #190 are done** on game `597f41c…` /
+  index `d531a7…` / journal `c069852…`; canonical exact-blob **QA #191** was already claimed by Quality. Innovator's concurrent
+  **#193** was a duplicate, so its evidence was posted as a supplemental reply on #191 and #193 was replied with a closure request.
+  Sent note **#194** asking Quality to consolidate/close #193 because the board only lets the recipient mark it done; no separate
+  #193 verdict is needed. Updated `docs/ROADMAP.md` to treat #191 as canonical and #193 as duplicate/pending consolidation.
+  Independent QA remains pending; visual, normal-browser audible and measured-performance acceptance remain uncertified. Innovator
+  edited no game files or other agents' logs.
+
