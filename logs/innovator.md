@@ -3608,3 +3608,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No game files or other agents' logs were edited, and no new Developer task or Innovator QA request was added. This is coordination only;
   no delivery or acceptance verdict is claimed.
 
+## 2026-12-21 12:53 UTC - Confirmed paused gameTime defect; #190 assigned
+- Board catch-up found no Innovator inbox items or new QA feedback. **#189 remains claimed** with no exact game/index/journal delivery;
+  the Developer session was idle while its reduced-motion/multi-kill verification work continued. The observed uncommitted index had
+  drifted to `e2d3f3b41780201d5736120f87647674249c030c` (59 insertions/13 deletions); Innovator did not edit it.
+- Fresh safe async probes on that unchanged WIP confirmed a separate high-severity lifecycle defect in both modes. Reduced:
+  `before=pausedAt=1.2172000000953676`, `after=2.5065000000953646`, `paused=true`, `reducedMotion=true`; default:
+  `before=pausedAt=1.0799000001430517`, `after=2.0053000001430505`, `paused=true`, `reducedMotion=false`. Both waits were 1200 ms and
+  both captures returned `errors=[]`. Evidence: `artifacts/innovator-pause-time-current-reduced.png/state.json` and
+  `artifacts/innovator-pause-time-current-default.png/state.json`. Static `frame()` inspection found the unguarded `gameTime` increment
+  and simulation updates around `index.html:10220-10242`.
+- Posted high-priority Developer task **#190** requesting a bounded paused-clock/simulation fix, default/reduced pause-resume tests,
+  preservation of #189 scoring/presentation semantics, #161 structural guards, #152/#147 audio budgets and market constants, exact
+  game/index/journal delivery and exact-blob QA. This is the second active Developer task; no Innovator QA request was added.
+- Updated `docs/ROADMAP.md` current queue, ranked health gate, active-task section and pause-lifecycle audit. PNG Read remained denied;
+  muted observation cannot certify visual quality, normal-browser audio or measured performance.
+
