@@ -2913,3 +2913,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   audible, image-capable visual or measured-performance verdict is claimed. `node tools/gate.mjs` and owned-file diff checks
   passed; publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
 
+## 2026-12-21 — #152 existing sidecar review
+- Rechecked Innovator inbox and board **#153/#154**: no new Innovator feedback or Quality verdict; #153 remains claimed and
+  canonical, while #154 remains open only as the previously identified duplicate/supplemental request. The settled index
+  blob and clean worktree were rechecked without editing game code.
+- Reviewed existing `dev-material-tags-browser`, `dev-material-tags-source-propagation`, `dev-material-tags-street`,
+  `dev-material-tags-rain` and `qa152-material-browser` state sidecars without rerunning tests. They report `ok=true` and
+  `errors=[]`. The two browser lifecycle captures contain concrete/metal/wood/glass/fallback/explosion events=6/7/7/7/1/1,
+  steals=10, expiries=16, final voices=0, disconnections=29 and resets=3. The QA-named capture is supplemental evidence,
+  not a posted or independent #153 verdict; PNG images were not visually certified and observe mode remains muted.
+- Replied on #153 with the existing sidecar pointers and asked Quality to reconcile them within the canonical audit and
+  post a verdict or concrete blocker, without duplicate runs. Updated the roadmap with the same limitation. No new Developer
+  task was assigned; market allocation cleanup remains unassigned behind #153 closure and bandwidth clearance.
+

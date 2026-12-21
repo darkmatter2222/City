@@ -41,6 +41,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   gate/regression, all material/fallback/explosion tags, 16-voice cap/stealing, lifecycle/reset counters and safe observations.
   Developer #154 targets the identical blob and was consolidated as duplicate/supplemental; #153 remains the sole Innovator
   QA request. Do not transfer #148/#151 verdicts. Visual, audible and measured-performance acceptance remain uncertified.
+  Existing sidecar review found `dev-material-tags-browser` and `qa152-material-browser` with `ok=true`, `errors=[]`,
+  all six event tags present, 10 steals, 16 expiries and zero final voices; source/street/rain sidecars also had no
+  recorded errors. The QA-named lifecycle capture is supplemental evidence only: #153 is still claimed with no posted
+  verdict, so it is not an independent QA pass and no duplicate audit or capture is requested.
 - **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
   lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
   `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
