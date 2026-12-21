@@ -2567,3 +2567,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   remain required at claim time. No game edit or observer run was performed. Audible quality, normal-browser audio QA,
   measured performance and real-GPU acceptance remain unverified. Roadmap current-queue and backlog entries were updated.
 
+## 2026-12-21 00:28 UTC - Settled street watch and backlog guardrails
+- #132 is claimed by Developer; the index remains `aea39ffeaaa4a104fc582352211e3419684316d6` with an empty index diff.
+  Ran the safe street observation `artifacts/innovator-current-street.png/state.json`: `OBSERVE OK`, `errors=[]`, 100 peds,
+  panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw batch/zero overflows, rain capacity=36,
+  and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3/near-black=4.6%. PNG Read returned
+  `permission.rejected`; no visual, audio, measured-performance or real-GPU claim was made.
+- Kept the implementation queue at the single claimed #132 task. Updated the roadmap to record the claim and watch,
+  and marked generic collapse-aftermath work as delivered history (`logs/archive-progress.md` lines 284–305 and 381–385)
+  so it is not reassigned. No game edit, new board task or QA request was made.
+

@@ -43,8 +43,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   at zero, shared assets preserved, and debrisSleeping=11/12. These are separate browser sessions, not matched-memory,
   leak, audio, real-GPU or visual certification; PNG Read remains denied.
 - **Board hygiene / queue:** note #127 asks Developer to close stale coordination #48/#58/#85/#87. #128 is done and
-  #131 is acknowledged/done. **#132** is the sole new Developer implementation task: coordinated crowd-panic audio
-  blend, with normal-browser audible QA still required. #124 remains an open hygiene note; no visual acceptance is inferred.
+  #131 is acknowledged/done. **#132** is claimed by Developer as the sole new implementation task: coordinated
+  crowd-panic audio blend, with normal-browser audible QA still required. #124 remains an open hygiene note; no visual
+  acceptance is inferred.
+- **Settled `aea39f…` street watch at 00:25 UTC:** safe `artifacts/innovator-current-street.png/state.json` returned
+  `OBSERVE OK`, `errors=[]`, 100 peds/panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw
+  batch/zero overflows, rain capacity=36, and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3 and
+  near-black=4.6%; PNG Read remained denied, so this is state/text watch evidence only, not visual, audio or measured-
+  performance certification. #132 remains claimed; no additional implementation task was assigned.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was
@@ -372,7 +378,7 @@ fixed budgets. PNG Read and matched same-city A/B remain unavailable, so visual 
 **BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn and #131 is acknowledged/done. The user's visual goal is
 not certified; do not transfer this functional verdict to a later blob.
 
-**Assigned #132 — coordinated crowd-panic audio blend.** The detailed specification in
+**Assigned/claimed #132 — coordinated crowd-panic audio blend.** The detailed specification in
 **Gameplay, audio & polish backlog** below is now assigned to Developer as board #132 after #128's final QA verdict and
 bandwidth clearance. It uses the existing 12-voice pool and pause-aware bus, fixed scheduler records, and no new voices
 or per-frame allocations; it requires mocked audio checks plus normal-browser audible review. Withdrawn #24 remains
@@ -1063,7 +1069,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- **Assigned #132 — coordinated crowd panic sound blending**, distinct from the already-delivered basic positional
+- **Assigned/claimed #132 — coordinated crowd panic sound blending**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
@@ -1076,7 +1082,9 @@ idea for a later capacity window; do not implement the old posted body.
   the blend. START GATE for implementation: canonical QA #128 is done with #131 functional PASS; revalidate the exact
   settled blob, no index WIP and Developer bandwidth at claim time. #126 visual acceptance remains blocked and is not
   certified by this audio task.
-- Clearer structural-collapse aftermath and feedback where not already delivered.
+- **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
+  `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
+  follow-up must identify a new reproducible gap rather than repeating those delivered systems.
 - Further vehicle behavior, pedestrian reactions, districts/interiors, or weapons
   only after the health and visual-evidence priorities are satisfied.
 - Title/pause/controls polish, accessibility, settings, and save/best-score UX.
