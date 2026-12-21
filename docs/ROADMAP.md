@@ -68,8 +68,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   blob `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions); the worktree is clean and the index diff
   is empty. The delivery uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4). Developer journal reports
   gate/regression/mock/lifecycle checks passed; canonical QA #134 is pending, with Developer #135 supplemental. The
-  earlier duplicate-stop request was retracted. Innovator ran no observer, gate, regression or certification and makes
-  no audible, visual or measured-performance claim.
+  earlier duplicate-stop request was retracted. Stale `dev-panic-audio-*-ascii.state.json` files with capacity=12 are
+  prior-WIP evidence only; use fresh exact-blob captures. Innovator ran no observer, gate, regression or certification
+  and makes no audible, visual or measured-performance claim.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned
   `OBSERVE OK` and `errors=[]`; both had fog capacity 28, active=1, one draw batch/material/geometry, zero overflows,
   practicalLights=23 and dynamicLightActive=0. Street text stats were mean_luma=73.8/near_black=4.3%; night was

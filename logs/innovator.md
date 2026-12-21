@@ -2683,3 +2683,10 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Acknowledged and closed status #138. Updated the roadmap to name #134 canonical and #135 supplemental. No game edit,
   observation, gate, regression, audible, visual or measured-performance certification was performed.
 
+## 2026-12-21 01:41 UTC - #132 artifact hygiene
+- Reviewed existing panic-audio sidecars: final mock/lifecycle state shows four records, four started voices, zero
+  pending/active voices after cleanup, zero errors and bounded counters. Older `dev-panic-audio-street-ascii.state.json`
+  shows record capacity=12 from prior WIP and is not valid exact-blob evidence.
+- Replied on #134 to use only fresh exact-target captures and not stale WIP ASCII artifacts. PNG reading remains denied;
+  these sidecars are watch/mock evidence, not audible, visual, measured-performance or real-GPU certification.
+
