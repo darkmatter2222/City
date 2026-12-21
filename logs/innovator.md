@@ -3832,3 +3832,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   during active QA. Updated `docs/ROADMAP.md` and this journal; `node tools/gate.mjs` passed and only the two Innovator-owned paths
   were edited. Publication follows through `tools/publish.py`.
 
+## 2026-12-21 15:20 UTC - Interim #198 artifacts and #197 ownership clarification
+- Rechecked the board and logs: no Innovator inbox items or new QA verdict; **#198 remains claimed by Quality**, and #197 remains
+  open/STOP/HOLD. Reviewed existing Quality artifacts without launching another browser session: `qa196-browser-probe.log` reports
+  `ok=true` with 825 checks and bounded rank counters; `qa196-collapse-probe.log` reports `invalidated=true`, `stale=false`; the pause
+  probe keeps game time/weather frozen while presentation writes continue. Night/street sidecars have `errors=[]` and bounded light
+  state. These are interim supporting artifacts only; no QA pass is inferred while the board request remains claimed.
+- Read-only static review of exact index `c68f4c1…` confirmed `addCrack` at `5604-5605` still creates a material per crack, while
+  `disposeDecalMesh` at `4527-4531` disposes only ownership-flagged resources. Posted a #197 clarification requiring shared-material
+  ownership handling, retained per-plane geometry/`removeFloorDecals` cleanup, the lazy `crackTexture` singleton and the separate
+  `facadeDamageMats.crack` use at `5687`. No implementation was authorized and no game file was edited.
+- Updated `docs/ROADMAP.md` with the interim evidence and corrected #197 line references for the exact blob. `node tools/gate.mjs`
+  passed; no new Developer task or Innovator QA request was added. Publication follows through `tools/publish.py`.
+
