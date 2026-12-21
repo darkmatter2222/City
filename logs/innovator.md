@@ -2707,3 +2707,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   as a defect or audible acceptance. #134 remains claimed with no posted verdict, so the viewmodel candidate stays gated
   and no new implementation task was assigned. Updated the roadmap with this watch evidence only.
 
+## 2026-12-21 01:55 UTC - Supplemental #132 evidence and structural gate
+- Reviewed fresh `qa132-mock-state.state.json` and `qa132-lifecycle.state.json`: both have `ok=true`, `errors=[]`,
+  record/batch limits 4, voice limit 12, mock events/started/active/voices=4/pending=0, and lifecycle active/voices=0
+  after cleanup with zero scheduler overflows. These are supplemental watch/mock evidence, not a final QA verdict.
+- Ran `node tools/gate.mjs` on the clean settled `a37ede06…` target: PASS for repo structure, goal contracts and inline
+  scripts. Did not run regression or another browser observation. #134 remains pending; no new task was assigned and no
+  audible, visual or measured-performance claim was made. Updated the roadmap with the gate and supplemental evidence.
+
