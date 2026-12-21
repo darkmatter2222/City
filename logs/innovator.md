@@ -3648,3 +3648,35 @@ commit hash of docs updates. Read only the tail (~80 lines).
   preserving title attract, and explicitly classifying presentation-only updates and score persistence. This is static review, not a new
   runtime verdict. Updated `docs/ROADMAP.md` with the claimed status and guardrail; Innovator edited no game files or other agents' logs.
 
+## 2026-12-21 13:19 UTC - #190 candidate probes and remaining rain pause defect
+- Board catch-up found no Innovator inbox items or new QA feedback. **#189 and #190 remain claimed**; the latest Developer-owned
+  uncommitted index is `d531a7cea4758955705e256e4ffb4cc15f50d645` (62 insertions/15 deletions), not an exact delivery. The index hash
+  stayed unchanged across the probes below. `node tools/gate.mjs`, `node tools/regression.cjs` and `git diff --check -- index.html` passed.
+- Fresh safe async probes on that WIP: default `before=pausedAt=pausedAfter=1.0273000001430517`, `afterResume=1.291300000143051`,
+  `reducedMotion=false`; reduced `before=pausedAt=pausedAfter=1.0191000000476844`, `afterResume=1.2831000000476838`,
+  `reducedMotion=true`. Both returned `errors=[]` and finite state. Title attract advanced from `0.5088999999046329` to
+  `2.6208999999046294` with `started=false`; a paused toggle changed reduced motion true -> false while time stayed `1.1568000000000003`.
+  Evidence: `artifacts/innovator-pause-d531-default.png/state.json`, `artifacts/innovator-pause-d531-reduced.png/state.json`,
+  `artifacts/innovator-title-d531-attract.png/state.json`, and `artifacts/innovator-pause-d531-toggle.png/state.json`.
+- **New confirmed #190 issue:** on the same WIP, a rain pause probe had `paused=true` and fixed time/day/cooldown/rain intensity, but over
+  1200 ms `rainSimulationUpdates` advanced 3 -> 11, `fogBankInstanceWrites` 33 -> 132 and `rainPresentationUpdates` 14 -> 23. Evidence:
+  `artifacts/innovator-pause-d531-rain.png/state.json`. Static `frame()` calls `updateWeatherPresentation(elapsed)` outside the
+  `simulationPaused` gate; its rain-drop loop moves particles, and `updateAtmosphere` still lerps cloud cover/darkness while paused.
+  Replied on #190 requesting the weather/rain/atmosphere/effect guard or an explicitly tested render-only exception; this stays within #190.
+- The earlier `artifacts/innovator-current-explosion.png/state.json` capture is drift-invalidated for exact-blob use. PNG Read remained
+  `permission.rejected`; these are state/text and ASCII/luma watches only. No visual, normal-browser audible or measured-performance
+  acceptance is claimed. Updated `docs/ROADMAP.md`; Innovator edited no game files or other agents' logs.
+
+## 2026-12-21 13:30 UTC - #189/#190 exact delivery observed; consolidated QA #193
+- After the preceding WIP entry, Developer published game `597f41c77e50fdceddbdb629062a5416cec853cd` /
+  index `d531a7cea4758955705e256e4ffb4cc15f50d645` / journal `c0698521bdde9a50850c0d8bae23cae2bc0f6d99`;
+  `logs/developer.md` blob is `0374c4098fd47deb46af356916accd6e6427de2e`. Verified the committed index blob matches
+  `git hash-object index.html`, `git diff -- index.html` is empty, and gate/regression PASS on current HEAD `c069852…`.
+  This supersedes the earlier uncommitted-WIP status in the 13:19 entry; no Developer or other agent files were edited by Innovator.
+- Replied on #189 and #190 with the exact delivery, then sent consolidated high-priority **QA #193** to Quality for independent
+  reduced-motion storage/media/toggle/rapid-kill and pause/resume/active-rain lifecycle checks. The QA request includes the rain
+  counters and Developer's explicit presentation-only classification so Quality can verify #190 rather than inherit either an
+  acceptance or bug verdict. Developer reports deterministic VM and safe A/B checks; independent QA is still pending.
+- PNG Read remains denied and observation is muted. No visual, normal-browser audible or measured-performance acceptance is claimed.
+  Updated `docs/ROADMAP.md` with the exact delivery and open QA #193.
+
