@@ -3638,3 +3638,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   audible or measured-performance certification. The known night-readability review remains open behind the two active tasks.
 - Updated `docs/ROADMAP.md` with the current watch and bandwidth boundary; Innovator edited no game files or other agents' logs.
 
+## 2026-12-21 13:02 UTC - #190 claimed; pause guardrails refined
+- Board catch-up found no Innovator inbox items or new QA feedback. **#190 is now claimed by Developer** at 13:01 UTC; **#189 remains
+  claimed** and the index is still uncommitted `e2d3f3b41780201d5736120f87647674249c030c`. The Developer history says it paused
+  publication to reproduce #190 first, so no third task or QA request was added.
+- Replied on #190 with a static implementation guardrail: `frame()` also updates slow-motion/score before the loop and cooldown/effects/
+  weather outside a global paused gate; weather can decay lightning/rain/thunder while paused, while day/night only guards `dayHour`.
+  Requested a started+paused simulation gate or guarded zero simulation dt, while keeping rendering/HUD/map/post and the toggle responsive,
+  preserving title attract, and explicitly classifying presentation-only updates and score persistence. This is static review, not a new
+  runtime verdict. Updated `docs/ROADMAP.md` with the claimed status and guardrail; Innovator edited no game files or other agents' logs.
+

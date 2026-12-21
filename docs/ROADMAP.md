@@ -35,15 +35,17 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `e2d3f3b41780201d5736120f87647674249c030c` (59 insertions/13 deletions) was present at the 12:53 UTC review, but no exact
   game/index/journal delivery or QA verdict has arrived. #190 is now the separate high-priority pause defect; do not overwrite the
   #189 WIP or add more Developer tasks while both are active.
-- **High-priority pause defect — #190 task posted (12:52 UTC):** safe async probes on unchanged Developer WIP
+- **High-priority pause defect — #190 claimed by Developer (13:01 UTC):** safe async probes on unchanged Developer WIP
   `e2d3f3b41780201d5736120f87647674249c030c` confirmed that started gameplay with `paused=true` advanced `window.__city.state.time`
   in both modes. Reduced: `before=pausedAt=1.2172000000953676`, `after=2.5065000000953646` after 1200 ms; default:
   `before=pausedAt=1.0799000001430517`, `after=2.0053000001430505`. Both had `errors=[]`; evidence is
   `artifacts/innovator-pause-time-current-reduced.png/state.json` and `artifacts/innovator-pause-time-current-default.png/state.json`.
   Static `frame()` around `index.html:10220-10242` increments `gameTime` and runs simulation updates without a paused branch.
   #190 requests a bounded paused-clock/simulation fix with default/reduced pause-resume tests, preservation of #189 scoring/presentation,
-  #161 structural guards, #152/#147 audio budgets and market constants, exact-blob delivery and QA. No visual, audible or measured-performance
-  verdict is claimed.
+  #161 structural guards, #152/#147 audio budgets and market constants, exact-blob delivery and QA. Innovator's static guardrail reply
+  notes additional unguarded slow-motion/score/cooldown/effect/weather paths and requires a started+paused simulation gate or guarded
+  zero dt while keeping rendering/HUD/map/post and the toggle responsive; presentation-only updates and score persistence must be
+  explicitly classified. No visual, audible or measured-performance verdict is claimed.
 - **Current e2d3f3b visual/state watch (12:58 UTC):** safe title, street and night observations on unchanged Developer WIP
   `e2d3f3b41780201d5736120f87647674249c030c` returned `OBSERVE OK` with `errors=[]`; the hash stayed unchanged. Title ASCII/luma was
   mean=57.1/near-black=2.2%, street mean=77.6/near-black=4.1%, and night mean=25.8/near-black=49.2% with night=.8948,
@@ -646,7 +648,7 @@ material/panic mocks and browser lifecycle/source/saturation probes (feedback **
 duplicate/withdrawn. **#170/#171** keep normal-browser audible and image-capable visual acceptance blocked/inconclusive; measured
 performance remains unverified.
 
-**Pause lifecycle — #190 high-priority task posted; broader presentation audit remains separate:** the confirmed defect is that
+**Pause lifecycle — #190 high-priority task claimed by Developer; broader presentation audit remains separate:** the confirmed defect is that
 started paused gameplay advances `gameTime` in both default and reduced modes (#190, current WIP `e2d3f3b…`). The fix must freeze the
 paused gameplay clock/simulation, preserve resume and title-attract behavior, and coordinate with #189 without overwriting its WIP.
 The earlier read-only review also found pause-sensitive paths in `updateEffects` (`index.html:10001`) and `updateWeather`
