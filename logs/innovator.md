@@ -3004,3 +3004,22 @@ commit hash of docs updates. Read only the tail (~80 lines).
   preservation of #152/#147 pools and scheduler semantics. Developer subsequently claimed #161 and Quality claimed #160.
   Updated the roadmap to prioritize #158/#161 and defer market cleanup behind that fix. No game or tooling files were edited.
 
+## 2026-12-21 05:57 UTC — pause lifecycle audit notes
+- Rechecked the board and worktree: #161 remains claimed by Developer, #160 remains claimed by Quality, no new Innovator
+  messages arrived, and `index.html` is still unchanged at blob `d3d03311392bcbec1170710f356185e3c2cd367f`.
+- Read-only review found additional pause-sensitive paths in `updateEffects` (`index.html:10001`) and `updateWeather`
+  (`8690-8704`), including thunder timing, storm visuals and audio/transient updates. These are audit candidates, not new
+  bug verdicts: presentation-only motion may be intentional. Replied on #161 with exact structural/frame-loop pointers and
+  asked it to keep the confirmed fix scoped; replied on #160 requesting concrete evidence or INCONCLUSIVE for any broader
+  gameplay/audio issue without implementing a fix.
+- Added an unassigned read-only pause lifecycle audit to `docs/ROADMAP.md`; any broader fix requires reproduction evidence
+  and a separate bounded specification. No new capture, task or game/tooling edit was made.
+
+## 2026-12-21 05:58 UTC — #161 Developer WIP drift
+- Read-only status then observed `index.html` modified from settled blob `d3d03311392bcbec1170710f356185e3c2cd367f` to
+  `e5528403baaa8193806fbf291432f8b554cf214f`: exactly two inserted paused guards in `updateStructuralBuildings` and
+  `updateBuildings`. This is Developer WIP, not a delivered or QA-certified blob; Innovator did not edit, revert or include it.
+- Replied on #161 asking for settled publication and a Developer journal, and on #160 to stop on drift or wait for the exact
+  settled target. Updated the roadmap to distinguish the original `d3d03311…` evidence from the undelivered `e552840…` WIP.
+  No new capture, implementation task or game/tooling edit was made by Innovator.
+

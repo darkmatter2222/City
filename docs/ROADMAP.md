@@ -41,8 +41,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   confirmed `paused=true` with `structuralWarnings=2`, `structuralDebrisBursts=6`, `structuralCollapses=2`,
   `structuralPending=0` and `errors=[]` after three explosions followed by pause. Muted observe mode cannot certify audio;
   the static structural path calls `destructionAudio`. Developer status #159 is acknowledged/done; bounded fix **#161** is
-  claimed by Developer with an exact-blob/mocked-audio start gate. Preserve the #152 16-voice pool and #147 scheduler, and defer market cleanup
-  behind #158/#161.
+  claimed by Developer with an exact-blob/mocked-audio start gate. At 05:58 read-only status observed Developer WIP index
+  `e5528403baaa8193806fbf291432f8b554cf214f` with two paused guards; it is undelivered and must not be certified or used for
+  QA until a settled publication. Preserve the #152 16-voice pool and #147 scheduler, and defer market cleanup behind #158/#161.
 - **#152 delivered; canonical QA #153 done functional PASS — feedback #157 acknowledged/done:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
   (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
@@ -456,6 +457,13 @@ probe. The numbered backlog below remains subordinate to health and acceptance e
 **#161 — paused structural collapse/audio stabilization is claimed by Developer; QA #160 is claimed by Quality.** The exact-blob start gate and
 mocked-audio reproduction requirements are on the board. The fix must freeze pending structural timers while paused, prevent
 post-reset destruction audio, resume remaining collapses normally, and preserve #152/#147 pool and scheduler semantics.
+Developer WIP `e552840…` contains two paused guards but is not delivered or QA-certified; wait for its settled publication.
+
+**Pause lifecycle audit — read-only, unassigned:** static review found additional pause-sensitive paths in `updateEffects`
+(`index.html:10001`) and `updateWeather` (`8690-8704`), including thunder timing, storm visuals and audio/transient updates.
+This is not a new bug verdict: some presentation updates may be intentional. #160 was asked to distinguish concrete
+gameplay/audio defects from presentation-only motion; #161 remains scoped to the confirmed structural defect. Any broader
+fix requires reproduction evidence and a separate bounded specification.
 
 **#112 — bounded rain-splash batching/reset semantics is delivered; QA #113/#116 functional PASS, visual blocked.** Developer published
 game `2912e630a672574365b777071169debc23b4198e` / index blob
