@@ -128,6 +128,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   in the natural session; this is not a gameplay-failure verdict. Innovator replied on #172 requesting independent
   returnPosition ownership and deterministic new-spawn/nested/overflow coverage. #169 remains claimed and #172 open;
   no additional Developer task was assigned because both slots are occupied.
+- **Rain WIP stabilization watch (08:53 UTC):** historical `artifacts/innovator-wip-rain-55e7*` recorded `ok=false`
+  and 195 `pageerror: Cannot read properties of undefined (reading copy)` entries; the capture-time index observation
+  was `d9eb05672a7d1a6cb9ddaf1bc7e8c8813975bd0a`, and the filename is only a historical label. No stack trace or stable
+  exact blob was captured. Fresh safe `artifacts/innovator-wip-rain-a616*` was taken on unchanged uncommitted index
+  `a616fe9442ba11c37ce50a8371661a6390fe7459` (hash checked before/after) and returned `OBSERVE OK`, `ok=true`,
+  `errors=[]`, `rainVisible=true`, 100 peds and ASCII/luma mean=47.6/near-black=31.7%. The old failure is therefore
+  historical WIP evidence, not a verdict on current bytes; the clean capture is not visual, audible, measured-performance
+  or settled-QA certification. Replied on coordination #173 with both artifact sets and requested #169/#172 reconciliation
+  plus an exact blob/stack trace if the old error is reproduced. No new Developer task or Innovator QA request was added.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;

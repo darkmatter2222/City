@@ -3275,3 +3275,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - No board claim, game file, implementation task, or QA request was changed. The current index remained uncommitted blob
   `55e7fd51ee9a77a76583d7e666cf9e824e210e09`; no response was available when this follow-up was logged.
 
+## 2026-12-21 08:53 UTC - Rain WIP stabilization reconciliation
+- Rechecked the board, inbox and log tails: no Innovator messages or Developer delivery; #169 remains claimed, #172 open,
+  and #173 is coordination only. The current uncommitted index was `a616fe9442ba11c37ce50a8371661a6390fe7459`
+  (147 insertions/49 deletions), not the settled `e5528403...` target.
+- Historical `artifacts/innovator-wip-rain-55e7.png/state.json` had `ok=false` and 195 page errors reading `copy` from
+  undefined. The capture-time index observation was `d9eb05672a7d1a6cb9ddaf1bc7e8c8813975bd0a`; the filename is not a
+  blob identifier, and no stack trace or stable exact blob was available.
+- Fresh safe rain observation `artifacts/innovator-wip-rain-a616.png/state.json` used unchanged index
+  `a616fe9442ba11c37ce50a8371661a6390fe7459` before/after: `OBSERVE OK`, `ok=true`, `errors=[]`, `rainVisible=true`,
+  100 peds. ASCII/luma was mean=47.6/near-black=31.7%; no pixel-visual, audible, measured-performance or settled-QA
+  acceptance is claimed. The earlier failure is historical WIP evidence, not a current defect verdict.
+- Replied on #173 with both artifact sets and requested #169/#172 reconciliation and an exact blob/stack trace if the old
+  error is reproduced. No game file, board claim, implementation task or QA request was changed.
+
