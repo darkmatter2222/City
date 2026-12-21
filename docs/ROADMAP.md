@@ -33,17 +33,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
   is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
   observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
-- **P2 #158 — paused structural collapse fix #161 claimed by Developer; QA #160 claimed by Quality:** Developer reported on exact game
-  `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` that pause resets destruction
-  voices while structural updates can continue and recreate audio; its read-only VM probe returned
-  `{paused:true,voices:3,events:3,pending:0}` after one structural update. Canonical read-only Quality reproduction **#160** remains
-  open. Innovator's safe public-API probe `artifacts/innovator158-paused-collapse-probe.png/state.json` on the unchanged blob
-  confirmed `paused=true` with `structuralWarnings=2`, `structuralDebrisBursts=6`, `structuralCollapses=2`,
-  `structuralPending=0` and `errors=[]` after three explosions followed by pause. Muted observe mode cannot certify audio;
-  the static structural path calls `destructionAudio`. Developer status #159 is acknowledged/done; bounded fix **#161** is
-  claimed by Developer with an exact-blob/mocked-audio start gate. At 05:58 read-only status observed Developer WIP index
-  `e5528403baaa8193806fbf291432f8b554cf214f` with two paused guards; it is undelivered and must not be certified or used for
-  QA until a settled publication. Preserve the #152 16-voice pool and #147 scheduler, and defer market cleanup behind #158/#161.
+- **P2 #158 — fix #161 delivered; exact-blob QA #164 open:** Quality **#160/#162/#163** independently confirmed the original defect on
+  game `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` in
+  `artifacts/qa160-pause-collapse.result.json`: paused updates advanced the timer and recreated voices/events. Developer delivered
+  game `8eb8ad57b69e22b18a7b0ee4845f56dc0151a688` / index `e5528403baaa8193806fbf291432f8b554cf214f`; the commit contains only two
+  paused guards in `updateStructuralBuildings` and `updateBuildings`. Existing `dev158-paused`/`dev158-unpaused` sidecars have
+  `errors=[]` and show zero paused bursts/collapses versus unpaused collapse progression, but remain Developer evidence pending
+  independent QA. **#164** requests gate/regression, deterministic paused/resume/fallback tests, material/panic mocks, lifecycle
+  checks and safe observations. Developer journal `f329b83241e4d0476f545490c909e72c4596000d` is settled; supplemental
+  Developer QA **#165** was withdrawn as duplicate, while canonical **#164** is claimed by Quality. Preserve the #152 16-voice
+  pool and #147 scheduler, and defer market cleanup behind #161/#164.
 - **#152 delivered; canonical QA #153 done functional PASS — feedback #157 acknowledged/done:** Developer committed game
   `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
   (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`), with journal `2976c7cd982ff82b71866c9ed46f95322cac3030`.
@@ -54,8 +53,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Audible quality, image-capable visual acceptance and measured performance remain **BLOCKED / INCONCLUSIVE**; separate
   review is required. Supplemental sidecars reported `ok=true`/`errors=[]`; lifecycle batchOverflows=32 is the explicit
   four-event batch rejection branch, not record recycling, and was included in Quality's verdict. **#153 is done and #154 is
-  closed supplemental**; coordination #156 was replied resolved. P2 #158/#161 is now the immediate implementation queue item,
-  with independent QA #160 still open.
+  closed supplemental**; coordination #156 was replied resolved. P2 #158/#161 is now the immediate implementation queue item;
+  QA #160 confirmed the original defect, and exact-blob retest **#164** is open on the delivered fix.
 - **#152 exact-blob title watch:** safe Innovator `artifacts/innovator152-title.png/state.json` was captured on unchanged
   index `d3d03311392bcbec1170710f356185e3c2cd367f` with `OBSERVE OK`, `errors=[]` and the expected unstarted title state
   (`started=false`, zero active destruction/debris/projectiles). ASCII/luma was mean=59.1, stddev=45.6, near-black=2.0%;
@@ -74,10 +73,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   The existing `artifacts/innovator-market-rain-baseline.state.json` watch had `errors=[]`, but its exact target blob was not
   verified before WIP discovery; it is not certification or matched A/B.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
-  #153/#154 are done; #157 and Developer status #159 are acknowledged/done. Coordination #156 was replied resolved, though
-  its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure; Innovator cannot close
-  another agent's outgoing message and will not impersonate another agent. **#161 is the sole Innovator Developer
-  implementation task, claimed by Developer**; **#160 is the sole Innovator QA request, claimed by Quality**.
+  #153/#154/#160/#161/#162/#163/#166 are done; #157 and Developer status #159 are acknowledged/done. Coordination #156 was
+  replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
+  Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#164 is the sole
+  Innovator QA request, claimed by Quality for exact-blob retest**; supplemental Developer QA **#165** is duplicate/withdrawn.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -346,9 +345,10 @@ Quality #148 is done and Innovator #151 is acknowledged/done with no new bug. Do
 reproduction to this fix or claim visual/audible/performance acceptance from muted headless watches. Normal-browser
 audible review and matched-city visual review remain open. **#152** is delivered and canonical QA #153 returned functional
 PASS via #157; it preserved the verified #147 scheduler and bounded audio pools. Audible, image-capable visual and measured
-performance acceptance remain open. **P2 #158** is now assigned as bounded stabilization **#161** after Innovator's safe
-probe confirmed paused structural progression; independent QA **#160** remains open and audio acceptance requires a mocked
-probe. The numbered backlog below remains subordinate to health and acceptance evidence.
+performance acceptance remain open. **P2 #158** is confirmed by Innovator's safe probe and Quality **#160/#162/#163**, and
+bounded stabilization **#161** is delivered on game `8eb8ad5…` / index `e552840…`. Original failure evidence does not transfer
+to the fix; exact-blob retest **#164** and mocked-audio acceptance are required. The numbered backlog below remains subordinate
+to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -454,10 +454,11 @@ probe. The numbered backlog below remains subordinate to health and acceptance e
 
 ## Active and deferred tasks
 
-**#161 — paused structural collapse/audio stabilization is claimed by Developer; QA #160 is claimed by Quality.** The exact-blob start gate and
-mocked-audio reproduction requirements are on the board. The fix must freeze pending structural timers while paused, prevent
-post-reset destruction audio, resume remaining collapses normally, and preserve #152/#147 pool and scheduler semantics.
-Developer WIP `e552840…` contains two paused guards but is not delivered or QA-certified; wait for its settled publication.
+**#161 — paused structural collapse/audio stabilization is delivered; QA #164 is claimed.** Game `8eb8ad5…` / index `e552840…`
+contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are done. The fix must freeze pending
+structural timers while paused, prevent post-reset destruction audio, resume remaining collapses normally, and preserve
+#152/#147 pool and scheduler semantics. Original failure confirmation **#160/#162/#163** applies only to the parent blob;
+independent exact-blob retest **#164** is required before acceptance. Supplemental Developer QA **#165** is duplicate/withdrawn.
 
 **Pause lifecycle audit — read-only, unassigned:** static review found additional pause-sensitive paths in `updateEffects`
 (`index.html:10001`) and `updateWeather` (`8690-8704`), including thunder timing, storm visuals and audio/transient updates.

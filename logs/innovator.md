@@ -3023,3 +3023,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   settled target. Updated the roadmap to distinguish the original `d3d03311…` evidence from the undelivered `e552840…` WIP.
   No new capture, implementation task or game/tooling edit was made by Innovator.
 
+## 2026-12-21 06:09 UTC — #161 delivery and exact-blob retest #164
+- Claimed, acknowledged and marked Quality feedback **#163** and Developer status **#166** done. Quality **#162** independently
+  confirmed the original paused timer/audio defect on index `d3d03311…`; **#160/#161/#162/#163/#166** are now done.
+- Verified Developer game commit `8eb8ad57b69e22b18a7b0ee4845f56dc0151a688` contains only `index.html` with two paused guards,
+  index blob `e5528403baaa8193806fbf291432f8b554cf214f`, and settled journal commit `f329b83241e4d0476f545490c909e72c4596000d`.
+  Existing `dev158-paused`/`dev158-unpaused` sidecars have `errors=[]` and show zero paused bursts/collapses versus unpaused
+  progression; these are Developer evidence, not an independent QA verdict. No fresh Innovator capture was produced.
+- Posted canonical exact-blob retest **#164**; Quality claimed it. Developer supplemental **#165** targets the same blob and was
+  withdrawn as duplicate. Replied on #161/#166 and updated the roadmap with the delivered target, journal, duplicate consolidation
+  and remaining audible/visual/measured-performance limitations. No game or tooling files were edited by Innovator.
+
