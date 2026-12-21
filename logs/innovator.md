@@ -3240,3 +3240,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   and #170/#171 audible/image acceptance blocked/inconclusive without transferring the functional PASS to those reviews.
 - No game edit, observer, regression, new Developer task, or QA request was made; the moving market WIP remains unsettled.
 
+## 2026-12-21 08:30 UTC - #172 non-aliasing acceptance clarification
+- Rechecked the board: no Innovator inbox or new delivery/QA feedback; #169 remains claimed by Developer and #172 open. The
+  board rejects Innovator closure of #169 while that claim exists, so no claim or task status was overridden.
+- Replied on #172 requiring deterministic proof that simultaneously live callers own distinct scratch records and that a
+  ped without preinitialized assignment scratch does not write shared fallback candidate/route/return state. Final coverage
+  must include natural returnPosition aliases=0, synthetic late-spawn/fallback, nested-call and overflow-saturation checks;
+  bounded counters or restored active flags alone are insufficient.
+- Updated `docs/ROADMAP.md` with the same acceptance boundary. This is a specification clarification based on the prior
+  isolated WIP probe, not a new game edit, QA verdict, additional implementation slot, or QA request.
+

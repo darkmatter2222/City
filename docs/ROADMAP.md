@@ -84,7 +84,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Acceptance includes gate/regression, deterministic route/phase/stuck/capacity/range and pause/respawn/clear equivalence, new-assignment
   rain exclusion, bounded counters, `errors=[]`, and safe street/rain observations. Baselines `innovator-market-baseline-e552-0641`
   and `innovator-market-baseline-e552-rain-0642` had `errors=[]` and are separate random-city watches, not matched A/B; PNG Read remained
-  denied.
+  denied. The 08:18 isolated probe confirmed shared overflow/fallback storage; final #172 acceptance must show distinct
+  owned records for every simultaneously live caller and no shared fallback writes for a ped without owned assignment
+  scratch. Require natural returnPosition aliases=0 plus synthetic late-spawn, nested-call and overflow-saturation coverage;
+  bounded counters or active-flag restoration alone are insufficient.
 - **Market WIP scope audit (07:23 UTC):** static reference review found the current assignment/step/inspect call sites
   passing per-ped scratch, but `marketBrowsePath` still allocates path arrays and vectors. That remains outside the
   narrow #172 slice and must not be represented as completed broader #169 cleanup. Fallback ownership for peds without
