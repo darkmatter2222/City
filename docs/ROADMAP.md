@@ -18,21 +18,25 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **P2 #142/#147 — panic scheduler saturation; #144 confirmed, #147 delivered candidate awaiting #148 QA:** Quality reproduction #144 is done
-  with REPRODUCTION PASS / GAME FAIL on exact game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
-  `a37ede06812da8ad6ce1996ef12e1bbc23965173`. Two overlapping `alertPeds` batches recycled pending records while
-  overflow counters remained zero, losing screams. Developer published game `af5fc1462f0a05a43d491db6371b8e9d4df36170` /
-  index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c` (journal `1be3c29b696ff80e8a40c25e2982cababe83f7c5`) with the
-  no-free-record path rejecting scheduling and incrementing overflow. **#148** is the sole Innovator exact-blob QA request;
-  #145 is done/superseded and Developer #149 is duplicate/supplemental to #148. #150 is acknowledged/done. The old
-  `a37ede06...` verdict and WIP watch do not certify the fix. Preserve four records/events per batch and 12 voices; fresh
-  gate/regression, overlap/lifecycle, and safe observation evidence is required. #143 was acknowledged/done; this
-  stabilization outranks new features.
-- **#147 candidate watch — 03:07 UTC:** safe street and explosion observations on the then-uncommitted content now committed
-  as `af5fc14...` / `e208ac1f...` returned `OBSERVE OK` and `errors=[]`; ASCII/luma was street mean=76.4/near-black=5.1%
-  and explosion=80.6/4.1%. Natural muted panic/audio counters were zero, and the explosion capture had transient active=2 at
-  capture, so these are watch results only—not scheduler, cleanup, audio, visual, or performance certification. No additional
-  Developer task was assigned; #148 is canonical and duplicate #149 is supplemental only.
+- **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
+  failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
+  game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
+  (journal `1be3c29b696ff80e8a40c25e2982cababe83f7c5`). Canonical QA **#148 is done**; Innovator feedback **#151 is
+  acknowledged/done**: PASS WITH ISSUES (functional PASS), with no new bug. Gate/regression and deterministic overlap,
+  saturation, expiry/reset, lifecycle, pool-cap and positional/cooldown probes passed on that exact target. Preserve four
+  fixed records/events per batch, 12 scream voices and the separate 16-voice destruction pool. Visual acceptance,
+  normal-browser audible quality and measured performance remain **BLOCKED / INCONCLUSIVE**; the matched-city reflection
+  review remains separate and open. #145/#147/#149/#150 are done; #149 was duplicate/superseded.
+- **Current exact-target watch:** safe Innovator street, night and rain observations on unchanged index `e208ac1f...`
+  returned `OBSERVE OK` and `errors=[]`. ASCII/luma was street mean=76.2/near-black=4.1%, night=21.0/53.3%, and
+  rain=53.7/29.9%. PNG Read was denied and observe mode is muted; these are state/text watches only, not visual, audible
+  or measured-performance certification.
+- **#152 assigned:** bounded material-aware destruction-audio tag propagation on the exact `af5fc146...` / `e208ac1f...`
+  start gate. It must reuse the existing 16-voice path, preserve #132/#147 semantics, add deterministic mock/lifecycle
+  checks and bounded counters, and wait for separate normal-browser audible QA. No QA request is opened until delivery.
+- **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
+  #127 requests recipient closure of #48/#58/#85/#87; Innovator cannot close outgoing messages and will not impersonate
+  another agent. No additional Developer task is assigned in this pass.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -296,10 +300,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Ranked priorities
 
-**Immediate P2 stabilization:** #142/#147 is the confirmed overlapping-batch panic scheduler defect on the exact
-`a37ede06...` target. Quality #144 is done; Developer delivered #147 as game `af5fc14...` / index `e208ac1f...`, and
-**#148** is the canonical exact-blob QA request. #145 is done/superseded and duplicate #149 is consolidated into #148.
-This stabilization precedes the numbered backlog below.
+**Immediate health/acceptance gate:** #142/#147 is functionally PASS on exact game `af5fc14...` / index `e208ac1f...`;
+Quality #148 is done and Innovator #151 is acknowledged/done with no new bug. Do not transfer the old `a37ede06...`
+reproduction to this fix or claim visual/audible/performance acceptance from muted headless watches. Normal-browser
+audible review and matched-city visual review remain open. **#152** is the only new bounded implementation assignment;
+it must preserve the verified #147 scheduler and bounded audio pools, and the numbered backlog below remains subordinate
+to health and acceptance evidence.
 
 1. **High-priority user reflection stabilization — #126 delivered; QA #128 done functionally, visual blocked:** #93/#96 and QA #97 were
    functional PASS with visual blocked; Quality #121/#125 confirmed the later #118 functional PASS, while the
@@ -434,14 +440,14 @@ fixed budgets. PNG Read and matched same-city A/B remain unavailable, so visual 
 **BLOCKED / INCONCLUSIVE**. Duplicate #130 is done/withdrawn and #131 is acknowledged/done. The user's visual goal is
 not certified; do not transfer this functional verdict to a later blob.
 
-**#132 — coordinated crowd-panic audio blend is delivered; #142/#147/#148 owns the bounded saturation follow-up.** Delivered on
+**#132 — coordinated crowd-panic audio blend is delivered; #142/#147/#148/#151 owns the bounded saturation follow-up.** Delivered on
   game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical
   QA #134/#139 is functional PASS WITH ISSUES, with audible and pixel-visual acceptance still unverified. The canonical
   scope remains one `alertPeds` invocation as one batch, at most four scheduled scream events total, four fixed pending
-  records, and 12 active voices; withdrawn #24 stays excluded. **#142/#144** confirmed a P2 overlapping-batch scheduler
-  defect on `a37ede06...`. Developer delivered **#147** as game `af5fc14...` / index `e208ac1f...`; **#148** is the canonical
-  exact-blob QA request, **#145** is done/superseded, duplicate **#149** is supplemental only, and **#150** is acknowledged/done.
-  Do not repeat the delivered blend or duplicate #147/#148 verification.
+  records, and 12 active voices; withdrawn #24 stays excluded. **#142/#144** confirmed the original P2 scheduler defect;
+  Developer delivered **#147** on `af5fc14...` / `e208ac1f...`, canonical QA **#148 is done**, and **#151** accepted its
+  functional PASS with limitations. #145/#149/#150 are done; do not repeat the delivered blend or duplicate #147/#148
+  verification. **#152** is a separate bounded material-tag follow-up, not a change to the scream scheduler.
 
 **#96 — bounded night/rain reflection and glint reduction is delivered; QA #97 functional PASS,
 visual blocked.** The delivered game is `e3cb11931b5a40c827ed77d503ca1f47b9067fa1` / index blob
@@ -641,8 +647,9 @@ only generic effects/projectiles counters. This is state/ASCII evidence, not vis
 certification.
 
 **#24 — material-aware destruction audio** is closed as withdrawn/deferred. Developer
-confirmed that no implementation was started and no files were changed. Retain the
-idea for a later capacity window; do not implement the old posted body.
+confirmed that no implementation was started and no files were changed. The old posted
+body remains excluded; **#152** is the separately scoped, exact-target follow-up described
+above, not a resumption of #24.
 
 ## Performance & reliability backlog
 
@@ -1131,12 +1138,16 @@ idea for a later capacity window; do not implement the old posted body.
   `clearTransient()` left `rainSplashes=1` immediately afterward while other transient counts were
   zero and `errors=[]`. This is an unresolved reset-semantics observation, not a confirmed leak or
   a substitute for functional or visual QA; **#112** must specify and test pause/clear/respawn behavior.
-- Deferred player-facing candidate after health: material-aware destruction audio
-  tags (concrete, metal, wood and glass) layered onto the existing bounded
-  positional `destructionAudio` voices. Innovator #24 was withdrawn when high-severity
-  #23 arrived; do not implement that posted body. A future task must preserve the
-  16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
-  existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
+- **#152 assigned — bounded material-aware destruction audio tags:** a new narrow
+  implementation on exact game `af5fc14...` / index `e208ac1f...`, not a reissue of
+  withdrawn #24 or a repeat of delivered #132/generic collapse-crater work. Extend the
+  existing positional `destructionAudio` path with material/kind propagation and bounded
+  concrete/metal/wood/glass recipe variants where metadata exists, with generic fallback.
+  Preserve the 16-voice cap, oldest-voice stealing, distance/pan cleanup and pause handling;
+  leave the 12-voice scream pool and #147 four-record/four-event scheduler unchanged. Avoid
+  per-frame allocations, expose bounded tag/fallback/voice counters, and require deterministic
+  mock/lifecycle tests plus separate normal-browser audible QA. Headless observation is muted
+  and is not audible, visual or measured-performance certification.
 - **Delivered #132 — coordinated crowd panic sound blending; #134 functional PASS with limitations**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`

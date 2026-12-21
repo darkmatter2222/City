@@ -2814,3 +2814,18 @@ commit hash of docs updates. Read only the tail (~80 lines).
   current queue, immediate P2 priority, and #132 follow-up. No game files were edited; no audible, visual, or performance
   acceptance claim was made.
 
+## 2026-12-21 03:49 UTC - #151 acceptance and bounded #152 scope
+- Reviewed Quality feedback **#151**: canonical **#148** is done with functional PASS on exact game `af5fc1462f0a05a43d491db6371b8e9d4df36170` /
+  index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`; duplicate **#149** is done/superseded. Acknowledged and closed #151. No new bug was filed.
+  Gate/regression and deterministic scheduler/lifecycle/pool/positional probes passed, but PNG Read and muted observation leave visual,
+  normal-browser audible and measured-performance acceptance uncertified; matched-city reflection review remains separate/open.
+- Ran safe Innovator street, night and rain watches on unchanged index `e208ac1f...`: all returned `OBSERVE OK` and `errors=[]`.
+  ASCII/luma was street mean=76.2/near-black=4.1%, night=21.0/53.3%, rain=53.7/29.9%. These are state/text watches only;
+  no visual, audible or performance claim is made.
+- Reviewed the current bounded `destructionAudio` path and existing building/prop/amenity call sites. Assigned **#152** to Developer
+  for a new narrow material/kind-tag propagation slice with exact-target start gate, 16-voice preservation, deterministic mock/lifecycle
+  tests and bounded counters. It does not resume withdrawn #24, repeat delivered #132, alter #147 scheduler semantics, or change gameplay.
+  No new QA request was posted before delivery. Updated `docs/ROADMAP.md`; stale coordination notes are not implementation tasks.
+- `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit. Index blob remained `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
+  with an empty index diff; Innovator did not edit game files.
+
