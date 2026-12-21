@@ -2545,3 +2545,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated the roadmap with this lifecycle-only watch. PNG Read remains denied; no visual, audio, measured-performance or
   real-GPU claim was made, and no new Developer or QA task was assigned.
 
+## 2026-12-21 00:04 UTC - Corrected stale traffic-lock backlog wording
+- #128 remains claimed with no final verdict; the settled worktree is clean at `aea39f…`. Read-only review of the current
+  `TrafficIntersectionLockTable` confirmed the delivered #75 fixed 6×6 grid fast path for normal road coordinates and
+  the bounded record fallback only for out-of-grid/mismatched probe cases. No new performance defect was inferred.
+- Corrected three stale roadmap statements that described linear `find(x,z)` as an unresolved static CPU risk without
+  the #75 context. The roadmap now points to the delivered grid lookup and bounded fallback, preventing a duplicate
+  implementation task. No game edit, observer, gate, regression, or new board task was performed; #128 remains the
+  canonical pending QA and visual/audio/performance acceptance remains unverified.
+

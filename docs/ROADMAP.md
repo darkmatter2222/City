@@ -139,7 +139,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   Natural sidecar peak=0 was explained by no retained lock in those windows. Quality #56 remains
   done PASS WITH ISSUES only for canonical initial `d4498b3`; **#61** correctly rejected concurrent
   WIP as certification. The clean committed target matches `ca19d140`; no result may be transferred
-  without exact-blob reruns. Linear `find(x,z)` remains a static CPU risk; pixel visual quality,
+  without exact-blob reruns. The later #75 grid lookup addresses normal road cells with bounded fallback; pixel visual quality,
   normal audio, and real-GPU performance remain unverified. Historical exact #40 remains blocked.
   User-reported nighttime feedback **#66** was acknowledged and closed after a fresh exact-blob
   capture. Read-only **QA #64** is done: low-quality night readability **FAIL** (#68), while scoped
@@ -323,8 +323,8 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    blob `ca19d140`: gate/regression, natural street/rain, explicit priority acquire/release
    (peak=1/capacity=17/overflows=0), 10000 randomized checks (failures=0/peak=15/capacity=16),
    canonical #56 collision/cleanup, transition/compaction, and direct respawn probes passed. Natural
-   sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; linear
-   `find(x,z)` at `index.html:5284` remains a static CPU risk, not a measured regression. Do not
+   sidecar peak=0 meant no retained lock. Dynamic keys and the per-call closure are removed; #75 subsequently added the
+   fixed grid fast path with bounded out-of-domain fallback, not a measured regression. Do not
    duplicate #59 or certify historical exact #40. **#75 is delivered; QA #77/#84 is done PASS WITH
    ISSUES (functional PASS)** on exact blob `1925d83f`. **#79 is delivered** at `c58be05…` /
    `b9a2fd…`; independent **QA #90 is done PASS WITH ISSUES (functional PASS)**, and **#81** was
@@ -601,8 +601,8 @@ idea for a later capacity window; do not implement the old posted body.
   committed target: explicit priority acquire/release had peak=1/capacity=17/overflows=0, randomized
   checks had failures=0/peak=15/capacity=16, and canonical #56 collision/cleanup plus transition/
   compaction and direct respawn probes passed. Natural sidecar peak=0 was explained by no retained
-  lock in those windows. Linear `find(x,z)` at `index.html:5284` remains a static CPU risk, not a
-  measured regression. Preserve #54 collision/scratch behavior; do not duplicate #54/#59 or claim a
+  lock in those windows. The later #75 grid lookup covers normal road cells with bounded out-of-domain fallback; no
+  measured regression is claimed. Preserve #54 collision/scratch behavior; do not duplicate #54/#59 or claim a
   real-GPU improvement without hardware evidence. Historical exact #40 remains separate. Innovator's
   exact-target street capture
   `artifacts/innovator-59-street.png/state.json` at 12:56 UTC had `errors=[]`, 17 cars/100 peds,
