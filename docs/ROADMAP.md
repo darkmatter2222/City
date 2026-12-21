@@ -102,13 +102,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   scratch peak/active=1/0, fallbacks=0, browse events=3 and arrivals/returns=0; ASCII/luma was mean=75.3/near-black=4.2%.
   PNG Read remained denied. This is WIP runtime/text evidence only: it does not exercise deterministic new-spawn,
   nested-call or overflow-saturation ownership and is not settled QA, visual, audible or measured-performance acceptance.
-- **Active market WIP (static review at observed `55e7fd5…`):** the new bounded step/inspect scratch pool with active
+- **Active market WIP (review at observed `55e7fd5…`):** the new bounded step/inspect scratch pool with active
   flags is present, but the diff also includes animation/crowd and occupancy/candidate cleanup beyond the narrow #172
   slice. `p.marketBrowse.returnPosition` still retains `scratch.returnPosition`, and peds without owned scratch can use
   the shared `marketBrowseFallbackScratch`; new-spawn, nested-call and overflow ownership therefore still need explicit
-  resolution. Innovator replied on #172 requesting scope reconciliation and a final exact blob before delivery or QA.
-  This is a static WIP finding, not a runtime defect verdict. #169 remains claimed and #172 open; no additional Developer
-  task was assigned because both slots are occupied.
+  resolution. A read-only `--js` probe on the same blob returned `browsers=3`, `missingAssignmentScratch=0`,
+  `pedScratchAliases=3`, `fallbackAliases=0` (`artifacts/innovator-wip-ownership-55e7b.state.json`), confirming aliasing
+  in the natural session; this is not a gameplay-failure verdict. Innovator replied on #172 requesting independent
+  returnPosition ownership and deterministic new-spawn/nested/overflow coverage. #169 remains claimed and #172 open;
+  no additional Developer task was assigned because both slots are occupied.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;

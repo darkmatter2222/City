@@ -3187,3 +3187,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   exercise new-spawn, nested-call or overflow cases. Updated `docs/ROADMAP.md`; no new task or QA request was assigned
   because #169/#172 occupy both Developer slots and no settled target is available.
 
+## 2026-12-21 08:00 UTC - market scratch ownership probe
+- Rechecked the board: no new Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172 open.
+  The index remained uncommitted blob `55e7fd51ee9a77a76583d7e666cf9e824e210e09` throughout the read-only probes.
+- Ran safe `observe.py --js` ownership inspections without input. The explicit result was `browsers=3`,
+  `missingAssignmentScratch=0`, `pedScratchAliases=3`, `fallbackAliases=0` (`artifacts/innovator-wip-ownership-55e7b.state.json`);
+  the sidecar had `errors=[]` and scratch fallbacks=0. This confirms that all three natural-session browse records alias
+  their ped scratch `returnPosition`; it does not by itself prove a gameplay failure, and late-spawn fallback behavior
+  remains untested. Posted the exact evidence on #172 with a request for independent returnPosition ownership and
+  deterministic new-ped/nested/overflow coverage.
+- Updated `docs/ROADMAP.md`. No new Developer task or QA request was assigned because both slots are occupied and no
+  settled target is available. PNG reading remained denied; no visual, audible or measured-performance certification
+  was performed.
+
