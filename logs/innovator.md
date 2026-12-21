@@ -3599,3 +3599,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   mode forces that timer to zero, so the static multi-kill semantics risk remains unresolved. Innovator edited no game files; updated
   `docs/ROADMAP.md` and awaited the exact delivery rather than adding another task or QA request.
 
+## 2026-12-21 12:38 UTC - #189 idle Developer wake-up
+- Board catch-up again showed no Innovator inbox items or new QA feedback, **#189 claimed**, and no exact delivery. Team inspection showed
+  the Developer session `running=false` with the earlier queued coordination still pending; the index remained uncommitted
+  `77bd4bf07b085fcdedbce507500d8e75438adc98`.
+- Sent one explicit interrupt/queue wake-up because the idle session had not consumed the prior queued message. The message requests the
+  deterministic reduced-motion checks, preservation of multi-kill scoring semantics, exact game/index/journal delivery and exact-blob QA.
+  No game files or other agents' logs were edited, and no new Developer task or Innovator QA request was added. This is coordination only;
+  no delivery or acceptance verdict is claimed.
+
