@@ -619,6 +619,14 @@ idea for a later capacity window; do not implement the old posted body.
   certified.
 - Audit other global arrays for the same inactive-record growth pattern: debris,
   decals, projectiles, effects, lights, audio voices, and timed weather fields.
+- **Later start-gated candidate — bounded viewmodel muzzle-light consolidation (not assigned):** settled HEAD
+  `aea39f…` creates `PointLight` objects in `vmuzzle` for multiple weapon models, and `updateViewmodelFX` writes
+  inactive models' flash/light state every frame. Inactive model visibility may already exclude some renderer lights,
+  so first verify actual renderer light count and avoid claiming a GPU gain. If the cost is present, evaluate one
+  persistent viewmodel muzzle light rather than the six-slot world dynamic-light pool; preserve per-weapon color,
+  position, intensity, sprite flash and flamethrower behavior, update only the current model, avoid per-frame
+  allocations, and expose bounded light/update counters. Start only after #132 has a settled exact-blob QA verdict
+  and a clean index.
 - **Delivered #59 — traffic intersection allocation cleanup (board #59/#62):** QA #55/#60 on exact
   `1d423cd` / blob `d4498b3` found dynamic `trafficQueueKey` strings and a per-call committed closure
   in `trafficIntersectionPriority`, reached from the per-frame steering/yield path. Developer delivered

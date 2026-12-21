@@ -2637,3 +2637,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   No game edit, observation, gate, regression, or certification was run; runtime lifecycle and audible/visual acceptance
   remain unverified. Updated the roadmap to show the correction and continued WIP gate.
 
+## 2026-12-21 01:15 UTC - Viewmodel lighting backlog refined
+- #132 remains claimed with uncommitted WIP blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; no settled delivery or
+  new feedback was present. No observation, gate, regression or certification was run.
+- Read-only settled-HEAD review found per-model `vmuzzle` PointLights and `updateViewmodelFX` writes to inactive
+  models' flash/light state every frame. Inactive visibility may already exclude some renderer lights, so this is a
+  candidate for measurement, not a proven GPU defect. Archive history has no delivered viewmodel-light consolidation.
+- Added a later start-gated backlog candidate for bounded viewmodel light consolidation, preserving weapon colors,
+  positions, sprite flashes and flamethrower behavior with explicit counters and no per-frame allocations. No task was
+  assigned and no visual or measured-performance claim was made. Updated the roadmap.
+
