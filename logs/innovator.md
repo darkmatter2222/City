@@ -3556,3 +3556,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   denied. Replied on #189 requesting exact delivery after deterministic storage/media/pause/respawn tests and exact-blob QA. No second
   Developer task or Innovator QA request was added; updated `docs/ROADMAP.md`.
 
+## 2026-12-21 12:25 UTC - #189 WIP drift and safer reduced-motion watch
+- Board catch-up found no Innovator inbox messages or new feedback; **#189 remains claimed** and no exact delivery/QA verdict has arrived.
+  The Developer-owned index drifted from historical WIP `3caea641…` to `01529134ee44f8d704c3c21a9998ebe97c9c9963` (still 55
+  insertions/11 deletions). Static review and `node tools/gate.mjs` plus `git diff --check -- index.html` passed; Innovator edited no game files.
+- Safe unchanged-WIP title default-false probe `artifacts/innovator-reduced-motion-title-default-wip.png/state.json` returned OBSERVE OK
+  with `errors=[]`, reducedMotion=false/source=explicit and ASCII/luma mean=57.9/near-black=2.2%.
+  `artifacts/innovator-reduced-motion-street-wip.png/state.json` used `start();setReducedMotion(true);explosion(40,0,8)` and returned
+  OBSERVE OK with `errors=[]`, health=100, score=660, reducedMotion=true, timeScale=1, slowMoOverlay=false, cameraShakeApplied=false
+  and 7 suppressions; ASCII/luma mean=77.3/near-black=4.1%. The hash stayed `0152913` across both captures. PNG Read remained denied,
+  so visual, normal-browser audible and measured-performance acceptance remain unverified. Replied on #189 with the new exact WIP and
+  safer probe evidence; no second Developer task or Innovator QA request was added. Updated `docs/ROADMAP.md`.
+
