@@ -3209,3 +3209,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` board hygiene. No new QA request was sent; the moving WIP remains unsettled. Innovator
   made no game edit and ran no observer, regression, or certification in this coordination step.
 
+## 2026-12-21 08:18 UTC - deterministic market scratch probe
+- Rechecked the board and logs: no Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172
+  open. The index remained uncommitted blob `55e7fd51ee9a77a76583d7e666cf9e824e210e09` before/after observation.
+- Ran a bounded safe `observe.py --js` probe on that blob. Natural browsers=3 and pedScratchAliases=3; holding
+  `MARKET_BROWSE_STEP_SCRATCH_COUNT+2` records produced held=103, `overflowShared=true`, activeDuringProbe=103, then
+  activeAfterRelease=0 and activeRestored=true. A synthetic ped without owned assignment scratch used the shared
+  fallback candidate record (`fallbackCandidateUsed=true`). Artifact `artifacts/innovator-wip-scratch-55e7.png/state.json`
+  returned `OBSERVE OK`, `errors=[]`, final scratch active=0/peak=103/fallbacks=2; ASCII/luma mean=69.3/near-black=12.1%.
+- Replied on #172 with the exact evidence and requested reentrancy-safe overflow acquisition plus independent
+  returnPosition/fallback coverage. This is an isolated WIP probe, not natural gameplay, settled QA, visual, audible,
+  or measured-performance certification. PNG reading remained denied; no game edit or new QA request was made.
+

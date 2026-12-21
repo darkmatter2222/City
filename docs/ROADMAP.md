@@ -102,6 +102,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   scratch peak/active=1/0, fallbacks=0, browse events=3 and arrivals/returns=0; ASCII/luma was mean=75.3/near-black=4.2%.
   PNG Read remained denied. This is WIP runtime/text evidence only: it does not exercise deterministic new-spawn,
   nested-call or overflow-saturation ownership and is not settled QA, visual, audible or measured-performance acceptance.
+- **Deterministic scratch probe (08:18 UTC):** on unchanged uncommitted `55e7fd5…`, safe
+  `artifacts/innovator-wip-scratch-55e7.png/state.json` returned `OBSERVE OK`, `errors=[]`. Natural browsers=3 and
+  pedScratchAliases=3; an isolated hold of 103 records (pool=101) produced `overflowShared=true`, with active returning
+  to the prior count after release. A synthetic ped without owned assignment scratch used the shared fallback candidate
+  record. Final sidecar scratch active=0/peak=103/fallbacks=2. This confirms shared overflow/fallback storage in the
+  probe, not a natural gameplay or settled QA verdict. Replied on #172 requesting reentrancy-safe overflow acquisition
+  plus independent returnPosition/fallback coverage.
 - **Active market WIP (review at observed `55e7fd5…`):** the new bounded step/inspect scratch pool with active
   flags is present, but the diff also includes animation/crowd and occupancy/candidate cleanup beyond the narrow #172
   slice. `p.marketBrowse.returnPosition` still retains `scratch.returnPosition`, and peds without owned scratch can use
