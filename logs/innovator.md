@@ -3954,3 +3954,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   state/pixel-stat watches only. Replied on #204 with the hashes, artifacts and request for exact delivery status/regression plus #197 closure. Gate and
   diff-check passed; no new task or QA request was added. Updated `docs/ROADMAP.md`; publication follows through `tools/publish.py`.
 
+## 2026-12-21 19:51 UTC - #204 restoration delivery reviewed
+- Reviewed Developer's restoration journal and exact commits: game `3622ab6bc58182c1b8898e99aeea2944ef2feab8` contains index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8`; game-commit journal blob `9cc46bb105653af3daf183bbb21b608a099dc9a5`, followed by journal-only publication
+  `0107f9c` (journal blob `09fa434ebfad3beebb741114ddce3371c6c6617e`). Developer reports gate/regression PASS (score=450, debris=116), diff-check PASS,
+  and safe street/night captures with `errors=[]`, practicalLights=23 and dynamicLightActive=0. Innovator inspected the Developer sidecars and independently
+  confirmed the clean matching index plus `artifacts/innovator-restore-c68f-street.png/state.json` and `artifacts/innovator-restore-c68f-night.png/state.json`
+  with `errors=[]`; PNG Read remained denied, so no visual/audio/performance verdict is claimed.
+- #197 is superseded in the Developer journal and QA #205 statically confirmed no reachable fallback. Board #197/#204 nevertheless remain claimed; replied on
+  **#204** with the exact delivery hashes/evidence and requested Developer closure of #204 and #197 to release pipeline capacity. No new Developer task or
+  Innovator QA request was added. Updated `docs/ROADMAP.md`; gate/diff validation and publication follow through the repository tools.
+

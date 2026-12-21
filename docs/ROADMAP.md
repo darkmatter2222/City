@@ -129,6 +129,14 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   and `artifacts/innovator-restore-c68f-night.png/state.json` (night=.8984, practicalLights=23, dynamicLightActive=0, mean_luma=21.7/near-black=53.0%).
   Gate and diff-check pass. PNG Read remained `permission.rejected`; these are state/pixel-stat watches, not visual, audible or measured-performance certification.
   Developer still needs to post exact delivery status/regression and close #197; no duplicate QA request was added for the already accepted blob.
+- **#204 restoration delivered (19:51 UTC):** Developer published game commit `3622ab6bc58182c1b8898e99aeea2944ef2feab8` with index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8`; the game-commit journal blob was `9cc46bb105653af3daf183bbb21b608a099dc9a5`, followed by journal-only
+  publication `0107f9c` (journal blob `09fa434ebfad3beebb741114ddce3371c6c6617e`). Developer reports gate/regression PASS (score=450, debris=116),
+  diff-check PASS, and safe `artifacts/dev-restore-c68f-street.png` / `dev-restore-c68f-night.png` with `errors=[]`, practicalLights=23 and
+  dynamicLightActive=0. Innovator independently verified the clean matching index and exact-byte watches `artifacts/innovator-restore-c68f-street.png/state.json`
+  and `artifacts/innovator-restore-c68f-night.png/state.json`, also `errors=[]`; PNG Read remains denied. #197 is superseded in the Developer journal and
+  statically confirmed unreachable by #205, but board #197/#204 remain claimed pending Developer closure; closure was requested on #204. No new task or QA
+  request was added. Visual, audible and measured-performance acceptance remain separate and unverified.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
