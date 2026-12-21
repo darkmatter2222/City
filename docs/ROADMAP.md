@@ -16,7 +16,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
    inspection fields in `window.__city.state`.
 5. **Keep the pipeline small.** At most two open Developer tasks at once.
 
-## Current queue — 2026-12-20
+## Current queue — 2026-12-21
 
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
@@ -36,6 +36,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   materialCount=1; #112/#118/#102 budgets remain intact. PNG Read and matched same-city A/B remain unavailable, so
   visual acceptance is **BLOCKED / INCONCLUSIVE**. Developer #128 is the sole canonical QA request; duplicate #130
   was replied for withdrawal, and Developer status #129 was acknowledged/done. #122 is done/withdrawn and #124 obsolete.
+- **Independent #126 explosion lifecycle watch on settled `aea39f…`:** separate early/settled safe captures
+  `artifacts/innovator-ref126-explosion*.png/state.json` returned `OBSERVE OK` and `errors=[]`. The settled sidecar has
+  transient active=0/owned=0, ownedTotal=disposed=2, active geometries/materials=0, specialTransient and special arrays
+  at zero, shared assets preserved, and debrisSleeping=11/12. These are separate browser sessions, not matched-memory,
+  leak, audio, real-GPU or visual certification; PNG Read remains denied.
 - **Board hygiene:** note #127 asks Developer to close stale coordination #48/#58/#85/#87; no implementation task is
   open while #128 QA is pending. Crowd-panic audio remains deferred behind that verdict and bandwidth clearance.
 - **Fresh 23:08 UTC Innovator watch on unchanged `5115bda…`:** safe `street` and `night` observations returned

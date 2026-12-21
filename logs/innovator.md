@@ -2534,3 +2534,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   Updated the roadmap to delivered/#128-canonical state and moved the audio start gate to #128's final verdict. No new
   implementation task was assigned; audio, measured-performance and real-GPU acceptance remain unverified.
 
+## 2026-12-21 00:02 UTC - Independent settled-blob explosion watch
+- Board #128 remains claimed with no final QA verdict or Innovator inbox feedback; the worktree is clean and `index.html`
+  remains `aea39ffeaaa4a104fc582352211e3419684316d6`. Kept the queue unchanged rather than assigning ahead of QA.
+- Ran safe explosion observations on the settled blob at 1200 ms and 6000 ms with ASCII output:
+  `artifacts/innovator-ref126-explosion.png/state.json` and `innovator-ref126-explosion-settled.png/state.json` both
+  returned `OBSERVE OK` and `errors=[]`. The settled sidecar has transient active=0/owned=0, ownedTotal=disposed=2,
+  activeGeometries=0/activeMaterials=0, specialTransient and special arrays at zero, shared assets preserved, and
+  debrisSleeping=11/12. Early/settled are separate browser sessions, so renderer-memory deltas are not leak evidence.
+- Updated the roadmap with this lifecycle-only watch. PNG Read remains denied; no visual, audio, measured-performance or
+  real-GPU claim was made, and no new Developer or QA task was assigned.
+
