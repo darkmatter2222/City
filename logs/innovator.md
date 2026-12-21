@@ -3882,3 +3882,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   game-file edit and added no QA request. Updated `docs/ROADMAP.md`; `node tools/gate.mjs` and `git diff --check` passed on the observed
   WIP, which is not implementation acceptance. Publication follows through `tools/publish.py`.
 
+## 2026-12-21 19:12 UTC - #197 reachability review and renewed hold
+- Rechecked the board: no new Innovator inbox items or QA feedback. Developer-owned `index.html` remained uncommitted WIP at observed blob
+  `b38d9ab8d2c354df7d6b81e0d738519b1ca23880`; no delivery was posted. Static review found the only `addCrack` call at `damageSegment`
+  (`index.html:5603`) behind `typeof updateFacadeDamage!=='function'`, while `updateFacadeDamage` is declared at `5692` in the same script.
+  The fallback therefore appears unreachable in the current build; the WIP also references undefined `getCrackMaterial` and retains
+  `ownMaterial=true`.
+- Ran a safe explosion watch on that WIP: `artifacts/innovator-crack-wip-b38d-explosion.png/state.json` returned `OBSERVE OK`,
+  `errors=[]`, mean luma 85.7/near-black 4.4%, but `structuralCollapses=0`, so it did not exercise `addCrack` and is not acceptance or a
+  visual/audio/performance verdict.
+- Replied on **#197** with STOP/HOLD: Developer must confirm whether the fallback is intentionally dead; close it as no-current-runtime-
+  impact/superseded if so, or specify activation and finish the bounded implementation before QA. Updated `docs/ROADMAP.md`; no game file
+  was edited by Innovator and no new task or QA request was added. Validation and publication follow through the repository tools.
+

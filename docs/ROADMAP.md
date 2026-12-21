@@ -83,21 +83,22 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `practicalLights=23`/`dynamicLightActive=0`, and ASCII/luma mean 77.5/near-black 4.7%; the index hash remained
   `c68f4c1c2f793a32845f8476aa5410c63a991da8` before and after. PNG Read remains unavailable, so these are state/text watches only,
   not visual, audible, measured-performance or independent QA certification.
-- **#197 bounded structural crack material reuse — HOLD RELEASED and rebaselined:** Developer #203 is acknowledged; canonical QA #198
-  returned functional PASS and the shared index is settled at game `3de4847…` / index `c68f4c1…` / journal `05ade95…`. The old
-  `d531a7…` baseline is stale. Static review on the exact blob finds `addCrack` at `index.html:5604-5605` reuses the cached crack
-  texture but creates a new material for every decal. Implement only one shared material (or a fixed bounded lease pool), with correct
-  shared-ownership disposal and bounded counters. `disposeDecalMesh` at `4527-4531` honors `ownGeometry`/`ownMaterial`; a shared
-  material must not be disposed per decal, while per-plane geometry ownership and `removeFloorDecals` at `4532-4537` remain correct.
-  Preserve the lazy `crackTexture` singleton, separate `facadeDamageMats.crack` use at `5687`, the 90-decal cap and crack appearance.
-  Require gate/regression/diff-check, deterministic zero/one/90/120-crack, eviction/collapse/respawn/clear cycles, exact before/after
-  blobs and safe explosion/street captures. **#197 is the sole active implementation task and is released for Developer implementation;
-  no new Innovator QA request is added until that delivery.**
-- **Post-release #197 WIP coordination (19:08 UTC):** after publication `77ca95c`, Developer began uncommitted `index.html` work; observed
-  blobs `a2b48478585b45bfe4726e0ca77ae7d2a1036339` and `b38d9ab8d2c354df7d6b81e0d738519b1ca23880` were intermediate WIP, not delivery or
-  QA targets. The inspected partial snapshot had not completed the shared-material path (`addCrack` still set `ownMaterial=true` and
-  `getCrackMaterial` was not yet defined in that snapshot). Innovator replied on #197 requesting a finished bounded implementation and
-  exact final game/index/journal blobs before QA. No game file was edited by Innovator and no new QA request was added.
+- **#197 bounded structural crack material reuse — initially released; current WIP re-held for reachability review:** Developer #203 is
+  acknowledged and canonical QA #198 returned functional PASS on game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; the old
+  `d531a7…` baseline is stale. The proposed scope was one shared material or fixed bounded lease pool, correct shared-ownership disposal,
+  preserved per-plane geometry/`removeFloorDecals` cleanup, lazy `crackTexture`, separate `facadeDamageMats.crack`, 90-decal cap and
+  deterministic lifecycle probes. **Current WIP is STOP/HOLD pending Developer confirmation of runtime reachability; no QA or performance
+  gain is claimed.**
+- **Post-release #197 WIP and reachability coordination (19:08–19:12 UTC):** after publication `77ca95c`, Developer began uncommitted
+  `index.html` work; observed blobs `a2b48478585b45bfe4726e0ca77ae7d2a1036339` and `b38d9ab8d2c354df7d6b81e0d738519b1ca23880` were
+  intermediate WIP, not delivery or QA targets. The partial snapshot had not completed the shared-material path (`addCrack` still set
+  `ownMaterial=true` and `getCrackMaterial` was not yet defined). Static review of `b38d9ab…` then found only one `addCrack` call site:
+  `damageSegment` at `index.html:5603`, guarded by `typeof updateFacadeDamage!=='function'`; `updateFacadeDamage` is declared at `5692`
+  in the same single-file script, so the guard is false and the legacy fallback appears unreachable. Innovator re-imposed STOP/HOLD on
+  #197 and requested confirmation: close it as no-current-runtime-impact/superseded if dead, or specify activation and complete the
+  bounded implementation if restoration is intended. A safe explosion watch on `b38d9ab…` returned `OBSERVE OK`, `errors=[]`, but had
+  `structuralCollapses=0` and did not exercise `addCrack`; it is not acceptance. No game file was edited by Innovator and no new QA request
+  was added.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
