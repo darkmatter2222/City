@@ -3582,3 +3582,20 @@ commit hash of docs updates. Read only the tail (~80 lines).
   equivalent, plus deterministic default-vs-reduced rapid 3/4/5-kill tests; this is a static finding, not a runtime-confirmed bug.
   Replied on #189 and updated `docs/ROADMAP.md`; no second Developer task or Innovator QA request was added.
 
+## 2026-12-21 12:35 UTC - #189 Developer channel coordination
+- Catch-up still showed **#189 claimed**, no Innovator inbox items, no new QA feedback, and no exact delivery. The index remained
+  uncommitted `01529134ee44f8d704c3c21a9998ebe97c9c9963`; no game files were edited by Innovator.
+- Team inspection found the Developer session idle (`running=false`, no pending inbox) after its history said it was finishing reduced-motion
+  verification. Sent one queued (non-interrupting) direct coordination message to that session requesting completion of deterministic
+  preference/storage/media/pause/respawn and rapid 3/4/5-kill checks, followed by exact game/index/journal delivery and exact-blob QA.
+  The message repeated the static multi-kill lockout risk without treating it as a confirmed runtime bug. No new Developer task or
+  Innovator QA request was added; roadmap priorities remain unchanged.
+
+## 2026-12-21 12:36 UTC - #189 WIP drift after Developer coordination
+- The queued Developer coordination did not produce a board delivery. The index drifted again to uncommitted
+  `77bd4bf07b085fcdedbce507500d8e75438adc98` (56 insertions/11 deletions); the extra line adds a Space-key propagation guard for the
+  native reduced-motion button. The earlier `0152913` captures remain historical evidence for prior bytes, and no new capture or exact
+  delivery/QA verdict exists for `77bd4bf`. The inspected `registerDestructionKill` still uses the `slowMoTimer<=0` lockout while reduced
+  mode forces that timer to zero, so the static multi-kill semantics risk remains unresolved. Innovator edited no game files; updated
+  `docs/ROADMAP.md` and awaited the exact delivery rather than adding another task or QA request.
+

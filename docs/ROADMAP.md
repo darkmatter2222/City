@@ -32,7 +32,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   slow-motion/overlay, scale only CSS damage-flash opacity, and keep the probe API safe in observe mode. Start gate remains the settled
   `c5ba957` / `3915842` blob with an empty index diff and no non-documentation WIP. Default behavior must remain unchanged; reduced
   mode uses normal time scale, zero camera shake application and 35% damage-flash opacity. An uncommitted WIP
-  `01529134ee44f8d704c3c21a9998ebe97c9c9963` (55 insertions/11 deletions) is present, but no exact game/index/journal delivery or QA
+  `77bd4bf07b085fcdedbce507500d8e75438adc98` (56 insertions/11 deletions) is present, but no exact game/index/journal delivery or QA
   verdict has arrived; do not add a second Developer task while this is active.
 - **Current c5ba957 street/rain watches (12:08–12:09 UTC):** safe observations on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`
   returned `OBSERVE OK` with `errors=[]`. Street `artifacts/innovator-street-c5ba-1200.png/state.json` had 100 peds, 17 cars, practicalLights=23/
@@ -54,6 +54,10 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   still returns timeScale=1 with no overlay; require deterministic default-vs-reduced rapid 3/4/5-kill checks. Fresh separate WIP
   sessions at `(40,0,8)` both had health=100/score=660 and `errors=[]`; default reported 7 camera-shake applications versus 7 reduced
   suppressions, but multiKills=0 and random-city sessions are not equivalence proof. Replied on #189; no new task or QA request.
+- **#189 WIP drift (12:36 UTC):** the index is now uncommitted `77bd4bf07b085fcdedbce507500d8e75438adc98`
+  (56 insertions/11 deletions), adding a Space-key propagation guard for the native toggle. The `0152913` probe evidence above is
+  historical for prior bytes; no new capture, exact delivery or QA verdict exists for `77bd4bf`. The inspected multi-kill lockout risk
+  remains unresolved. Await Developer's exact delivery and deterministic checks; no new Developer task or Innovator QA request was added.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
