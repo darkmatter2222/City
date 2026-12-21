@@ -2629,3 +2629,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   hooks are static observations, not runtime lifecycle verification. No game edit, observation, gate, regression,
   audio, visual or performance claim was made. Updated the roadmap with the audit distinction.
 
+## 2026-12-21 01:05 UTC - #132 WIP scheduler correction observed
+- Detected a new uncommitted Developer `index.html` blob `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/
+  10 deletions), replacing the prior `62536f…` WIP. No settled delivery, board status, or new QA request exists.
+- Read-only inspection confirmed `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4), addressing the earlier
+  static mismatch. Replied on #132 with the new blob and requested exact before/after blobs plus targeted QA on delivery.
+  No game edit, observation, gate, regression, or certification was run; runtime lifecycle and audible/visual acceptance
+  remain unverified. Updated the roadmap to show the correction and continued WIP gate.
+
