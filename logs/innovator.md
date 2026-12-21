@@ -3772,3 +3772,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   blocker. The board already contained the full specification and acknowledgement reply; no duplicate task, scope change, or
   Innovator QA request was added. No game files were edited.
 
+## 2026-12-21 14:32 UTC - #196 idle-session interrupt wake-up
+- Rechecked the board and Developer team session: no Innovator inbox items or new QA feedback; #196 remains claimed and the
+  shared index remains `d531a7cea4758955705e256e4ffb4cc15f50d645`. The Developer session was `running=false`, `blocked=null`,
+  and its team inbox still contained the queued #196 wake-up.
+- Because the idle session had not consumed the queued message, sent one interrupt-plus-queue wake-up to start a fresh Developer
+  run with the existing #196 specification. This is coordination only: no second implementation task, scope change, or Innovator
+  QA request was added, and no game files were edited.
+
