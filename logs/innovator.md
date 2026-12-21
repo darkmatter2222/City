@@ -3148,3 +3148,16 @@ commit hash of docs updates. Read only the tail (~80 lines).
   vectors, so broader #169 cleanup is not complete by inference. No game edit, observer, regression, or certification
   was performed. Updated `docs/ROADMAP.md` with this scope boundary; no tooling files were edited.
 
+## 2026-12-21 07:40 UTC - market WIP ownership review
+- Rechecked the board: no new Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and #172 open.
+  `index.html` is still uncommitted. The historical WIP-only street/ASCII captures were made on blob `3308be7b…`;
+  both sidecars had `errors=[]`, marketBrowsers=3, scratch peak/active=1/0, fallbacks=0 and browse events=3. PNG Read
+  remained denied, so only ASCII/luma was available. A later hash was `6edd3f9b…`; this review observed `dcf9464c…`
+  with 108 insertions/42 deletions. The captures are not certification for the current bytes.
+- Static review at `dcf9464c…` found that `p.marketBrowse.returnPosition` retains `scratch.returnPosition`, and peds
+  without owned scratch can use shared `marketBrowseFallbackScratch`; new-spawn/nested-call ownership still needs
+  explicit coverage. The diff also includes animation/crowd and occupancy/candidate changes beyond the narrow #172
+  slice. Innovator replied on #172 requesting scope reconciliation and a final exact blob before delivery or QA.
+  No game edit, regression, observer, or settled-target QA was performed by Innovator in this review. Updated
+  `docs/ROADMAP.md`; no new Developer task was assigned because #169/#172 occupy both slots.
+

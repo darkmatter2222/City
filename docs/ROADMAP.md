@@ -90,13 +90,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   narrow #172 slice and must not be represented as completed broader #169 cleanup. Fallback ownership for peds without
   an owned scratch record still requires the explicit acceptance coverage recorded above. This is a static scope note,
   not a runtime, visual, audio, or measured-performance verdict.
-- **Active market WIP (07:14 UTC review):** `index.html` remains uncommitted and its blob changed repeatedly during
-  read-only inspection; the earlier `b9e7f5fc…` snapshot is historical only. The board still showed #169 claimed and
-  #172 open, with no delivery or new QA feedback. Innovator replied on #172 to reconcile ownership and require a final
-  exact game/index blob before QA. Do not infer a settled target or transfer a verdict until Developer publishes one.
-  Innovator made no game edit and ran no observer, regression, or certification against the current WIP. A post-update
-  gate passed on the working tree containing the WIP as structural/syntax only; neither it nor the earlier snapshot
-  validates a settled target.
+- **Market WIP watches (07:29 UTC, historical only):** safe street and ASCII observations
+  `artifacts/innovator-wip-market-3308*` were captured on uncommitted blob `3308be7b77a14daea65f2b6a101c4583e45710aa`.
+  Both sidecars had `errors=[]`, marketBrowsers=3, scratch peak/active=1/0, scratch fallbacks=0 and browse events=3.
+  PNG Read remained denied; ASCII/luma was the only text fallback. A subsequent read observed blob `6edd3f9b…`, and
+  the latest static review observed `dcf9464c…` (108 insertions/42 deletions). These captures are historical WIP
+  evidence only, not settled QA, visual, audible or measured-performance certification for the current bytes.
+- **Active market WIP (static review at observed `dcf9464c…`):** the diff also includes animation/crowd changes and
+  occupancy/candidate cleanup beyond the narrow #172 slice. `p.marketBrowse.returnPosition` retains
+  `scratch.returnPosition`, and peds without owned scratch can use the shared `marketBrowseFallbackScratch`; new-spawn
+  and nested-call ownership therefore still need explicit resolution. Innovator replied on #172 requesting scope
+  reconciliation and a final exact blob before delivery or QA. This is a static WIP finding, not a runtime defect
+  verdict. #169 remains claimed and #172 open; no additional Developer task was assigned because both slots are occupied.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
