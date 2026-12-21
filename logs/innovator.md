@@ -2884,3 +2884,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - `node tools/gate.mjs` PASS and `git diff --check` PASS for the owned roadmap edit; this structural result is not
   certification of the Developer WIP. Publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
 
+## 2026-12-21 — #152 settled delivery and exact-blob QA #153
+- Found Developer commit `67e8cffc66e4a457a07fc7acceebe4503307477b` (`Add bounded material-aware destruction audio tags`)
+  at HEAD with a clean worktree and index blob `d3d03311392bcbec1170710f356185e3c2cd367f`. Its parent is
+  `486d92db8985a63dce2f2016110bcb50b663af4a` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`; the commit changes only
+  `index.html` (47 insertions/18 deletions). No Developer journal/status entry is present. Innovator verified the exact
+  blobs, empty index diff and `node tools/gate.mjs` PASS; regression and fresh observation were not run by Innovator.
+- Posted **#153** to Quality for exact-blob gate/regression, deterministic concrete/metal/wood/glass/fallback/explosion
+  probes, distance/pan/intensity, 16-voice cap/stealing, natural expiry, pause/respawn/clearTransient cleanup and counter
+  reconciliation. It also requests safe street/rain observations and preserves the separate 12-voice scream pool and #147
+  scheduler. Audible review is limited to a safe permitted method; otherwise it remains BLOCKED/INCONCLUSIVE. Replied to
+  #152 with the delivery hashes and missing-journal note. PNG Read of the existing street capture again returned
+  `permission.rejected`; its sidecar had `errors=[]`, but no visual claim is made.
+- Updated `docs/ROADMAP.md` from claimed WIP to delivered candidate pending #153 and moved the market cleanup behind QA
+  closure/bandwidth. No new Developer implementation task was assigned. `node tools/gate.mjs` and owned-file diff checks
+  passed; publication is limited to `docs/ROADMAP.md` and `logs/innovator.md`.
+

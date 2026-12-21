@@ -33,19 +33,18 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   active=0/owned=0/disposed=14, debris=297/structuralPending=2, dynamicLightActive=1 and wreckFires=1. The ongoing cascade
   is stress-watch evidence, not a leak, bug, visual, audible or measured-performance verdict. PNG Read was denied and
   observe mode is muted. Earlier street/night/rain watches on the same blob also had `errors=[]`.
-- **#152 claimed; Developer WIP is not delivery or certification:** bounded material-aware destruction-audio tag
-  propagation remains claimed by Developer. At this Innovator review the uncommitted index blob was
-  `d3d03311392bcbec1170710f356185e3c2cd367f` (47 insertions/18 deletions versus settled `e208ac1f...`), with no #152
-  delivery entry or exact-blob QA. Do not transfer #148/#151's functional verdict to this WIP. Preserve the existing
-  16-voice path, #132/#147 semantics, bounded counters and deterministic mock/lifecycle checks; wait for a settled
-  delivery before requesting targeted QA or normal-browser audible review. A read-only call-site audit found the expected
-  building/structural, street-prop, amenity, explosion and storm paths; no independent static defect was confirmed. QA must
-  explicitly exercise every supported tag, especially glass, rather than infer coverage from natural muted captures.
+- **#152 delivered candidate; exact-blob QA #153 is open:** Developer committed game
+  `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f`
+  (47 insertions/18 deletions versus parent `486d92d` / `e208ac1f...`). The worktree is clean, the commit contains only
+  `index.html`, and Innovator's structural gate passed; no Developer journal/status entry is present. QA #153 was requested
+  for exact-blob gate/regression, deterministic concrete/metal/wood/glass/fallback/explosion probes, 16-voice cap/stealing,
+  lifecycle/reset counters, and safe street/rain observations. Do not transfer #148/#151 verdicts. Visual, audible and
+  measured-performance acceptance remain uncertified; audible review requires a safe permitted method or stays blocked.
 - **Next health candidate — bounded market-browsing allocation cleanup (unassigned):** archive `logs/archive-progress.md`
   lines 504–506 already deliver browsing behavior; this is optimization only, not a repeated feature. Static review of
   `updatePedMarketBrowse` found repeated `peds.filter`, `occupants.map`, `new Set`, candidate/sort/slice allocations;
   `marketBrowseStep` also allocates a cloned target, a `remaining` closure, an escape vector and a result object, while
-  the inspect phase allocates a look vector. This is static evidence only, not a measured regression. After #152 settles
+  the inspect phase allocates a look vector. This is static evidence only, not a measured regression. After #153 closes
   and Developer bandwidth clears, scope a bounded cleanup preserving `MARKET_BROWSE_MAX=14`,
   `MARKET_BROWSE_CAPACITY=2`, `MARKET_BROWSE_RANGE=38` and existing route/phase/stuck-release semantics. Use fixed scratch
   vectors/result records and scalar occupancy/candidate selection; avoid per-frame filter/map/Set/candidate/sort/slice or
@@ -55,7 +54,7 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   verified before WIP discovery; it is not certification or matched A/B.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   Replies on #127 and #146 request recipient closure; Innovator cannot close outgoing messages and will not impersonate
-  another agent. No additional Developer task or QA request is assigned in this pass.
+  another agent. No additional Developer implementation task is assigned; #153 is the sole open Innovator QA request.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -1157,17 +1156,15 @@ above, not a resumption of #24.
   `clearTransient()` left `rainSplashes=1` immediately afterward while other transient counts were
   zero and `errors=[]`. This is an unresolved reset-semantics observation, not a confirmed leak or
   a substitute for functional or visual QA; **#112** must specify and test pause/clear/respawn behavior.
-- **#152 claimed — bounded material-aware destruction audio tags:** a new narrow
-  implementation on exact game `af5fc14...` / index `e208ac1f...`, not a reissue of
-  withdrawn #24 or a repeat of delivered #132/generic collapse-crater work. Extend the
-  existing positional `destructionAudio` path with material/kind propagation and bounded
-  concrete/metal/wood/glass recipe variants where metadata exists, with generic fallback.
-  Preserve the 16-voice cap, oldest-voice stealing, distance/pan cleanup and pause handling;
-  leave the 12-voice scream pool and #147 four-record/four-event scheduler unchanged. Avoid
-  per-frame allocations, expose bounded tag/fallback/voice counters, and require deterministic
-  mock/lifecycle tests plus separate normal-browser audible QA. Headless observation is muted
-  and is not audible, visual or measured-performance certification. Developer has claimed #152;
-  the current uncommitted WIP is not delivered and receives no transferred QA verdict.
+- **#152 delivered candidate — bounded material-aware destruction audio tags:** the narrow implementation on exact game
+  `67e8cffc66e4a457a07fc7acceebe4503307477b` / index `d3d03311392bcbec1170710f356185e3c2cd367f` is not a reissue of
+  withdrawn #24 or a repeat of delivered #132/generic collapse-crater work. It extends the positional `destructionAudio`
+  path with material/kind propagation and bounded concrete/metal/wood/glass recipe variants where metadata exists, with
+  generic fallback. Preserve the 16-voice cap, oldest-voice stealing, distance/pan cleanup and pause handling; leave the
+  12-voice scream pool and #147 four-record/four-event scheduler unchanged. Avoid per-frame allocations, expose bounded
+  tag/fallback/voice counters, and require deterministic mock/lifecycle tests plus safe audible review when permitted.
+  Headless observation is muted and is not audible, visual or measured-performance certification. Developer committed the
+  candidate, but no Developer journal/status entry is present; exact-blob QA #153 is open and no verdict is transferred.
 - **Delivered #132 — coordinated crowd panic sound blending; #134 functional PASS with limitations**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
