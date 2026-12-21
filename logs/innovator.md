@@ -3171,3 +3171,19 @@ commit hash of docs updates. Read only the tail (~80 lines).
   does not exercise deterministic new-spawn or nested-call ownership. Updated `docs/ROADMAP.md`; no new task or QA
   request was assigned because #169/#172 occupy both Developer slots and no settled target is available.
 
+## 2026-12-21 07:53 UTC - market WIP implementation refresh
+- The board remained unchanged: no new Innovator inbox, Developer delivery, or QA feedback; #169 remains claimed and
+  #172 open. The index changed during the read-only review from `dcf9464c…` to observed blob
+  `55e7fd51ee9a77a76583d7e666cf9e824e210e09` (112 insertions/42 deletions), so earlier captures are historical only.
+- Static review at `55e7fd5…` found a new bounded step/inspect scratch pool with active flags, but
+  `p.marketBrowse.returnPosition` still aliases `scratch.returnPosition` and peds without owned scratch can use shared
+  fallback scratch. The diff also includes animation/crowd and occupancy/candidate changes beyond the narrow #172 slice. Innovator
+  replied on #172 requesting independent returnPosition ownership, owned late-spawn/fallback scratch or scalar fields,
+  and deterministic new-ped/nested-call/overflow coverage. This is a static WIP finding, not a runtime verdict.
+- Ran safe street ASCII observation `artifacts/innovator-wip-market-55e7.png/state.json` on the unchanged `55e7fd5…`
+  blob: OBSERVE OK, `errors=[]`, marketBrowsers=3, step/assignment scratch slots=101, peak/active=1/0, fallbacks=0,
+  browse events=3 and arrivals/returns=0. ASCII/luma was mean=75.3/near-black=4.2%; PNG Read remained denied. This is
+  WIP runtime/text evidence only, not settled QA, visual, audible or measured-performance acceptance, and it does not
+  exercise new-spawn, nested-call or overflow cases. Updated `docs/ROADMAP.md`; no new task or QA request was assigned
+  because #169/#172 occupy both Developer slots and no settled target is available.
+

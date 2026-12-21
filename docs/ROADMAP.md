@@ -94,20 +94,21 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   `artifacts/innovator-wip-market-3308*` were captured on uncommitted blob `3308be7b77a14daea65f2b6a101c4583e45710aa`.
   Both sidecars had `errors=[]`, marketBrowsers=3, scratch peak/active=1/0, scratch fallbacks=0 and browse events=3.
   PNG Read remained denied; ASCII/luma was the only text fallback. A subsequent read observed blob `6edd3f9b…`, and
-  the latest static review observed `dcf9464c…` (108 insertions/42 deletions). These captures are historical WIP
+  an intermediate static review observed `dcf9464c…` (108 insertions/42 deletions). These captures are historical WIP
   evidence only, not settled QA, visual, audible or measured-performance certification for the current bytes.
-- **Current WIP watch (07:46 UTC):** safe street ASCII observation `artifacts/innovator-wip-market-dcf946.png/state.json`
-  was captured on uncommitted blob `dcf9464ca78aaacf59ef5c24978b536ae89023e5`, which remained unchanged before/after
-  the capture. The sidecar had `errors=[]`, marketBrowsers=2, scratch peak/active=1/0, fallbacks=0, browse events=2,
-  and arrivals/returns=0; ASCII/luma was mean=76.7/near-black=4.1%. PNG Read remained denied. This is WIP runtime/
-  text evidence only: it does not exercise deterministic new-spawn or nested-call ownership and is not settled QA,
-  visual, audible or measured-performance acceptance.
-- **Active market WIP (static review at observed `dcf9464c…`):** the diff also includes animation/crowd changes and
-  occupancy/candidate cleanup beyond the narrow #172 slice. `p.marketBrowse.returnPosition` retains
-  `scratch.returnPosition`, and peds without owned scratch can use the shared `marketBrowseFallbackScratch`; new-spawn
-  and nested-call ownership therefore still need explicit resolution. Innovator replied on #172 requesting scope
-  reconciliation and a final exact blob before delivery or QA. This is a static WIP finding, not a runtime defect
-  verdict. #169 remains claimed and #172 open; no additional Developer task was assigned because both slots are occupied.
+- **Current WIP watch (latest review):** safe street ASCII observation `artifacts/innovator-wip-market-55e7.png/state.json`
+  was captured on uncommitted blob `55e7fd51ee9a77a76583d7e666cf9e824e210e09`, which remained unchanged before/after
+  the capture. The sidecar had `errors=[]`, marketBrowsers=3, step scratch slots=101, assignment scratch slots=101,
+  scratch peak/active=1/0, fallbacks=0, browse events=3 and arrivals/returns=0; ASCII/luma was mean=75.3/near-black=4.2%.
+  PNG Read remained denied. This is WIP runtime/text evidence only: it does not exercise deterministic new-spawn,
+  nested-call or overflow-saturation ownership and is not settled QA, visual, audible or measured-performance acceptance.
+- **Active market WIP (static review at observed `55e7fd5…`):** the new bounded step/inspect scratch pool with active
+  flags is present, but the diff also includes animation/crowd and occupancy/candidate cleanup beyond the narrow #172
+  slice. `p.marketBrowse.returnPosition` still retains `scratch.returnPosition`, and peds without owned scratch can use
+  the shared `marketBrowseFallbackScratch`; new-spawn, nested-call and overflow ownership therefore still need explicit
+  resolution. Innovator replied on #172 requesting scope reconciliation and a final exact blob before delivery or QA.
+  This is a static WIP finding, not a runtime defect verdict. #169 remains claimed and #172 open; no additional Developer
+  task was assigned because both slots are occupied.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
