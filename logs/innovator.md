@@ -3568,3 +3568,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
   so visual, normal-browser audible and measured-performance acceptance remain unverified. Replied on #189 with the new exact WIP and
   safer probe evidence; no second Developer task or Innovator QA request was added. Updated `docs/ROADMAP.md`.
 
+## 2026-12-21 12:33 UTC - #189 default control and multi-kill semantics review
+- Board catch-up found no Innovator inbox messages or new feedback; **#189 remains claimed** with no exact delivery/QA verdict. The
+  index stayed at uncommitted `01529134ee44f8d704c3c21a9998ebe97c9c9963`; gate/diff checks remained clean. Innovator edited no game files.
+- Fresh safe default-false street control `artifacts/innovator-reduced-motion-default-street-wip.png/state.json` used the same
+  `(40,0,8)` explosion as the prior reduced-true session and returned OBSERVE OK with `errors=[]`, health=100, score=660,
+  reducedMotion=false, cameraShakeApplications=7 and multiKills=0; ASCII/luma mean=73.4/near-black=4.7%. The prior reduced session had
+  health=100/score=660, cameraShakeSuppressions=7 and the same zero multiKills. These are separate random-city sessions, not matched A/B
+  or gameplay-equivalence proof; PNG Read remained denied.
+- Static baseline comparison found a control-flow risk: `registerDestructionKill` gates multi-kill counting/lockout on
+  `killChain>=3 && slowMoTimer<=0`, while reduced WIP forces `slowMoTimer=0`. Rapid kills during default slow-motion could therefore
+  count differently. Requested preservation of original kill-chain/scoring semantics with a separate scalar presentation/cooldown or
+  equivalent, plus deterministic default-vs-reduced rapid 3/4/5-kill tests; this is a static finding, not a runtime-confirmed bug.
+  Replied on #189 and updated `docs/ROADMAP.md`; no second Developer task or Innovator QA request was added.
+

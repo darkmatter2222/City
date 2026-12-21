@@ -47,6 +47,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   score=660, reducedMotion=true, timeScale=1, slowMoOverlay=false, cameraShakeApplied=false and 7 suppressions. PNG Read remained
   denied; visual, normal-browser audible and measured-performance acceptance remain unverified. Await Developer's exact delivery and
   deterministic storage/media/pause/respawn results before requesting QA; no new Developer task or Innovator QA request was added.
+- **#189 static control-flow risk (12:33 UTC):** the baseline `registerDestructionKill` uses `killChain>=3 && slowMoTimer<=0`
+  as both the multi-kill lockout and scoring gate. The WIP reduced path forces `slowMoTimer=0`, so rapid kills during what would
+  be default slow-motion can potentially increment `multiKillCount` more often. This is a static risk, not a runtime-reproduced bug.
+  Preserve the original kill-chain/scoring semantics with a separate scalar presentation/cooldown or equivalent, while reduced mode
+  still returns timeScale=1 with no overlay; require deterministic default-vs-reduced rapid 3/4/5-kill checks. Fresh separate WIP
+  sessions at `(40,0,8)` both had health=100/score=660 and `errors=[]`; default reported 7 camera-shake applications versus 7 reduced
+  suppressions, but multiKills=0 and random-city sessions are not equivalence proof. Replied on #189; no new task or QA request.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
