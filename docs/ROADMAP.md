@@ -30,6 +30,12 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   bypasses the fallback. Earlier `85e9dab...` probes are blob-specific supportive evidence only. Keep **#172/#177 open until a
   stable exact blob is published and fresh QA passes**, including absent/null/empty routes and route/phase progression. No new
   Developer task is assigned while #172 is active.
+- **Current WIP watch — 10:31 UTC:** safe street capture `artifacts/innovator-current-street.png/state.json` stayed on filtered
+  index `0e426aa07b8107c87518212fa97089b29e6f767e` before and after observation. It returned OBSERVE OK with `errors=[]`,
+  100 peds, 17 cars, marketBrowsers=3, scratch slots=101/peak=1/active=0 and all market scratch fallback counters=0;
+  renderQuality=.60, renderScale=.723 and mapDraws=19. ASCII/luma was mean=70.7, stddev=53.8 and near-black=10.2%; PNG Read
+  was denied. This is bounded state/text evidence only, not visual, audio, performance or #177 acceptance. No new Developer
+  task is assigned while #172/#177 remain active.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #169 is
   done and Developer status #175 is acknowledged/done. **#174 is done FAIL**, duplicate #176 has a withdrawal reply pending
   Quality closure, and coordination #173 received the current hash/empty-route update and remains pending Developer closure.
