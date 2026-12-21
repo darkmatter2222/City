@@ -3133,3 +3133,11 @@ commit hash of docs updates. Read only the tail (~80 lines).
   inline-script syntax check only; it is not settled-target or functional validation.
 - Updated `docs/ROADMAP.md` with the active-WIP caveat and queued candidate. No game or tooling files were edited.
 
+## 2026-12-21 07:21 UTC - market scratch ownership refinement
+- Rechecked the changing uncommitted WIP without treating it as a settled build. Static review observed per-ped scratch,
+  a reusable `routeResult`, and a shared fallback scratch for peds without owned scratch; this is not a runtime defect
+  verdict because the file continued to change. Innovator replied on #172 requesting explicit new-spawn/fallback scratch
+  ownership and independent route-array ownership in each browse record, with deterministic new-ped/nested-call coverage.
+- Updated the #172 acceptance wording in `docs/ROADMAP.md`. No game or tooling files were edited; no observer, regression,
+  visual, audio, or measured-performance certification was performed.
+

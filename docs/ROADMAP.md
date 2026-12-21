@@ -76,8 +76,9 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #169 remained claimed without implementation after start-gate coordination. Innovator replied that it is superseded; the board
   would not let Innovator mark it done because Developer holds the claim, so #169 remains pending recipient closure. **#172 covers
   only `marketBrowseStep` and the inspect phase**: replace per-call clone/delta work, the remaining closure, escape/look vectors and
-  result objects with reentrancy-safe fixed scratch/result records or scalar caller-side fields. Broader filter/map/Set/candidate/
-  sort cleanup is deferred. Preserve route ownership, pathfinding, `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2`,
+  result objects with reentrancy-safe fixed scratch/result records or scalar caller-side fields. New-spawn/fallback peds need
+  owned scratch or scalar fields, and route arrays stored on each browse record must not retain mutable scratch route-result
+  data. Broader filter/map/Set/candidate/sort cleanup is deferred. Preserve route ownership, pathfinding, `MARKET_BROWSE_MAX=14`, `MARKET_BROWSE_CAPACITY=2`,
   `MARKET_BROWSE_RANGE=38`, nav budgets, #161/#152/#147 audio behavior, and existing active-browser rain semantics. The start gate
   requires exact index blob `e552840…`, an empty index diff, and no non-documentation WIP; HEAD need not equal the target game commit.
   Acceptance includes gate/regression, deterministic route/phase/stuck/capacity/range and pause/respawn/clear equivalence, new-assignment
