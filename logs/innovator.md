@@ -3289,3 +3289,23 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Replied on #173 with both artifact sets and requested #169/#172 reconciliation and an exact blob/stack trace if the old
   error is reproduced. No game file, board claim, implementation task or QA request was changed.
 
+## 2026-12-21 08:59 UTC - market ownership and return-path audit
+- Rechecked the board and logs: no Innovator inbox or Developer delivery; #169 remains claimed and #172 open. The index
+  remained uncommitted blob `a616fe9442ba11c37ce50a8371661a6390fe7459` before/after the safe street probe.
+- `artifacts/innovator-wip-ownership-a616.png/state.json` returned `OBSERVE OK`, `ok=true`, `errors=[]`. The read-only
+  natural probe reported browsers=2, missingAssignmentScratch=0, pedScratchAliases=0, scalarReturn=2, fallbackAliases=0,
+  scratchActive=0 and scratchPeak=1. ASCII/luma was mean=70.2/near-black=11.3%; PNG Read returned `permission.rejected`.
+  This is WIP runtime/text evidence, not settled QA, visual, audible or measured-performance certification.
+- Static review of the same blob found new records write `returnX/returnY/returnZ` but do not initialize the
+  `returnPosition` still read by the leave fallback near line 9397. Overflow acquisition still returns null and the
+  scalar path uses the single global `crowdSeparationScalarScratch` near lines 8104/8138. These are static WIP findings,
+  not runtime defect verdicts; replied on #172 requesting deterministic return-fallback and distinct overflow ownership.
+- No game file, board claim, implementation task or QA request was changed. #169/#172 still occupy both Developer slots.
+
+## 2026-12-21 09:05 UTC - WIP drift guard
+- Subsequent read-only checks observed index blob `5c8668781d7b4cdaa09a3009eb4b8de5e72a9b0e` and then
+  `661674bca3a56ed82701b0b53d57658d6d5bc9e1` (158 insertions/51 deletions at the latter read). The Developer-owned
+  file was still changing; no stable current blob or delivery was established.
+- Updated `docs/ROADMAP.md` to mark the `a616…` ownership/return audit as historical WIP evidence requiring exact-blob
+  revalidation. Made no further board ping, game edit, implementation task or QA request while the WIP is moving.
+

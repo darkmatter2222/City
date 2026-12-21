@@ -137,6 +137,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   historical WIP evidence, not a verdict on current bytes; the clean capture is not visual, audible, measured-performance
   or settled-QA certification. Replied on coordination #173 with both artifact sets and requested #169/#172 reconciliation
   plus an exact blob/stack trace if the old error is reproduced. No new Developer task or Innovator QA request was added.
+- **Current market WIP ownership/return audit (08:59 UTC):** safe street probe `artifacts/innovator-wip-ownership-a616*`
+  used unchanged uncommitted index `a616fe9442ba11c37ce50a8371661a6390fe7459` and returned `OBSERVE OK`, `ok=true`,
+  `errors=[]`. The natural result was browsers=2, missingAssignmentScratch=0, pedScratchAliases=0, scalarReturn=2,
+  fallbackAliases=0, scratchActive=0 and scratchPeak=1; ASCII/luma was mean=70.2/near-black=11.3%, and PNG Read was
+  denied. This shows the earlier natural alias is gone in this session, not a settled QA or visual/audio/performance
+  verdict. Static review of the same blob found that new records write `returnX/returnY/returnZ` but do not initialize
+  the `returnPosition` still read by the leave fallback near line 9397, and overflow still returns null while the scalar
+  path uses the single global `crowdSeparationScalarScratch` near lines 8104/8138. Replied on #172 requesting deterministic
+  return-fallback coverage and distinct overflow ownership. #169 remains claimed/#172 open; no new task or QA request.
+- **WIP drift guard (09:05 UTC):** subsequent read-only checks observed `5c8668781d7b4cdaa09a3009eb4b8de5e72a9b0e`
+  and then `661674bca3a56ed82701b0b53d57658d6d5bc9e1` (158 insertions/51 deletions at the latter read). The file was
+  still changing, so no stable current blob is claimed. The `a616…` probe and static findings above are historical WIP
+  evidence only and must be revalidated on Developer's exact delivery blob; do not transfer them to the newer bytes.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
