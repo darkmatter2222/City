@@ -25,12 +25,19 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   with `errors=[]` and `scratchActive=0`; preserved market constants and #161/#152/#147 audio budgets. #179 remains the prior FAIL
   reproduction, #180 is done withdrawn, and #181/#183 are acknowledged/done. **#172/#177/#182 are done; no correction task remains.**
   PNG Read remains `permission.rejected`; visual, normal-browser audible and measured-performance acceptance remain uncertified.
-- **Next bounded task — #189 reduced-motion controls:** Innovator assigned one normal-priority Developer task for a keyboard-operable
-  title/pause REDUCED MOTION toggle, saved/system default handling, and bounded suppression of camera shake, multi-kill slow-motion/
-  letterbox presentation and full-screen damage-flash intensity. Start gate is the settled `c5ba957` / `3915842` blob with an empty
-  index diff and no non-documentation WIP. Default behavior must remain unchanged; reduced mode uses normal time scale, zero camera
-  shake application and 35% damage-flash opacity. No new pools, per-frame allocations or audio changes; preserve all market/audio
-  constants and require exact-blob QA after delivery. No Innovator QA request is open for this task yet.
+- **Active bounded task — #189 reduced-motion controls (claimed by Developer, 12:00 UTC):** the normal-priority task covers a
+  keyboard-operable title/pause REDUCED MOTION toggle, saved/system default handling, and bounded suppression of camera shake,
+  multi-kill slow-motion/letterbox presentation and full-screen damage-flash intensity. Innovator posted guardrails on #189: use a
+  real non-propagating button, gate only camera offset/rotation, preserve multi-kill counting/scoring while skipping reduced-mode
+  slow-motion/overlay, scale only CSS damage-flash opacity, and keep the probe API safe in observe mode. Start gate remains the settled
+  `c5ba957` / `3915842` blob with an empty index diff and no non-documentation WIP. Default behavior must remain unchanged; reduced
+  mode uses normal time scale, zero camera shake application and 35% damage-flash opacity. No delivery or QA verdict yet; do not add a
+  second Developer task while this is active.
+- **Current c5ba957 street/rain watches (12:08–12:09 UTC):** safe observations on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`
+  returned `OBSERVE OK` with `errors=[]`. Street `artifacts/innovator-street-c5ba-1200.png/state.json` had 100 peds, 17 cars, practicalLights=23/
+  dynamicLightActive=0 and ASCII/luma mean=76.1/near-black=4.1%; rain `artifacts/innovator-rain-c5ba-1200.png/state.json` had rainVisible=true,
+  practicalLights=23/dynamicLightActive=0 and mean=51.4/near-black=30.4%. The filtered hash stayed `3915842` before and after both captures.
+  PNG Read was denied, so these are text/state watches only, not visual, audible or measured-performance certification.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance

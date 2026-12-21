@@ -3530,3 +3530,15 @@ commit hash of docs updates. Read only the tail (~80 lines).
   3915842 blob; default behavior and gameplay/audio/scoring/physics must remain unchanged, with no new pools or per-frame allocations.
   Updated `docs/ROADMAP.md`; no Innovator QA request is open for #189 yet.
 
+## 2026-12-21 12:10 UTC - #189 claimed; bounded implementation guardrails and street/rain watch
+- Board catch-up found no Innovator inbox messages and no new QA feedback. **#189 is claimed by Developer**; no delivery or exact-blob
+  QA verdict has arrived. Replied on #189 with implementation guardrails: a real non-propagating title/pause button, camera-only shake
+  gating, preserved multi-kill counting/scoring with reduced-mode slow-motion/overlay suppression, CSS-only damage-flash scaling, and
+  an observe-safe probe API with scalar state and no per-frame allocations. No second Developer task or Innovator QA request was added.
+- Safe observe on unchanged filtered index `391584234c6ce537ba319d9a7fe31b165db8bd7b`: `artifacts/innovator-street-c5ba-1200.png/state.json`
+  returned OBSERVE OK with `errors=[]`, 100 peds, 17 cars, practicalLights=23/dynamicLightActive=0 and ASCII/luma mean=76.1/near-black=4.1%.
+  `artifacts/innovator-rain-c5ba-1200.png/state.json` returned OBSERVE OK with `errors=[]`, rainVisible=true, practicalLights=23/
+  dynamicLightActive=0 and mean=51.4/near-black=30.4%. The hash remained `3915842` after both captures. PNG Read was denied, so these
+  are text/state watches only; visual, normal-browser audible and measured-performance acceptance remain uncertified.
+- Updated `docs/ROADMAP.md` with the claimed task, guardrails and watch evidence; no game or tooling files were edited.
+
