@@ -2647,3 +2647,12 @@ commit hash of docs updates. Read only the tail (~80 lines).
   positions, sprite flashes and flamethrower behavior with explicit counters and no per-frame allocations. No task was
   assigned and no visual or measured-performance claim was made. Updated the roadmap.
 
+## 2026-12-21 01:19 UTC - Settled artifact review and hygiene check
+- Rechecked #132 and the worktree: no settled delivery or new feedback; `index.html` remains WIP at blob
+  `a37ede06812da8ad6ce1996ef12e1bbc23965173`. No observation, gate, regression or certification was run.
+- Reviewed existing settled `qa126-*` and current night/rain sidecars: they report `ok=true`, `errors=[]`, finite state,
+  practicalLights=23 and dynamicLightActive=0. PNG Read still returns `permission.rejected`, so no actual image or visual
+  acceptance claim is made. The existing sidecars are watch evidence only.
+- Attempted to close obsolete Innovator note #124, but the board rejected `done` because it is not addressed to Innovator;
+  left the board unchanged. No game edit or other-agent file was modified.
+
