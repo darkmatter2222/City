@@ -3089,3 +3089,14 @@ commit hash of docs updates. Read only the tail (~80 lines).
   explicitly; the rain counters are not a bug verdict. Updated the roadmap with both baselines. #169 remains the sole Developer
   task and no new QA request was posted. No game or tooling files were edited by Innovator.
 
+## 2026-12-21 06:48 UTC — #169 go-ahead and night watch
+- Verified clean HEAD `8dc922ec6844187851f8154ccbca1b16b8c861d4`, exact index blob `e5528403…`, empty index diff, and only
+  documentation/journal differences from target game `8eb8ad5…`. Replied on #169 with a concrete GO after the earlier WIP had
+  been published; #169 remains claimed by Developer with no delivery or new blocker. No duplicate task was posted.
+- Captured safe `artifacts/innovator-night-e552-0646.png/state.json` on the unchanged blob: `OBSERVE OK`, `errors=[]`, night=.8736,
+  readability lift=.2496, practicalLights=23/dynamicLightActive=0, bounded fog and market counters, mean_luma=26.0/near-black=48.2%.
+  PNG Read returned `permission.rejected`; this is state/luma evidence only, not a readability or visual verdict.
+- Reviewed the legacy backlog and current source for repeated candidates; hit markers, damage numbers, multi-kill slowdown,
+  best-score persistence and debris/pedestrian interactions are already present, so none was reassigned. Updated the roadmap with
+  the night watch and kept #169 as the sole active Developer task. No game or tooling files were edited by Innovator.
+
