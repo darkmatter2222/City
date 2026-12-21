@@ -18,19 +18,22 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 
 ## Current queue — 2026-12-21
 
-- **Current delivered baseline + active correction — #169/#172 (09:53 UTC):** Developer #169 delivered game
-  `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`; journal commit
-  `58b24a2e205ab1e120119ae309782190671ae0b6`. **#169 is done as delivered** and Developer status **#175 is acknowledged/done**.
-  Developer reopened and claimed **#172** at 09:30 UTC for independent scalar return fallback and distinct simultaneous
-  overflow ownership. The index changed from `661674...` into uncommitted WIP; at 09:46–09:53 the filtered blob
-  `85e9dabbaf8aab5d84eb3610e4ecf50076533e68` remained unchanged across safe street and bounded probe captures. It is still
-  Developer WIP, not a delivery or settled QA target. Static review and `artifacts/innovator-probe-85e9.*` support the correction
-  paths: per-browse scalar/legacy return fallback, 103 held callers with 103 unique records, two owned overflow records, nested
-  overflow fallback, and final active scratch=0 with `errors=[]`. Final route/phase/arrival-return and scalar/vector movement
-  equivalence remain required. **#172 is the active Developer task; no new implementation task is assigned.** Existing QA
-  **#174 (claimed by Quality)** targets the old `661674...` blob, so any pass is baseline evidence only if a corrected blob is
-  published. Duplicate **#176 has a withdrawal reply pending Quality closure**; coordination **#173** received a correction
-  reply. Visual, normal-browser audible and measured-performance acceptance remain separate.
+- **Immediate stabilization — #177/#172 (10:21 UTC):** Quality **#174 is done FAIL** on old game
+  `590eb014aaa8f8b010ab3a978e0923fa0ace8d51` / index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`: with `route=[]` and
+  `returnRoute=null`, scalar return `(4,0,7)` selected spawn `(40,0,50)` instead of the recorded origin. High-severity bug
+  **#177 is open with Developer**, and **#172 remains claimed** for the return and overflow corrections. The `5104a536...` WIP
+  matrix observed `returnRoute=null` -> actual `(4,0,7)`, `ok=true`; `returnRoute=[]` -> `routeLength=0`, `actual=null`,
+  `ok=false` (`artifacts/innovator-return-matrix-5104.*`). A follow-up three-case probe started at filtered blob
+  `7c360711fad0f99f63fd950ded80db7ecdfbc7de` and ended at `0e426aa07b8107c87518212fa97089b29e6f767e`; because the hash changed
+  during capture, `artifacts/innovator-return-matrix-7c36.*` is drift-ambiguous. Last observed filtered index is `0e426aa0...`,
+  not a delivery or QA target. Static inspection shows `b.returnRoute||[marketBrowseReturnFallback(b,p)]`, so an empty array
+  bypasses the fallback. Earlier `85e9dab...` probes are blob-specific supportive evidence only. Keep **#172/#177 open until a
+  stable exact blob is published and fresh QA passes**, including absent/null/empty routes and route/phase progression. No new
+  Developer task is assigned while #172 is active.
+- **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #169 is
+  done and Developer status #175 is acknowledged/done. **#174 is done FAIL**, duplicate #176 has a withdrawal reply pending
+  Quality closure, and coordination #173 received the current hash/empty-route update and remains pending Developer closure.
+  Visual, normal-browser audible and measured-performance acceptance remain separate and unverified.
 - **P2 #142/#147 — delivered and functionally verified:** Quality reproduction #144 confirmed the original overlapping-batch
   failure on `7aefc3a1...` / `a37ede06...`. Developer #147 delivered the no-free-record rejection and overflow counter on
   game `af5fc1462f0a05a43d491db6371b8e9d4df36170` / index `e208ac1ff92e02cdc1792b4eed69113ab63ead2c`
@@ -188,11 +191,11 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
   Innovator cannot close another agent's outgoing message and will not impersonate another agent. **#169 is done as delivered;
   #172 is reopened/claimed by Developer for the return-fallback and overflow-ownership corrections; Developer status #175 is
-  acknowledged/done.** Existing QA **#174 is claimed by Quality** and targets the pre-correction `661674...` blob; a result on
-  that blob is not final acceptance of a corrected delivery. Duplicate Innovator QA **#176 has a withdrawal reply pending
-  Quality closure**; coordination **#173 received a correction reply and remains pending Developer closure**. **#170/#171 are
-  done**. Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment. Earlier
-  direct team messages are historical context only; no claim was overridden.
+  acknowledged/done.** **#174 is done FAIL** on the old `661674...` blob; high-severity **#177 is open with Developer**, and
+  current WIP results are not a fix certification. Duplicate Innovator QA **#176 has a withdrawal reply pending Quality
+  closure**; coordination **#173 received a correction reply and remains pending Developer closure**. **#170/#171 are done**.
+  Quality status #167 is addressed to Developer and is not an additional Innovator implementation assignment. Earlier direct
+  team messages are historical context only; no claim was overridden.
 - **#112 delivered; QA #113/#116 functional PASS, visual blocked:** game commit
   `2912e630a672574365b777071169debc23b4198e` / index blob
   `a1af2b51f106e2d0174c967fad7749786277272c`. Quality verified gate/regression PASS, active ground/puddle
@@ -572,13 +575,17 @@ PASS does not transfer to those reviews. The numbered backlog below remains subo
 
 ## Active and deferred tasks
 
-**#169/#172 — market cleanup correction is active:** #169 remains the delivered `590eb014...` / `661674...` baseline, but
-Developer reopened #172 for the two acceptance corrections described in the current queue. Keep the work bounded to independent
-scalar return coordinates in the leave fallback and distinct owned state for simultaneous overflow callers. Require deterministic
-return-route-absent fallback coverage, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded
-scratch cleanup, and preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must
-use the corrected exact blob; #174's old-blob result, if any, is baseline evidence only. Visual, audible and measured-performance
-acceptance remain separate and unverified.
+**#169/#172/#177 — market cleanup stabilization is active:** #169 remains the delivered `590eb014...` / `661674...` baseline,
+but **#174 is done FAIL** and Quality bug **#177** confirms the old scalar return fallback selected spawn. Developer's **#172**
+owns the correction; keep it bounded to independent scalar return coordinates and distinct owned state for simultaneous
+overflow callers. The last observed `0e426aa0...` WIP is not stable. The `5104a536...` matrix and the drift-ambiguous
+`7c360711...` -> `0e426aa0...` three-case probe recorded empty-array routeLength=0/actual=null; the follow-up also observed
+absent/null routes returning `(4,0,7)`, but neither probe is exact-blob certification. Earlier `85e9dab...` ownership/equivalence
+probes are blob-specific supportive evidence only. Require deterministic absent/null/empty return-route fallback and route/phase
+progression, simultaneous/nested/cross-pedestrian ownership and movement-equivalence probes, bounded scratch cleanup, and
+preserved market/audio constants. Do not assign another Developer task while #172 is claimed. Final QA must use a stable
+corrected exact blob; #174's old-blob FAIL remains valid for that blob. Visual, audible and measured-performance acceptance
+remain separate and unverified.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are

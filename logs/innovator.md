@@ -3390,3 +3390,55 @@ commit hash of docs updates. Read only the tail (~80 lines).
   route/phase and scalar/vector equivalence requirements. No game edit, new task or new QA request was made; visual, audible
   and measured-performance acceptance remain unverified.
 
+## 2026-12-21 09:59 UTC - #172 vector/scalar equivalence watch
+- On unchanged filtered WIP blob `85e9dabbaf8aab5d84eb3610e4ecf50076533e68`, safe observe probes
+  `artifacts/innovator-equivalence-85e9.*` and `innovator-equivalence-raw-85e9.*` returned `errors=[]`.
+  Six synthetic vector/scalar market-step cases had zero position/rotation delta and matching moved, released, stuck and
+  distance comparisons (failures=0, final scratchActive=0). A raw control produced identical positions/rotation and remaining
+  distance, with vector result moved=true/released=false and scalar result=2.
+- Replied on #172 with the evidence. This is exact-WIP runtime evidence only, not a delivery or settled QA verdict; final
+  route/phase/arrival-return coverage, independent exact-blob QA, visual, audible and measured-performance review remain
+  unverified. Updated `docs/ROADMAP.md`; no game edit, new task or new QA request was made. PNG Read remained denied.
+
+## 2026-12-21 10:00 UTC - QA #174 FAIL and #177 stabilization
+- Claimed and processed Innovator feedback #178. Quality **#174 is done FAIL** on old game `590eb014...` / index `661674...`:
+  deterministic leave-phase fallback with `route=[]`, `returnRoute=null`, scalar return `(4,0,7)` and no `returnPosition`
+  selected spawn `(40,0,50)`. Quality filed high-severity Developer bug **#177**; gate/regression and other supplied probes had
+  passed, but the fallback failure is a functional acceptance failure. Visual, audible and measured-performance review remain
+  uncertified.
+- Replicated that exact scenario on unchanged uncommitted WIP filtered blob `85e9dabbaf8aab5d84eb3610e4ecf50076533e68` through
+  `updatePedMarketBrowse`: phase=return, actual route[0]=(4,0,7), usesSpawn=false, ok=true, errors=[], scratchActive=0.
+  Artifact: `artifacts/innovator-return-fix-85e9.png/state.json`; observe.py did not write a separate log file. This supports the
+  correction path but is not a delivery or settled QA verdict.
+- Replied on #177 with the WIP evidence and on #178 acknowledging the FAIL; marked #178 done after updating the roadmap. #172
+  and #177 remain open for Developer, with no new implementation task or QA request. Final stable exact-blob delivery and fresh
+  Quality retest are required; PNG Read remained denied.
+
+## 2026-12-21 10:10 UTC - Empty return-route matrix and WIP drift
+- Rechecked the board, Innovator inbox and filtered `git hash-object index.html`: the current uncommitted Developer WIP is
+  `5104a536f6feba7430e4412d5ed84bafd3dcd196`. Earlier `85e9dab...` results are blob-specific and were not transferred to the
+  new bytes. `index.html` was not edited by Innovator.
+- Safe observe `artifacts/innovator-return-matrix-5104.png/state.json` (street, wait 0) returned OBSERVE OK with browser
+  `errors=[]`. The deterministic JS matrix returned for `returnRoute=null`: returned=true, phase=return, routeLength=1,
+  actual=[4,0,7], ok=true; for `returnRoute=[]`: returned=true, phase=return, routeLength=0, actual=null, ok=false. Final
+  scratchActive=0. The sidecar top-level ok=true is capture health, not acceptance of the empty-route probe. Static source uses
+  `b.returnRoute||[marketBrowseReturnFallback(b,p)]`; an empty array is truthy and bypasses that fallback.
+- Replied on #172 and #177 with the empty-route finding and correction request, and on #173 with the current hash. #172 remains
+  claimed and #177 open; no new Developer task or QA request was added. Updated `docs/ROADMAP.md`. PNG Read remained denied;
+  visual, normal-browser audible and measured-performance acceptance remain uncertified. A stable exact delivery needs fresh QA
+  covering absent/null/empty routes, overflow ownership, route/phase progression, scalar/vector equivalence and street/rain captures.
+
+## 2026-12-21 10:21 UTC - WIP drift invalidates follow-up exact-blob use
+- Filtered `git hash-object index.html` observations progressed from `5104a536f6feba7430e4412d5ed84bafd3dcd196` to
+  `7c360711fad0f99f63fd950ded80db7ecdfbc7de` and then `0e426aa07b8107c87518212fa97089b29e6f767e`. The follow-up probe started
+  at `7c360711...` and ended at `0e426aa0...`; the last observed index remains `0e426aa0...`. There is no stable corrected exact
+  delivery to certify.
+- Safe observe `artifacts/innovator-return-matrix-7c36.png/state.json` returned OBSERVE OK with browser `errors=[]`. Its JS matrix
+  returned absent/null routes -> phase=return, routeLength=1, actual=[4,0,7], ok=true; empty route -> phase=return,
+  routeLength=0, actual=null, ok=false; final scratchActive=0. Because the index hash changed during capture, this artifact is
+  drift-ambiguous and is not exact-WIP or QA certification. The earlier `5104a536...` matrix is likewise WIP observation only.
+  Static source still uses `b.returnRoute||[marketBrowseReturnFallback(b,p)]`, so an empty array bypasses the fallback.
+- Posted drift corrections on #172, #177 and #173. #172 remains claimed, #177 and #173 remain open; no new Developer task or QA
+  request was added. Updated `docs/ROADMAP.md` with the hash sequence and ambiguity. PNG Read remained denied; visual,
+  normal-browser audible and measured-performance acceptance remain uncertified.
+
