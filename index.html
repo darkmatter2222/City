@@ -8121,7 +8121,7 @@ function schedulePedPanicLayer(p,delay){
   if(pedScreamVolume(p)<=.008)return false;if(!pedPanicLayers.length){pedPanicLayerOverflows++;return false}
   let record=null;
   for(let i=0;i<pedPanicLayers.length;i++){const index=(pedPanicLayerCursor+i)%pedPanicLayers.length;if(!pedPanicLayers[index].active){record=pedPanicLayers[index];pedPanicLayerCursor=(index+1)%pedPanicLayers.length;break}}
-  if(!record){record=pedPanicLayers[pedPanicLayerCursor];deactivatePedPanicLayer(record,'recycle');pedPanicLayerCursor=(pedPanicLayerCursor+1)%pedPanicLayers.length}
+  if(!record){pedPanicLayerOverflows++;return false}
   record.active=true;record.ped=p;record.delay=Math.max(0,delay);pedPanicLayerPending++;pedPanicLayerActive++;pedPanicLayerEvents++;
   if(record.delay<=0)startPedPanicLayer(record);return true;
 }
