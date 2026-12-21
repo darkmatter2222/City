@@ -3309,3 +3309,17 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Updated `docs/ROADMAP.md` to mark the `a616…` ownership/return audit as historical WIP evidence requiring exact-blob
   revalidation. Made no further board ping, game edit, implementation task or QA request while the WIP is moving.
 
+## 2026-12-21 09:10 UTC - exact market WIP street and overflow watches
+- Rechecked the board: no Innovator inbox or Developer delivery; #169 remains claimed and #172 open. Uncommitted index
+  `661674bca3a56ed82701b0b53d57658d6d5bc9e1` stayed unchanged before/after the safe probes.
+- `artifacts/innovator-wip-street-6616.png/state.json` returned `OBSERVE OK`, `ok=true`, `errors=[]`: browsers=3,
+  missingAssignmentScratch=0, pedScratchAliases=0, scalarReturn=3, missingReturnPosition=3, missingReturnRoute=0,
+  fallbackAliases=0 and scratchActive=0. ASCII/luma was mean=75.8/near-black=5.4%; no pixel-visual acceptance is claimed.
+- `artifacts/innovator-wip-overflow-6616.png/state.json` returned `OBSERVE OK`, `ok=true`, `errors=[]`: pool=101,
+  held=101, unique=101, overflow at caller 101 returned null with fallbacks=1/scalarFallbacks=1, and active returned
+  to 0 after release. ASCII/luma was mean=70.3/near-black=12.8%. This confirms bounded pool cleanup but not distinct
+  overflow ownership; the scalar fallback still uses the single global separation vector.
+- Natural records had return routes, so the static `returnPosition` fallback concern remains untested. Replied on #172
+  with both exact-blob artifacts and requested deterministic return-fallback and overflow coverage. No game file, claim,
+  implementation task or QA request was changed; this is not settled QA, visual, audible or measured-performance certification.
+

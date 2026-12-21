@@ -150,6 +150,16 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   and then `661674bca3a56ed82701b0b53d57658d6d5bc9e1` (158 insertions/51 deletions at the latter read). The file was
   still changing, so no stable current blob is claimed. The `a616…` probe and static findings above are historical WIP
   evidence only and must be revalidated on Developer's exact delivery blob; do not transfer them to the newer bytes.
+- **Exact 661674 WIP watch (09:09–09:10 UTC):** uncommitted index `661674bca3a56ed82701b0b53d57658d6d5bc9e1`
+  remained unchanged before/after two safe probes. `artifacts/innovator-wip-street-6616*` returned `OBSERVE OK`,
+  `ok=true`, `errors=[]`: browsers=3, missingAssignmentScratch=0, pedScratchAliases=0, scalarReturn=3,
+  missingReturnPosition=3, missingReturnRoute=0, fallbackAliases=0 and scratchActive=0; ASCII/luma was mean=75.8/
+  near-black=5.4%. `artifacts/innovator-wip-overflow-6616*` also returned `OBSERVE OK`/`errors=[]`: pool=101,
+  held=101, unique=101, overflow at caller 101 returned null with fallbacks=1/scalarFallbacks=1, and active returned
+  to 0 after release; ASCII/luma was mean=70.3/near-black=12.8%. Natural return routes were present, so the stale
+  `returnPosition` fallback remains untested; overflow still lacks an owned record and uses the shared scalar path.
+  Replied on #172 with both exact-blob artifacts. These are WIP runtime/text findings, not settled QA, visual, audio
+  or measured-performance certification; #169/#172 still occupy both Developer slots and no new task/QA request was added.
 - **Board hygiene:** stale coordination notes such as #48/#58/#85/#87/#127/#146 are not active implementation tasks.
   #153/#154/#160/#161/#162/#163/#164/#165/#166/#168 are done; #157 and Developer status #159 are acknowledged/done. Coordination
   #156 was replied resolved, though its recipient may close the outgoing note. Replies on #127 and #146 request recipient closure;
