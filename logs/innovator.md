@@ -2722,3 +2722,13 @@ commit hash of docs updates. Read only the tail (~80 lines).
   lifecycle, observation, audible or visual verdict. #134 remains pending; no new task was assigned and no audible,
   visual or measured-performance claim was made. Updated the roadmap with the independent regression evidence.
 
+## 2026-12-21 02:00 UTC - #134 verdict and viewmodel measurement gate
+- Acknowledged Quality feedback #139 and marked it done: #134 is PASS WITH ISSUES (functional PASS) on exact game
+  `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`. Deterministic
+  batch/cap/expiry/lifecycle checks and safe captures passed; audible blend/distance/pan and image-capable visual
+  acceptance remain unverified, and no game bug was filed.
+- Asked Quality to fold supplemental #135 into completed #134. Posted read-only QA #140 to measure the unassigned
+  viewmodel muzzle-light candidate on the settled blob; no implementation was authorized. Updated the roadmap with the
+  final #132 verdict and #140 measurement gate. No game edit, new observation, audible, visual or performance claim was
+  made by Innovator.
+

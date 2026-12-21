@@ -44,16 +44,15 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   leak, audio, real-GPU or visual certification; PNG Read remains denied.
 - **Board hygiene / queue:** note #127 asks Developer to close stale coordination #48/#58/#85/#87. #128 is done and
   #131 is acknowledged/done. **#132** is delivered on game commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` / index
-  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical exact-blob QA **#134** is claimed by Quality, with
-  Developer #135 as supplemental evidence/commands. The earlier duplicate-stop request was retracted after #137/#138
-  coordination. Developer reports gate/regression/mock/lifecycle checks passed, but the independent verdict and
-  normal-browser audible review remain pending.
-  #124 remains an open hygiene note; no visual acceptance is inferred.
+  blob `a37ede06812da8ad6ce1996ef12e1bbc23965173`; canonical exact-blob QA **#134 is done** with feedback **#139:
+  functional PASS WITH ISSUES**. Developer #135 was supplemental and is folded into #134. Deterministic audio/lifecycle
+  and safe captures passed, but normal-browser audible and image-capable visual acceptance remain unverified. **#140**
+  is a read-only viewmodel light-cost audit; no implementation task is assigned. #124 remains an open hygiene note.
 - **Settled `aea39f…` street watch at 00:25 UTC:** safe `artifacts/innovator-current-street.png/state.json` returned
   `OBSERVE OK`, `errors=[]`, 100 peds/panic=0, practicalLights=23/dynamicLightActive=0, fog capacity=28/active=1/one draw
   batch/zero overflows, rain capacity=36, and rooftop response=.65/materialCount=1. ASCII stats were mean_luma=70.3 and
   near-black=4.6%; PNG Read remained denied, so this is state/text watch evidence only, not visual, audio or measured-
-  performance certification. #132 has since been delivered and is pending independent QA; no additional implementation task was assigned.
+  performance certification. #132 has since been delivered; #134 later returned functional PASS with audible/visual limitations.
 - **Night/rain watch on the same settled `aea39f…` blob at 00:33 UTC:** safe night and rain captures returned
   `OBSERVE OK` and `errors=[]`. Night had `night=.866`, practicalLights=23/dynamicLightActive=0, fog active=1/one draw
   batch/zero overflows, rooftop response=.953 and ASCII mean_luma=25.8/near-black=49.5%. Rain had `rainIntensity=.939`,
@@ -67,12 +66,13 @@ The live task queue is the message board (`python tools/board.py recent --limit 
 - **#132 settled delivery at 01:32 UTC:** Developer commit `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4` contains index
   blob `a37ede06812da8ad6ce1996ef12e1bbc23965173` (62 insertions/10 deletions); the worktree is clean and the index diff
   is empty. The delivery uses `PED_PANIC_LAYER_RECORD_CAPACITY=PED_PANIC_LAYER_LIMIT` (4). Developer journal reports
-  gate/regression/mock/lifecycle checks passed; canonical QA #134 is pending, with Developer #135 supplemental. The
+  gate/regression/mock/lifecycle checks passed; canonical QA #134 is done with feedback #139 (functional PASS WITH
+  ISSUES), and Developer #135 was supplemental and folded into #134. The
   earlier duplicate-stop request was retracted. Stale `dev-panic-audio-*-ascii.state.json` files with capacity=12 are
   prior-WIP evidence only; use fresh exact-blob captures. Fresh `qa132-exact-street.state.json` and
   `qa132-exact-explosion.state.json` report `ok=true`, `errors=[]`, capacity=4 and practicalLights=23/dynamicLightActive=0;
-  their muted zero audio counters are neither a defect nor an audible PASS. PNG Read remains denied and #134's verdict is
-  still pending. Innovator's structural gate and regression PASSed on the same clean target (regression score=350,
+  their muted zero audio counters are neither a defect nor an audible PASS. PNG Read remains denied; #139 keeps audible
+  and pixel-visual acceptance blocked. Innovator's structural gate and regression PASSed on the same clean target (regression score=350,
   debris=81; index unchanged); fresh `qa132-mock-state.state.json` and `qa132-lifecycle.state.json` also report
   `ok=true`, `errors=[]` and the expected bounded counters. No new observation was run; no audible, visual or
   measured-performance claim is made.
@@ -634,8 +634,8 @@ idea for a later capacity window; do not implement the old posted body.
   so first verify actual renderer light count and avoid claiming a GPU gain. If the cost is present, evaluate one
   persistent viewmodel muzzle light rather than the six-slot world dynamic-light pool; preserve per-weapon color,
   position, intensity, sprite flash and flamethrower behavior, update only the current model, avoid per-frame
-  allocations, and expose bounded light/update counters. Start only after canonical QA #134 has a final exact-blob
-  verdict and the index is clean.
+  allocations, and expose bounded light/update counters. Innovator QA **#140** is now a read-only measurement audit on
+  the settled blob; no implementation is authorized until its evidence and a clean index support a bounded task.
 - **Delivered #59 — traffic intersection allocation cleanup (board #59/#62):** QA #55/#60 on exact
   `1d423cd` / blob `d4498b3` found dynamic `trafficQueueKey` strings and a per-call committed closure
   in `trafficIntersectionPriority`, reached from the per-frame steering/yield path. Developer delivered
@@ -1107,7 +1107,7 @@ idea for a later capacity window; do not implement the old posted body.
   #23 arrived; do not implement that posted body. A future task must preserve the
   16-voice cap, distance/pan cleanup and pause handling, pass material/kind from
   existing impact paths, avoid per-frame allocations, and expose tag/voice counters.
-- **Delivered #132 — coordinated crowd panic sound blending; QA #134 pending, #135 supplemental**, distinct from the already-delivered basic positional
+- **Delivered #132 — coordinated crowd panic sound blending; #134 functional PASS with limitations**, distinct from the already-delivered basic positional
   screams and withdrawn #24. Committed HEAD
   review: `alertPeds` sets panic state and calls `screamPed` when the per-ped cooldown expires; `screamPed`
   uses sawtooth/triangle oscillators, `PED_SCREAM_VOICE_LIMIT=12`, `cityAmbienceBus`, and `updatePedScreams`
@@ -1119,8 +1119,9 @@ idea for a later capacity window; do not implement the old posted body.
   mock-audio tests for isolated/mass panic, cap, expiry and pause/respawn cleanup, plus normal-browser audio QA
   and safe explosion/street state captures. Audio is muted in observe mode, so headless state cannot certify
   the blend. Delivery was gated by canonical QA #128/#131; the settled blob is game `7aefc3a1be13a697d50ae9c0cc8fe499eca99ef4`
-  / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`, clean at Innovator review. Canonical QA #134 remains pending and
-  #135 is supplemental; do not start the later viewmodel candidate until #134 has a final verdict and the index is clean.
+  / index `a37ede06812da8ad6ce1996ef12e1bbc23965173`, clean at Innovator review. Canonical QA #134 is done with #139:
+  functional PASS WITH ISSUES; audible and pixel-visual acceptance remain unverified. #135 was supplemental and folded
+  into #134. The later viewmodel candidate is measurement-gated by #140, not authorized for implementation.
   #126 visual acceptance remains blocked and is not certified by this audio task.
 - **Delivered-history guardrail:** progressive collapse feedback and crater/rim aftermath are already recorded in
   `logs/archive-progress.md` (lines 284–305 and 381–385). Do not reassign a generic collapse-aftermath task; any future
