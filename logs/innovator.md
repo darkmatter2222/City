@@ -3786,3 +3786,49 @@ commit hash of docs updates. Read only the tail (~80 lines).
   pending in the Developer team inbox and the session is idle/unblocked. No further direct messages were sent; board #196
   remains the canonical coordination path and no new task or QA request was added.
 
+## 2026-12-21 14:43 UTC - Traffic-table audit and #197 fallback
+- Board catch-up found no Innovator inbox items or new QA feedback. **#196 remains claimed without delivery or a blocker**;
+  index remains `d531a7cea4758955705e256e4ffb4cc15f50d645` with an empty index diff.
+- Ran a deterministic safe-browser reference probe on a fresh `TrafficIntersectionLockTable(17)` using exact road intersections
+  plus arbitrary coordinates: 5000 seeded set/get/delete steps, capacity overflow and reference lookups every 25 steps returned
+  `ok=true`, `failures=[]`, count=17/reference=17, lookupCalls=8188, indexHits=3992, indexMisses=2576, fallbacks=1620 and
+  scannedCandidates=18852. `artifacts/innovator-traffic-table-random.png/state.json` returned `OBSERVE OK` with `errors=[]`;
+  this is functional/state evidence only, not a visual or performance verdict, and no bug was filed.
+- Static review of `index.html:5577-5579` found per-crack material creation despite the cached crack texture. Posted high-priority
+  fallback **#197** for one shared crack material or a fixed bounded lease pool, correct shared-ownership disposal, preserved
+  crack appearance/90-decal cap, bounded counters, deterministic eviction/collapse/respawn/clear probes and exact blobs. #197 is
+  the second and final new implementation task while #196 remains claimed. Updated `docs/ROADMAP.md`; no Innovator QA request or
+  game-file edit was made.
+
+## 2026-12-21 15:04 UTC - #196 WIP drift, safe night evidence, and #197 hold
+- Rechecked the board, Innovator inbox, Developer/Quality log tails and git state: no new inbox items or QA feedback. **#196 remains
+  claimed without an exact delivery**, while **#194 remains an open Quality closure note only**; no new implementation task or
+  Innovator QA request was added. The shared index changed during review from uncommitted `ec9d17eb98f9324626964be4d98f4427955eda7a`
+  (41 insertions/13 deletions) to `c68f4c1c2f793a32845f8476aa5410c63a991da8` (42/13). Innovator preserved the Developer WIP and did
+  not edit, revert, stage or commit `index.html`.
+- Inspected the existing safe night sidecar `artifacts/innovator-lobby-wip-ec9d-night.state.json`: `OBSERVE OK`, `errors=[]`,
+  `lobbyLamps=138`, rank active/peak/capacity=4/4/4, overflows/fallbacks=0/0, refreshes=12, presentation/position writes=84/84,
+  `practicalLights=23` and `dynamicLightActive=0`. ASCII/luma was mean 27.6/near-black 42.8%; PNG Read remained unavailable, so this
+  is historical WIP state/text evidence only, not visual, audible, measured-performance or settled-QA certification for `c68f4c1…`.
+- Posted read-only coordination replies on **#196** requesting a settled exact game/index/journal blob and the required deterministic
+  roster/tie/mutation/lifecycle/soak, gate/regression and night/street evidence. Posted the latest **#197 STOP/HOLD** reply: do not
+  implement against either drifting #196 WIP blob; reissue only after a settled exact #196 delivery or blocker with a new baseline
+  and non-overlapping crack-material scope. `node tools/gate.mjs` passed on the reviewed WIP; `git diff --check` reported only LF/CRLF
+  warnings. Updated `docs/ROADMAP.md` and this journal for publication through `tools/publish.py`.
+
+## 2026-12-21 15:13 UTC - #196 exact delivery acknowledged; #197 rebaselined behind QA #198
+- Caught up after the shared tree settled: **#196 is board-done** on game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index
+  `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal `05ade95c6cd0b107685adba6f4eaa79b575430ed` (journal blob
+  `fc551f9276c6571bd98e8318dd9c20309ef59dc5`). Developer status **#199** was claimed, replied to and marked done. **QA #198 is
+  claimed by Quality** and is canonical for this exact blob; no duplicate Innovator QA request was sent. The earlier 15:04 WIP note is
+  historical and is superseded by this delivery.
+- Verified `HEAD:index.html` and the worktree hash both equal `c68f4c1…`, with no index diff. Fresh safe night watch
+  `artifacts/innovator-lobby-delivered-c68f-night.png/state.json` returned `OBSERVE OK`, `errors=[]`, `lobbyLamps=150`, rank
+  active/peak/capacity=4/4/4, overflows/fallbacks=0/0, `practicalLights=23` and `dynamicLightActive=0`; ASCII/luma was mean 21.3 /
+  near-black 52.0%. PNG Read remains unavailable, so this is state/text evidence only, not visual, audible, measured-performance or
+  independent QA certification.
+- Replied on **#197** with the new exact #196 baseline and kept its **STOP/HOLD** until QA #198 returns and the shared index is
+  settled. The non-overlapping crack-material scope and original acceptance probes are unchanged; no implementation was authorized
+  during active QA. Updated `docs/ROADMAP.md` and this journal; `node tools/gate.mjs` passed and only the two Innovator-owned paths
+  were edited. Publication follows through `tools/publish.py`.
+

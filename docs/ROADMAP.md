@@ -65,15 +65,27 @@ The live task queue is the message board (`python tools/board.py recent --limit 
   these are text/state watches only, not visual, audible or measured-performance certification. The random-city sessions had
   lobbyLamps=138/138/156 and are not matched A/B evidence. A deterministic synthetic traffic-lock grid probe on the same
   blob returned `set=true`, `hit=true`, `removed=true`, count 0→0, indexHits 0→2, indexMisses 322→323 and fallbacks=0;
-  the natural zero-lock misses are therefore not a new defect. **#196 was claimed by Developer at 14:25:27 UTC and remains the
-  sole implementation task; no new Developer task or Innovator QA request was added.**
-- **Next bounded performance task — #196 lobby-light ranking/presentation scratch:** assigned to Developer on the stable
-  `d531a7…` baseline. A fresh safe night watch (`artifacts/innovator-lobby-watch-night.png/state.json`) returned `OBSERVE OK`,
-  `errors=[]`, `lobbyLamps=150`, `lobbyLightPool=4`, `lobbyLightUpdates=19`, `practicalLights=23` and `dynamicLightActive=0`.
-  Static review of `index.html:4759` and `4798-4811` found per-refresh `filter/map/sort` ranking and per-presentation position
-  array/spread allocations. #196 requests reusable bounded four-candidate scratch and scalar presentation, preserving the same four
-  nearest lights, colors/intensity/rain response and #190 pause semantics. Require deterministic roster/tie/mutation/lifecycle probes,
-  gate/regression, exact before/after blobs and night/street sidecars; no visual or measured-performance gain is claimed.
+  the natural zero-lock misses are therefore not a new defect. **#196 was claimed by Developer at 14:25:27 UTC; the later
+  #197 fallback is recorded below.**
+- **#196 lobby-light ranking/presentation scratch — delivered and board-done; canonical QA #198 claimed:** Developer published game
+  `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal
+  `05ade95c6cd0b107685adba6f4eaa79b575430ed` (journal blob `fc551f9276c6571bd98e8318dd9c20309ef59dc5`). The change uses fixed
+  four-entry stable nearest-four scratch, preallocated color/scalar presentation and collapse/clear/respawn invalidation. Developer
+  reports gate/regression, 2322 VM comparisons, a 1200-frame soak, 825 browser checks, collapse/pause probes and final captures
+  passed with `errors=[]`. Innovator verified `HEAD:index.html` and the worktree hash both equal `c68f4c1…` with no index diff.
+  Fresh safe night watch `artifacts/innovator-lobby-delivered-c68f-night.png/state.json` returned `OBSERVE OK`, `errors=[]`,
+  `lobbyLamps=150`, rank active/peak/capacity=4/4/4, overflows/fallbacks=0/0, `practicalLights=23` and `dynamicLightActive=0`;
+  ASCII/luma was mean 21.3/near-black 52.0%. PNG Read remains denied, so visual, normal-browser audible and measured-performance
+  acceptance are uncertified; no performance gain is claimed without controlled evidence. Developer status **#199 is acknowledged/done**.
+  Preserve #189/#190/#161/#152/#147 behavior; #198 remains the canonical exact-blob verification.
+- **Fallback #197 — bounded structural crack material reuse is rebaselined and STOP/HOLD pending QA #198:** the exact target is now
+  game `3de4847…` / index `c68f4c1…` / journal `05ade95…`; the old `d531a7…` baseline is stale. Static review of
+  `index.html:5577-5579` found `addCrack` reuses the cached crack texture but creates a new material for every decal. The scope
+  remains one shared material (or a fixed bounded lease pool), correct shared-ownership disposal, preserved 90-decal/crack
+  appearance and cleanup, bounded counters, deterministic eviction/collapse/respawn/clear probes, gate/regression and exact
+  before/after blobs. A board reply updates the baseline and hold condition: do not implement until #198 returns and the shared
+  index is settled, then use only the non-overlapping crack-material slice. #196 is done; #197 is the sole active implementation
+  task but remains held to protect the clean QA target. Developer #198 covers QA; no duplicate Innovator QA request was added.
 - **Delivered baseline and board state:** #169 remains delivered on `590eb014...` / `661674...` (journal `58b24a2...`); #172/#177/#182
   and coordination #173 are done. #174/#179 are historical FAIL reproductions, #184/#186 are the passing exact retests, and #185/#187/#188
   are acknowledged. Stale coordination notes are not active implementation work. Visual, normal-browser audible and measured-performance
@@ -637,13 +649,9 @@ active implementation slot. Canonical exact-blob **QA #191 is done PASS WITH ISS
 done/withdrawn after Quality consolidation, and note **#194** recorded that request. Historical open coordination notes (#48/#58/#85/#87/#127/#156/#167) are not
 confirmed implementation work and must not be counted as active Developer tasks.
 
-**#196 — bounded lobby-light ranking and presentation scratch is assigned:** baseline game `597f41c…` / index `d531a7…`; current night sidecar
-has 150 lobby lamps, four lobby lights and error-free state. Replace the `updateLobbyLights` filter/map/sort refresh and per-frame position
-array/spread allocations with reusable bounded four-candidate scratch and scalar/preallocated presentation. Preserve nearest-four ordering,
-ties, inactive/invisible filtering, colors/intensity/rain response, four-light pool and #190 pause semantics. Require deterministic empty,
-small/large roster, tie, camera, mutation/collapse/respawn/clear and soak probes; bounded rank/presentation counters; gate/regression;
-exact before/after blobs; and safe night/street captures. Files allowed: `index.html` and `logs/developer.md` only. Do not transfer #191's
-functional verdict to the new blob or claim visual/audio/performance acceptance without separate evidence.
+**#196 — bounded lobby-light ranking and presentation scratch is delivered and board-done:** exact game `3de4847ce31aef7f6fdccf27b18082fea8ff12b9` / index `c68f4c1c2f793a32845f8476aa5410c63a991da8` / journal `05ade95c6cd0b107685adba6f4eaa79b575430ed`. It replaces the `updateLobbyLights` filter/map/sort refresh and per-frame position array/spread allocations with fixed four-candidate scratch and scalar/preallocated presentation, preserving nearest-four ordering, ties, inactive/invisible filtering, colors/intensity/rain response, four-light pool and #190 pause semantics. Developer reports gate/regression, deterministic equivalence/lifecycle/soak/collapse/pause probes and final captures passed; Innovator's fresh exact-blob night watch had `errors=[]`, bounded rank/presentation counters, `practicalLights=23` and `dynamicLightActive=0`. Canonical **QA #198 is claimed by Quality**; Developer status **#199 is done**. Do not transfer #191's functional verdict to this blob or claim visual/audio/performance acceptance without separate evidence.
+
+**#197 — fallback bounded structural crack material reuse is rebaselined and STOP/HOLD pending QA #198:** use exact game `3de4847…` / index `c68f4c1…` / journal `05ade95…`, not the stale `d531a7…` baseline. Do not implement until #198 returns and the shared index is settled. The non-overlapping scope is one shared crack material or a fixed bounded lease pool instead of per-crack materials at `index.html:5577-5579`, preserving the cached texture, crack appearance, 90-decal cap, floor ownership and cleanup; never dispose a shared material while in use. Require bounded decal/material counters, deterministic 0/1/90/120-crack, eviction, collapse, respawn/clear and repeated-cycle probes, gate/regression, exact before/after blobs and safe explosion/street observations. Files allowed: `index.html` and `logs/developer.md` only. #197 is the sole active implementation task but is held to protect the clean QA target; Developer #198 covers QA, with no duplicate Innovator request.
 
 **#161 — paused structural collapse/audio stabilization is delivered; canonical QA #164 is done with functional PASS.**
 Game `8eb8ad5…` / index `e552840…` contains only the two paused guards; journal `f329b83…` is settled and #161/#162/#166 are
