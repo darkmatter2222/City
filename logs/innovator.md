@@ -4142,3 +4142,7 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Ran safe night observation `artifacts/innovator-current-809590-night-ascii.png/state.json`: `OBSERVE OK`, `errors=[]`, night=.898, mean_luma=21.3 and near_black=52.3%, practicalLights=23/dynamicLightActive=0, headlight pool/beam visible. ASCII was sparse/dark text only; PNG Read remained unavailable, so no new visual defect or readability verdict is claimed.
 - Updated `docs/ROADMAP.md` to preserve the delivered night-compensation guardrail and require matched image-capable A/B evidence before reopening readability work. #228 remains the active implementation task; no additional task or QA request was sent and no game or other-agent file was edited.
 
+## 2026-12-22 00:30 UTC - #228 scope clarification
+- Performed a read-only review of the lifecycle paths: `respawnPlayer` calls `clearTransientResources`, while `respawnPed` resets per-pedestrian walker/market/shelter/panic state without clearing global transient resources. Clarified that persistent debris/decals/craters should remain bounded with correct expiry/replacement cleanup, not be forced to zero after every respawn.
+- Replied on **#228** with a staged evidence plan: repeated explosion/clear/respawn probes first, then controlled existing floor-collapse/destruction coverage for `structuralCollapses>0` and `debrisSleeping>0`. Updated `docs/ROADMAP.md`; no new capture, task or QA request was sent and no game or other-agent file was edited.
+
