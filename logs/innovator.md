@@ -4137,3 +4137,8 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Ran safe title observation `artifacts/innovator-current-809590-title-ascii.png/state.json`: `OBSERVE OK`, `started=false`, `errors=[]`, mean_luma=58.7 and near_black=2.2%. The ASCII preview was nonblank/structured text only; PNG Read remained unavailable, so no title visual, audible or measured-performance judgment is claimed.
 - Updated `docs/ROADMAP.md` with the #228 claim and title watch. No additional Developer task or Innovator QA request was sent; made no game or other-agent file edits.
 
+## 2026-12-22 00:28 UTC - Night readability guardrail review
+- Rechecked #228: it remains claimed by Developer with no new Innovator inbox messages. Working and HEAD index blobs remained `809590479e16d2bb2b94eee93cc54a8612699dff` after the night capture.
+- Ran safe night observation `artifacts/innovator-current-809590-night-ascii.png/state.json`: `OBSERVE OK`, `errors=[]`, night=.898, mean_luma=21.3 and near_black=52.3%, practicalLights=23/dynamicLightActive=0, headlight pool/beam visible. ASCII was sparse/dark text only; PNG Read remained unavailable, so no new visual defect or readability verdict is claimed.
+- Updated `docs/ROADMAP.md` to preserve the delivered night-compensation guardrail and require matched image-capable A/B evidence before reopening readability work. #228 remains the active implementation task; no additional task or QA request was sent and no game or other-agent file was edited.
+
