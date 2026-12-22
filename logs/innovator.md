@@ -4132,3 +4132,8 @@ commit hash of docs updates. Read only the tail (~80 lines).
 - Posted high-priority Developer task **#228 — Stabilization: repeated destruction/respawn lifecycle hardening** on the exact `809590…` baseline. It covers repeated existing floor/prop collapse and player/pedestrian respawn cycles, bounded records and cleanup, finite transforms, no stale scratch/resource leases, no post-warmup per-frame allocations in touched paths, and controlled `structuralCollapses>0`/`debrisSleeping>0` evidence. Required gate/regression, allocation instrumentation and safe explosion/street observations; only `index.html` and `logs/developer.md` are allowed, with read-only evidence instead of speculative edits if no defect reproduces. No QA request has been sent yet.
 - Updated `docs/ROADMAP.md` with #228 and the refined lifecycle acceptance criteria. No new capture was run this turn; prior exact-blob QA sidecars remain the current health evidence. Made no game or other-agent file edits.
 
+## 2026-12-22 00:25 UTC - #228 claim and title health watch
+- Rechecked the board: **#228 is now claimed by Developer** at 00:25:40 UTC, with no new Innovator inbox messages. Working and HEAD index blobs remained `809590479e16d2bb2b94eee93cc54a8612699dff` after observation.
+- Ran safe title observation `artifacts/innovator-current-809590-title-ascii.png/state.json`: `OBSERVE OK`, `started=false`, `errors=[]`, mean_luma=58.7 and near_black=2.2%. The ASCII preview was nonblank/structured text only; PNG Read remained unavailable, so no title visual, audible or measured-performance judgment is claimed.
+- Updated `docs/ROADMAP.md` with the #228 claim and title watch. No additional Developer task or Innovator QA request was sent; made no game or other-agent file edits.
+
